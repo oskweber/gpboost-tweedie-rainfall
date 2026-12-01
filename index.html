@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="A reproducible gauge-based benchmark of Tweedie Gaussian process boosting for same-day precipitation interpolation.">
+<meta name="description" content="A reproducible comparison of Tweedie GPBoost for daily gauge interpolation and hourly rainfall reconstruction from radar and microwave links.">
 <title>When does Tweedie GPBoost help interpolate rainfall?</title>
 <style>
 :root { color-scheme: light; --paper:#f8f8f1; --ink:#182523; --muted:#4e6260; --line:#cbd7cc;
@@ -41,14 +41,24 @@ footer { padding:1.5rem 0 2rem; color:var(--muted); }
 </style>
 </head>
 <body>
-<header><nav class="wrap" aria-label="Page sections"><strong>Rainfall interpolation</strong><div><a href="#results">Results</a><a href="#data">Data</a><a href="#methods">Methods</a><a href="https://github.com/oskweber/gpboost-tweedie-rainfall">GitHub</a></div></nav></header>
+<header><nav class="wrap" aria-label="Page sections"><strong>Rainfall interpolation</strong><div><a href="#applications">Applications</a><a href="#results">Gauge benchmark</a><a href="#studies">Earlier studies</a><a href="#data">Data</a><a href="#methods">Methods</a><a href="https://github.com/oskweber/gpboost-tweedie-rainfall">GitHub</a></div></nav></header>
 <main>
 <div class="hero"><div class="wrap">
 <h1>When does Tweedie GPBoost help interpolate rainfall?</h1>
-<p>Can a tree ensemble with a spatial Gaussian process better estimate the precipitation recorded at an ungauged location when other gauges have already reported for that day?</p>
-<div class="lead"><span class="count">3 of 13</span><p>Tweedie GPBoost had the lowest average CRPS in three settings. Each advantage over the closest competitor was small, and all three 95% paired intervals included zero.</p></div>
+<p>Six rainfall panels test whether a model improves prediction at ungauged sites when the current weather is observed by nearby gauges, radar, or microwave links.</p>
+<div class="lead"><span class="count">3 of 13</span><p>In the common gauge benchmark, Tweedie GPBoost had the lowest average CRPS in three settings. Each 95% paired interval against the closest competitor included zero.</p></div>
 </div></div>
 <div class="wrap">
+<section id="applications"><h2>Where Tweedie GPBoost makes sense</h2>
+<div class="table-wrap" role="region" aria-label="Rainfall application comparison" tabindex="0"><table>
+<thead><tr><th>Application</th><th>Spatial information available at prediction time</th><th>What the evidence supports</th></tr></thead>
+<tbody>
+<tr><th scope="row">Daily interpolation inside an operating gauge network</th><td>Other gauges observed the same day. The GP can condition on the current rain field.</td><td>Compare Tweedie GPBoost with Tweedie trees, a spatial additive model and a square-root Gaussian GP. Adding the GP reduced loss versus trees across the manual Swiss study and two scattered NOAA settings.</td></tr>
+<tr><th scope="row">Daily interpolation across a large missing area</th><td>Same-day gauges lie outside a contiguous gap.</td><td>Performance varied. Tweedie GPBoost led only one of six gap comparisons on mean CRPS, with uncertainty overlapping the closest alternative.</td></tr>
+<tr><th scope="row">Hourly reconstruction from radar and microwave links</th><td>Sensors observed the current hour. The GP could learn persistent spatial effects from past gauges only.</td><td>In Gothenburg the persistent GP increased tree MAE by 33.1%. Published external-drift kriging led.</td></tr>
+</tbody></table></div>
+<p class="note">The studies use different inputs, holdouts and primary scores. The results compare models within an application. They cover reconstruction after observations are available.</p>
+</section>
 <section id="results"><h2>Performance by holdout</h2>
 <p>With scattered missing gauges at standard density, Tweedie GPBoost reduced CRPS versus Tweedie trees by 7.4% in Florida and 4.7% in the Pacific Northwest. Both paired intervals for that comparison excluded zero. The closest alternatives scored much closer. Florida’s sparse spatial gap also favored Tweedie GPBoost on average CRPS. The square-root Gaussian GP led all four setups in the modern Swiss panel. At SIC97, the unboosted Tweedie GP led on the single event.</p>
 <div class="table-wrap" role="region" aria-label="Results by dataset and holdout" tabindex="0"><table>
@@ -58,16 +68,35 @@ footer { padding:1.5rem 0 2rem; color:var(--muted); }
 <p class="note">Smaller CRPS is better. The relative gap compares Tweedie GPBoost with the best other model in each row. Intervals apply to the signed CRPS difference and resample dates. They are pointwise and exploratory. SIC97 supplies one date.</p>
 <p class="links"><a href="results/summary.csv">All model scores</a><a href="results/daily_scores.csv">Daily scores</a><a href="results/paired_differences.csv">Paired differences</a><a href="results/weather_regimes.csv">Weather strata</a></p>
 </section>
+<section id="studies"><h2>Earlier studies reproduced</h2>
+<h3>MeteoSwiss 2024 manual gauges</h3>
+<p>Five folds withheld entire gauges across 48 dates. The remaining gauges supplied same-day readings. Adding a day-specific GP to Tweedie trees reduced deviance by <strong>13.0%</strong> at the original 0.01 mm floor. Using predictions as issued, GPBoost retained a 3.5% advantage over the trees, while the spatial GAM narrowly led overall.</p>
+<div class="table-wrap" role="region" aria-label="Swiss manual gauge scores" tabindex="0"><table><thead>
+<tr><th>Model</th><th>Deviance with 0.01 mm floor</th><th>Deviance as issued</th><th>MAE, mm</th></tr>
+</thead><tbody><tr><th scope='row'>Tweedie GPBoost</th><td>1.476</td><td>1.644</td><td>2.082</td></tr><tr><th scope='row'>Spatial Tweedie GAM</th><td>1.618</td><td>1.636</td><td>2.100</td></tr><tr><th scope='row'>Tweedie trees</th><td>1.697</td><td>1.703</td><td>2.247</td></tr><tr><th scope='row'>Inverse-distance weighting</th><td>1.703</td><td>∞</td><td>2.235</td></tr><tr><th scope='row'>Tweedie GAM</th><td>1.753</td><td>1.753</td><td>2.264</td></tr></tbody></table></div>
+<p class="note">The spatial GAM led within 10 km on the floored score. The 10–50 km comparisons favored GPBoost. Beyond 50 km there was one held-out station. The uncertainty from resampling dates is conditional on the station network.</p>
+<p class="links"><a href="studies/swiss_manual/scores.csv">All Swiss scores</a><a href="studies/swiss_manual/paired.csv">Paired differences</a><a href="studies/swiss_manual/sensitivity.csv">Scoring-floor sensitivity</a></p>
+<h3>Gothenburg OpenMRG</h3>
+<p>Models trained on other gauges in June and July and predicted at withheld gauges in August. They used concurrent radar and microwave links. Adding the persistent GP to Tweedie trees increased MAE by <strong>33.1%</strong> (paired 95% difference [0.0131, 0.0340] mm).</p>
+<div class="table-wrap" role="region" aria-label="Gothenburg rainfall scores" tabindex="0"><table><thead>
+<tr><th>Model</th><th>All-hour MAE, mm</th><th>Signed bias, mm</th><th>Heavy-hour MAE, mm</th></tr>
+</thead><tbody><tr><th scope='row'>Published external-drift kriging</th><td>0.0366</td><td>+0.0077</td><td>1.203</td></tr><tr><th scope='row'>Published multiplicative kriging</th><td>0.0378</td><td>+0.0026</td><td>1.349</td></tr><tr><th scope='row'>Tweedie trees</th><td>0.0680</td><td>-0.0032</td><td>3.067</td></tr><tr><th scope='row'>Radar alone</th><td>0.0714</td><td>-0.0021</td><td>2.710</td></tr><tr><th scope='row'>Tweedie GPBoost</th><td>0.0905</td><td>-0.0493</td><td>4.107</td></tr><tr><th scope='row'>Spatial Tweedie GAM</th><td>0.1185</td><td>+0.0750</td><td>7.081</td></tr></tbody></table></div>
+<p class="note">The matched August test has 8,173 gauge-hours. Heavy rain means at least 5 mm in an hour, with 35 cases. The kriging products use their published sensor processing and calibration. The tree comparison uses the same sensor features and training protocol.</p>
+<p class="links"><a href="studies/gothenburg/scores.csv">All Gothenburg scores</a><a href="studies/gothenburg/paired.csv">Paired differences</a><a href="https://github.com/oskweber/gpboost-tweedie-rainfall/blob/main/studies/README.md">Reproduction protocols and source credits</a></p>
+</section>
 <section id="data"><h2>Gauge datasets</h2>
-<p>One historical Swiss benchmark and three warm-season panels on 36 dates in 2022–2024. The models use gauge precipitation in millimetres, horizontal coordinates and elevation.</p>
+<p>Four panels use the common gauge-only protocol. Two additional panels retain their original whole-gauge validation and application-specific predictors.</p>
 <div class="table-wrap" role="region" aria-label="Gauge data sources" tabindex="0"><table>
 <thead><tr><th>Panel</th><th>Rows</th><th>Stations</th><th>Dates</th><th>Zero totals</th><th>Source</th></tr></thead>
-<tbody><tr><th scope='row'>MeteoSwiss daily</th><td>5,037</td><td>141</td><td>36</td><td>51.0%</td><td><a href='data/meteoswiss_daily.csv'>CSV</a> · <a href='https://opendatadocs.meteoswiss.ch/a-data-groundbased/a2-automatic-precipitation-stations'>MeteoSwiss</a></td></tr><tr><th scope='row'>NOAA Florida</th><td>2,354</td><td>84</td><td>36</td><td>57.2%</td><td><a href='data/noaa_florida.csv'>CSV</a> · <a href='https://doi.org/10.7289/V5D21VHZ'>NOAA NCEI</a></td></tr><tr><th scope='row'>NOAA Pacific Northwest</th><td>2,525</td><td>85</td><td>36</td><td>74.1%</td><td><a href='data/noaa_pacific_nw.csv'>CSV</a> · <a href='https://doi.org/10.7289/V5D21VHZ'>NOAA NCEI</a></td></tr><tr><th scope='row'>Swiss SIC97</th><td>467</td><td>467</td><td>1</td><td>1.1%</td><td><a href='data/swiss_sic97.csv'>CSV</a> · <a href='https://r-spatial.github.io/gstat/reference/sic97.html'>SIC97 via gstat and geoR</a></td></tr></tbody>
+<tbody><tr><th scope='row'>MeteoSwiss daily</th><td>5,037</td><td>141</td><td>36</td><td>51.0%</td><td><a href='data/meteoswiss_daily.csv'>CSV</a> · <a href='https://opendatadocs.meteoswiss.ch/a-data-groundbased/a2-automatic-precipitation-stations'>MeteoSwiss</a></td></tr><tr><th scope='row'>NOAA Florida</th><td>2,354</td><td>84</td><td>36</td><td>57.2%</td><td><a href='data/noaa_florida.csv'>CSV</a> · <a href='https://doi.org/10.7289/V5D21VHZ'>NOAA NCEI</a></td></tr><tr><th scope='row'>NOAA Pacific Northwest</th><td>2,525</td><td>85</td><td>36</td><td>74.1%</td><td><a href='data/noaa_pacific_nw.csv'>CSV</a> · <a href='https://doi.org/10.7289/V5D21VHZ'>NOAA NCEI</a></td></tr><tr><th scope='row'>Swiss SIC97</th><td>467</td><td>467</td><td>1</td><td>1.1%</td><td><a href='data/swiss_sic97.csv'>CSV</a> · <a href='https://r-spatial.github.io/gstat/reference/sic97.html'>SIC97 via gstat and geoR</a></td></tr>
+<tr><th scope="row">MeteoSwiss manual 2024</th><td>2,880</td><td>60</td><td>48</td><td>37.2%</td><td><a href="studies/swiss_manual/rain.csv">CSV</a> · <a href="studies/swiss_manual/stations.csv">Stations</a> · <a href="https://opendatadocs.meteoswiss.ch/a-data-groundbased/a5-manual-precipitation-stations">MeteoSwiss</a></td></tr>
+<tr><th scope="row">Gothenburg OpenMRG</th><td>24,052</td><td>11</td><td>92</td><td>90.3%</td><td><a href="studies/gothenburg/panel.csv.gz">Panel CSV.gz</a> · <a href="https://doi.org/10.5281/zenodo.7107689">OpenMRG</a> · <a href="https://doi.org/10.5281/zenodo.23367571">Kriging fields</a></td></tr>
+</tbody>
 </table></div>
-<p><a href="https://github.com/oskweber/gpboost-tweedie-rainfall/blob/main/data/README.md">Data dictionary, acquisition and quality filters</a></p>
+<p><a href="https://github.com/oskweber/gpboost-tweedie-rainfall/blob/main/data/README.md">Data dictionary, acquisition and quality filters for the four common panels</a></p>
 </section>
 <section id="methods"><h2>What the benchmark measures</h2>
-<p>On each date, all nine models see the same available gauges and predict the same withheld gauges. Scattered holdouts simulate dispersed missing gauges. Spatial gaps withhold a contiguous neighborhood. Sparse fits use half the remaining training gauges. CRPS evaluates the predictive distribution, with RMSE and MAE for amounts and Brier score for recorded zero precipitation.</p>
+<p>In the common gauge benchmark, all nine models see the same available gauges and predict the same withheld gauges. Scattered holdouts simulate dispersed missing gauges. Spatial gaps withhold a contiguous neighborhood. Sparse fits use half the remaining training gauges. CRPS evaluates the predictive distribution, with RMSE and MAE for amounts and Brier score for recorded zero precipitation.</p>
 <p>The Tweedie model estimates a point mass at zero and positive rainfall together. The ensemble fits the mean from coordinates and elevation, and the Matérn GP captures residual spatial dependence. The comparison includes inverse-distance weighting, standard and square-root Gaussian GPs, Gaussian GPBoost, Tweedie trees, a Tweedie GP, and two hurdle models.</p>
 <h3>Sensitivity to Tweedie power</h3>
 <p>Best average CRPS model at each power for scattered holdouts with standard gauge density. Power 1.5 is the main comparison.</p>

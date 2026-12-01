@@ -1,10 +1,9 @@
 # When does Tweedie GPBoost help interpolate rainfall?
 
-A reproducible semester-paper benchmark for estimating same-day daily
-precipitation at ungauged locations using nearby gauge observations.
-It compares Tweedie GPBoost with eight alternatives across four
-data panels, with separate results for scattered missing gauges and
-contiguous spatial gaps.
+A reproducible semester-paper benchmark for estimating rainfall at ungauged
+locations. Four panels compare daily interpolation across scattered missing
+gauges and contiguous gaps. Two additional panels reproduce earlier
+manual-gauge interpolation and radar–microwave reconstruction studies.
 
 **[Read the project page](https://oskweber.github.io/gpboost-tweedie-rainfall/)** ·
 [Methods](METHODS.md) · [Data and provenance](data/README.md) ·
@@ -39,6 +38,7 @@ python benchmark.py --workers 4
 python benchmark.py --workers 4 --unguarded --output results/unguarded
 python benchmark.py --workers 4 --power 1.3 --scenario scattered_standard --output results/power_1_3
 python benchmark.py --workers 4 --power 1.7 --scenario scattered_standard --output results/power_1_7
+# After the two earlier studies have been run as described below:
 python build_page.py
 ```
 
@@ -48,3 +48,16 @@ The output tables include scores, per-day scores, paired differences,
 weather regimes, and recorded fit status. Running the scripts also
 produces station-level draws-based scores and predictions in a
 compressed CSV.
+
+## Two earlier rainfall studies
+
+The [manual-gauge Swiss study and Gothenburg OpenMRG](studies/README.md)
+were reproduced from their matched inputs. They have different predictor
+availability and primary scores from the four-panel benchmark above.
+
+- With other gauges reporting that day, adding the GP to the Swiss
+  Tweedie trees improved floored Tweedie deviance by 13.0%. The spatial
+  GAM narrowly led when scores used the predictions as issued.
+- In Gothenburg, a persistent GP added to radar-and-link trees increased
+  MAE by 33.1%. The published external-drift kriging product had the
+  lowest MAE on the common August test set.
