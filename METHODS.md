@@ -1,0 +1,114 @@
+# Benchmark protocol
+
+## Question
+
+When does jointly fitting a tree ensemble and a latent spatial GP with a
+Tweedie likelihood improve same-day interpolation at ungauged sites?
+A model receives observed gauge totals at the other stations that day.
+This is a spatial reconstruction task, with one independent model fit
+per day and split. Dates supply replicate weather situations.
+
+For Tweedie GPBoost the conditional mean is
+`exp(tree(x, y, elevation) + spatial_GP(x, y))`.
+The conditional variance is `phi * mean**p`. For `1 < p < 2` the
+compound Poisson–Gamma distribution has a point mass at zero and a
+continuous positive component. We fit dispersion and use fixed
+`p = 1.5` in the main comparison. A Matérn 3/2 GP captures residual
+spatial correlation. Its covariance uses horizontal coordinates.
+
+## Holdouts
+
+| Setup | Test stations | Available training stations |
+| --- | --- | --- |
+| Scattered, standard | 25% of the day’s available gauges chosen by deterministic random station scores | Remaining gauges |
+| Scattered, sparse | Same test stations as the standard split | Half of the remaining gauges, with a floor of 15 |
+| Spatial gap, standard | Closest 25% to a deterministic randomly scored anchor gauge | Remaining gauges |
+| Spatial gap, sparse | Same gap as the standard split | Half of the remaining gauges, with a floor of 15 |
+
+There are three paired masks per date and setup. Station selection uses
+coordinates and IDs alone. Changes in available gauges can change a mask
+between dates. Days with fewer than 30 available observations would be
+skipped. SIC97 uses its original fixed split. The three multi-day panels
+all use the same 36 calendar dates, so we report regions separately.
+
+## Models
+
+| Model | Specification |
+| --- | --- |
+| IDW | 12 nearest available gauges, inverse-square distance weights. The same weights on observed values define its empirical predictive distribution. |
+| Gaussian GP | Linear elevation trend and Matérn residuals, with the predictive distribution censored at zero. |
+| Sqrt Gaussian GP | Same as Gaussian GP on square-root rainfall, censored at zero before squaring simulated draws and analytically back-transforming the mean. |
+| Gaussian GPBoost | Tree mean with a Gaussian Matérn residual and censoring at zero. |
+| Tweedie trees | Tweedie boosting with coordinates and elevation, without spatial random effects. Fits dispersion by in-sample Pearson moments for distributional scoring. |
+| Tweedie GP | Tweedie likelihood with an intercept, linear elevation and a Matérn GP. |
+| Tweedie GPBoost | Tweedie likelihood with tree mean and a Matérn GP, fit jointly with GPBoost. |
+| Hurdle trees | Separate boosted Bernoulli wet-day and Gamma wet-amount models, with Pearson-based Gamma dispersion. |
+| Hurdle spatial GP | Separate Bernoulli and Gamma Matérn GPs, each with linear elevation. The product of the marginal wet probability and wet mean gives the overall predictive mean. |
+
+The two hurdle models use the observed training wet fraction when either
+class has fewer than eight observations and a constant positive mean
+when fewer than sixteen wet gauges are available. The spatial Gamma model
+also uses the constant route for equal wet values. All methods predict
+a point mass when every available gauge has an identical total.
+Models use fixed settings, no per-model test-set tuning. All tree
+models have 40 rounds, learning rate 0.07, maximum depth 3, maximum
+7 leaves, and minimum 8 samples per leaf. Boosting uses coordinates and
+elevation as covariates in addition to any GP component.
+
+## Numerical diagnostic
+
+Some unconstrained GP fits in the pilot produced explosive predictive
+means. The primary comparison applies a common training-only check:
+nonfinite or invalid output, an expected amount exceeding
+`max(250 mm, 3 × maximum observed training amount)`, or more than 1%
+of a site's draws above four times that limit. GP models that fail the
+check are refit with fixed kernel parameters from training geometry
+and amounts. The range is half the median pairwise distance (minimum
+1 km). For Gaussian fits the error and spatial variances each take half
+the empirical variance (with a floor on total variance). For
+non-Gaussian fits the log-scale spatial variance is fixed at one.
+Dispersion or Gamma shape can still be estimated. Any second failure
+uses the IDW forecast, and all retries are recorded. We also report an
+unguarded run. Its aggregation excludes split observations from *all*
+models if any of the nine could not return a valid finite prediction.
+Finite extreme predictions remain in the unguarded results. Optimization
+warnings that still produce valid predictions can remain in either run.
+
+## Scores and uncertainty
+
+- **CRPS** (mm) is the primary predictive-distribution score. Gaussian
+  posterior noise and GP predictive uncertainty are propagated.
+  Tweedie draws integrate the Gaussian approximation to the latent
+  posterior and use the compound Poisson–Gamma representation. CRPS
+  uses 1,024 seeded draws per prediction and is approximate, especially
+  for very heavy-tailed unguarded fits.
+- **RMSE and MAE** (mm) score the predictive mean. RMSE is the square root
+  of the mean of daily MSEs. Report both because a few very large errors
+  can dominate RMSE. **Tweedie deviance** uses a common power of 1.5;
+  predicted means are floored at 10⁻⁶ mm for this score.
+- **Brier score** measures the probability of exactly zero recorded
+  precipitation. Wet-day MAE and heavy-day MAE (≥10 mm) describe
+  the errors among observed wet and heavy cases.
+- Scores average across the station/mask evaluations within each date,
+  then weight dates equally. Weather summaries use the training zero
+  fraction (mostly dry ≥75%, mostly wet <25%, mixed otherwise).
+  Reported weather subgroup splits and thresholds are exploratory.
+- Pairwise uncertainty uses 4,000 bootstrap resamples of date-level
+  score differences, treating the repeats and stations within dates
+  as dependent. Reported 95% intervals are pointwise and exploratory
+  across the many comparisons. SIC97 has one event and receives no
+  date-level interval.
+
+These experiments cover gauge-only interpolation with three warm-season
+regional panels and one historical benchmark. Differences in measurement
+windows and missingness, fixed tree settings, lack of gridded weather
+covariates, and the pilot-developed numerical rule limit generalization.
+Verification on held-out years and weather systems would be needed for a
+broader performance claim. The analysis does not benchmark extreme-tail
+calibration or the experimental Tweedie normalizer patches.
+
+## References
+
+- Fabio Sigrist (2022), [Gaussian Process Boosting](https://jmlr.org/papers/v23/20-322.html).
+- Peter K. Dunn (2004), [Occurrence and quantity of precipitation can be modelled simultaneously](https://doi.org/10.1002/joc.1063).
+- [GPBoost 1.8.0 documentation](https://gpboost.readthedocs.io/en/stable/pythonapi/gpboost.GPModel.html).

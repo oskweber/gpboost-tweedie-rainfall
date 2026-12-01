@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="A reproducible gauge-based benchmark of Tweedie Gaussian process boosting for same-day precipitation interpolation.">
+<title>When does Tweedie GPBoost help interpolate rainfall?</title>
+<style>
+:root { color-scheme: light; --paper:#f8f8f1; --ink:#182523; --muted:#4e6260; --line:#cbd7cc;
+        --green:#125d4d; --light:#e3f1e7; --warm:#874834; }
+* { box-sizing:border-box; }
+body { margin:0; background:var(--paper); color:var(--ink); font:16px/1.6 system-ui,sans-serif; }
+a { color:var(--green); text-underline-offset:.22em; }
+a:focus-visible { outline:2px solid var(--green); outline-offset:4px; }
+.wrap { width:min(68rem,calc(100% - 3rem)); margin:auto; }
+header { border-bottom:1px solid var(--line); }
+nav { display:flex; flex-wrap:wrap; justify-content:space-between; gap:.55rem 1.2rem; padding:1.05rem 0; }
+nav strong { color:var(--green); } nav div { display:flex; flex-wrap:wrap; gap:.55rem 1.2rem; }
+.hero { border-bottom:1px solid var(--line); background:linear-gradient(120deg,#eaf1df,#edf5ee 75%); padding:4.5rem 0 3.8rem; }
+h1,h2 { font-family:Georgia,serif; font-weight:500; line-height:1.08; }
+h1 { font-size:clamp(2.65rem,7vw,5.1rem); letter-spacing:-.055em; max-width:15ch; margin:0 0 1.3rem; }
+h2 { font-size:clamp(1.9rem,4vw,2.75rem); margin:0 0 .85rem; letter-spacing:-.03em; }
+.hero p { max-width:47rem; font-size:1.15rem; margin:0; }
+.lead { display:grid; grid-template-columns:auto 1fr; gap:1.3rem; align-items:center; margin-top:1.85rem; max-width:49rem; border-top:1px solid var(--line); padding-top:1rem; }
+.count { color:var(--green); font:2.4rem Georgia,serif; white-space:nowrap; }
+.lead p { font-size:.98rem; color:var(--muted); }
+section { padding:2.7rem 0; border-bottom:1px solid var(--line); }
+section p { max-width:53rem; }
+.table-wrap { overflow-x:auto; margin:1.4rem 0 0; }
+table { width:100%; border-collapse:collapse; text-align:left; font-variant-numeric:tabular-nums; }
+thead { background:#e5eee5; }
+td,th { padding:.65rem .8rem; vertical-align:top; border-bottom:1px solid var(--line); }
+th { font-weight:650; }
+thead th { white-space:nowrap; font-size:.85rem; }
+small,.note { color:var(--muted); }
+.note { font-size:.92rem; }
+.better { color:var(--green); font-weight:650; }.worse { color:var(--warm); }
+.links { display:flex; flex-wrap:wrap; gap:.3rem 1.3rem; }
+footer { padding:1.5rem 0 2rem; color:var(--muted); }
+@media(max-width:550px) { .wrap { width:calc(100% - 1.8rem); } .hero { padding:3rem 0 2.8rem; } td,th { padding:.55rem; } }
+</style>
+</head>
+<body>
+<header><nav class="wrap" aria-label="Page sections"><strong>Rainfall interpolation</strong><div><a href="#results">Results</a><a href="#data">Data</a><a href="#methods">Methods</a><a href="@@REPO@@">GitHub</a></div></nav></header>
+<main>
+<div class="hero"><div class="wrap">
+<h1>When does Tweedie GPBoost help interpolate rainfall?</h1>
+<p>Can a tree ensemble with a spatial Gaussian process better estimate the precipitation recorded at an ungauged location when other gauges have already reported for that day?</p>
+<div class="lead"><span class="count">@@WIN_COUNT@@ of @@SCENARIO_COUNT@@</span><p>Tweedie GPBoost had the lowest average CRPS in three settings. Each advantage over the closest competitor was small, and all three 95% paired intervals included zero.</p></div>
+</div></div>
+<div class="wrap">
+<section id="results"><h2>Performance by holdout</h2>
+<p>With scattered missing gauges at standard density, Tweedie GPBoost reduced CRPS versus Tweedie trees by 7.4% in Florida and 4.7% in the Pacific Northwest. Both paired intervals for that comparison excluded zero. The closest alternatives scored much closer. Florida’s sparse spatial gap also favored Tweedie GPBoost on average CRPS. The square-root Gaussian GP led all four setups in the modern Swiss panel. At SIC97, the unboosted Tweedie GP led on the single event.</p>
+<div class="table-wrap" role="region" aria-label="Results by dataset and holdout" tabindex="0"><table>
+<thead><tr><th>Dataset</th><th>Holdout</th><th>GPBoost CRPS, mm</th><th>Best alternative</th><th>Relative gap</th><th>95% interval, mm</th></tr></thead>
+<tbody>@@RESULT_ROWS@@</tbody>
+</table></div>
+<p class="note">Smaller CRPS is better. The relative gap compares Tweedie GPBoost with the best other model in each row. Intervals apply to the signed CRPS difference and resample dates. They are pointwise and exploratory. SIC97 supplies one date.</p>
+<p class="links"><a href="results/summary.csv">All model scores</a><a href="results/daily_scores.csv">Daily scores</a><a href="results/paired_differences.csv">Paired differences</a><a href="results/weather_regimes.csv">Weather strata</a></p>
+</section>
+<section id="data"><h2>Gauge datasets</h2>
+<p>One historical Swiss benchmark and three warm-season panels on 36 dates in 2022–2024. The models use gauge precipitation in millimetres, horizontal coordinates and elevation.</p>
+<div class="table-wrap" role="region" aria-label="Gauge data sources" tabindex="0"><table>
+<thead><tr><th>Panel</th><th>Rows</th><th>Stations</th><th>Dates</th><th>Zero totals</th><th>Source</th></tr></thead>
+<tbody>@@DATA_ROWS@@</tbody>
+</table></div>
+<p><a href="@@REPO@@/blob/main/data/README.md">Data dictionary, acquisition and quality filters</a></p>
+</section>
+<section id="methods"><h2>What the benchmark measures</h2>
+<p>On each date, all nine models see the same available gauges and predict the same withheld gauges. Scattered holdouts simulate dispersed missing gauges. Spatial gaps withhold a contiguous neighborhood. Sparse fits use half the remaining training gauges. CRPS evaluates the predictive distribution, with RMSE and MAE for amounts and Brier score for recorded zero precipitation.</p>
+<p>The Tweedie model estimates a point mass at zero and positive rainfall together. The ensemble fits the mean from coordinates and elevation, and the Matérn GP captures residual spatial dependence. The comparison includes inverse-distance weighting, standard and square-root Gaussian GPs, Gaussian GPBoost, Tweedie trees, a Tweedie GP, and two hurdle models.</p>
+<h3>Sensitivity to Tweedie power</h3>
+<p>Best average CRPS model at each power for scattered holdouts with standard gauge density. Power 1.5 is the main comparison.</p>
+<div class="table-wrap" role="region" aria-label="Sensitivity to Tweedie power" tabindex="0"><table><thead>
+<tr><th>Panel</th><th>Power 1.3</th><th>Power 1.5</th><th>Power 1.7</th></tr>
+</thead><tbody>@@POWER_ROWS@@</tbody></table></div>
+<h3>Numerical reliability</h3>
+<p>Using a training-only check, @@REFITS@@ of @@FIT_COUNT@@ Tweedie GPBoost fits were refit with a fixed kernel. The largest scenario-level RMSE for Tweedie GPBoost was @@RAW_RMSE@@ mm in the unguarded run and @@GUARDED_RMSE@@ mm in the guarded run. The unguarded scores use the subset where every model produced finite valid output.</p>
+<p class="links"><a href="@@REPO@@/blob/main/METHODS.md">Full methods and limitations</a><a href="results/fit_status.csv">Refit counts</a><a href="results/unguarded/summary.csv">Unguarded scores</a><a href="@@REPO@@#reproduce">Reproduce the study</a></p>
+</section>
+</div>
+</main>
+<footer class="wrap">Semester paper · Exploratory benchmark</footer>
+</body>
+</html>

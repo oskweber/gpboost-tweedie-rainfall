@@ -1,0 +1,6 @@
+dataset,date,scenario,repeat,model,stage,error
+meteoswiss_daily,2022-05-05,scattered_sparse,1,Tweedie GPBoost,initial,NA or Inf occurred in the mode finding algorithm for the Laplace approximation 
+meteoswiss_daily,2022-06-30,scattered_sparse,1,Tweedie GPBoost,initial,lam value too large
+meteoswiss_daily,2024-06-02,scattered_sparse,0,Tweedie GPBoost,initial,overflow encountered in exp
+meteoswiss_daily,2024-06-02,spatial_gap_sparse,1,Tweedie GPBoost,initial,NA or Inf occurred in the mode finding algorithm for the Laplace approximation 
+meteoswiss_daily,2024-09-08,scattered_sparse,2,Tweedie GPBoost,initial,NA or Inf occurred in the mode finding algorithm for the Laplace approximation 
