@@ -44,20 +44,19 @@ STUDY_MODELS = {
 def earlier_results():
     swiss, goth = (ROOT / "studies" / name for name in ("swiss_manual", "gothenburg"))
     sw = pd.read_csv(swiss / "scores.csv").query("subset == 'all'").set_index("model")
-    sw_sens = pd.read_csv(swiss / "sensitivity.csv").query("subset == 'all' and floor_mm == 0")
-    sw_sens = sw_sens.set_index("model").deviance
     g = pd.read_csv(goth / "scores.csv")
     gh = g.query("subset == 'all'").set_index("model")
     heavy = g.query("subset == 'heavy_5mm'").set_index("model").mae
     swiss_rows, goth_rows = [], []
-    for model, row in sw.sort_values("deviance_floor_001").iterrows():
-        issued = f"{sw_sens[model]:.3f}" if pd.notna(sw_sens[model]) and sw_sens[model] < float("inf") else "∞"
+    for model, row in sw.sort_values("mae").iterrows():
+        issued = f"{row.deviance:.3f}" if row.deviance < float("inf") else "∞"
         swiss_rows.append(f"<tr><th scope='row'>{STUDY_MODELS[model]}</th>"
-                          f"<td>{row.deviance_floor_001:.3f}</td><td>{issued}</td><td>{row.mae:.3f}</td></tr>")
+                          f"<td>{row.mae:.3f}</td><td>{row.rmse:.3f}</td><td>{issued}</td></tr>")
     for model, row in gh.sort_values("mae").iterrows():
         goth_rows.append(f"<tr><th scope='row'>{STUDY_MODELS[model]}</th>"
                          f"<td>{row.mae:.4f}</td><td>{row.bias:+.4f}</td><td>{heavy[model]:.3f}</td></tr>")
-    sw_gain = 100 * (1 - sw.loc["gpboost", "deviance_floor_001"] / sw.loc["trees", "deviance_floor_001"])
+    sw_gain = 100 * (1 - sw.loc["gpboost", "mae"] / sw.loc["trees", "mae"])
+    sw_pair = pd.read_csv(swiss / "paired.csv").set_index("comparator").loc["spatial_gam"]
     gh_loss = 100 * (gh.loc["gpboost", "mae"] / gh.loc["trees", "mae"] - 1)
     interval = pd.read_csv(goth / "paired.csv").set_index("comparator").loc["trees"]
     gauge_rain = pd.read_csv(swiss / "rain.csv", usecols=["mm"]).mm
@@ -67,7 +66,8 @@ def earlier_results():
         "GOTH_DATES": str((sensor_panel.time - pd.Timedelta(seconds=1)).dt.date.nunique()),
         "SWISS_ROWS": "".join(swiss_rows), "GOTH_ROWS": "".join(goth_rows),
         "SWISS_GAIN": f"{sw_gain:.1f}%",
-        "SWISS_GAIN_ISSUED": f"{100 * (1 - sw_sens.gpboost / sw_sens.trees):.1f}%",
+        "SWISS_GAIN_ISSUED": f"{100 * (1 - sw.loc['gpboost', 'deviance'] / sw.loc['trees', 'deviance']):.1f}%",
+        "SWISS_GAM_INTERVAL": f"[{-sw_pair.upper_95:+.3f}, {-sw_pair.lower_95:+.3f}] mm",
         "GOTH_LOSS": f"{gh_loss:.1f}%",
         "GOTH_INTERVAL": f"[{-interval.upper_95:.4f}, {-interval.lower_95:.4f}]",
     }
@@ -117,8 +117,20 @@ def main():
     raw_max = raw.loc[raw.model.eq(FOCAL), "rmse"].max()
     guarded_max = scores.loc[scores.model.eq(FOCAL), "rmse"].max()
     total_cases = len(scores[["dataset", "scenario"]].drop_duplicates())
+    trees_text = []
+    for key in ("noaa_florida", "noaa_pacific_nw"):
+        these = scores.loc[scores.dataset.eq(key) & scores.scenario.eq("scattered_standard")].set_index("model").crps
+        pair = pairs.loc[pairs.dataset.eq(key) & pairs.scenario.eq("scattered_standard") & pairs.metric.eq("crps")
+                         & pairs.baseline.eq("Tweedie trees")].iloc[0]
+        trees_text.append(f"{100 * (these[FOCAL] / these['Tweedie trees'] - 1):+.1f}% in {NAMES[key]} "
+                          f"(interval [{pair.lower_95:+.3f}, {pair.upper_95:+.3f}] mm)")
+    words = {1: "one", 2: "two", 3: "three", 4: "four", 5: "five"}
     replacements = {
-        "WIN_COUNT": str(wins), "SCENARIO_COUNT": str(total_cases), "RESULT_ROWS": "".join(rows),
+        "WIN_COUNT": str(wins), "WIN_WORD": words.get(wins, str(wins)),
+        "TREES_TEXT": ("With scattered missing gauges at standard density, Tweedie GPBoost changed CRPS versus "
+                       "Tweedie trees by " + " and ".join(trees_text) + ". An earlier version reported clear gains "
+                       "here; they came from a tree baseline whose in-sample dispersion was too small. The trees "
+                       "now use cross-fitted maximum-likelihood dispersion."), "SCENARIO_COUNT": str(total_cases), "RESULT_ROWS": "".join(rows),
         "DATA_ROWS": "".join(data_rows), "POWER_ROWS": "".join(sensitivities),
         "REFITS": str(focal_fits.get("fixed_kernel", 0)),
         "FIT_COUNT": f"{focal_fits.sum():,}", "RAW_RMSE": f"{raw_max:.3g}",

@@ -123,7 +123,7 @@ def gothenburg_folds():
         yield fold, panel[historical & ~held_out], panel[~historical & held_out]
 
 
-def deviance(y, mu, floor=.01):
+def deviance(y, mu, floor=0.0):
     y, mu = np.asarray(y), np.maximum(np.asarray(mu), floor)
     wet_mean = mu > 0
     values = np.zeros(len(y))
@@ -141,8 +141,10 @@ def score_rows(subsets, models):
             entries.append((label, name, len(rows), rows.station.nunique(), errors.abs().mean(),
                             np.sqrt(np.mean(errors ** 2)), errors.mean(),
                             deviance(rows.mm, rows[name]).mean(), rows.mm.sum(), rows[name].sum()))
+    # Tweedie deviance is reported as issued, without a prediction floor. It is infinite when a
+    # model issues exactly zero at a wet gauge; floored variants are only in sensitivity.csv.
     return pd.DataFrame(entries, columns=["subset", "model", "n", "stations", "mae", "rmse",
-                                         "bias", "deviance_floor_001", "observed_sum", "predicted_sum"])
+                                         "bias", "deviance", "observed_sum", "predicted_sum"])
 
 
 def paired(rows, models, swiss):
@@ -153,10 +155,8 @@ def paired(rows, models, swiss):
     n = len(counts)
     starts = rng.integers(n, size=(5000, int(np.ceil(n / block))))
     indices = ((starts[:, :, None] + np.arange(block)) % n).reshape(5000, -1)[:, :n]
-    losses = {
-        m: deviance(rows.mm, rows[m]) if swiss else (rows[m] - rows.mm).abs().to_numpy()
-        for m in models
-    }
+    # MAE is the primary paired score in both studies: it needs no prediction floor.
+    losses = {m: (rows[m] - rows.mm).abs().to_numpy() for m in models}
     entries = []
     for model in models:
         if model == "gpboost":

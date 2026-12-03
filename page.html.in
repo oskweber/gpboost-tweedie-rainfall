@@ -41,26 +41,37 @@ footer { padding:1.5rem 0 2rem; color:var(--muted); }
 </style>
 </head>
 <body>
-<header><nav class="wrap" aria-label="Page sections"><strong>Rainfall interpolation</strong><div><a href="#applications">Applications</a><a href="#results">Gauge benchmark</a><a href="#studies">Earlier studies</a><a href="#data">Data</a><a href="#methods">Methods</a><a href="@@REPO@@">GitHub</a></div></nav></header>
+<header><nav class="wrap" aria-label="Page sections"><strong>Rainfall interpolation</strong><div><a href="#applications">Applications</a><a href="#simulation">Simulation</a><a href="#results">Gauge benchmark</a><a href="#studies">Earlier studies</a><a href="#data">Data</a><a href="#methods">Methods</a><a href="@@REPO@@">GitHub</a></div></nav></header>
 <main>
 <div class="hero"><div class="wrap">
 <h1>When does Tweedie GPBoost help interpolate rainfall?</h1>
 <p>Six rainfall panels test whether a model improves prediction at ungauged sites when the current weather is observed by nearby gauges, radar, or microwave links.</p>
-<div class="lead"><span class="count">@@WIN_COUNT@@ of @@SCENARIO_COUNT@@</span><p>In the common gauge benchmark, Tweedie GPBoost had the lowest average CRPS in three settings. Each 95% paired interval against the closest competitor included zero.</p></div>
+<div class="lead"><span class="count">@@WIN_COUNT@@ of @@SCENARIO_COUNT@@</span><p>In the common gauge benchmark, Tweedie GPBoost had the lowest average CRPS in @@WIN_WORD@@ settings. A simulation study maps when it should win: many dry gauges, a nonlinear covariate signal, and sparse to moderate networks.</p></div>
 </div></div>
 <div class="wrap">
 <section id="applications"><h2>Where Tweedie GPBoost makes sense</h2>
 <div class="table-wrap" role="region" aria-label="Rainfall application comparison" tabindex="0"><table>
 <thead><tr><th>Application</th><th>Spatial information available at prediction time</th><th>What the evidence supports</th></tr></thead>
 <tbody>
-<tr><th scope="row">Daily interpolation inside an operating gauge network</th><td>Other gauges observed the same day. The GP can condition on the current rain field.</td><td>Compare Tweedie GPBoost with Tweedie trees, a spatial additive model and a square-root Gaussian GP. Adding the GP reduced loss versus trees across the manual Swiss study and two scattered NOAA settings.</td></tr>
+<tr><th scope="row">Daily interpolation inside an operating gauge network</th><td>Other gauges observed the same day. The GP can condition on the current rain field.</td><td>Compare Tweedie GPBoost with Tweedie trees, a spatial additive model and a square-root Gaussian GP. Adding the GP reduced MAE versus trees in the manual Swiss study. In the NOAA panels it matched well-calibrated Tweedie trees.</td></tr>
 <tr><th scope="row">Daily interpolation across a large missing area</th><td>Same-day gauges lie outside a contiguous gap.</td><td>Performance varied. Tweedie GPBoost led only one of six gap comparisons on mean CRPS, with uncertainty overlapping the closest alternative.</td></tr>
 <tr><th scope="row">Hourly reconstruction from radar and microwave links</th><td>Sensors observed the current hour. The GP could learn persistent spatial effects from past gauges only.</td><td>In Gothenburg the persistent GP increased tree MAE by @@GOTH_LOSS@@. Published external-drift kriging led.</td></tr>
 </tbody></table></div>
 <p class="note">The studies use different inputs, holdouts and primary scores. The results compare models within an application. They cover reconstruction after observations are available.</p>
 </section>
+<section id="simulation"><h2>Where it wins: a simulation map</h2>
+<p>Each simulated day is a 100 km square with randomly placed gauges. The data come either from a Tweedie model or from a censored power-transformed Gaussian, the model a square-root Gaussian GP matches. The study varies the share of dry gauges, how much of the rain field covariates explain and whether that effect is linear, the covariates’ spatial scale, the number of gauges, and the skewness of wet amounts: 108 settings with 40 fields each.</p>
+<p><img src="results/simulation/fig_dry_x_signal.png" alt="Heatmaps of the CRPS difference between Tweedie GPBoost and the best alternative, by share of dry gauges and covariate share of variance, for Tweedie and censored data with linear and nonlinear covariate effects." style="width:100%;height:auto"></p>
+<ul>
+<li><strong>Trees need a nonlinear signal.</strong> With a linear covariate effect a GP with a linear trend captures it, and Tweedie GPBoost never won. With a nonlinear effect it won 7 of 24 grid cells and lost 1. It gained most when the covariates vary on scales finer than the gauge spacing, which kriging cannot recover.</li>
+<li><strong>Many dry gauges help it, few hurt it.</strong> At 20% dry the best alternative usually won. At 60–80% dry Tweedie GPBoost was never worse.</li>
+<li><strong>Sparse to moderate networks.</strong> At 200 gauges the GPs caught up.</li>
+<li><strong>Probabilities favour Tweedie models.</strong> For the probability of zero rain, Tweedie GPBoost beat the square-root Gaussian GP in 103 of 108 settings. The censored Gaussian cannot put a calibrated point mass at zero.</li>
+</ul>
+<p class="links"><a href="simulation/README.md">Simulation design and results</a><a href="results/simulation/verdict_table.md">Every setting</a><a href="results/simulation/summary.csv">All scores</a></p>
+</section>
 <section id="results"><h2>Performance by holdout</h2>
-<p>With scattered missing gauges at standard density, Tweedie GPBoost reduced CRPS versus Tweedie trees by 7.4% in Florida and 4.7% in the Pacific Northwest. Both paired intervals for that comparison excluded zero. The closest alternatives scored much closer. Florida’s sparse spatial gap also favored Tweedie GPBoost on average CRPS. The square-root Gaussian GP led all four setups in the modern Swiss panel. At SIC97, the unboosted Tweedie GP led on the single event.</p>
+<p>@@TREES_TEXT@@ The square-root Gaussian GP led all four setups in the modern Swiss panel. At SIC97, the unboosted Tweedie GP led on the single event.</p>
 <div class="table-wrap" role="region" aria-label="Results by dataset and holdout" tabindex="0"><table>
 <thead><tr><th>Dataset</th><th>Holdout</th><th>GPBoost CRPS, mm</th><th>Best alternative</th><th>Relative gap</th><th>95% interval, mm</th></tr></thead>
 <tbody>@@RESULT_ROWS@@</tbody>
@@ -70,11 +81,11 @@ footer { padding:1.5rem 0 2rem; color:var(--muted); }
 </section>
 <section id="studies"><h2>Earlier studies reproduced</h2>
 <h3>MeteoSwiss 2024 manual gauges</h3>
-<p>Five folds withheld entire gauges across 48 dates. The remaining gauges supplied same-day readings. Adding a day-specific GP to Tweedie trees reduced deviance by <strong>@@SWISS_GAIN@@</strong> at the original 0.01 mm floor. Using predictions as issued, GPBoost retained a @@SWISS_GAIN_ISSUED@@ advantage over the trees, while the spatial GAM narrowly led overall.</p>
+<p>Five folds withheld entire gauges across 48 dates. The remaining gauges supplied same-day readings. Adding a day-specific GP to Tweedie trees reduced MAE by <strong>@@SWISS_GAIN@@</strong>. MAE needs no prediction floor, so it is now the primary score. GPBoost and the spatial GAM were close: the paired MAE difference, GPBoost minus GAM, was @@SWISS_GAM_INTERVAL@@ (95% interval). On Tweedie deviance as issued, GPBoost improved on the trees by @@SWISS_GAIN_ISSUED@@ and the spatial GAM narrowly led overall.</p>
 <div class="table-wrap" role="region" aria-label="Swiss manual gauge scores" tabindex="0"><table><thead>
-<tr><th>Model</th><th>Deviance with 0.01 mm floor</th><th>Deviance as issued</th><th>MAE, mm</th></tr>
+<tr><th>Model</th><th>MAE, mm</th><th>RMSE, mm</th><th>Deviance as issued</th></tr>
 </thead><tbody>@@SWISS_ROWS@@</tbody></table></div>
-<p class="note">The spatial GAM led within 10 km on the floored score. The 10–50 km comparisons favored GPBoost. Beyond 50 km there was one held-out station. The uncertainty from resampling dates is conditional on the station network.</p>
+<p class="note">The 10–50 km comparisons favored GPBoost. Beyond 50 km there was one held-out station. The uncertainty from resampling dates is conditional on the station network.</p>
 <p class="links"><a href="studies/swiss_manual/scores.csv">All Swiss scores</a><a href="studies/swiss_manual/paired.csv">Paired differences</a><a href="studies/swiss_manual/sensitivity.csv">Scoring-floor sensitivity</a></p>
 <h3>Gothenburg OpenMRG</h3>
 <p>Models trained on other gauges in June and July and predicted at withheld gauges in August. They used concurrent radar and microwave links. Adding the persistent GP to Tweedie trees increased MAE by <strong>@@GOTH_LOSS@@</strong> (paired 95% difference @@GOTH_INTERVAL@@ mm).</p>

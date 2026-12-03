@@ -56,3 +56,24 @@ The schedule was chosen without ranking dates by precipitation.
   equirectangular projection in kilometres.
   [Dataset citation](https://doi.org/10.7289/V5D21VHZ) ·
   [File format and flag documentation](https://www.ncei.noaa.gov/pub/data/ghcn/daily/readme.txt).
+
+## Covariates
+
+`covariates.py` builds `covariates/terrain.csv` (one row per gauge) and
+`covariates/era5.csv` (one row per gauge and date) for the three daily
+panels. Station coordinates are converted back to WGS84 (swisstopo's
+approximate LV95 formulas; the inverse of the NOAA local projection).
+
+- Terrain: [Tilezen terrain tiles](https://registry.opendata.aws/terrain-tiles/)
+  on AWS open data, terrarium encoding at zoom 10 (SRTM outside the US,
+  USGS 3DEP inside). Columns: DEM elevation, slope, northness, eastness,
+  topographic position within 2 and 10 km, and relief within 10 km.
+- ERA5: hourly total precipitation from the
+  [ARCO ERA5](https://github.com/google-research/arco-era5) Zarr store on
+  Google Cloud public data (Hersbach et al., 2020; Copernicus Climate Change
+  Service). Columns `era5_mm_prev` and `era5_mm_next` are the 24-hour totals
+  ending at, and starting at, the provider's reading time on the date.
+
+Within-day Spearman correlation between ERA5 and gauge totals has a median
+of 0.39 (MeteoSwiss, following window), 0.31 (Florida, ending window) and
+0.27 (Pacific NW, ending window).

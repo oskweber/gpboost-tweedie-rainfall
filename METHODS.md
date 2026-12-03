@@ -39,10 +39,10 @@ all use the same 36 calendar dates, so we report regions separately.
 | Gaussian GP | Linear elevation trend and Matérn residuals, with the predictive distribution censored at zero. |
 | Sqrt Gaussian GP | Same as Gaussian GP on square-root rainfall, censored at zero before squaring simulated draws and analytically back-transforming the mean. |
 | Gaussian GPBoost | Tree mean with a Gaussian Matérn residual and censoring at zero. |
-| Tweedie trees | Tweedie boosting with coordinates and elevation, without spatial random effects. Fits dispersion by in-sample Pearson moments for distributional scoring. |
+| Tweedie trees | Tweedie boosting with coordinates and elevation, without spatial random effects. Dispersion is the maximum-likelihood value given 5-fold cross-fitted training means (see below). |
 | Tweedie GP | Tweedie likelihood with an intercept, linear elevation and a Matérn GP. |
 | Tweedie GPBoost | Tweedie likelihood with tree mean and a Matérn GP, fit jointly with GPBoost. |
-| Hurdle trees | Separate boosted Bernoulli wet-day and Gamma wet-amount models, with Pearson-based Gamma dispersion. |
+| Hurdle trees | Separate boosted Bernoulli wet-day and Gamma wet-amount models, with Pearson-based Gamma dispersion from 5-fold cross-fitted wet means. |
 | Hurdle spatial GP | Separate Bernoulli and Gamma Matérn GPs, each with linear elevation. The product of the marginal wet probability and wet mean gives the overall predictive mean. |
 
 The two hurdle models use the observed training wet fraction when either
@@ -54,6 +54,38 @@ Models use fixed settings, no per-model test-set tuning. All tree
 models have 40 rounds, learning rate 0.07, maximum depth 3, maximum
 7 leaves, and minimum 8 samples per leaf. Boosting uses coordinates and
 elevation as covariates in addition to any GP component.
+
+**Covariates (`--covariates`).** `covariates.py` adds two optional sets,
+used by every model that takes covariates: the trees in all boosted
+models, and the linear trend of every GP model, which then has one
+standardized slope per covariate. IDW ignores them.
+
+- `terrain`: from the terrarium DEM tiles on AWS open data (zoom 10,
+  about 100 m pixels). Slope and the aspect components northness and
+  eastness, each scaled by sin(slope), come from a least-squares plane
+  over a 1 km radius. Topographic position is the site elevation minus
+  the mean within 2 km and 10 km, and relief is the standard deviation
+  within 10 km. The DEM elevation at the gauges matches station
+  metadata to a median of 4–5 m.
+- `era5`: ERA5 hourly total precipitation (ARCO ERA5 Zarr, 0.25°),
+  interpolated bilinearly to each gauge and summed over the 24 hours
+  ending at the provider's reading time on the date (06 UTC MeteoSwiss,
+  07 local NOAA) and over the following 24 hours. Both windows are given
+  because reading times vary between gauges. ERA5 precipitation is a
+  model forecast field, so it does not use these gauge readings.
+
+SIC97 has no georeferenced coordinates, so covariate runs omit it.
+
+**Dispersion of the tree baselines.** A boosted ensemble's in-sample
+predictions are overfit, so dispersion estimated from in-sample residuals
+is too small and its predictive distribution too narrow, with too little
+mass at zero. Each training gauge's mean is therefore predicted by a
+model fit without its fold (5 folds). Tweedie trees then take the
+maximum-likelihood dispersion for those means, using the series form of
+the compound Poisson–Gamma density (Dunn and Smyth, 2005). This also
+fits the probability of zero, which Pearson moments ignore. A fold with
+no wet training gauge uses the day's mean as its prediction. Hurdle
+trees keep their Pearson Gamma dispersion, now from cross-fitted wet means.
 
 ## Pooled kernel parameters (`--pooled`)
 
@@ -80,7 +112,17 @@ Bernoulli and Gamma fits fix both the variance and the range. Gaussian
 variances are in squared millimetres and change with each day's wetness,
 so the Gaussian fits fix only the range and still estimate their error
 and spatial variances. Tweedie dispersion and Gamma shape are still
-estimated per day. Boosted models use the kernel of their likelihood.
+estimated per day.
+
+Boosted models get their own pooled kernel (families `gaussian_boosted`
+and `tweedie_boosted`). A kernel pooled under a linear trend also has to
+absorb whatever that trend misses, so its variance is too large for a
+model whose trees capture a nonlinear covariate effect. Giving GPBoost
+that kernel made it worse than either its tree part or the Tweedie GP in
+the first simulation pass. The boosted pooled fit therefore trains the
+same tree ensemble jointly with the clustered GP on the other dates, with
+each day's level as a fixed offset (log of its mean for Tweedie) so that
+trees and kernel only describe within-day variation.
 The guard and fixed-kernel fallback are unchanged. SIC97 has a single
 date and keeps the per-day fit. Pooled parameters are written to
 `pooled_kernels.csv`, and fits with pooled parameters have status
@@ -118,8 +160,18 @@ warnings that still produce valid predictions can remain in either run.
   can dominate RMSE. **Tweedie deviance** uses a common power of 1.5;
   predicted means are floored at 10⁻⁶ mm for this score.
 - **Brier score** measures the probability of exactly zero recorded
-  precipitation. Wet-day MAE and heavy-day MAE (≥10 mm) describe
-  the errors among observed wet and heavy cases.
+  precipitation. **Threshold Brier scores** (`brier_1mm` … `brier_20mm`)
+  score the predicted probability of at least 1, 5, 10 and 20 mm, taken
+  from the same 1,024 predictive draws as CRPS. Wet-day MAE and
+  heavy-day MAE (≥10 mm) describe the errors among observed wet and
+  heavy cases.
+- **Calibration of the zero-rain probability.** `zero_reliability.csv`
+  bins every evaluation's predicted P(0 mm) into ten equal-width bins and
+  gives the mean forecast and observed dry frequency per bin. The
+  summary adds the expected calibration error `zero_ece` (count-weighted
+  mean absolute gap) and the Murphy decomposition of the zero-rain Brier
+  score (`zero_reliability`, lower is better; `zero_resolution`, higher is
+  better; `zero_uncertainty`). These pool evaluations rather than days.
 - Scores average across the station/mask evaluations within each date,
   then weight dates equally. Weather summaries use the training zero
   fraction (mostly dry ≥75%, mostly wet <25%, mixed otherwise).
@@ -132,8 +184,8 @@ warnings that still produce valid predictions can remain in either run.
 
 These experiments cover gauge-only interpolation with three warm-season
 regional panels and one historical benchmark. Differences in measurement
-windows and missingness, fixed tree settings, lack of gridded weather
-covariates, and the pilot-developed numerical rule limit generalization.
+windows and missingness, fixed tree settings, the coarse (0.25°) ERA5
+covariate, and the pilot-developed numerical rule limit generalization.
 Verification on held-out years and weather systems would be needed for a
 broader performance claim. The analysis does not benchmark extreme-tail
 calibration or the experimental Tweedie normalizer patches.
@@ -142,4 +194,7 @@ calibration or the experimental Tweedie normalizer patches.
 
 - Fabio Sigrist (2022), [Gaussian Process Boosting](https://jmlr.org/papers/v23/20-322.html).
 - Peter K. Dunn (2004), [Occurrence and quantity of precipitation can be modelled simultaneously](https://doi.org/10.1002/joc.1063).
+- Peter K. Dunn and Gordon K. Smyth (2005), [Series evaluation of Tweedie exponential dispersion model densities](https://doi.org/10.1007/s11222-005-4070-y).
+- Hans Hersbach et al. (2020), [The ERA5 global reanalysis](https://doi.org/10.1002/qj.3803); accessed through the [ARCO ERA5](https://github.com/google-research/arco-era5) Zarr store.
+- Tilezen/Mapzen [terrain tiles](https://registry.opendata.aws/terrain-tiles/) on AWS open data.
 - [GPBoost 1.8.0 documentation](https://gpboost.readthedocs.io/en/stable/pythonapi/gpboost.GPModel.html).

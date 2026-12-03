@@ -1,8 +1,8 @@
 dataset,date,scenario,repeat,model,stage,error
+meteoswiss_daily,2022-05-05,spatial_gap_standard,0,Tweedie GPBoost,initial,excessive predictive mean or upper tail
 meteoswiss_daily,2022-06-30,spatial_gap_standard,1,Tweedie GPBoost,initial,excessive predictive mean or upper tail
 meteoswiss_daily,2023-08-25,spatial_gap_standard,0,Tweedie GPBoost,initial,excessive predictive mean or upper tail
 meteoswiss_daily,2023-09-22,spatial_gap_standard,0,Tweedie GPBoost,initial,excessive predictive mean or upper tail
-meteoswiss_daily,2023-09-22,spatial_gap_standard,1,Tweedie GPBoost,initial,excessive predictive mean or upper tail
 meteoswiss_daily,2024-06-02,spatial_gap_standard,0,Tweedie GP,initial,excessive predictive mean or upper tail
 meteoswiss_daily,2024-06-02,spatial_gap_standard,0,Tweedie GPBoost,initial,excessive predictive mean or upper tail
 meteoswiss_daily,2024-06-02,spatial_gap_standard,1,Tweedie GP,initial,excessive predictive mean or upper tail
@@ -18,7 +18,6 @@ noaa_florida,2022-07-28,scattered_sparse,2,Tweedie GP,initial,excessive predicti
 noaa_florida,2022-07-28,scattered_sparse,2,Tweedie GP,refit,excessive predictive mean or upper tail
 noaa_florida,2022-08-25,scattered_standard,2,Tweedie GP,initial,excessive predictive mean or upper tail
 noaa_florida,2022-08-25,scattered_sparse,2,Hurdle spatial GP,initial,excessive predictive mean or upper tail
-noaa_florida,2022-08-25,spatial_gap_standard,0,Tweedie GPBoost,initial,excessive predictive mean or upper tail
 noaa_florida,2023-06-16,scattered_standard,2,Tweedie GP,initial,excessive predictive mean or upper tail
 noaa_florida,2024-08-11,scattered_sparse,2,Tweedie GP,initial,excessive predictive mean or upper tail
 noaa_pacific_nw,2022-10-06,scattered_sparse,1,Tweedie GP,initial,excessive predictive mean or upper tail
