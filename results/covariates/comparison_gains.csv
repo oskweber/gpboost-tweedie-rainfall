@@ -1,0 +1,28 @@
+dataset,model,+ ERA5,+ terrain,+ terrain + ERA5,coordinates + elevation
+meteoswiss_daily,Gaussian GP,0.0026,0.0523,0.0635,0.0000
+meteoswiss_daily,Gaussian GPBoost,0.0036,0.0140,0.0145,0.0000
+meteoswiss_daily,Hurdle spatial GP,0.0478,0.0749,0.1069,0.0000
+meteoswiss_daily,Hurdle trees,-0.0056,0.0378,0.0261,0.0000
+meteoswiss_daily,IDW,0.0000,0.0000,0.0000,0.0000
+meteoswiss_daily,Sqrt Gaussian GP,0.0110,0.0397,0.0569,0.0000
+meteoswiss_daily,Tweedie GP,0.0331,0.1034,0.1449,0.0000
+meteoswiss_daily,Tweedie GPBoost,0.0182,0.1237,0.0939,0.0000
+meteoswiss_daily,Tweedie trees,-0.0389,-0.0065,-0.0294,0.0000
+noaa_florida,Gaussian GP,0.0347,0.2454,0.3307,0.0000
+noaa_florida,Gaussian GPBoost,-0.0004,0.0007,0.0004,0.0000
+noaa_florida,Hurdle spatial GP,0.0296,0.1032,0.2119,0.0000
+noaa_florida,Hurdle trees,-0.0018,0.0279,0.0165,0.0000
+noaa_florida,IDW,0.0000,0.0000,0.0000,0.0000
+noaa_florida,Sqrt Gaussian GP,0.0233,0.2939,0.3773,0.0000
+noaa_florida,Tweedie GP,0.0513,0.1973,0.2887,0.0000
+noaa_florida,Tweedie GPBoost,0.0001,0.0160,0.0135,0.0000
+noaa_florida,Tweedie trees,-0.0075,0.0113,0.0094,0.0000
+noaa_pacific_nw,Gaussian GP,0.0700,0.1542,0.2086,0.0000
+noaa_pacific_nw,Gaussian GPBoost,0.0055,0.0244,0.0252,0.0000
+noaa_pacific_nw,Hurdle spatial GP,-0.0096,0.1965,0.2642,0.0000
+noaa_pacific_nw,Hurdle trees,-0.0292,0.0108,-0.0171,0.0000
+noaa_pacific_nw,IDW,0.0000,0.0000,0.0000,0.0000
+noaa_pacific_nw,Sqrt Gaussian GP,0.1573,0.1907,0.2289,0.0000
+noaa_pacific_nw,Tweedie GP,0.1740,0.4380,0.5365,0.0000
+noaa_pacific_nw,Tweedie GPBoost,-0.0167,-0.0065,-0.0091,0.0000
+noaa_pacific_nw,Tweedie trees,-0.0348,0.0025,-0.0358,0.0000

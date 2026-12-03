@@ -11,7 +11,7 @@ Tweedie GP,IDW_fallback,6,6
 Tweedie GP,direct,1243,1
 Tweedie GP,fixed_kernel,48,8
 Tweedie GPBoost,direct,1264,1
-Tweedie GPBoost,fixed_kernel,33,9
+Tweedie GPBoost,fixed_kernel,33,8
 Tweedie trees,direct,1297,1297
 Gaussian GP,pooled,0,1296
 Gaussian GPBoost,pooled,0,1296
@@ -19,4 +19,4 @@ Hurdle spatial GP,fixed_kernel,0,1
 Hurdle spatial GP,pooled,0,1295
 Sqrt Gaussian GP,pooled,0,1296
 Tweedie GP,pooled,0,1282
-Tweedie GPBoost,pooled,0,1287
+Tweedie GPBoost,pooled,0,1288

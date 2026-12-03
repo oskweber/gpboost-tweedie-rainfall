@@ -1,5 +1,13 @@
 # Pooled kernel parameters: before and after
 
+> **Updated.** The tables in this folder were regenerated after two later
+> changes: Tweedie trees now use cross-fitted maximum-likelihood dispersion,
+> and Tweedie and Gaussian GPBoost get a kernel pooled jointly with their own
+> trees. The prose numbers below describe the first pooled run and are kept
+> for the record; the CSVs are current. With the changes, Tweedie GPBoost
+> still leads 3 of 13 settings (Florida gap/sparse, Pacific NW
+> scattered/standard and gap/sparse) and needs 8 fixed-kernel refits.
+
 These runs repeat the main, unguarded and power-sensitivity benchmarks with
 `benchmark.py --pooled`. Each date's GP kernel is fixed at values learned
 from the training gauges of the *other* dates (see

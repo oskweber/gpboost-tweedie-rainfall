@@ -2,15 +2,15 @@ dataset,scenario,model,weather,days,crps,brier,mae,evaluations
 meteoswiss_daily,scattered_standard,Gaussian GP,mixed,11,0.9650825,0.1957885,1.531357,943
 meteoswiss_daily,scattered_standard,Gaussian GP,mostly dry,14,0.1745725,0.2720541,0.3032626,1435
 meteoswiss_daily,scattered_standard,Gaussian GP,mostly wet,15,2.665602,0.08791467,3.68588,1399
-meteoswiss_daily,scattered_standard,Gaussian GPBoost,mixed,11,0.9891824,0.2186085,1.508408,943
-meteoswiss_daily,scattered_standard,Gaussian GPBoost,mostly dry,14,0.2325573,0.3062463,0.3703375,1435
-meteoswiss_daily,scattered_standard,Gaussian GPBoost,mostly wet,15,2.674453,0.08766961,3.695514,1399
+meteoswiss_daily,scattered_standard,Gaussian GPBoost,mixed,11,0.9886127,0.2182282,1.50838,943
+meteoswiss_daily,scattered_standard,Gaussian GPBoost,mostly dry,14,0.2314324,0.3044069,0.3704701,1435
+meteoswiss_daily,scattered_standard,Gaussian GPBoost,mostly wet,15,2.674936,0.08786831,3.695996,1399
 meteoswiss_daily,scattered_standard,Hurdle spatial GP,mixed,11,0.814257,0.1223983,1.15198,943
 meteoswiss_daily,scattered_standard,Hurdle spatial GP,mostly dry,14,0.09517486,0.0447873,0.1790108,1435
 meteoswiss_daily,scattered_standard,Hurdle spatial GP,mostly wet,15,2.600432,0.0660484,3.546478,1399
-meteoswiss_daily,scattered_standard,Hurdle trees,mixed,11,0.9125788,0.1356479,1.252119,943
-meteoswiss_daily,scattered_standard,Hurdle trees,mostly dry,14,0.09772543,0.0457319,0.1703323,1435
-meteoswiss_daily,scattered_standard,Hurdle trees,mostly wet,15,3.110362,0.07827166,4.093372,1399
+meteoswiss_daily,scattered_standard,Hurdle trees,mixed,11,1.037524,0.1356479,1.252119,943
+meteoswiss_daily,scattered_standard,Hurdle trees,mostly dry,14,0.09772238,0.0457319,0.1703323,1435
+meteoswiss_daily,scattered_standard,Hurdle trees,mostly wet,15,3.211951,0.07827166,4.093372,1399
 meteoswiss_daily,scattered_standard,IDW,mixed,11,0.83326,0.1243378,1.158129,943
 meteoswiss_daily,scattered_standard,IDW,mostly dry,14,0.1028721,0.04526136,0.1571788,1435
 meteoswiss_daily,scattered_standard,IDW,mostly wet,15,2.683189,0.06627007,3.564885,1399
@@ -20,24 +20,24 @@ meteoswiss_daily,scattered_standard,Sqrt Gaussian GP,mostly wet,15,2.443234,0.08
 meteoswiss_daily,scattered_standard,Tweedie GP,mixed,11,0.8579231,0.1258205,1.301114,943
 meteoswiss_daily,scattered_standard,Tweedie GP,mostly dry,14,0.1002607,0.04380892,0.180846,1435
 meteoswiss_daily,scattered_standard,Tweedie GP,mostly wet,15,2.54463,0.06982866,3.772105,1399
-meteoswiss_daily,scattered_standard,Tweedie GPBoost,mixed,11,0.8852941,0.1269823,1.313536,943
-meteoswiss_daily,scattered_standard,Tweedie GPBoost,mostly dry,14,0.1050128,0.04413276,0.1870882,1435
-meteoswiss_daily,scattered_standard,Tweedie GPBoost,mostly wet,15,2.958991,0.07372517,4.433743,1399
-meteoswiss_daily,scattered_standard,Tweedie trees,mixed,11,0.9801352,0.1757146,1.285682,943
-meteoswiss_daily,scattered_standard,Tweedie trees,mostly dry,14,0.1240112,0.2387477,0.1477536,1435
-meteoswiss_daily,scattered_standard,Tweedie trees,mostly wet,15,3.110438,0.09079748,4.109141,1399
+meteoswiss_daily,scattered_standard,Tweedie GPBoost,mixed,11,0.9058494,0.1271088,1.334541,943
+meteoswiss_daily,scattered_standard,Tweedie GPBoost,mostly dry,14,0.1058202,0.04385766,0.1874554,1435
+meteoswiss_daily,scattered_standard,Tweedie GPBoost,mostly wet,15,3.070489,0.07298449,4.50547,1399
+meteoswiss_daily,scattered_standard,Tweedie trees,mixed,11,0.9352891,0.1559041,1.285682,943
+meteoswiss_daily,scattered_standard,Tweedie trees,mostly dry,14,0.1030274,0.04837324,0.1477536,1435
+meteoswiss_daily,scattered_standard,Tweedie trees,mostly wet,15,3.012645,0.08130358,4.109141,1399
 noaa_florida,scattered_standard,Gaussian GP,mixed,26,5.124182,0.2710455,8.478171,1235
 noaa_florida,scattered_standard,Gaussian GP,mostly dry,11,2.105142,0.318569,3.769964,473
 noaa_florida,scattered_standard,Gaussian GP,mostly wet,2,10.58742,0.2075556,15.97064,65
-noaa_florida,scattered_standard,Gaussian GPBoost,mixed,26,5.093301,0.2744762,8.505809,1235
-noaa_florida,scattered_standard,Gaussian GPBoost,mostly dry,11,1.948748,0.3116085,3.612198,473
-noaa_florida,scattered_standard,Gaussian GPBoost,mostly wet,2,10.8247,0.196499,16.67224,65
+noaa_florida,scattered_standard,Gaussian GPBoost,mixed,26,5.116981,0.271772,8.497697,1235
+noaa_florida,scattered_standard,Gaussian GPBoost,mostly dry,11,2.005998,0.327464,3.644002,473
+noaa_florida,scattered_standard,Gaussian GPBoost,mostly wet,2,10.58395,0.1928892,16.32925,65
 noaa_florida,scattered_standard,Hurdle spatial GP,mixed,26,4.272356,0.2080363,7.381271,1235
 noaa_florida,scattered_standard,Hurdle spatial GP,mostly dry,11,1.295882,0.1379496,2.484191,473
 noaa_florida,scattered_standard,Hurdle spatial GP,mostly wet,2,10.13964,0.2096086,14.46846,65
-noaa_florida,scattered_standard,Hurdle trees,mixed,26,4.477714,0.2248697,6.73873,1235
+noaa_florida,scattered_standard,Hurdle trees,mixed,26,4.491289,0.2248697,6.73873,1235
 noaa_florida,scattered_standard,Hurdle trees,mostly dry,11,1.323765,0.1528871,2.281557,473
-noaa_florida,scattered_standard,Hurdle trees,mostly wet,2,9.674504,0.2270041,12.06489,65
+noaa_florida,scattered_standard,Hurdle trees,mostly wet,2,10.51716,0.2270041,12.06489,65
 noaa_florida,scattered_standard,IDW,mixed,26,4.590714,0.2048793,6.880463,1235
 noaa_florida,scattered_standard,IDW,mostly dry,11,1.476526,0.1266653,2.447159,473
 noaa_florida,scattered_standard,IDW,mostly wet,2,9.367685,0.1983424,12.18348,65
@@ -47,24 +47,24 @@ noaa_florida,scattered_standard,Sqrt Gaussian GP,mostly wet,2,9.790294,0.2119034
 noaa_florida,scattered_standard,Tweedie GP,mixed,26,4.547587,0.2098294,10.52058,1235
 noaa_florida,scattered_standard,Tweedie GP,mostly dry,11,2.316734,0.1364919,4.39204,473
 noaa_florida,scattered_standard,Tweedie GP,mostly wet,2,9.327201,0.1970043,16.03262,65
-noaa_florida,scattered_standard,Tweedie GPBoost,mixed,26,4.764973,0.2150383,11.2051,1235
-noaa_florida,scattered_standard,Tweedie GPBoost,mostly dry,11,1.31139,0.1348072,3.596692,473
-noaa_florida,scattered_standard,Tweedie GPBoost,mostly wet,2,9.032059,0.1780624,11.95208,65
-noaa_florida,scattered_standard,Tweedie trees,mixed,26,4.969973,0.2436012,6.740052,1235
-noaa_florida,scattered_standard,Tweedie trees,mostly dry,11,1.593761,0.2547319,1.970519,473
-noaa_florida,scattered_standard,Tweedie trees,mostly wet,2,8.540593,0.1907298,11.00488,65
+noaa_florida,scattered_standard,Tweedie GPBoost,mixed,26,4.721356,0.21072,9.010332,1235
+noaa_florida,scattered_standard,Tweedie GPBoost,mostly dry,11,1.324089,0.1309979,3.001924,473
+noaa_florida,scattered_standard,Tweedie GPBoost,mostly wet,2,9.478432,0.1847436,14.2138,65
+noaa_florida,scattered_standard,Tweedie trees,mixed,26,4.629036,0.2286403,6.740052,1235
+noaa_florida,scattered_standard,Tweedie trees,mostly dry,11,1.361791,0.1588472,1.970519,473
+noaa_florida,scattered_standard,Tweedie trees,mostly wet,2,8.377525,0.212328,11.00488,65
 noaa_pacific_nw,scattered_standard,Gaussian GP,mixed,8,1.904884,0.2793411,3.006405,405
 noaa_pacific_nw,scattered_standard,Gaussian GP,mostly dry,24,0.08806694,0.2571252,0.1672329,1224
 noaa_pacific_nw,scattered_standard,Gaussian GP,mostly wet,5,3.165584,0.1234418,4.654066,264
-noaa_pacific_nw,scattered_standard,Gaussian GPBoost,mixed,8,1.860089,0.2870119,2.93123,405
-noaa_pacific_nw,scattered_standard,Gaussian GPBoost,mostly dry,24,0.1298697,0.2975499,0.2075988,1224
-noaa_pacific_nw,scattered_standard,Gaussian GPBoost,mostly wet,5,3.226543,0.1247627,4.754688,264
+noaa_pacific_nw,scattered_standard,Gaussian GPBoost,mixed,8,1.851221,0.2813336,2.922625,405
+noaa_pacific_nw,scattered_standard,Gaussian GPBoost,mostly dry,24,0.1307746,0.2985518,0.2084875,1224
+noaa_pacific_nw,scattered_standard,Gaussian GPBoost,mostly wet,5,3.190605,0.1236579,4.716295,264
 noaa_pacific_nw,scattered_standard,Hurdle spatial GP,mixed,8,1.529749,0.1861212,2.390434,405
 noaa_pacific_nw,scattered_standard,Hurdle spatial GP,mostly dry,24,0.04024255,0.03838757,0.1039885,1224
 noaa_pacific_nw,scattered_standard,Hurdle spatial GP,mostly wet,5,3.015689,0.1322696,4.376956,264
-noaa_pacific_nw,scattered_standard,Hurdle trees,mixed,8,1.525686,0.1864196,2.188542,405
+noaa_pacific_nw,scattered_standard,Hurdle trees,mixed,8,1.586192,0.1864196,2.188542,405
 noaa_pacific_nw,scattered_standard,Hurdle trees,mostly dry,24,0.04235052,0.04112784,0.1089748,1224
-noaa_pacific_nw,scattered_standard,Hurdle trees,mostly wet,5,3.114861,0.1348145,4.251669,264
+noaa_pacific_nw,scattered_standard,Hurdle trees,mostly wet,5,3.177132,0.1348145,4.251669,264
 noaa_pacific_nw,scattered_standard,IDW,mixed,8,1.551095,0.1848528,2.33291,405
 noaa_pacific_nw,scattered_standard,IDW,mostly dry,24,0.043551,0.03788959,0.07978495,1224
 noaa_pacific_nw,scattered_standard,IDW,mostly wet,5,3.048834,0.1292103,4.232283,264
@@ -74,9 +74,9 @@ noaa_pacific_nw,scattered_standard,Sqrt Gaussian GP,mostly wet,5,2.922908,0.1312
 noaa_pacific_nw,scattered_standard,Tweedie GP,mixed,8,1.580929,0.1988292,2.374044,405
 noaa_pacific_nw,scattered_standard,Tweedie GP,mostly dry,24,0.03987399,0.03786161,0.09777594,1224
 noaa_pacific_nw,scattered_standard,Tweedie GP,mostly wet,5,3.035381,0.1239309,4.954321,264
-noaa_pacific_nw,scattered_standard,Tweedie GPBoost,mixed,8,1.533468,0.1916983,2.296536,405
-noaa_pacific_nw,scattered_standard,Tweedie GPBoost,mostly dry,24,0.03938745,0.03817388,0.1024575,1224
-noaa_pacific_nw,scattered_standard,Tweedie GPBoost,mostly wet,5,3.002802,0.1231156,4.882678,264
-noaa_pacific_nw,scattered_standard,Tweedie trees,mixed,8,1.575506,0.2618913,2.090261,405
-noaa_pacific_nw,scattered_standard,Tweedie trees,mostly dry,24,0.05777215,0.2054256,0.06871433,1224
-noaa_pacific_nw,scattered_standard,Tweedie trees,mostly wet,5,3.063046,0.1401113,4.157621,264
+noaa_pacific_nw,scattered_standard,Tweedie GPBoost,mixed,8,1.490558,0.1915159,2.178563,405
+noaa_pacific_nw,scattered_standard,Tweedie GPBoost,mostly dry,24,0.03938026,0.03830265,0.09967965,1224
+noaa_pacific_nw,scattered_standard,Tweedie GPBoost,mostly wet,5,2.896822,0.1245551,4.282714,264
+noaa_pacific_nw,scattered_standard,Tweedie trees,mixed,8,1.480735,0.209209,2.090261,405
+noaa_pacific_nw,scattered_standard,Tweedie trees,mostly dry,24,0.04396146,0.040929,0.06871433,1224
+noaa_pacific_nw,scattered_standard,Tweedie trees,mostly wet,5,2.948283,0.1277676,4.157621,264
