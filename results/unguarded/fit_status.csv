@@ -6,10 +6,10 @@ meteoswiss_daily,scattered_sparse,Hurdle trees,direct,108
 meteoswiss_daily,scattered_sparse,IDW,direct,108
 meteoswiss_daily,scattered_sparse,Sqrt Gaussian GP,direct,108
 meteoswiss_daily,scattered_sparse,Tweedie GP,direct,108
-meteoswiss_daily,scattered_sparse,Tweedie GPBoost,direct,104
+meteoswiss_daily,scattered_sparse,Tweedie GPBoost,direct,108
 meteoswiss_daily,scattered_sparse,Tweedie trees,direct,108
 meteoswiss_daily,scattered_standard,Gaussian GP,direct,108
-meteoswiss_daily,scattered_standard,Gaussian GPBoost,direct,108
+meteoswiss_daily,scattered_standard,Gaussian GPBoost,direct,105
 meteoswiss_daily,scattered_standard,Hurdle spatial GP,direct,108
 meteoswiss_daily,scattered_standard,Hurdle trees,direct,108
 meteoswiss_daily,scattered_standard,IDW,direct,108
@@ -18,7 +18,7 @@ meteoswiss_daily,scattered_standard,Tweedie GP,direct,108
 meteoswiss_daily,scattered_standard,Tweedie GPBoost,direct,108
 meteoswiss_daily,scattered_standard,Tweedie trees,direct,108
 meteoswiss_daily,spatial_gap_sparse,Gaussian GP,direct,108
-meteoswiss_daily,spatial_gap_sparse,Gaussian GPBoost,direct,108
+meteoswiss_daily,spatial_gap_sparse,Gaussian GPBoost,direct,107
 meteoswiss_daily,spatial_gap_sparse,Hurdle spatial GP,direct,108
 meteoswiss_daily,spatial_gap_sparse,Hurdle trees,direct,108
 meteoswiss_daily,spatial_gap_sparse,IDW,direct,108
@@ -72,7 +72,7 @@ noaa_florida,spatial_gap_standard,Tweedie GP,direct,108
 noaa_florida,spatial_gap_standard,Tweedie GPBoost,direct,108
 noaa_florida,spatial_gap_standard,Tweedie trees,direct,108
 noaa_pacific_nw,scattered_sparse,Gaussian GP,direct,108
-noaa_pacific_nw,scattered_sparse,Gaussian GPBoost,direct,108
+noaa_pacific_nw,scattered_sparse,Gaussian GPBoost,direct,106
 noaa_pacific_nw,scattered_sparse,Hurdle spatial GP,direct,108
 noaa_pacific_nw,scattered_sparse,Hurdle trees,direct,108
 noaa_pacific_nw,scattered_sparse,IDW,direct,108
@@ -99,7 +99,7 @@ noaa_pacific_nw,spatial_gap_sparse,Tweedie GP,direct,108
 noaa_pacific_nw,spatial_gap_sparse,Tweedie GPBoost,direct,108
 noaa_pacific_nw,spatial_gap_sparse,Tweedie trees,direct,108
 noaa_pacific_nw,spatial_gap_standard,Gaussian GP,direct,108
-noaa_pacific_nw,spatial_gap_standard,Gaussian GPBoost,direct,108
+noaa_pacific_nw,spatial_gap_standard,Gaussian GPBoost,direct,105
 noaa_pacific_nw,spatial_gap_standard,Hurdle spatial GP,direct,108
 noaa_pacific_nw,spatial_gap_standard,Hurdle trees,direct,108
 noaa_pacific_nw,spatial_gap_standard,IDW,direct,108

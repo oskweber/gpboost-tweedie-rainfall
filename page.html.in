@@ -46,7 +46,7 @@ footer { padding:1.5rem 0 2rem; color:var(--muted); }
 <div class="hero"><div class="wrap">
 <h1>When does Tweedie GPBoost help interpolate rainfall?</h1>
 <p>Six rainfall panels test whether a model improves prediction at ungauged sites when the current weather is observed by nearby gauges, radar, or microwave links.</p>
-<div class="lead"><span class="count">@@WIN_COUNT@@ of @@SCENARIO_COUNT@@</span><p>In the common gauge benchmark, Tweedie GPBoost had the lowest average CRPS in @@WIN_WORD@@ settings. A simulation study maps when it should win: many dry gauges, a nonlinear covariate signal, and sparse to moderate networks.</p></div>
+<div class="lead"><span class="count">@@WIN_COUNT@@ of @@SCENARIO_COUNT@@</span><p>In the common gauge benchmark, Tweedie GPBoost had the lowest average CRPS in @@WIN_WORD@@ of @@SCENARIO_COUNT@@ settings. A simulation study maps when it should win: many dry gauges, a nonlinear covariate signal, and sparse to moderate networks.</p></div>
 </div></div>
 <div class="wrap">
 <section id="applications"><h2>Where Tweedie GPBoost makes sense</h2>
@@ -63,7 +63,7 @@ footer { padding:1.5rem 0 2rem; color:var(--muted); }
 <p>Each simulated day is a 100 km square with randomly placed gauges. The data come either from a Tweedie model or from a censored power-transformed Gaussian, the model a square-root Gaussian GP matches. The study varies the share of dry gauges, how much of the rain field covariates explain and whether that effect is linear, the covariates’ spatial scale, the number of gauges, and the skewness of wet amounts: 108 settings with 40 fields each.</p>
 <p><img src="results/simulation/fig_dry_x_signal.png" alt="Heatmaps of the CRPS difference between Tweedie GPBoost and the best alternative, by share of dry gauges and covariate share of variance, for Tweedie and censored data with linear and nonlinear covariate effects." style="width:100%;height:auto"></p>
 <ul>
-<li><strong>Trees need a nonlinear signal.</strong> With a linear covariate effect a GP with a linear trend captures it, and Tweedie GPBoost never won. With a nonlinear effect it won 7 of 24 grid cells and lost 1. It gained most when the covariates vary on scales finer than the gauge spacing, which kriging cannot recover.</li>
+<li><strong>Trees need a nonlinear signal.</strong> With a linear covariate effect a GP with a linear trend captures it, and Tweedie GPBoost won 1 of 24 grid cells and lost 11. With a nonlinear effect it won 7 of 24 grid cells and lost 1. It gained most when the covariates vary on scales finer than the gauge spacing, which kriging cannot recover.</li>
 <li><strong>Many dry gauges help it, few hurt it.</strong> At 20% dry the best alternative usually won. At 60–80% dry Tweedie GPBoost was never worse.</li>
 <li><strong>Sparse to moderate networks.</strong> At 200 gauges the GPs caught up.</li>
 <li><strong>Probabilities favour Tweedie models.</strong> For the probability of zero rain, Tweedie GPBoost beat the square-root Gaussian GP in 103 of 108 settings. The censored Gaussian cannot put a calibrated point mass at zero.</li>

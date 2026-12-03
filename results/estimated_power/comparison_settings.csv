@@ -1,0 +1,89 @@
+run,dataset,scenario,leader_fixed_p,leader_estimated_p,focal_rank_fixed_p,focal_rank_estimated_p
+per-day,meteoswiss_daily,scattered_sparse,Sqrt Gaussian GP,Sqrt Gaussian GP,9,9
+per-day,meteoswiss_daily,scattered_standard,Sqrt Gaussian GP,Sqrt Gaussian GP,7,8
+per-day,meteoswiss_daily,spatial_gap_sparse,Sqrt Gaussian GP,Sqrt Gaussian GP,9,7
+per-day,meteoswiss_daily,spatial_gap_standard,Sqrt Gaussian GP,Sqrt Gaussian GP,9,7
+per-day,noaa_florida,scattered_sparse,Hurdle trees,Hurdle trees,4,4
+per-day,noaa_florida,scattered_standard,Tweedie GPBoost,Hurdle spatial GP,1,3
+per-day,noaa_florida,spatial_gap_sparse,Tweedie GPBoost,Tweedie GPBoost,1,1
+per-day,noaa_florida,spatial_gap_standard,Hurdle spatial GP,Hurdle spatial GP,2,2
+per-day,noaa_pacific_nw,scattered_sparse,Tweedie trees,Tweedie trees,3,3
+per-day,noaa_pacific_nw,scattered_standard,Tweedie trees,Tweedie trees,2,4
+per-day,noaa_pacific_nw,spatial_gap_sparse,IDW,Sqrt Gaussian GP,4,6
+per-day,noaa_pacific_nw,spatial_gap_standard,Tweedie GP,Sqrt Gaussian GP,6,7
+per-day,swiss_sic97,original,Tweedie GP,Tweedie GP,7,7
+pooled,meteoswiss_daily,scattered_sparse,Sqrt Gaussian GP,Sqrt Gaussian GP,8,8
+pooled,meteoswiss_daily,scattered_standard,Sqrt Gaussian GP,Sqrt Gaussian GP,7,8
+pooled,meteoswiss_daily,spatial_gap_sparse,Sqrt Gaussian GP,Sqrt Gaussian GP,7,7
+pooled,meteoswiss_daily,spatial_gap_standard,Sqrt Gaussian GP,Sqrt Gaussian GP,5,5
+pooled,noaa_florida,scattered_sparse,Hurdle trees,Hurdle trees,2,2
+pooled,noaa_florida,scattered_standard,Hurdle spatial GP,Hurdle spatial GP,2,3
+pooled,noaa_florida,spatial_gap_sparse,Tweedie GPBoost,Tweedie GPBoost,1,1
+pooled,noaa_florida,spatial_gap_standard,Hurdle spatial GP,Hurdle spatial GP,3,2
+pooled,noaa_pacific_nw,scattered_sparse,Tweedie trees,Tweedie trees,2,4
+pooled,noaa_pacific_nw,scattered_standard,Tweedie GPBoost,Tweedie trees,1,2
+pooled,noaa_pacific_nw,spatial_gap_sparse,Tweedie GPBoost,Sqrt Gaussian GP,1,3
+pooled,noaa_pacific_nw,spatial_gap_standard,Sqrt Gaussian GP,Sqrt Gaussian GP,7,6
+pooled,swiss_sic97,original,Tweedie GP,Tweedie GP,7,7
+pooled unguarded,meteoswiss_daily,scattered_sparse,Sqrt Gaussian GP,Sqrt Gaussian GP,8,8
+pooled unguarded,meteoswiss_daily,scattered_standard,Sqrt Gaussian GP,Sqrt Gaussian GP,7,7
+pooled unguarded,meteoswiss_daily,spatial_gap_sparse,Sqrt Gaussian GP,Sqrt Gaussian GP,7,7
+pooled unguarded,meteoswiss_daily,spatial_gap_standard,Sqrt Gaussian GP,Sqrt Gaussian GP,9,9
+pooled unguarded,noaa_florida,scattered_sparse,Hurdle trees,Hurdle trees,2,2
+pooled unguarded,noaa_florida,scattered_standard,Hurdle spatial GP,Hurdle spatial GP,2,2
+pooled unguarded,noaa_florida,spatial_gap_sparse,Tweedie GPBoost,Tweedie GPBoost,1,1
+pooled unguarded,noaa_florida,spatial_gap_standard,Hurdle spatial GP,Hurdle spatial GP,3,3
+pooled unguarded,noaa_pacific_nw,scattered_sparse,Tweedie trees,Tweedie trees,2,2
+pooled unguarded,noaa_pacific_nw,scattered_standard,Tweedie GPBoost,Tweedie GPBoost,1,1
+pooled unguarded,noaa_pacific_nw,spatial_gap_sparse,Tweedie GPBoost,Tweedie GPBoost,1,1
+pooled unguarded,noaa_pacific_nw,spatial_gap_standard,Sqrt Gaussian GP,Sqrt Gaussian GP,7,7
+pooled unguarded,swiss_sic97,original,Tweedie GP,Tweedie GP,7,7
+per-day unguarded,meteoswiss_daily,scattered_sparse,Sqrt Gaussian GP,Sqrt Gaussian GP,8,8
+per-day unguarded,meteoswiss_daily,scattered_standard,Sqrt Gaussian GP,Sqrt Gaussian GP,8,8
+per-day unguarded,meteoswiss_daily,spatial_gap_sparse,Sqrt Gaussian GP,Sqrt Gaussian GP,8,6
+per-day unguarded,meteoswiss_daily,spatial_gap_standard,Sqrt Gaussian GP,Sqrt Gaussian GP,8,8
+per-day unguarded,noaa_florida,scattered_sparse,Hurdle trees,Hurdle trees,5,4
+per-day unguarded,noaa_florida,scattered_standard,Tweedie GPBoost,Hurdle spatial GP,1,3
+per-day unguarded,noaa_florida,spatial_gap_sparse,Tweedie trees,Tweedie trees,5,6
+per-day unguarded,noaa_florida,spatial_gap_standard,Hurdle spatial GP,Hurdle spatial GP,2,6
+per-day unguarded,noaa_pacific_nw,scattered_sparse,Tweedie trees,Tweedie trees,4,5
+per-day unguarded,noaa_pacific_nw,scattered_standard,Tweedie trees,Tweedie trees,8,3
+per-day unguarded,noaa_pacific_nw,spatial_gap_sparse,IDW,Sqrt Gaussian GP,4,6
+per-day unguarded,noaa_pacific_nw,spatial_gap_standard,Sqrt Gaussian GP,Sqrt Gaussian GP,6,6
+per-day unguarded,swiss_sic97,original,Tweedie GP,Tweedie GP,7,7
++ ERA5,meteoswiss_daily,scattered_sparse,IDW,IDW,8,7
++ ERA5,meteoswiss_daily,scattered_standard,Sqrt Gaussian GP,Sqrt Gaussian GP,8,8
++ ERA5,meteoswiss_daily,spatial_gap_sparse,Sqrt Gaussian GP,Sqrt Gaussian GP,7,7
++ ERA5,meteoswiss_daily,spatial_gap_standard,Sqrt Gaussian GP,Sqrt Gaussian GP,7,7
++ ERA5,noaa_florida,scattered_sparse,Tweedie trees,Tweedie trees,3,3
++ ERA5,noaa_florida,scattered_standard,Tweedie GPBoost,Tweedie GPBoost,1,1
++ ERA5,noaa_florida,spatial_gap_sparse,Tweedie GPBoost,Tweedie GPBoost,1,1
++ ERA5,noaa_florida,spatial_gap_standard,Tweedie GPBoost,Tweedie GPBoost,1,1
++ ERA5,noaa_pacific_nw,scattered_sparse,Tweedie trees,Tweedie trees,2,4
++ ERA5,noaa_pacific_nw,scattered_standard,Tweedie GPBoost,Tweedie trees,1,4
++ ERA5,noaa_pacific_nw,spatial_gap_sparse,Tweedie GPBoost,Hurdle trees,1,4
++ ERA5,noaa_pacific_nw,spatial_gap_standard,Tweedie trees,Tweedie trees,4,7
++ terrain,meteoswiss_daily,scattered_sparse,Sqrt Gaussian GP,Sqrt Gaussian GP,9,9
++ terrain,meteoswiss_daily,scattered_standard,Sqrt Gaussian GP,Sqrt Gaussian GP,9,9
++ terrain,meteoswiss_daily,spatial_gap_sparse,Sqrt Gaussian GP,Sqrt Gaussian GP,9,9
++ terrain,meteoswiss_daily,spatial_gap_standard,Sqrt Gaussian GP,Sqrt Gaussian GP,8,8
++ terrain,noaa_florida,scattered_sparse,Tweedie GPBoost,Tweedie GPBoost,1,1
++ terrain,noaa_florida,scattered_standard,Tweedie GPBoost,Tweedie GPBoost,1,1
++ terrain,noaa_florida,spatial_gap_sparse,Tweedie GPBoost,Tweedie GPBoost,1,1
++ terrain,noaa_florida,spatial_gap_standard,Tweedie GPBoost,Tweedie GPBoost,1,1
++ terrain,noaa_pacific_nw,scattered_sparse,Tweedie GPBoost,Tweedie GPBoost,1,1
++ terrain,noaa_pacific_nw,scattered_standard,Tweedie GPBoost,Tweedie GPBoost,1,1
++ terrain,noaa_pacific_nw,spatial_gap_sparse,IDW,IDW,2,2
++ terrain,noaa_pacific_nw,spatial_gap_standard,Tweedie trees,Tweedie trees,2,2
++ terrain + ERA5,meteoswiss_daily,scattered_sparse,IDW,IDW,9,9
++ terrain + ERA5,meteoswiss_daily,scattered_standard,Sqrt Gaussian GP,Sqrt Gaussian GP,8,8
++ terrain + ERA5,meteoswiss_daily,spatial_gap_sparse,Sqrt Gaussian GP,Sqrt Gaussian GP,5,5
++ terrain + ERA5,meteoswiss_daily,spatial_gap_standard,Sqrt Gaussian GP,Sqrt Gaussian GP,9,9
++ terrain + ERA5,noaa_florida,scattered_sparse,Hurdle trees,Hurdle trees,2,2
++ terrain + ERA5,noaa_florida,scattered_standard,Tweedie GPBoost,Tweedie GPBoost,1,1
++ terrain + ERA5,noaa_florida,spatial_gap_sparse,Tweedie GPBoost,Tweedie GPBoost,1,1
++ terrain + ERA5,noaa_florida,spatial_gap_standard,Tweedie GPBoost,Tweedie GPBoost,1,1
++ terrain + ERA5,noaa_pacific_nw,scattered_sparse,Tweedie trees,Tweedie trees,2,2
++ terrain + ERA5,noaa_pacific_nw,scattered_standard,Tweedie trees,Tweedie trees,2,2
++ terrain + ERA5,noaa_pacific_nw,spatial_gap_sparse,Tweedie trees,Tweedie trees,3,3
++ terrain + ERA5,noaa_pacific_nw,spatial_gap_standard,Tweedie trees,Tweedie trees,2,2

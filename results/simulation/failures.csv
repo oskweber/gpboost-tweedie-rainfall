@@ -2,9 +2,48 @@ cell,replicate,model,stage,error
 c050,7,Tweedie GP,initial,excessive predictive mean or upper tail
 c050,12,Tweedie GP,initial,excessive predictive mean or upper tail
 c050,20,Tweedie GP,initial,excessive predictive mean or upper tail
-c050,25,Tweedie GP,initial,excessive predictive mean or upper tail
+c050,23,Tweedie GP,initial,excessive predictive mean or upper tail
 c050,25,Tweedie GPBoost,initial,excessive predictive mean or upper tail
-c050,26,Tweedie GPBoost,initial,excessive predictive mean or upper tail
+c104,0,Tweedie GP,initial,excessive predictive mean or upper tail
+c104,1,Tweedie GP,initial,excessive predictive mean or upper tail
+c104,2,Tweedie GP,initial,excessive predictive mean or upper tail
+c104,3,Tweedie GP,initial,excessive predictive mean or upper tail
+c104,4,Tweedie GP,initial,excessive predictive mean or upper tail
+c104,5,Tweedie GP,initial,excessive predictive mean or upper tail
+c104,6,Tweedie GP,initial,excessive predictive mean or upper tail
+c104,7,Tweedie GP,initial,excessive predictive mean or upper tail
+c104,8,Tweedie GP,initial,excessive predictive mean or upper tail
+c104,9,Tweedie GP,initial,excessive predictive mean or upper tail
+c104,10,Tweedie GP,initial,excessive predictive mean or upper tail
+c104,11,Tweedie GP,initial,excessive predictive mean or upper tail
+c104,12,Tweedie GP,initial,excessive predictive mean or upper tail
+c104,13,Tweedie GP,initial,excessive predictive mean or upper tail
+c104,14,Tweedie GP,initial,excessive predictive mean or upper tail
+c104,15,Tweedie GP,initial,excessive predictive mean or upper tail
+c104,16,Tweedie GP,initial,excessive predictive mean or upper tail
+c104,17,Tweedie GP,initial,excessive predictive mean or upper tail
+c104,18,Tweedie GP,initial,excessive predictive mean or upper tail
+c104,19,Tweedie GP,initial,excessive predictive mean or upper tail
+c104,20,Tweedie GP,initial,excessive predictive mean or upper tail
+c104,21,Tweedie GP,initial,excessive predictive mean or upper tail
+c104,22,Tweedie GP,initial,excessive predictive mean or upper tail
+c104,23,Tweedie GP,initial,excessive predictive mean or upper tail
+c104,24,Tweedie GP,initial,excessive predictive mean or upper tail
+c104,25,Tweedie GP,initial,excessive predictive mean or upper tail
+c104,26,Tweedie GP,initial,excessive predictive mean or upper tail
+c104,27,Tweedie GP,initial,excessive predictive mean or upper tail
+c104,28,Tweedie GP,initial,excessive predictive mean or upper tail
+c104,29,Tweedie GP,initial,excessive predictive mean or upper tail
+c104,30,Tweedie GP,initial,excessive predictive mean or upper tail
+c104,31,Tweedie GP,initial,excessive predictive mean or upper tail
+c104,32,Tweedie GP,initial,excessive predictive mean or upper tail
+c104,33,Tweedie GP,initial,excessive predictive mean or upper tail
+c104,34,Tweedie GP,initial,excessive predictive mean or upper tail
+c104,35,Tweedie GP,initial,excessive predictive mean or upper tail
+c104,36,Tweedie GP,initial,excessive predictive mean or upper tail
+c104,37,Tweedie GP,initial,excessive predictive mean or upper tail
+c104,38,Tweedie GP,initial,excessive predictive mean or upper tail
+c104,39,Tweedie GP,initial,excessive predictive mean or upper tail
 c015,2,Tweedie GP,initial,excessive predictive mean or upper tail
 c015,2,Tweedie GP,refit,excessive predictive mean or upper tail
 c015,2,Hurdle spatial GP,initial,excessive predictive mean or upper tail
@@ -15,10 +54,8 @@ c019,32,Hurdle trees,initial,excessive predictive mean or upper tail
 c019,32,Hurdle trees,refit,no fixed-kernel refit for this model
 c019,37,Tweedie GP,initial,excessive predictive mean or upper tail
 c026,19,Tweedie GP,initial,excessive predictive mean or upper tail
-c027,7,Tweedie GP,initial,excessive predictive mean or upper tail
 c027,7,Tweedie GPBoost,initial,excessive predictive mean or upper tail
-c028,12,Tweedie GP,initial,excessive predictive mean or upper tail
-c030,24,Tweedie GP,initial,excessive predictive mean or upper tail
+c029,13,Tweedie GP,initial,excessive predictive mean or upper tail
 c031,26,Hurdle spatial GP,initial,excessive predictive mean or upper tail
 c032,5,Tweedie GP,initial,excessive predictive mean or upper tail
 c032,5,Tweedie GP,refit,excessive predictive mean or upper tail
@@ -27,7 +64,9 @@ c032,9,Tweedie GP,refit,excessive predictive mean or upper tail
 c032,9,Hurdle spatial GP,initial,excessive predictive mean or upper tail
 c032,9,Hurdle spatial GP,refit,excessive predictive mean or upper tail
 c033,4,Tweedie GP,initial,excessive predictive mean or upper tail
+c033,5,Tweedie GP,initial,excessive predictive mean or upper tail
 c033,10,Tweedie GP,initial,excessive predictive mean or upper tail
+c033,16,Tweedie GP,initial,excessive predictive mean or upper tail
 c033,17,Tweedie GP,initial,excessive predictive mean or upper tail
 c033,19,Tweedie GP,initial,excessive predictive mean or upper tail
 c033,19,Tweedie GP,refit,excessive predictive mean or upper tail
@@ -39,32 +78,80 @@ c036,24,Tweedie GPBoost,initial,excessive predictive mean or upper tail
 c036,28,Tweedie GP,initial,excessive predictive mean or upper tail
 c036,28,Tweedie GPBoost,initial,excessive predictive mean or upper tail
 c036,36,Tweedie GPBoost,initial,excessive predictive mean or upper tail
-c036,39,Tweedie GP,initial,excessive predictive mean or upper tail
 c038,0,Tweedie GP,initial,excessive predictive mean or upper tail
 c038,0,Tweedie GPBoost,initial,excessive predictive mean or upper tail
+c038,1,Tweedie GP,initial,excessive predictive mean or upper tail
 c038,2,Tweedie GP,initial,excessive predictive mean or upper tail
+c038,3,Tweedie GP,initial,excessive predictive mean or upper tail
+c038,4,Tweedie GP,initial,excessive predictive mean or upper tail
+c038,5,Tweedie GP,initial,excessive predictive mean or upper tail
+c038,6,Tweedie GP,initial,excessive predictive mean or upper tail
+c038,7,Tweedie GP,initial,excessive predictive mean or upper tail
+c038,8,Tweedie GP,initial,excessive predictive mean or upper tail
+c038,9,Tweedie GP,initial,excessive predictive mean or upper tail
+c038,10,Tweedie GP,initial,excessive predictive mean or upper tail
+c038,11,Tweedie GP,initial,excessive predictive mean or upper tail
+c038,12,Tweedie GP,initial,excessive predictive mean or upper tail
+c038,13,Tweedie GP,initial,excessive predictive mean or upper tail
 c038,14,Tweedie GP,initial,excessive predictive mean or upper tail
 c038,14,Tweedie GPBoost,initial,excessive predictive mean or upper tail
+c038,15,Tweedie GP,initial,excessive predictive mean or upper tail
+c038,16,Tweedie GP,initial,excessive predictive mean or upper tail
+c038,17,Tweedie GP,initial,excessive predictive mean or upper tail
+c038,18,Tweedie GP,initial,excessive predictive mean or upper tail
+c038,19,Tweedie GP,initial,excessive predictive mean or upper tail
+c038,20,Tweedie GP,initial,excessive predictive mean or upper tail
 c038,21,Tweedie GP,initial,excessive predictive mean or upper tail
 c038,22,Tweedie GP,initial,excessive predictive mean or upper tail
+c038,23,Tweedie GP,initial,excessive predictive mean or upper tail
+c038,24,Tweedie GP,initial,excessive predictive mean or upper tail
+c038,25,Tweedie GP,initial,excessive predictive mean or upper tail
 c038,25,Tweedie GPBoost,initial,excessive predictive mean or upper tail
+c038,26,Tweedie GP,initial,excessive predictive mean or upper tail
+c038,27,Tweedie GP,initial,excessive predictive mean or upper tail
+c038,28,Tweedie GP,initial,excessive predictive mean or upper tail
+c038,29,Tweedie GP,initial,excessive predictive mean or upper tail
+c038,30,Tweedie GP,initial,excessive predictive mean or upper tail
+c038,31,Tweedie GP,initial,excessive predictive mean or upper tail
 c038,32,Tweedie GP,initial,excessive predictive mean or upper tail
+c038,33,Tweedie GP,initial,excessive predictive mean or upper tail
+c038,34,Tweedie GP,initial,excessive predictive mean or upper tail
+c038,35,Tweedie GP,initial,excessive predictive mean or upper tail
 c038,36,Tweedie GP,initial,excessive predictive mean or upper tail
+c038,37,Tweedie GP,initial,excessive predictive mean or upper tail
+c038,38,Tweedie GP,initial,excessive predictive mean or upper tail
+c038,39,Tweedie GP,initial,excessive predictive mean or upper tail
+c040,0,Tweedie GP,initial,excessive predictive mean or upper tail
+c040,1,Tweedie GP,initial,excessive predictive mean or upper tail
+c040,2,Tweedie GP,initial,excessive predictive mean or upper tail
 c040,5,Tweedie GP,initial,excessive predictive mean or upper tail
+c040,10,Tweedie GP,initial,excessive predictive mean or upper tail
 c040,11,Tweedie GP,initial,excessive predictive mean or upper tail
+c040,16,Tweedie GP,initial,excessive predictive mean or upper tail
 c040,17,Tweedie GP,initial,excessive predictive mean or upper tail
-c041,21,Tweedie GP,initial,excessive predictive mean or upper tail
+c040,19,Tweedie GP,initial,excessive predictive mean or upper tail
+c040,23,Tweedie GP,initial,excessive predictive mean or upper tail
+c040,28,Tweedie GP,initial,excessive predictive mean or upper tail
+c040,29,Tweedie GP,initial,excessive predictive mean or upper tail
+c040,34,Tweedie GP,initial,excessive predictive mean or upper tail
+c040,36,Tweedie GP,initial,excessive predictive mean or upper tail
+c040,38,Tweedie GP,initial,excessive predictive mean or upper tail
+c040,39,Tweedie GP,initial,excessive predictive mean or upper tail
+c041,7,Tweedie GP,initial,excessive predictive mean or upper tail
+c041,8,Tweedie GP,initial,excessive predictive mean or upper tail
+c041,22,Tweedie GP,initial,excessive predictive mean or upper tail
 c041,24,Hurdle spatial GP,initial,excessive predictive mean or upper tail
 c041,24,Hurdle spatial GP,refit,excessive predictive mean or upper tail
 c041,38,Tweedie GP,initial,excessive predictive mean or upper tail
 c041,39,Tweedie GP,initial,excessive predictive mean or upper tail
 c042,6,Tweedie GP,initial,excessive predictive mean or upper tail
+c042,7,Tweedie GP,initial,excessive predictive mean or upper tail
 c042,11,Hurdle spatial GP,initial,excessive predictive mean or upper tail
 c042,11,Hurdle spatial GP,refit,excessive predictive mean or upper tail
 c042,12,Tweedie GP,initial,excessive predictive mean or upper tail
-c042,12,Tweedie GP,refit,excessive predictive mean or upper tail
 c042,20,Tweedie GP,initial,excessive predictive mean or upper tail
 c042,20,Tweedie GP,refit,excessive predictive mean or upper tail
+c042,21,Tweedie GP,initial,excessive predictive mean or upper tail
 c042,23,Tweedie GP,initial,excessive predictive mean or upper tail
 c042,32,Tweedie GP,initial,excessive predictive mean or upper tail
 c042,32,Tweedie GP,refit,excessive predictive mean or upper tail
@@ -73,12 +160,27 @@ c042,33,Hurdle trees,initial,excessive predictive mean or upper tail
 c042,33,Hurdle trees,refit,no fixed-kernel refit for this model
 c043,4,Tweedie GPBoost,initial,excessive predictive mean or upper tail
 c043,10,Tweedie GP,initial,excessive predictive mean or upper tail
-c043,21,Tweedie GP,initial,excessive predictive mean or upper tail
+c043,27,Tweedie GP,initial,excessive predictive mean or upper tail
+c043,32,Tweedie GP,initial,excessive predictive mean or upper tail
+c046,0,Tweedie GP,initial,excessive predictive mean or upper tail
+c046,0,Tweedie GPBoost,initial,excessive predictive mean or upper tail
 c046,1,Tweedie GP,initial,excessive predictive mean or upper tail
 c046,2,Tweedie GP,initial,excessive predictive mean or upper tail
 c046,2,Tweedie GPBoost,initial,excessive predictive mean or upper tail
+c046,3,Tweedie GP,initial,excessive predictive mean or upper tail
+c046,4,Tweedie GP,initial,excessive predictive mean or upper tail
+c046,5,Tweedie GP,initial,excessive predictive mean or upper tail
+c046,6,Tweedie GP,initial,excessive predictive mean or upper tail
 c046,7,Tweedie GP,initial,excessive predictive mean or upper tail
+c046,8,Tweedie GP,initial,excessive predictive mean or upper tail
+c046,9,Tweedie GP,initial,excessive predictive mean or upper tail
+c046,10,Tweedie GP,initial,excessive predictive mean or upper tail
 c046,11,Tweedie GP,initial,excessive predictive mean or upper tail
+c046,12,Tweedie GP,initial,excessive predictive mean or upper tail
+c046,13,Tweedie GP,initial,excessive predictive mean or upper tail
+c046,14,Tweedie GP,initial,excessive predictive mean or upper tail
+c046,15,Tweedie GP,initial,excessive predictive mean or upper tail
+c046,16,Tweedie GP,initial,excessive predictive mean or upper tail
 c046,17,Tweedie GP,initial,excessive predictive mean or upper tail
 c046,18,Tweedie GP,initial,excessive predictive mean or upper tail
 c046,18,Tweedie GPBoost,initial,excessive predictive mean or upper tail
@@ -86,20 +188,31 @@ c046,19,Tweedie GP,initial,excessive predictive mean or upper tail
 c046,20,Tweedie GP,initial,excessive predictive mean or upper tail
 c046,20,Hurdle spatial GP,initial,excessive predictive mean or upper tail
 c046,20,Hurdle spatial GP,refit,excessive predictive mean or upper tail
+c046,21,Tweedie GP,initial,excessive predictive mean or upper tail
+c046,22,Tweedie GP,initial,excessive predictive mean or upper tail
+c046,23,Tweedie GP,initial,excessive predictive mean or upper tail
+c046,24,Tweedie GP,initial,excessive predictive mean or upper tail
+c046,25,Tweedie GP,initial,excessive predictive mean or upper tail
+c046,25,Tweedie GP,refit,excessive predictive mean or upper tail
 c046,25,Hurdle spatial GP,initial,excessive predictive mean or upper tail
 c046,25,Hurdle spatial GP,refit,excessive predictive mean or upper tail
 c046,26,Tweedie GP,initial,excessive predictive mean or upper tail
+c046,27,Tweedie GP,initial,excessive predictive mean or upper tail
 c046,28,Tweedie GP,initial,excessive predictive mean or upper tail
 c046,28,Tweedie GPBoost,initial,excessive predictive mean or upper tail
+c046,29,Tweedie GP,initial,excessive predictive mean or upper tail
 c046,30,Tweedie GP,initial,excessive predictive mean or upper tail
 c046,31,Tweedie GP,initial,excessive predictive mean or upper tail
 c046,32,Tweedie GP,initial,excessive predictive mean or upper tail
+c046,33,Tweedie GP,initial,excessive predictive mean or upper tail
 c046,34,Tweedie GP,initial,excessive predictive mean or upper tail
+c046,35,Tweedie GP,initial,excessive predictive mean or upper tail
 c046,36,Tweedie GP,initial,excessive predictive mean or upper tail
+c046,37,Tweedie GP,initial,excessive predictive mean or upper tail
 c046,38,Tweedie GP,initial,excessive predictive mean or upper tail
-c048,5,Tweedie GP,initial,excessive predictive mean or upper tail
+c046,39,Tweedie GP,initial,excessive predictive mean or upper tail
 c049,3,Tweedie GP,initial,excessive predictive mean or upper tail
-c049,18,Tweedie GP,initial,excessive predictive mean or upper tail
+c049,26,Tweedie GP,initial,excessive predictive mean or upper tail
 c049,27,Tweedie GP,initial,excessive predictive mean or upper tail
 c049,27,Tweedie GP,refit,excessive predictive mean or upper tail
 c049,31,Tweedie GP,initial,excessive predictive mean or upper tail
@@ -109,37 +222,34 @@ c051,12,Tweedie GP,initial,excessive predictive mean or upper tail
 c051,12,Tweedie GP,refit,excessive predictive mean or upper tail
 c051,12,Hurdle spatial GP,initial,excessive predictive mean or upper tail
 c051,12,Hurdle spatial GP,refit,excessive predictive mean or upper tail
+c051,18,Tweedie GP,initial,excessive predictive mean or upper tail
+c051,20,Tweedie GP,initial,excessive predictive mean or upper tail
 c051,28,Tweedie GP,initial,excessive predictive mean or upper tail
 c051,33,Tweedie GP,initial,excessive predictive mean or upper tail
 c051,33,Tweedie GP,refit,excessive predictive mean or upper tail
 c051,34,Tweedie GP,initial,excessive predictive mean or upper tail
 c051,34,Tweedie GP,refit,excessive predictive mean or upper tail
+c052,14,Tweedie GP,initial,excessive predictive mean or upper tail
 c052,23,Tweedie GP,initial,excessive predictive mean or upper tail
 c052,23,Tweedie GP,refit,excessive predictive mean or upper tail
 c052,23,Hurdle spatial GP,initial,excessive predictive mean or upper tail
 c052,23,Hurdle spatial GP,refit,excessive predictive mean or upper tail
 c052,32,Tweedie GP,initial,excessive predictive mean or upper tail
-c052,32,Tweedie GP,refit,excessive predictive mean or upper tail
 c053,0,Tweedie GP,initial,excessive predictive mean or upper tail
+c053,1,Tweedie GP,initial,excessive predictive mean or upper tail
+c053,2,Tweedie GP,initial,excessive predictive mean or upper tail
 c053,12,Tweedie GP,initial,excessive predictive mean or upper tail
 c053,13,Tweedie GP,initial,excessive predictive mean or upper tail
+c053,15,Tweedie GP,initial,excessive predictive mean or upper tail
 c053,19,Tweedie GP,initial,excessive predictive mean or upper tail
-c053,19,Tweedie GP,refit,excessive predictive mean or upper tail
-c063,3,Tweedie GP,initial,excessive predictive mean or upper tail
+c053,22,Tweedie GP,initial,excessive predictive mean or upper tail
+c053,26,Tweedie GP,initial,excessive predictive mean or upper tail
+c053,28,Tweedie GP,initial,excessive predictive mean or upper tail
+c053,38,Tweedie GP,initial,excessive predictive mean or upper tail
 c063,14,Hurdle trees,initial,excessive predictive mean or upper tail
 c063,14,Hurdle trees,refit,no fixed-kernel refit for this model
-c063,16,Tweedie GP,initial,excessive predictive mean or upper tail
-c073,0,Tweedie GP,initial,excessive predictive mean or upper tail
 c073,8,Tweedie GP,initial,excessive predictive mean or upper tail
 c073,11,Tweedie GP,initial,excessive predictive mean or upper tail
-c073,15,Tweedie GP,initial,excessive predictive mean or upper tail
-c073,17,Tweedie GP,initial,excessive predictive mean or upper tail
-c073,19,Tweedie GP,initial,excessive predictive mean or upper tail
-c073,20,Tweedie GP,initial,excessive predictive mean or upper tail
-c073,29,Tweedie GP,initial,excessive predictive mean or upper tail
-c073,31,Tweedie GP,initial,excessive predictive mean or upper tail
-c073,32,Tweedie GP,initial,excessive predictive mean or upper tail
-c073,38,Tweedie GP,initial,excessive predictive mean or upper tail
 c090,0,Tweedie GP,initial,excessive predictive mean or upper tail
 c090,1,Tweedie GP,initial,excessive predictive mean or upper tail
 c090,2,Tweedie GP,initial,excessive predictive mean or upper tail
@@ -149,7 +259,7 @@ c090,5,Tweedie GP,initial,excessive predictive mean or upper tail
 c090,6,Tweedie GP,initial,excessive predictive mean or upper tail
 c090,7,Tweedie GP,initial,excessive predictive mean or upper tail
 c090,8,Tweedie GP,initial,excessive predictive mean or upper tail
-c090,9,Tweedie GP,initial,excessive predictive mean or upper tail
+c090,9,Tweedie GP,initial,lam value too large
 c090,10,Tweedie GP,initial,excessive predictive mean or upper tail
 c090,11,Tweedie GP,initial,excessive predictive mean or upper tail
 c090,12,Tweedie GP,initial,excessive predictive mean or upper tail
@@ -165,7 +275,7 @@ c090,20,Tweedie GP,initial,excessive predictive mean or upper tail
 c090,21,Tweedie GP,initial,excessive predictive mean or upper tail
 c090,22,Tweedie GP,initial,excessive predictive mean or upper tail
 c090,23,Tweedie GP,initial,excessive predictive mean or upper tail
-c090,24,Tweedie GP,initial,excessive predictive mean or upper tail
+c090,24,Tweedie GP,initial,lam value too large
 c090,25,Tweedie GP,initial,excessive predictive mean or upper tail
 c090,26,Tweedie GP,initial,excessive predictive mean or upper tail
 c090,26,Hurdle spatial GP,initial,excessive predictive mean or upper tail
@@ -180,13 +290,57 @@ c090,33,Tweedie GP,initial,excessive predictive mean or upper tail
 c090,34,Tweedie GP,initial,excessive predictive mean or upper tail
 c090,35,Tweedie GP,initial,excessive predictive mean or upper tail
 c090,36,Tweedie GP,initial,excessive predictive mean or upper tail
-c090,37,Tweedie GP,initial,excessive predictive mean or upper tail
+c090,37,Tweedie GP,initial,lam value too large
 c090,38,Tweedie GP,initial,excessive predictive mean or upper tail
 c090,39,Tweedie GP,initial,excessive predictive mean or upper tail
+c092,0,Tweedie GP,initial,excessive predictive mean or upper tail
+c092,1,Tweedie GP,initial,excessive predictive mean or upper tail
+c092,2,Tweedie GP,initial,excessive predictive mean or upper tail
+c092,3,Tweedie GP,initial,excessive predictive mean or upper tail
+c092,4,Tweedie GP,initial,excessive predictive mean or upper tail
+c092,5,Tweedie GP,initial,excessive predictive mean or upper tail
+c092,6,Tweedie GP,initial,excessive predictive mean or upper tail
+c092,7,Tweedie GP,initial,excessive predictive mean or upper tail
+c092,8,Tweedie GP,initial,excessive predictive mean or upper tail
+c092,9,Tweedie GP,initial,excessive predictive mean or upper tail
+c092,10,Tweedie GP,initial,excessive predictive mean or upper tail
+c092,11,Tweedie GP,initial,excessive predictive mean or upper tail
+c092,12,Tweedie GP,initial,excessive predictive mean or upper tail
+c092,13,Tweedie GP,initial,excessive predictive mean or upper tail
+c092,14,Tweedie GP,initial,excessive predictive mean or upper tail
+c092,15,Tweedie GP,initial,excessive predictive mean or upper tail
+c092,16,Tweedie GP,initial,excessive predictive mean or upper tail
+c092,17,Tweedie GP,initial,excessive predictive mean or upper tail
+c092,18,Tweedie GP,initial,excessive predictive mean or upper tail
+c092,19,Tweedie GP,initial,excessive predictive mean or upper tail
+c092,20,Tweedie GP,initial,excessive predictive mean or upper tail
+c092,21,Tweedie GP,initial,excessive predictive mean or upper tail
+c092,22,Tweedie GP,initial,excessive predictive mean or upper tail
+c092,23,Tweedie GP,initial,excessive predictive mean or upper tail
+c092,24,Tweedie GP,initial,excessive predictive mean or upper tail
+c092,25,Tweedie GP,initial,excessive predictive mean or upper tail
+c092,26,Tweedie GP,initial,excessive predictive mean or upper tail
+c092,27,Tweedie GP,initial,excessive predictive mean or upper tail
+c092,28,Tweedie GP,initial,excessive predictive mean or upper tail
+c092,29,Tweedie GP,initial,excessive predictive mean or upper tail
+c092,30,Tweedie GP,initial,excessive predictive mean or upper tail
+c092,31,Tweedie GP,initial,excessive predictive mean or upper tail
+c092,32,Tweedie GP,initial,excessive predictive mean or upper tail
+c092,33,Tweedie GP,initial,excessive predictive mean or upper tail
+c092,34,Tweedie GP,initial,excessive predictive mean or upper tail
+c092,35,Tweedie GP,initial,excessive predictive mean or upper tail
+c092,36,Tweedie GP,initial,excessive predictive mean or upper tail
+c092,37,Tweedie GP,initial,excessive predictive mean or upper tail
+c092,38,Tweedie GP,initial,excessive predictive mean or upper tail
+c092,39,Tweedie GP,initial,excessive predictive mean or upper tail
+c094,2,Tweedie GP,initial,excessive predictive mean or upper tail
+c094,10,Tweedie GP,initial,excessive predictive mean or upper tail
+c094,11,Tweedie GP,initial,excessive predictive mean or upper tail
+c094,39,Tweedie GP,initial,excessive predictive mean or upper tail
 c100,0,Tweedie GP,initial,excessive predictive mean or upper tail
 c100,1,Tweedie GP,initial,excessive predictive mean or upper tail
 c100,2,Tweedie GP,initial,excessive predictive mean or upper tail
-c100,3,Tweedie GP,initial,excessive predictive mean or upper tail
+c100,3,Tweedie GP,initial,lam value too large
 c100,4,Tweedie GP,initial,excessive predictive mean or upper tail
 c100,5,Tweedie GP,initial,excessive predictive mean or upper tail
 c100,6,Tweedie GP,initial,excessive predictive mean or upper tail
@@ -213,8 +367,9 @@ c100,26,Tweedie GP,initial,excessive predictive mean or upper tail
 c100,27,Tweedie GP,initial,excessive predictive mean or upper tail
 c100,28,Tweedie GP,initial,excessive predictive mean or upper tail
 c100,29,Tweedie GP,initial,excessive predictive mean or upper tail
+c100,29,Tweedie GP,refit,excessive predictive mean or upper tail
 c100,30,Tweedie GP,initial,excessive predictive mean or upper tail
-c100,31,Tweedie GP,initial,excessive predictive mean or upper tail
+c100,31,Tweedie GP,initial,lam value too large
 c100,32,Tweedie GP,initial,excessive predictive mean or upper tail
 c100,33,Tweedie GP,initial,excessive predictive mean or upper tail
 c100,34,Tweedie GP,initial,excessive predictive mean or upper tail
@@ -224,60 +379,134 @@ c100,35,Tweedie GP,initial,excessive predictive mean or upper tail
 c100,36,Tweedie GP,initial,excessive predictive mean or upper tail
 c100,37,Tweedie GP,initial,excessive predictive mean or upper tail
 c100,38,Tweedie GP,initial,excessive predictive mean or upper tail
-c100,39,Tweedie GP,initial,excessive predictive mean or upper tail
+c100,39,Tweedie GP,initial,lam value too large
+c102,0,Tweedie GP,initial,excessive predictive mean or upper tail
+c102,1,Tweedie GP,initial,excessive predictive mean or upper tail
+c102,2,Tweedie GP,initial,excessive predictive mean or upper tail
+c102,3,Tweedie GP,initial,excessive predictive mean or upper tail
+c102,4,Tweedie GP,initial,excessive predictive mean or upper tail
+c102,5,Tweedie GP,initial,excessive predictive mean or upper tail
+c102,6,Tweedie GP,initial,excessive predictive mean or upper tail
+c102,7,Tweedie GP,initial,excessive predictive mean or upper tail
+c102,8,Tweedie GP,initial,excessive predictive mean or upper tail
+c102,9,Tweedie GP,initial,excessive predictive mean or upper tail
+c102,10,Tweedie GP,initial,excessive predictive mean or upper tail
+c102,11,Tweedie GP,initial,excessive predictive mean or upper tail
+c102,12,Tweedie GP,initial,excessive predictive mean or upper tail
+c102,13,Tweedie GP,initial,excessive predictive mean or upper tail
+c102,14,Tweedie GP,initial,excessive predictive mean or upper tail
+c102,15,Tweedie GP,initial,excessive predictive mean or upper tail
+c102,16,Tweedie GP,initial,excessive predictive mean or upper tail
+c102,17,Tweedie GP,initial,excessive predictive mean or upper tail
+c102,18,Tweedie GP,initial,excessive predictive mean or upper tail
+c102,19,Tweedie GP,initial,excessive predictive mean or upper tail
+c102,20,Tweedie GP,initial,excessive predictive mean or upper tail
+c102,21,Tweedie GP,initial,excessive predictive mean or upper tail
+c102,22,Tweedie GP,initial,excessive predictive mean or upper tail
+c102,23,Tweedie GP,initial,excessive predictive mean or upper tail
+c102,24,Tweedie GP,initial,excessive predictive mean or upper tail
+c102,25,Tweedie GP,initial,excessive predictive mean or upper tail
+c102,26,Tweedie GP,initial,excessive predictive mean or upper tail
+c102,27,Tweedie GP,initial,excessive predictive mean or upper tail
+c102,28,Tweedie GP,initial,excessive predictive mean or upper tail
+c102,29,Tweedie GP,initial,excessive predictive mean or upper tail
+c102,30,Tweedie GP,initial,excessive predictive mean or upper tail
+c102,31,Tweedie GP,initial,excessive predictive mean or upper tail
+c102,32,Tweedie GP,initial,excessive predictive mean or upper tail
+c102,33,Tweedie GP,initial,excessive predictive mean or upper tail
+c102,34,Tweedie GP,initial,excessive predictive mean or upper tail
+c102,35,Tweedie GP,initial,excessive predictive mean or upper tail
+c102,36,Tweedie GP,initial,excessive predictive mean or upper tail
+c102,37,Tweedie GP,initial,excessive predictive mean or upper tail
+c102,38,Tweedie GP,initial,excessive predictive mean or upper tail
+c102,39,Tweedie GP,initial,excessive predictive mean or upper tail
 c103,31,Hurdle spatial GP,initial,excessive predictive mean or upper tail
 c105,30,Hurdle spatial GP,initial,excessive predictive mean or upper tail
+c106,0,Tweedie GP,initial,excessive predictive mean or upper tail
+c106,1,Tweedie GP,initial,excessive predictive mean or upper tail
+c106,2,Tweedie GP,initial,excessive predictive mean or upper tail
+c106,3,Tweedie GP,initial,excessive predictive mean or upper tail
+c106,4,Tweedie GP,initial,excessive predictive mean or upper tail
+c106,5,Tweedie GP,initial,excessive predictive mean or upper tail
+c106,6,Tweedie GP,initial,excessive predictive mean or upper tail
+c106,7,Tweedie GP,initial,excessive predictive mean or upper tail
+c106,8,Tweedie GP,initial,excessive predictive mean or upper tail
+c106,9,Tweedie GP,initial,excessive predictive mean or upper tail
+c106,10,Tweedie GP,initial,excessive predictive mean or upper tail
+c106,11,Tweedie GP,initial,excessive predictive mean or upper tail
+c106,12,Tweedie GP,initial,excessive predictive mean or upper tail
+c106,13,Tweedie GP,initial,excessive predictive mean or upper tail
+c106,14,Tweedie GP,initial,excessive predictive mean or upper tail
+c106,15,Tweedie GP,initial,excessive predictive mean or upper tail
+c106,16,Tweedie GP,initial,excessive predictive mean or upper tail
+c106,17,Tweedie GP,initial,excessive predictive mean or upper tail
+c106,18,Tweedie GP,initial,excessive predictive mean or upper tail
+c106,19,Tweedie GP,initial,excessive predictive mean or upper tail
+c106,20,Tweedie GP,initial,excessive predictive mean or upper tail
+c106,21,Tweedie GP,initial,excessive predictive mean or upper tail
+c106,22,Tweedie GP,initial,excessive predictive mean or upper tail
+c106,23,Tweedie GP,initial,excessive predictive mean or upper tail
+c106,24,Tweedie GP,initial,excessive predictive mean or upper tail
+c106,25,Tweedie GP,initial,excessive predictive mean or upper tail
+c106,26,Tweedie GP,initial,excessive predictive mean or upper tail
+c106,27,Tweedie GP,initial,excessive predictive mean or upper tail
+c106,28,Tweedie GP,initial,excessive predictive mean or upper tail
+c106,29,Tweedie GP,initial,excessive predictive mean or upper tail
+c106,30,Tweedie GP,initial,excessive predictive mean or upper tail
+c106,31,Tweedie GP,initial,excessive predictive mean or upper tail
+c106,32,Tweedie GP,initial,excessive predictive mean or upper tail
+c106,33,Tweedie GP,initial,excessive predictive mean or upper tail
+c106,34,Tweedie GP,initial,excessive predictive mean or upper tail
+c106,35,Tweedie GP,initial,excessive predictive mean or upper tail
+c106,36,Tweedie GP,initial,excessive predictive mean or upper tail
+c106,37,Tweedie GP,initial,excessive predictive mean or upper tail
+c106,38,Tweedie GP,initial,excessive predictive mean or upper tail
+c106,39,Tweedie GP,initial,excessive predictive mean or upper tail
+c035,0,Tweedie GP,initial,excessive predictive mean or upper tail
 c035,1,Tweedie GP,initial,excessive predictive mean or upper tail
 c035,5,Tweedie GP,initial,excessive predictive mean or upper tail
-c035,7,Tweedie GP,initial,excessive predictive mean or upper tail
-c035,7,Tweedie GP,refit,excessive predictive mean or upper tail
 c035,12,Hurdle spatial GP,initial,excessive predictive mean or upper tail
 c035,17,Tweedie GP,initial,excessive predictive mean or upper tail
 c035,23,Tweedie GP,initial,excessive predictive mean or upper tail
 c035,23,Tweedie GP,refit,excessive predictive mean or upper tail
+c035,25,Tweedie GP,initial,excessive predictive mean or upper tail
 c045,0,Tweedie GP,initial,excessive predictive mean or upper tail
 c045,0,Tweedie GP,refit,excessive predictive mean or upper tail
 c045,1,Hurdle spatial GP,initial,excessive predictive mean or upper tail
 c045,15,Tweedie GP,initial,excessive predictive mean or upper tail
 c045,15,Tweedie GP,refit,excessive predictive mean or upper tail
-c045,18,Tweedie GP,initial,excessive predictive mean or upper tail
-c045,24,Tweedie GP,initial,excessive predictive mean or upper tail
-c045,24,Tweedie GP,refit,excessive predictive mean or upper tail
 c045,24,Hurdle spatial GP,initial,excessive predictive mean or upper tail
 c045,24,Hurdle spatial GP,refit,excessive predictive mean or upper tail
 c045,39,Hurdle spatial GP,initial,excessive predictive mean or upper tail
 c045,39,Hurdle spatial GP,refit,excessive predictive mean or upper tail
 c099,10,Tweedie GP,initial,excessive predictive mean or upper tail
-c099,10,Tweedie GP,refit,excessive predictive mean or upper tail
+c099,13,Tweedie GP,initial,excessive predictive mean or upper tail
+c099,21,Tweedie GP,initial,excessive predictive mean or upper tail
 c007,5,Hurdle spatial GP,initial,excessive predictive mean or upper tail
 c007,5,Hurdle spatial GP,refit,excessive predictive mean or upper tail
 c017,39,Tweedie GP,initial,excessive predictive mean or upper tail
-c034,5,Tweedie GP,initial,overflow encountered in exp
-c034,5,Tweedie GP,refit,overflow encountered in exp
+c034,2,Tweedie GP,initial,excessive predictive mean or upper tail
+c034,5,Tweedie GP,initial,lam value too large
+c034,5,Tweedie GP,refit,lam value too large
 c034,12,Tweedie GP,initial,excessive predictive mean or upper tail
-c034,12,Tweedie GP,refit,excessive predictive mean or upper tail
+c034,17,Tweedie GP,initial,excessive predictive mean or upper tail
 c034,19,Tweedie GP,initial,excessive predictive mean or upper tail
 c034,19,Tweedie GP,refit,excessive predictive mean or upper tail
-c034,20,Tweedie GP,initial,excessive predictive mean or upper tail
-c034,20,Tweedie GP,refit,excessive predictive mean or upper tail
 c034,25,Tweedie GP,initial,excessive predictive mean or upper tail
-c034,25,Tweedie GP,refit,excessive predictive mean or upper tail
-c034,32,Tweedie GP,initial,excessive predictive mean or upper tail
-c034,32,Tweedie GP,refit,excessive predictive mean or upper tail
 c034,33,Tweedie GP,initial,lam value too large
 c034,33,Tweedie GP,refit,lam value too large
 c034,34,Tweedie GP,initial,excessive predictive mean or upper tail
 c034,34,Tweedie GP,refit,excessive predictive mean or upper tail
+c034,38,Tweedie GP,initial,excessive predictive mean or upper tail
+c034,38,Tweedie GP,refit,excessive predictive mean or upper tail
 c044,6,Tweedie GP,initial,overflow encountered in exp
-c044,6,Tweedie GP,refit,overflow encountered in exp
+c044,6,Tweedie GP,refit,"The 'power' parameter (= 0) is not > 0. This might be due to a problem when estimating the 'power' parameter (e.g., a numerical overflow). You can try either (i) manually setting a different initial value using the 'init_aux_pars' parameter or (ii) not estimating the 'power' parameter at all by setting 'estimate_aux_pars' to 'false'. Both these options can be specified in the 'params' argument by calling, e.g., the 'set_optim_params()' function of a 'GPModel' "
 c044,13,Tweedie GP,initial,excessive predictive mean or upper tail
-c044,13,Tweedie GP,refit,excessive predictive mean or upper tail
 c044,15,Tweedie GP,initial,excessive predictive mean or upper tail
 c044,15,Tweedie GP,refit,excessive predictive mean or upper tail
-c044,23,Tweedie GP,initial,lam value too large
-c044,23,Tweedie GP,refit,lam value too large
+c044,23,Tweedie GP,initial,excessive predictive mean or upper tail
+c044,23,Tweedie GP,refit,excessive predictive mean or upper tail
 c044,25,Tweedie GP,initial,excessive predictive mean or upper tail
-c044,25,Tweedie GP,refit,excessive predictive mean or upper tail
 c044,26,Tweedie GP,initial,excessive predictive mean or upper tail
 c044,26,Tweedie GP,refit,excessive predictive mean or upper tail
 c044,31,Tweedie GP,initial,excessive predictive mean or upper tail
@@ -289,6 +518,7 @@ c088,34,Tweedie GP,refit,excessive predictive mean or upper tail
 c088,35,Tweedie GP,initial,lam value too large
 c088,35,Tweedie GP,refit,lam value too large
 c098,15,Tweedie GP,initial,excessive predictive mean or upper tail
-c098,15,Tweedie GP,refit,excessive predictive mean or upper tail
+c098,21,Tweedie GP,initial,excessive predictive mean or upper tail
+c098,21,Tweedie GP,refit,excessive predictive mean or upper tail
 c098,38,Tweedie GP,initial,excessive predictive mean or upper tail
 c098,38,Tweedie GP,refit,excessive predictive mean or upper tail
