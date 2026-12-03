@@ -9,9 +9,9 @@ Hurdle trees,IDW_fallback,4
 Hurdle trees,direct,4312
 IDW,direct,4316
 Sqrt Gaussian GP,pooled,4316
-Tweedie GP,IDW_fallback,40
-Tweedie GP,fixed_kernel,157
-Tweedie GP,pooled,4119
+Tweedie GP,IDW_fallback,31
+Tweedie GP,fixed_kernel,405
+Tweedie GP,pooled,3880
 Tweedie GPBoost,fixed_kernel,16
 Tweedie GPBoost,pooled,4300
 Tweedie trees,direct,4316

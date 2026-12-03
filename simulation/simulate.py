@@ -180,18 +180,22 @@ def run_cell(job):
     frames = [simulate_field(cell, pars, f"calibration{i}", cell.n_train)[0] for i in range(CALIBRATION_FIELDS)]
     for family in bm.FAMILIES:
         try:
-            result = bm.pooled_kernel(frames, family, bm.POWER, FEATURES)
+            # power None: GPBoost estimates the Tweedie power on the calibration fields.
+            result = bm.pooled_kernel(frames, family, None, FEATURES)
         except bm.FIT_ERRORS as error:
             failures.append((cell.cell, "pooled", "pooled", family, str(error)))
             continue
         if result is not None:
             pooled[family] = result[0]
+            if result[2] is not None:
+                pooled[f"{family}_power"] = result[2]
+                pars[f"estimated_power_{family}"] = result[2]
     rows = []
     for replicate in range(replicates):
         train, test = simulate_field(cell, pars, replicate, cell.n_train)
         if np.ptp(train.rain_mm) < 1e-12:
             continue
-        values, errors = bm.run_one([cell.cell, replicate, "sim", 0, train, test, bm.MODELS, bm.POWER,
+        values, errors = bm.run_one([cell.cell, replicate, "sim", 0, train, test, bm.MODELS, None,
                                      False, pooled, FEATURES])
         rows.extend(values)
         failures.extend((cell.cell, replicate, e[4], e[5], e[6]) for e in errors)

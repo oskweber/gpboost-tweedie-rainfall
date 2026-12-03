@@ -1,6 +1,11 @@
 dataset,date,scenario,repeat,model,stage,error
-meteoswiss_daily,2022-05-05,scattered_sparse,1,Tweedie GPBoost,initial,NA or Inf occurred in the mode finding algorithm for the Laplace approximation 
-meteoswiss_daily,2022-06-30,scattered_sparse,1,Tweedie GPBoost,initial,lam value too large
-meteoswiss_daily,2024-06-02,scattered_sparse,0,Tweedie GPBoost,initial,overflow encountered in exp
-meteoswiss_daily,2024-06-02,spatial_gap_sparse,1,Tweedie GPBoost,initial,NA or Inf occurred in the mode finding algorithm for the Laplace approximation 
-meteoswiss_daily,2024-09-08,scattered_sparse,2,Tweedie GPBoost,initial,NA or Inf occurred in the mode finding algorithm for the Laplace approximation 
+meteoswiss_daily,2022-06-30,spatial_gap_sparse,0,Tweedie GPBoost,initial,"The covariance matrix is not positive definite, samples cannot be drawn "
+meteoswiss_daily,2022-08-25,spatial_gap_sparse,0,Gaussian GPBoost,initial,"The covariance matrix is not positive definite, samples cannot be drawn "
+meteoswiss_daily,2023-05-19,scattered_standard,2,Gaussian GPBoost,initial,"The covariance matrix is not positive definite, samples cannot be drawn "
+meteoswiss_daily,2023-09-08,scattered_standard,1,Gaussian GPBoost,initial,"The covariance matrix is not positive definite, samples cannot be drawn "
+meteoswiss_daily,2024-08-11,scattered_standard,1,Gaussian GPBoost,initial,"The covariance matrix is not positive definite, samples cannot be drawn "
+noaa_pacific_nw,2022-09-22,spatial_gap_standard,1,Gaussian GPBoost,initial,"The covariance matrix is not positive definite, samples cannot be drawn "
+noaa_pacific_nw,2023-05-19,scattered_sparse,0,Gaussian GPBoost,initial,"The covariance matrix is not positive definite, samples cannot be drawn "
+noaa_pacific_nw,2023-05-19,spatial_gap_standard,0,Gaussian GPBoost,initial,"The covariance matrix is not positive definite, samples cannot be drawn "
+noaa_pacific_nw,2023-05-19,spatial_gap_standard,1,Gaussian GPBoost,initial,"The covariance matrix is not positive definite, samples cannot be drawn "
+noaa_pacific_nw,2024-07-28,scattered_sparse,2,Gaussian GPBoost,initial,"The covariance matrix is not positive definite, samples cannot be drawn "

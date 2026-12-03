@@ -83,7 +83,7 @@ def fit_fold(train, test, swiss):
             forecast = tree.predict(test_x)
         else:
             gp = gpb.GPModel(**spatial_inputs(train, swiss), cov_function="exponential",
-                             likelihood="tweedie_fixed_p", likelihood_additional_param=POWER,
+                             likelihood="tweedie",  # GPBoost estimates the power p
                              num_parallel_threads=1, seed=42)
             gp.set_optim_params({"max_num_restarts_lbfgs": 1})
             new_coords = spatial_inputs(output, swiss, prediction=True)

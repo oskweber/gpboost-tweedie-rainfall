@@ -28,12 +28,19 @@ FOLDS = 5
 
 
 def fit_gp(train_x, y, test_x, likelihood, boosted, trend=False, power=POWER, stabilized=False,
-           cov_pars=None):
+           cov_pars=None, sample_seed=None):
+    """Fit a GPBoost model (gpb.train with a GPModel, or a GPModel alone) and predict the latent.
+
+    Returns the latent posterior mean and variance at the test sites, the likelihood's auxiliary
+    parameters and, with sample_seed, DRAWS latent posterior samples drawn by GPBoost itself.
+    """
     spatial = train_x[:, :2] / 100
     new_spatial = test_x[:, :2] / 100
     options = {"likelihood_additional_param": power} if likelihood == "tweedie_fixed_p" else {}
+    # likelihood "tweedie" lets GPBoost estimate the power p jointly with the dispersion.
     gp = gpb.GPModel(gp_coords=spatial, cov_function="matern", cov_fct_shape=1.5,
-                     likelihood=likelihood, num_parallel_threads=1, **options)
+                     likelihood=likelihood, num_parallel_threads=1, seed=sample_seed or 0, **options)
+    sampling = dict(sample_posterior=True, num_post_samples=DRAWS) if sample_seed is not None else {}
     optimization = {"maxit": 150}
     if cov_pars is not None and not stabilized:
         # Kernel parameters pooled over the training gauges of the other dates. Log- and logit-scale
@@ -58,7 +65,7 @@ def fit_gp(train_x, y, test_x, likelihood, boosted, trend=False, power=POWER, st
     gp.set_optim_params(optimization)
     if boosted:
         booster = gpb.train(TREE, gpb.Dataset(train_x, label=y), gp_model=gp, num_boost_round=ROUNDS)
-        lat = booster.predict(test_x, gp_coords_pred=new_spatial, pred_latent=True, predict_var=True)
+        lat = booster.predict(test_x, gp_coords_pred=new_spatial, pred_latent=True, predict_var=True, **sampling)
         center = lat["fixed_effect"] + lat["random_effect_mean"]
         variance = lat["random_effect_cov"]
     else:
@@ -73,14 +80,22 @@ def fit_gp(train_x, y, test_x, likelihood, boosted, trend=False, power=POWER, st
             fixed = np.column_stack((fixed, ((covariates - center_cov) / scale_cov)[:, keep]))
             new_fixed = np.column_stack((new_fixed, ((test_x[:, 2:] - center_cov) / scale_cov)[:, keep]))
         gp.fit(y=y, X=fixed)
-        lat = gp.predict(gp_coords_pred=new_spatial, X_pred=new_fixed, predict_var=True, predict_response=False)
+        lat = gp.predict(gp_coords_pred=new_spatial, X_pred=new_fixed, predict_var=True, predict_response=False,
+                         **sampling)
         center, variance = lat["mu"], lat["var"]
     variance = np.maximum(variance, 0)
+    draws = None
+    if sample_seed is not None:
+        draws = np.asarray(lat["posterior_samples"], dtype=float).reshape(len(test_x), DRAWS).T
     if likelihood == "gaussian":
-        variance += gp.get_cov_pars(format_pandas=False)[0]
-        return center, variance, None
+        noise = gp.get_cov_pars(format_pandas=False)[0]
+        return center, variance + noise, noise, draws
     aux = gp.get_aux_pars(format_pandas=False)
-    return center, variance, None if aux is None else float(aux[0])
+    if likelihood == "tweedie":
+        return center, variance, (float(aux[0]), float(aux[1])), draws
+    if likelihood == "tweedie_fixed_p":
+        return center, variance, (float(aux[0]), power), draws
+    return center, variance, None if aux is None else float(aux[0]), draws
 
 
 def fit_trees(x, y, new_x, objective, predict_train=False, power=POWER):
@@ -135,8 +150,10 @@ def tweedie_dispersion(y, mu, power):
     return float(np.exp(result.x))
 
 
-def tweedie_distribution(rng, eta, var, disp, power=POWER):
-    eta_draws = rng.normal(eta, np.sqrt(var), size=(DRAWS, len(eta)))
+def tweedie_distribution(rng, eta, var, disp, power=POWER, eta_draws=None):
+    """Predictive draws: latent draws (from GPBoost when given), then compound Poisson-Gamma noise."""
+    if eta_draws is None:
+        eta_draws = rng.normal(eta, np.sqrt(var), size=(DRAWS, len(eta)))
     with np.errstate(over="raise"):
         mean_draws = np.exp(eta_draws)
     if not np.all(np.isfinite(mean_draws)) or not np.isfinite(disp) or disp <= 0:
@@ -167,25 +184,28 @@ def predict(name, x, y, test, rng, power, stabilized=False, pooled=None):
                 np.clip(np.sum(weights * (values == 0), axis=1), 0, 1))
     if name in {"Gaussian GP", "Sqrt Gaussian GP", "Gaussian GPBoost"}:
         sqrt = name == "Sqrt Gaussian GP"
-        eta, var, _ = fit_gp(x, np.sqrt(y) if sqrt else y, test, "gaussian",
-                             boosted=name == "Gaussian GPBoost", trend=name != "Gaussian GPBoost",
-                             stabilized=stabilized,
-                             cov_pars=pooled.get("sqrt_gaussian" if sqrt else
-                                                 "gaussian_boosted" if name == "Gaussian GPBoost" else "gaussian"))
+        eta, var, noise, latent = fit_gp(
+            x, np.sqrt(y) if sqrt else y, test, "gaussian", boosted=name == "Gaussian GPBoost",
+            trend=name != "Gaussian GPBoost", stabilized=stabilized, sample_seed=int(rng.integers(1, 2 ** 31)),
+            cov_pars=pooled.get("sqrt_gaussian" if sqrt else
+                                "gaussian_boosted" if name == "Gaussian GPBoost" else "gaussian"))
         std = np.sqrt(np.maximum(var, 1e-12))
         z = eta / std
         probability_positive = ndtr(z)
         density = np.exp(-z ** 2 / 2) / np.sqrt(2 * np.pi)
-        draws = np.maximum(rng.normal(eta, std, size=(DRAWS, len(test))), 0)
+        # GPBoost's latent posterior samples plus the estimated Gaussian noise, censored at zero.
+        draws = np.maximum(latent + rng.normal(0, np.sqrt(noise), size=latent.shape), 0)
         if sqrt:
             expected = (eta ** 2 + var) * probability_positive + eta * std * density
             return expected, draws ** 2, 1 - probability_positive
         expected = eta * probability_positive + std * density
         return expected, draws, 1 - probability_positive
     if name == "Tweedie trees":
-        test_mean, train_mean = fit_trees(x, y, test, "tweedie", predict_train=True, power=power)
-        phi = tweedie_dispersion(y, train_mean, power)
-        return tweedie_distribution(rng, np.log(test_mean), np.zeros(len(test)), phi, power)
+        # A tree baseline, not a boosted GP: it keeps the fixed power (1.5 unless --power is given).
+        tree_power = POWER if power is None else power
+        test_mean, train_mean = fit_trees(x, y, test, "tweedie", predict_train=True, power=tree_power)
+        phi = tweedie_dispersion(y, train_mean, tree_power)
+        return tweedie_distribution(rng, np.log(test_mean), np.zeros(len(test)), phi, tree_power)
     if name == "Hurdle trees":
         if min(wet.sum(), (~wet).sum()) < 8:
             p_wet = np.full(len(test), wet.mean())
@@ -207,7 +227,7 @@ def predict(name, x, y, test, rng, power, stabilized=False, pooled=None):
         if min(wet.sum(), (~wet).sum()) < 8:
             p_wet = np.full(len(test), wet.mean())
         else:
-            eta, var, _ = fit_gp(x, wet.astype(float), test, "bernoulli_logit",
+            eta, var, _, _ = fit_gp(x, wet.astype(float), test, "bernoulli_logit",
                                  boosted=False, trend=True, stabilized=stabilized,
                                  cov_pars=pooled.get("bernoulli"))
             p_wet = expit(rng.normal(eta, np.sqrt(var), size=shape)).mean(axis=0)
@@ -217,7 +237,7 @@ def predict(name, x, y, test, rng, power, stabilized=False, pooled=None):
             shape_param = 1 / max(np.mean((amounts / amounts.mean() - 1) ** 2), 1e-4)
             draws_wet_mean = mean_wet
         else:
-            eta, var, shape_param = fit_gp(x[wet], amounts, test, "gamma", boosted=False,
+            eta, var, shape_param, _ = fit_gp(x[wet], amounts, test, "gamma", boosted=False,
                                            trend=True, stabilized=stabilized, cov_pars=pooled.get("gamma"))
             with np.errstate(over="raise"):
                 mean_wet = np.exp(eta + var / 2)
@@ -226,11 +246,19 @@ def predict(name, x, y, test, rng, power, stabilized=False, pooled=None):
         wet_samples *= rng.random(shape) < p_wet
         return p_wet * mean_wet, wet_samples, 1 - p_wet
     if name in {"Tweedie GP", "Tweedie GPBoost"}:
-        eta, var, phi = fit_gp(x, y, test, "tweedie_fixed_p",
-                               boosted=name == "Tweedie GPBoost", trend=name == "Tweedie GP", power=power,
-                               stabilized=stabilized,
-                               cov_pars=pooled.get("tweedie_boosted" if name == "Tweedie GPBoost" else "tweedie"))
-        return tweedie_distribution(rng, eta, var, phi, power)
+        family = "tweedie_boosted" if name == "Tweedie GPBoost" else "tweedie"
+        if power is None:
+            # GPBoost estimates p: on the other dates' training gauges when kernels are pooled (then
+            # fixed here, with the dispersion still estimated), otherwise on this day's gauges.
+            pooled_power = pooled.get(f"{family}_power") if not stabilized else None
+            likelihood, fit_power = ("tweedie_fixed_p", pooled_power) if pooled_power else ("tweedie", None)
+        else:
+            likelihood, fit_power = "tweedie_fixed_p", power
+        eta, var, (phi, p), latent = fit_gp(
+            x, y, test, likelihood, boosted=name == "Tweedie GPBoost", trend=name == "Tweedie GP",
+            power=fit_power, stabilized=stabilized, cov_pars=pooled.get(family),
+            sample_seed=int(rng.integers(1, 2 ** 31)))
+        return tweedie_distribution(rng, eta, var, phi, p, eta_draws=latent)
     raise ValueError(f"Unknown model {name}")
 
 
@@ -332,9 +360,10 @@ def pooled_kernel(frames, family, power, features=FEATURES):
         labels.append(response)
         coords.append(frame[FEATURES[:2]].to_numpy() / 100)
         clusters.append(np.full(len(frame), index))
-    likelihood = {"gaussian": "gaussian", "sqrt_gaussian": "gaussian", "tweedie": "tweedie_fixed_p",
+    likelihood = {"gaussian": "gaussian", "sqrt_gaussian": "gaussian",
+                  "tweedie": "tweedie" if power is None else "tweedie_fixed_p",
                   "bernoulli": "bernoulli_logit", "gamma": "gamma"}[family]
-    options = {"likelihood_additional_param": power} if family == "tweedie" else {}
+    options = {"likelihood_additional_param": power} if likelihood == "tweedie_fixed_p" else {}
     gp = gpb.GPModel(gp_coords=np.vstack(coords), cluster_ids=np.concatenate(clusters),
                      cov_function="matern", cov_fct_shape=1.5, likelihood=likelihood,
                      num_parallel_threads=1, **options)
@@ -352,7 +381,8 @@ def pooled_kernel(frames, family, power, features=FEATURES):
     pars = np.asarray(gp.get_cov_pars(format_pandas=False), dtype=float)
     if not np.all(np.isfinite(pars)) or np.any(pars <= 0):
         raise ValueError("invalid pooled kernel parameters")
-    return pars.tolist(), count
+    estimated_power = float(gp.get_aux_pars(format_pandas=False)[1]) if likelihood == "tweedie" else None
+    return pars.tolist(), count, estimated_power
 
 
 def run_pooled(job):
@@ -367,8 +397,10 @@ def run_pooled(job):
             continue
         if result is None:
             continue
-        pooled[family], count = result
-        rows.append((key, date, scenario, repeat, family, count, *pooled[family][-2:]))
+        pooled[family], count, estimated_power = result
+        if estimated_power is not None:
+            pooled[f"{family}_power"] = estimated_power
+        rows.append((key, date, scenario, repeat, family, count, *pooled[family][-2:], estimated_power))
     return (key, date, scenario, repeat), pooled, rows, failures
 
 
@@ -529,7 +561,8 @@ def main():
     parser.add_argument("--workers", type=int, default=4)
     parser.add_argument("--only", nargs="+")
     parser.add_argument("--scenario", nargs="+")
-    parser.add_argument("--power", type=float, default=POWER)
+    parser.add_argument("--power", type=float, default=None,
+                        help="fix the Tweedie power of the Tweedie GP models; by default GPBoost estimates it")
     parser.add_argument("--unguarded", action="store_true")
     parser.add_argument("--output", type=Path, default=ROOT / "results")
     parser.add_argument("--pooled", action="store_true",
@@ -590,7 +623,7 @@ def main():
     error.to_csv(args.output / "failures.csv", index=False)
     if args.pooled:
         pd.DataFrame(kernels, columns=["dataset", "date", "scenario", "repeat", "family", "pooled_days",
-                                       "variance", "range_100km"]).to_csv(
+                                       "variance", "range_100km", "tweedie_power"]).to_csv(
             args.output / "pooled_kernels.csv", index=False, float_format="%.7g")
     fit_status = pred.drop_duplicates(["dataset", "date", "scenario", "repeat", "model"])
     fit_status.groupby(["dataset", "scenario", "model", "status"]).size().rename("fits").to_csv(

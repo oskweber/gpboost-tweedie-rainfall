@@ -12,9 +12,33 @@ For Tweedie GPBoost the conditional mean is
 `exp(tree(x, y, elevation) + spatial_GP(x, y))`.
 The conditional variance is `phi * mean**p`. For `1 < p < 2` the
 compound Poisson–Gamma distribution has a point mass at zero and a
-continuous positive component. We fit dispersion and use fixed
-`p = 1.5` in the main comparison. A Matérn 3/2 GP captures residual
-spatial correlation. Its covariance uses horizontal coordinates.
+continuous positive component. GPBoost estimates both the dispersion
+and the power p (its `tweedie` likelihood). A Matérn 3/2 GP captures
+residual spatial correlation. Its covariance uses horizontal coordinates.
+
+**GPBoost only.** Every GP and boosted-GP model is fit by Fabio Sigrist's
+GPBoost library: `gpb.train` with a `gpb.GPModel` for the boosted models,
+`gpb.GPModel.fit` for the others, including the pooled kernel fits. The
+latent posterior mean, variance and the 1,024 latent posterior samples
+used for the predictive draws come from GPBoost's `predict`
+(`sample_posterior=True`). The only computation outside GPBoost is turning
+those latent samples into rainfall draws for CRPS and the Brier scores:
+compound Poisson–Gamma draws with GPBoost's estimated dispersion and p, or
+GPBoost's Gaussian noise variance followed by censoring at zero. The
+predictive means are GPBoost's response means (`exp(mu + var / 2)` for the
+log link). The tree baselines without a GP use GPBoost's tree booster.
+
+**Tweedie power.** With pooled kernels (`--pooled`), p is estimated by
+GPBoost on the same pooled fit as the kernel (the other dates' training
+gauges, with GPBoost's own trees for Tweedie GPBoost), then fixed in the
+same-day fit, whose dispersion is still estimated. With per-day kernels,
+GPBoost estimates p and dispersion from each day's gauges; on mostly dry
+days the estimate often sits at GPBoost's lower bound of 1.01. Pooled
+estimates range from 1.18 (Pacific NW) to 1.50 (Florida, boosted);
+`pooled_kernels.csv` lists them. `--power` fixes p instead, for the 1.3
+and 1.7 sensitivity runs. Tweedie trees, which have no GP, keep p = 1.5.
+Earlier versions fixed p = 1.5 for all models;
+`results/estimated_power/` compares the two.
 
 ## Holdouts
 
@@ -40,8 +64,8 @@ all use the same 36 calendar dates, so we report regions separately.
 | Sqrt Gaussian GP | Same as Gaussian GP on square-root rainfall, censored at zero before squaring simulated draws and analytically back-transforming the mean. |
 | Gaussian GPBoost | Tree mean with a Gaussian Matérn residual and censoring at zero. |
 | Tweedie trees | Tweedie boosting with coordinates and elevation, without spatial random effects. Dispersion is the maximum-likelihood value given 5-fold cross-fitted training means (see below). |
-| Tweedie GP | Tweedie likelihood with an intercept, linear elevation and a Matérn GP. |
-| Tweedie GPBoost | Tweedie likelihood with tree mean and a Matérn GP, fit jointly with GPBoost. |
+| Tweedie GP | Tweedie likelihood (p estimated by GPBoost) with an intercept, linear elevation and a Matérn GP. |
+| Tweedie GPBoost | Tweedie likelihood (p estimated by GPBoost) with tree mean and a Matérn GP, fit jointly with GPBoost. |
 | Hurdle trees | Separate boosted Bernoulli wet-day and Gamma wet-amount models, with Pearson-based Gamma dispersion from 5-fold cross-fitted wet means. |
 | Hurdle spatial GP | Separate Bernoulli and Gamma Matérn GPs, each with linear elevation. The product of the marginal wet probability and wet mean gives the overall predictive mean. |
 
@@ -151,8 +175,8 @@ warnings that still produce valid predictions can remain in either run.
 
 - **CRPS** (mm) is the primary predictive-distribution score. Gaussian
   posterior noise and GP predictive uncertainty are propagated.
-  Tweedie draws integrate the Gaussian approximation to the latent
-  posterior and use the compound Poisson–Gamma representation. CRPS
+  Tweedie draws start from GPBoost's latent posterior samples (its
+  Laplace approximation) and add compound Poisson–Gamma noise. CRPS
   uses 1,024 seeded draws per prediction and is approximate, especially
   for very heavy-tailed unguarded fits.
 - **RMSE and MAE** (mm) score the predictive mean. RMSE is the square root

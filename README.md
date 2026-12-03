@@ -14,17 +14,27 @@ manual-gauge interpolation and radar–microwave reconstruction studies.
 **When it wins (simulation).** A [simulation study](simulation/README.md)
 of 108 settings maps where Tweedie GPBoost beats the best of eight
 alternatives on CRPS. It needs a nonlinear covariate signal (better in 7
-of 24 grid cells, worse in 1; never better with a linear signal), and it
+of 24 grid cells, worse in 1; with a linear signal better in 1, worse in 11), and it
 gains most when covariates vary on scales finer than the gauge spacing,
 which kriging cannot recover. It is never worse at 60–80% dry gauges but
 usually worse at 20%, and its leads fade at 200 gauges. For the
 probability of zero rain it beats the square-root Gaussian GP in 103 of
 108 settings.
 
-**Gauge benchmark.** With GP kernels pooled across dates (`--pooled`),
-Tweedie GPBoost led on average CRPS in 3 of 13 dataset–holdout settings
-(Florida gap/sparse, Pacific Northwest scattered/standard and gap/sparse),
-by 0.5–1.8%. With per-day kernels it led 2 of 13. The square-root
+**Tweedie power estimated by GPBoost.** All GP and boosted-GP models are
+fit with GPBoost alone, and GPBoost now estimates the Tweedie power p
+instead of a fixed 1.5 (pooled across dates, like the kernels). The
+estimates are 1.18–1.50, lower than 1.5 in every panel. In the simulation
+GPBoost recovers the true p well (1.19, 1.47, 1.69 for 1.2, 1.5, 1.8). On
+the gauge panels the estimated p gave slightly worse CRPS for Tweedie
+GPBoost (+1.9% on average with pooled kernels) and slightly better
+zero-rain Brier scores. See [results/estimated_power](results/estimated_power/).
+
+**Gauge benchmark.** With GP kernels pooled across dates (`--pooled`) and
+estimated p, Tweedie GPBoost led on average CRPS in 1 of 13
+dataset–holdout settings (Florida gap/sparse, by 1.9%), and with per-day
+kernels also 1 of 13. With p fixed at 1.5 it had led 3 (pooled) and 2
+(per-day). The square-root
 Gaussian GP led all four MeteoSwiss scenarios, and the unboosted Tweedie
 GP led on SIC97. Earlier versions reported a 7.4% (Florida) and 4.7%
 (Pacific NW) gain over Tweedie trees; those came from a tree baseline
@@ -33,22 +43,22 @@ maximum-likelihood dispersion the two are within 0.4%.
 
 **Right metrics.** The square-root Gaussian GP wins CRPS on MeteoSwiss
 but its probability of zero rain is badly calibrated (calibration error
-0.24–0.32 against 0.02–0.06 for the Tweedie models), and it has about
-twice their zero-rain Brier score. Tweedie GPBoost has the best 1 mm
-Brier score in 5 of 12 settings. See `zero_reliability.csv` and the
+0.21–0.35 across settings against 0.02–0.07 for the Tweedie GP models),
+and its zero-rain Brier score is clearly higher. The Tweedie GP or Tweedie
+GPBoost has the best 1 mm Brier score in 6 of 12 settings. See `zero_reliability.csv` and the
 `brier_*mm` columns.
 
 **Covariates.** Adding [terrain indices and ERA5 reanalysis rainfall](METHODS.md#models)
-gave the trees something to learn, but changed little.
-ERA5 lowered Tweedie trees' CRPS by about 4% in MeteoSwiss and the Pacific
-Northwest and Tweedie GPBoost's by 2% in the Pacific Northwest. Terrain
-did not help, and its six extra linear terms made the Tweedie GP unstable
-(IDW fallbacks in 14% of fits). Taking every model at its best covariate
-set, Tweedie GPBoost still leads 3 of 12 settings by at most 1.4%
+gave the trees something to learn, but changed little. ERA5 lowered
+Tweedie trees' CRPS by about 4% in MeteoSwiss and the Pacific Northwest;
+Tweedie GPBoost gained at most 0.6%. Terrain did not help, and its six
+extra linear terms made the Tweedie GP unstable (IDW fallbacks in 13% of
+fits). Taking every model at its best covariate set, Tweedie GPBoost leads
+1 of 12 settings (Florida gap/sparse, by 0.7%)
 ([comparison](results/covariates/comparison_best_set.csv)).
 
-The pooled Tweedie GPBoost results include 8 fixed-kernel refits out of
-1,297 fits (33 with per-day kernels). Unguarded fits sometimes produced
+The pooled Tweedie GPBoost results include 7 fixed-kernel refits out of
+1,297 fits (43 with per-day kernels). Unguarded fits sometimes produced
 extreme predicted means. The sensitivity results and the refit counts are
 part of the benchmark.
 
@@ -99,9 +109,10 @@ were reproduced from their matched inputs. They have different predictor
 availability and primary scores from the four-panel benchmark above.
 
 - With other gauges reporting that day, adding the GP to the Swiss
-  Tweedie trees reduced MAE by 7.3%, the primary score now that the
-  0.01 mm deviance floor is dropped. GPBoost and the spatial GAM were
-  within noise of each other; the GAM narrowly led on deviance as issued.
+  Tweedie trees reduced MAE by 9.9% (7.3% with p fixed at 1.5). MAE is
+  the primary score, with no prediction floor. GPBoost also had the lowest
+  deviance as issued; against the spatial GAM the paired MAE interval
+  still includes zero.
 - In Gothenburg, a persistent GP added to radar-and-link trees increased
-  MAE by 33.1%. The published external-drift kriging product had the
-  lowest MAE on the common August test set.
+  MAE by 10.0% (33.1% with p fixed at 1.5). The published external-drift
+  kriging product had the lowest MAE on the common August test set.
