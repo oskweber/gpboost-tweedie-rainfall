@@ -76,8 +76,7 @@ noaa_florida,spatial_gap_standard,Hurdle trees,direct,108
 noaa_florida,spatial_gap_standard,IDW,direct,108
 noaa_florida,spatial_gap_standard,Sqrt Gaussian GP,pooled,108
 noaa_florida,spatial_gap_standard,Tweedie GP,pooled,108
-noaa_florida,spatial_gap_standard,Tweedie GPBoost,fixed_kernel,1
-noaa_florida,spatial_gap_standard,Tweedie GPBoost,pooled,107
+noaa_florida,spatial_gap_standard,Tweedie GPBoost,pooled,108
 noaa_florida,spatial_gap_standard,Tweedie trees,direct,108
 noaa_pacific_nw,scattered_sparse,Gaussian GP,pooled,108
 noaa_pacific_nw,scattered_sparse,Gaussian GPBoost,pooled,108

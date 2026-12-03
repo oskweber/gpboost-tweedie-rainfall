@@ -9,7 +9,8 @@ import gpboost as gpb
 import numpy as np
 import pandas as pd
 from scipy.spatial.distance import cdist, pdist
-from scipy.special import expit, ndtr
+from scipy.optimize import minimize_scalar
+from scipy.special import expit, gammaln, logsumexp, ndtr
 
 ROOT = Path(__file__).resolve().parent
 FEATURES = ["x_km", "y_km", "elevation_m"]
@@ -22,6 +23,8 @@ DRAWS = 1024
 TREE = dict(verbosity=-1, num_threads=1, learning_rate=0.07, max_depth=3, num_leaves=7,
             min_data_in_leaf=8, min_data_in_bin=2, feature_pre_filter=False, seed=135)
 ROUNDS = 40
+THRESHOLDS = (1, 5, 10, 20)
+FOLDS = 5
 
 
 def fit_gp(train_x, y, test_x, likelihood, boosted, trend=False, power=POWER, stabilized=False,
@@ -62,11 +65,13 @@ def fit_gp(train_x, y, test_x, likelihood, boosted, trend=False, power=POWER, st
         fixed = np.ones((len(train_x), 1))
         new_fixed = np.ones((len(test_x), 1))
         if trend:
-            elev = train_x[:, 2]
-            center_elev = elev.mean()
-            scale_elev = max(elev.std(), 1)
-            fixed = np.column_stack((fixed, (elev - center_elev) / scale_elev))
-            new_fixed = np.column_stack((new_fixed, (test_x[:, 2] - center_elev) / scale_elev))
+            # Linear trend in every non-coordinate covariate (elevation, terrain, reanalysis).
+            covariates = train_x[:, 2:]
+            center_cov = covariates.mean(axis=0)
+            scale_cov = np.maximum(covariates.std(axis=0), 1e-6)
+            keep = covariates.std(axis=0) > 1e-9
+            fixed = np.column_stack((fixed, ((covariates - center_cov) / scale_cov)[:, keep]))
+            new_fixed = np.column_stack((new_fixed, ((test_x[:, 2:] - center_cov) / scale_cov)[:, keep]))
         gp.fit(y=y, X=fixed)
         lat = gp.predict(gp_coords_pred=new_spatial, X_pred=new_fixed, predict_var=True, predict_response=False)
         center, variance = lat["mu"], lat["var"]
@@ -79,10 +84,55 @@ def fit_gp(train_x, y, test_x, likelihood, boosted, trend=False, power=POWER, st
 
 
 def fit_trees(x, y, new_x, objective, predict_train=False, power=POWER):
+    """Fit boosted trees. With predict_train, also return cross-fitted training predictions.
+
+    In-sample predictions of a boosted ensemble are overfit, so dispersion estimated from them
+    is biased low and the predictive distribution too narrow. Each training gauge's prediction
+    instead comes from a model fit without the fold that contains it.
+    """
     opts = {"tweedie_variance_power": power} if objective == "tweedie" else {}
-    model = gpb.train(dict(TREE, objective=objective, **opts), gpb.Dataset(x, label=y), num_boost_round=ROUNDS)
+    params = dict(TREE, objective=objective, **opts)
+    model = gpb.train(params, gpb.Dataset(x, label=y), num_boost_round=ROUNDS)
     pred = model.predict(new_x, num_threads=1)
-    return (pred, model.predict(x, num_threads=1)) if predict_train else pred
+    if not predict_train:
+        return pred
+    folds = np.arange(len(y)) % FOLDS
+    np.random.default_rng(len(y)).shuffle(folds)
+    held_out = np.empty(len(y))
+    for fold in range(FOLDS):
+        out = folds == fold
+        if objective == "tweedie" and not np.any(y[~out] > 0):
+            # Boosting cannot fit an all-zero Tweedie fold. Use the day's mean, a constant model.
+            held_out[out] = y.mean()
+            continue
+        fold_model = gpb.train(params, gpb.Dataset(x[~out], label=y[~out]), num_boost_round=ROUNDS)
+        held_out[out] = fold_model.predict(x[out], num_threads=1)
+    return pred, held_out
+
+
+def tweedie_log_density(y, mu, phi, power):
+    """Tweedie log density by summing the compound Poisson-Gamma series (Dunn and Smyth, 2005)."""
+    y, mu = np.asarray(y, float), np.asarray(mu, float)
+    rate = mu ** (2 - power) / (phi * (2 - power))
+    out = -rate
+    wet = y > 0
+    if wet.any():
+        alpha = (2 - power) / (power - 1)
+        scale = phi * (power - 1) * mu[wet] ** (power - 1)
+        top = float(rate[wet].max())
+        events = np.arange(1, int(max(60, top + 12 * np.sqrt(top) + 20)))[:, None]
+        terms = (events * np.log(rate[wet]) - gammaln(events + 1) - gammaln(events * alpha)
+                 + (events * alpha - 1) * np.log(y[wet]) - events * alpha * np.log(scale) - y[wet] / scale)
+        out[wet] = -rate[wet] + logsumexp(terms, axis=0)
+    return out
+
+
+def tweedie_dispersion(y, mu, power):
+    """Maximum likelihood dispersion for fixed means, which also fits the probability of zero."""
+    mu = np.maximum(mu, 1e-6)
+    result = minimize_scalar(lambda log_phi: -tweedie_log_density(y, mu, np.exp(log_phi), power).sum(),
+                             bounds=(np.log(1e-3), np.log(1e3)), method="bounded")
+    return float(np.exp(result.x))
 
 
 def tweedie_distribution(rng, eta, var, disp, power=POWER):
@@ -119,7 +169,9 @@ def predict(name, x, y, test, rng, power, stabilized=False, pooled=None):
         sqrt = name == "Sqrt Gaussian GP"
         eta, var, _ = fit_gp(x, np.sqrt(y) if sqrt else y, test, "gaussian",
                              boosted=name == "Gaussian GPBoost", trend=name != "Gaussian GPBoost",
-                             stabilized=stabilized, cov_pars=pooled.get("sqrt_gaussian" if sqrt else "gaussian"))
+                             stabilized=stabilized,
+                             cov_pars=pooled.get("sqrt_gaussian" if sqrt else
+                                                 "gaussian_boosted" if name == "Gaussian GPBoost" else "gaussian"))
         std = np.sqrt(np.maximum(var, 1e-12))
         z = eta / std
         probability_positive = ndtr(z)
@@ -132,7 +184,7 @@ def predict(name, x, y, test, rng, power, stabilized=False, pooled=None):
         return expected, draws, 1 - probability_positive
     if name == "Tweedie trees":
         test_mean, train_mean = fit_trees(x, y, test, "tweedie", predict_train=True, power=power)
-        phi = max(np.mean((y - train_mean) ** 2 / np.maximum(train_mean, 1e-8) ** power), 1e-4)
+        phi = tweedie_dispersion(y, train_mean, power)
         return tweedie_distribution(rng, np.log(test_mean), np.zeros(len(test)), phi, power)
     if name == "Hurdle trees":
         if min(wet.sum(), (~wet).sum()) < 8:
@@ -145,6 +197,7 @@ def predict(name, x, y, test, rng, power, stabilized=False, pooled=None):
             wet_train = np.full(len(amounts), amounts.mean())
         else:
             wet_test, wet_train = fit_trees(x[wet], amounts, test, "gamma", predict_train=True)
+        # Pearson estimate from cross-fitted means (see fit_trees).
         phi = max(np.mean(((amounts - wet_train) / wet_train) ** 2), 1e-4)
         samples = rng.gamma(1 / phi, phi * wet_test, size=(DRAWS, len(test)))
         samples *= rng.uniform(size=samples.shape) < p_wet
@@ -175,7 +228,8 @@ def predict(name, x, y, test, rng, power, stabilized=False, pooled=None):
     if name in {"Tweedie GP", "Tweedie GPBoost"}:
         eta, var, phi = fit_gp(x, y, test, "tweedie_fixed_p",
                                boosted=name == "Tweedie GPBoost", trend=name == "Tweedie GP", power=power,
-                               stabilized=stabilized, cov_pars=pooled.get("tweedie"))
+                               stabilized=stabilized,
+                               cov_pars=pooled.get("tweedie_boosted" if name == "Tweedie GPBoost" else "tweedie"))
         return tweedie_distribution(rng, eta, var, phi, power)
     raise ValueError(f"Unknown model {name}")
 
@@ -226,13 +280,22 @@ FIT_ERRORS = (gpb.basic.GPBoostError, ValueError, FloatingPointError, RuntimeErr
 
 # Kernel families shared by models when hyperparameters are pooled across dates.
 POOLED_FAMILIES = {
-    "Gaussian GP": ("gaussian",), "Gaussian GPBoost": ("gaussian",), "Sqrt Gaussian GP": ("sqrt_gaussian",),
-    "Tweedie GP": ("tweedie",), "Tweedie GPBoost": ("tweedie",), "Hurdle spatial GP": ("bernoulli", "gamma"),
+    "Gaussian GP": ("gaussian",), "Gaussian GPBoost": ("gaussian_boosted",), "Sqrt Gaussian GP": ("sqrt_gaussian",),
+    "Tweedie GP": ("tweedie",), "Tweedie GPBoost": ("tweedie_boosted",), "Hurdle spatial GP": ("bernoulli", "gamma"),
 }
+FAMILIES = ("gaussian", "sqrt_gaussian", "tweedie", "bernoulli", "gamma", "gaussian_boosted", "tweedie_boosted")
 
 
-def pooled_kernel(frames, family, power):
-    """Fit one kernel to independent same-day fields with a day-specific intercept and elevation slope."""
+def pooled_kernel(frames, family, power, features=FEATURES):
+    """Fit one kernel to independent same-day fields with day-specific intercepts and covariate slopes.
+
+    For the boosted families ("*_boosted") the kernel is estimated jointly with a tree ensemble on the
+    same features the GPBoost model uses, plus each day's mean training response as a day-level feature
+    so the trees can absorb day-to-day level changes. A GPBoost model then gets a kernel that matches
+    its own tree mean, rather than one that also had to absorb what a linear trend misses.
+    """
+    boosted = family.endswith("_boosted")
+    family = family.removesuffix("_boosted")
     rows = []
     for frame in frames:
         y = frame.rain_mm.to_numpy()
@@ -252,14 +315,19 @@ def pooled_kernel(frames, family, power):
     if len(rows) < 5:
         return None
     count = len(rows)
+    extra = list(features[2:])
     blocks, labels, coords, clusters = [], [], [], []
     for index, (frame, response) in enumerate(rows):
-        elev = frame.elevation_m.to_numpy()
-        block = np.zeros((len(frame), 2 * count))
+        covariates = frame[extra].to_numpy(dtype=float)
+        block = np.zeros((len(frame), (1 + len(extra)) * count))
         block[:, 0] = 1
         if index:
             block[:, index] = 1
-        block[:, count + index] = (elev - elev.mean()) / max(elev.std(), 1)
+        spread = covariates.std(axis=0)
+        for column in range(len(extra)):
+            if spread[column] > 1e-9:
+                block[:, count * (1 + column) + index] = (
+                    covariates[:, column] - covariates[:, column].mean()) / spread[column]
         blocks.append(block)
         labels.append(response)
         coords.append(frame[FEATURES[:2]].to_numpy() / 100)
@@ -271,7 +339,16 @@ def pooled_kernel(frames, family, power):
                      cov_function="matern", cov_fct_shape=1.5, likelihood=likelihood,
                      num_parallel_threads=1, **options)
     gp.set_optim_params({"maxit": 150})
-    gp.fit(y=np.concatenate(labels), X=np.vstack(blocks))
+    if boosted:
+        # Day-specific levels enter as a fixed offset (log mean for Tweedie), so the trees and the
+        # kernel only describe within-day variation, as in a single-day GPBoost fit.
+        levels = np.concatenate([np.full(len(r), np.log(max(r.mean(), 1e-3)) if family == "tweedie"
+                                         else r.mean()) for _, r in rows])
+        tree_x = np.vstack([frame[features].to_numpy(dtype=float) for frame, _ in rows])
+        data = gpb.Dataset(tree_x, label=np.concatenate(labels), init_score=levels)
+        gpb.train(dict(TREE, boost_from_average=False), data, gp_model=gp, num_boost_round=ROUNDS)
+    else:
+        gp.fit(y=np.concatenate(labels), X=np.vstack(blocks))
     pars = np.asarray(gp.get_cov_pars(format_pandas=False), dtype=float)
     if not np.all(np.isfinite(pars)) or np.any(pars <= 0):
         raise ValueError("invalid pooled kernel parameters")
@@ -280,11 +357,11 @@ def pooled_kernel(frames, family, power):
 
 def run_pooled(job):
     """Kernel parameters for one date from the training gauges of every other date."""
-    key, date, scenario, repeat, frames, power = job
+    key, date, scenario, repeat, frames, power, features = job
     pooled, rows, failures = {}, [], []
-    for family in ("gaussian", "sqrt_gaussian", "tweedie", "bernoulli", "gamma"):
+    for family in FAMILIES:
         try:
-            result = pooled_kernel(frames, family, power)
+            result = pooled_kernel(frames, family, power, features)
         except FIT_ERRORS as error:
             failures.append((key, date, scenario, repeat, f"pooled {family}", "pooled", str(error)))
             continue
@@ -296,8 +373,8 @@ def run_pooled(job):
 
 
 def run_one(job):
-    key, date, scenario, repeat, train, test, models, power, unguarded, pooled = job
-    x, z = train[FEATURES].to_numpy(), test[FEATURES].to_numpy()
+    key, date, scenario, repeat, train, test, models, power, unguarded, pooled, features = job
+    x, z = train[features].to_numpy(dtype=float), test[features].to_numpy(dtype=float)
     y, observed = train.rain_mm.to_numpy(), test.rain_mm.to_numpy()
     nearest = cdist(z[:, :2], x[:, :2]).min(axis=1)
     dry = float(np.mean(y == 0))
@@ -328,43 +405,82 @@ def run_one(job):
                 status = "IDW_fallback"
                 mean, samples, p_zero = predict("IDW", x, y, z, np.random.default_rng(rng_seed), power)
         crps = np.abs(samples - observed).mean(axis=0) - weights @ np.sort(samples, axis=0) / DRAWS ** 2
+        exceed = np.stack([np.mean(samples >= t, axis=0) for t in THRESHOLDS], axis=1)
         elapsed = time.perf_counter() - start
-        for station, actual, forecast, p, score, km in zip(test.station, observed, mean, p_zero, crps, nearest):
+        for row in zip(test.station, observed, mean, p_zero, crps, nearest, exceed):
+            station, actual, forecast, p, score, km, probabilities = row
             values.append((key, date, scenario, repeat, name, station, actual, forecast, p, score,
-                           km, dry, len(train), elapsed, status))
+                           km, dry, len(train), elapsed, status, *probabilities))
     return values, failures
+
+
+PROBABILITY_SCORES = ["brier"] + [f"brier_{t}mm" for t in THRESHOLDS]
+
+
+def add_scores(frame):
+    """Per-evaluation scores. Brier scores: P(exactly 0 mm) and P(at least t mm) for each threshold."""
+    frame = frame.copy()
+    frame["abs_error"] = (frame.mean_mm - frame.rain_mm).abs()
+    frame["sq_error"] = frame.abs_error ** 2
+    frame["brier"] = (frame.p_zero - frame.rain_mm.eq(0)) ** 2
+    for t in THRESHOLDS:
+        frame[f"brier_{t}mm"] = (frame[f"p_ge_{t}mm"] - frame.rain_mm.ge(t)) ** 2
+    obs = frame.rain_mm.to_numpy()
+    mean = frame.mean_mm.clip(lower=1e-6).to_numpy()
+    frame["tweedie_deviance"] = 2 * (obs ** (2 - POWER) / ((1 - POWER) * (2 - POWER))
+        - obs * mean ** (1 - POWER) / (1 - POWER) + mean ** (2 - POWER) / (2 - POWER))
+    frame["wet_mae"] = frame.abs_error.where(frame.rain_mm.gt(0))
+    frame["heavy_mae"] = frame.abs_error.where(frame.rain_mm.ge(10))
+    return frame
+
+
+def zero_calibration(frame, groups, bins=10):
+    """Reliability of the predicted probability of zero rain, pooled over evaluations.
+
+    Returns a reliability table (equal-width probability bins) and, per group, the expected
+    calibration error (count-weighted mean |forecast - observed frequency|) and the Murphy
+    decomposition of the zero-rain Brier score into reliability, resolution and uncertainty.
+    """
+    frame = frame.assign(dry=frame.rain_mm.eq(0).astype(float),
+                         bin=np.minimum((frame.p_zero * bins).astype(int), bins - 1))
+    table = frame.groupby(groups + ["bin"]).agg(
+        forecast=("p_zero", "mean"), observed=("dry", "mean"), n=("dry", "size")).reset_index()
+    rows = []
+    for key, part in table.groupby(groups):
+        total = part.n.sum()
+        base = np.average(part.observed, weights=part.n)
+        rows.append((*key, total, np.average((part.forecast - part.observed).abs(), weights=part.n),
+                     np.average((part.forecast - part.observed) ** 2, weights=part.n),
+                     np.average((part.observed - base) ** 2, weights=part.n), base * (1 - base)))
+    summary = pd.DataFrame(rows, columns=groups + ["evaluations", "zero_ece", "zero_reliability",
+                                                   "zero_resolution", "zero_uncertainty"])
+    return table, summary
 
 
 def summarize(pred):
     index = ["dataset", "date", "scenario", "repeat", "station"]
     sizes = pred.groupby(index).model.transform("nunique")
-    complete = pred[sizes.eq(len(MODELS))].copy()
-    complete["abs_error"] = (complete.mean_mm - complete.rain_mm).abs()
-    complete["sq_error"] = complete.abs_error ** 2
-    complete["brier"] = (complete.p_zero - complete.rain_mm.eq(0)) ** 2
-    obs = complete.rain_mm.to_numpy()
-    mean = complete.mean_mm.clip(lower=1e-6).to_numpy()
-    complete["tweedie_deviance"] = 2 * (obs ** (2 - POWER) / ((1 - POWER) * (2 - POWER))
-        - obs * mean ** (1 - POWER) / (1 - POWER) + mean ** (2 - POWER) / (2 - POWER))
-    complete["wet_mae"] = complete.abs_error.where(complete.rain_mm.gt(0))
-    complete["heavy_mae"] = complete.abs_error.where(complete.rain_mm.ge(10))
+    complete = add_scores(pred[sizes.eq(len(MODELS))])
+    extra = {metric: (metric, "mean") for metric in PROBABILITY_SCORES[1:]}
     by_day = complete.groupby(["dataset", "scenario", "model", "date"]).agg(
         mae=("abs_error", "mean"), mse=("sq_error", "mean"), crps=("crps", "mean"),
         brier=("brier", "mean"), deviance=("tweedie_deviance", "mean"),
         wet_mae=("wet_mae", "mean"), heavy_mae=("heavy_mae", "mean"), n=("station", "size"),
-        median_nearest_km=("nearest_km", "median"),
+        median_nearest_km=("nearest_km", "median"), **extra,
     ).reset_index()
     groups = ["dataset", "scenario", "model"]
     out = by_day.groupby(groups).agg(
         days=("date", "size"), evaluations=("n", "sum"), mae=("mae", "mean"), mse=("mse", "mean"),
         crps=("crps", "mean"), brier=("brier", "mean"), deviance=("deviance", "mean"),
         wet_mae=("wet_mae", "mean"), heavy_mae=("heavy_mae", "mean"),
-        median_nearest_km=("median_nearest_km", "median"),
+        median_nearest_km=("median_nearest_km", "median"), **extra,
     ).reset_index()
     out["rmse"] = np.sqrt(out.pop("mse"))
+    reliability, calibration = zero_calibration(complete, groups)
+    out = out.merge(calibration.drop(columns="evaluations"), on=groups)
     comparisons = []
     for (dataset, scenario), frame in by_day.groupby(groups[:2]):
-        for metric in ("crps", "mae", "mse", "brier"):
+        for metric in ("crps", "mae", "mse", *PROBABILITY_SCORES):
             pivot = frame.pivot(index="date", columns="model", values=metric)
             focal = pivot["Tweedie GPBoost"]
             for model in pivot.drop(columns="Tweedie GPBoost"):
@@ -386,7 +502,26 @@ def summarize(pred):
     regime = regime_daily.groupby(groups + ["weather"]).agg(
         days=("crps", "size"), crps=("crps", "mean"), brier=("brier", "mean"),
         mae=("mae", "mean"), evaluations=("evaluations", "sum")).reset_index()
-    return out, by_day, comparisons, regime
+    return out, by_day, comparisons, regime, reliability
+
+
+# Covariate sets built by covariates.py. Terrain is static per gauge, ERA5 is per gauge and date.
+COVARIATES = {
+    "terrain": ["slope_deg", "northness", "eastness", "tpi_2km", "tpi_10km", "relief_10km"],
+    "era5": ["era5_mm_prev", "era5_mm_next"],
+}
+
+
+def add_covariates(data, key, names):
+    folder = ROOT / "data" / "covariates"
+    for name in names:
+        table = pd.read_csv(folder / f"{name}.csv").query("dataset == @key").drop(columns="dataset")
+        on = ["station", "date"] if "date" in table else ["station"]
+        merged = data.merge(table, on=on, how="left", validate="many_to_one")
+        if merged[COVARIATES[name]].isna().any().any():
+            raise ValueError(f"missing {name} covariates for {key}")
+        data = merged
+    return data
 
 
 def main():
@@ -399,17 +534,25 @@ def main():
     parser.add_argument("--output", type=Path, default=ROOT / "results")
     parser.add_argument("--pooled", action="store_true",
                         help="fix GP kernel parameters at values pooled over the other dates' training gauges")
+    parser.add_argument("--covariates", nargs="+", choices=sorted(COVARIATES), default=[],
+                        help="add covariate sets from data/covariates to every model that uses covariates")
     args = parser.parse_args()
+    features = FEATURES + [column for name in args.covariates for column in COVARIATES[name]]
     jobs = []
     for path in sorted((ROOT / "data").glob("*.csv")):
         key = path.stem
         if args.only and key not in args.only:
             continue
         data = pd.read_csv(path)
+        if args.covariates:
+            if key == "swiss_sic97":
+                continue  # SIC97 has no georeferenced coordinates for covariate extraction.
+            data = add_covariates(data, key, args.covariates)
         for date, day in data.groupby("date", sort=True):
             for scenario, repeat, train, test in split_day(key, day):
                 if not args.scenario or scenario in args.scenario:
-                    jobs.append([key, date, scenario, repeat, train, test, MODELS, args.power, args.unguarded, {}])
+                    jobs.append([key, date, scenario, repeat, train, test, MODELS, args.power,
+                                 args.unguarded, {}, features])
     if not jobs:
         parser.error("No data tables match the requested input")
     predictions, errors, kernels = [], [], []
@@ -419,7 +562,7 @@ def main():
             trains.setdefault((key, scenario, repeat), {})[date] = train
         pooled_jobs = [(key, date, scenario, repeat,
                         [frame for other, frame in trains[key, scenario, repeat].items() if other != date],
-                        args.power) for key, date, scenario, repeat, *_ in jobs]
+                        args.power, features) for key, date, scenario, repeat, *_ in jobs]
         print(f"{len(pooled_jobs)} pooled kernel jobs", flush=True)
         with ProcessPoolExecutor(args.workers) as pool:
             pooled = {}
@@ -428,7 +571,7 @@ def main():
                 kernels.extend(rows)
                 errors.extend(failures)
         for job in jobs:
-            job[-1] = pooled[tuple(job[:4])]
+            job[-2] = pooled[tuple(job[:4])]
     print(f"{len(jobs)} split-day jobs", flush=True)
     with ProcessPoolExecutor(args.workers) as pool:
         for index, (rows, failures) in enumerate(pool.map(run_one, jobs), start=1):
@@ -439,7 +582,8 @@ def main():
     args.output.mkdir(parents=True, exist_ok=True)
     pred = pd.DataFrame(predictions, columns=["dataset", "date", "scenario", "repeat", "model", "station",
                                               "rain_mm", "mean_mm", "p_zero", "crps", "nearest_km",
-                                              "train_dry_fraction", "n_train", "seconds", "status"])
+                                              "train_dry_fraction", "n_train", "seconds", "status",
+                                              *(f"p_ge_{t}mm" for t in THRESHOLDS)])
     error = pd.DataFrame(errors, columns=["dataset", "date", "scenario", "repeat", "model", "stage", "error"])
     pred.to_csv(args.output / "predictions.csv.gz", index=False, float_format="%.8g",
                 compression={"method": "gzip", "mtime": 0})
@@ -451,7 +595,8 @@ def main():
     fit_status = pred.drop_duplicates(["dataset", "date", "scenario", "repeat", "model"])
     fit_status.groupby(["dataset", "scenario", "model", "status"]).size().rename("fits").to_csv(
         args.output / "fit_status.csv")
-    summary, days, paired, regime = summarize(pred)
+    summary, days, paired, regime, reliability = summarize(pred)
+    reliability.to_csv(args.output / "zero_reliability.csv", index=False, float_format="%.7g")
     regime.to_csv(args.output / "weather_regimes.csv", index=False, float_format="%.7g")
     summary.to_csv(args.output / "summary.csv", index=False, float_format="%.7g")
     days.to_csv(args.output / "daily_scores.csv", index=False, float_format="%.7g")

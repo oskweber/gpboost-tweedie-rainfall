@@ -1,0 +1,13 @@
+dataset,scenario,leader,leader_covariates,focal_rank,focal_crps,focal_covariates,best_alternative,alternative_covariates,best_alternative_crps,relative_difference
+meteoswiss_daily,scattered_sparse,Sqrt Gaussian GP,coordinates + elevation,8,1.63068,coordinates + elevation,Sqrt Gaussian GP,coordinates + elevation,1.39065,0.172598
+meteoswiss_daily,scattered_standard,Sqrt Gaussian GP,coordinates + elevation,7,1.41945,coordinates + elevation,Sqrt Gaussian GP,coordinates + elevation,1.20529,0.177679
+meteoswiss_daily,spatial_gap_sparse,Sqrt Gaussian GP,+ ERA5,8,1.86178,coordinates + elevation,Sqrt Gaussian GP,+ ERA5,1.62305,0.147089
+meteoswiss_daily,spatial_gap_standard,Sqrt Gaussian GP,+ ERA5,7,1.76036,+ ERA5,Sqrt Gaussian GP,+ ERA5,1.57801,0.115556
+noaa_florida,scattered_sparse,Tweedie trees,+ ERA5,3,3.74501,coordinates + elevation,Tweedie trees,+ ERA5,3.70095,0.0119048
+noaa_florida,scattered_standard,Hurdle spatial GP,coordinates + elevation,2,3.74045,coordinates + elevation,Hurdle spatial GP,coordinates + elevation,3.68721,0.0144383
+noaa_florida,spatial_gap_sparse,Tweedie GPBoost,+ ERA5,1,4.12149,+ ERA5,Tweedie trees,+ ERA5,4.14807,-0.00640684
+noaa_florida,spatial_gap_standard,Hurdle spatial GP,coordinates + elevation,3,4.08021,+ ERA5,Hurdle spatial GP,coordinates + elevation,4.03017,0.0124163
+noaa_pacific_nw,scattered_sparse,Tweedie trees,+ ERA5,2,0.800991,+ ERA5,Tweedie trees,+ ERA5,0.770283,0.0398658
+noaa_pacific_nw,scattered_standard,Tweedie GPBoost,+ ERA5,1,0.739548,+ ERA5,Tweedie trees,+ terrain + ERA5,0.743803,-0.00572074
+noaa_pacific_nw,spatial_gap_sparse,Tweedie GPBoost,+ ERA5,1,0.877269,+ ERA5,Tweedie trees,+ terrain + ERA5,0.890118,-0.0144353
+noaa_pacific_nw,spatial_gap_standard,Tweedie trees,+ terrain + ERA5,2,0.844592,+ terrain + ERA5,Tweedie trees,+ terrain + ERA5,0.811859,0.0403178

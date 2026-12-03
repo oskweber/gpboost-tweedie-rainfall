@@ -23,10 +23,13 @@ python studies/run.py gothenburg
 ```
 
 `scores.csv` includes MAE, RMSE, signed bias, mean Tweedie deviance
-at power 1.5 with a 0.01 mm prediction floor, and the observed and
-predicted sums. In `paired.csv`, positive comparator-minus-GPBoost
-differences favor GPBoost. The primary paired metric is deviance for the
-Swiss study and MAE for Gothenburg. The scripts also write the full
+at power 1.5 as issued (no prediction floor; infinite if a model issues
+exactly zero at a wet gauge), and the observed and predicted sums. In
+`paired.csv`, positive comparator-minus-GPBoost differences favor GPBoost.
+The primary paired metric is MAE in both studies, because it does not
+depend on a prediction floor. Earlier versions used deviance with a
+0.01 mm floor for the Swiss study; `sensitivity.csv` keeps that variant.
+The scripts also write the full
 out-of-fold prediction tables locally.
 
 ## MeteoSwiss 2024 manual gauges
