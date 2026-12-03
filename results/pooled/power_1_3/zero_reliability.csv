@@ -1,0 +1,269 @@
+dataset,scenario,model,bin,forecast,observed,n
+meteoswiss_daily,scattered_standard,Gaussian GP,0,0.02156577,0.04229935,922
+meteoswiss_daily,scattered_standard,Gaussian GP,1,0.149444,0.1239193,347
+meteoswiss_daily,scattered_standard,Gaussian GP,2,0.2533601,0.17,300
+meteoswiss_daily,scattered_standard,Gaussian GP,3,0.3560002,0.5567452,467
+meteoswiss_daily,scattered_standard,Gaussian GP,4,0.4543857,0.8794498,1236
+meteoswiss_daily,scattered_standard,Gaussian GP,5,0.5278447,0.9058824,340
+meteoswiss_daily,scattered_standard,Gaussian GP,6,0.6435004,0.9189189,37
+meteoswiss_daily,scattered_standard,Gaussian GP,7,0.7500302,0.7692308,13
+meteoswiss_daily,scattered_standard,Gaussian GP,8,0.8553783,1,6
+meteoswiss_daily,scattered_standard,Gaussian GP,9,0.9979845,1,109
+meteoswiss_daily,scattered_standard,Gaussian GPBoost,0,0.02206125,0.1696813,1161
+meteoswiss_daily,scattered_standard,Gaussian GPBoost,1,0.148271,0.2679558,362
+meteoswiss_daily,scattered_standard,Gaussian GPBoost,2,0.2493013,0.369186,344
+meteoswiss_daily,scattered_standard,Gaussian GPBoost,3,0.3474217,0.5480769,416
+meteoswiss_daily,scattered_standard,Gaussian GPBoost,4,0.4538216,0.7888199,644
+meteoswiss_daily,scattered_standard,Gaussian GPBoost,5,0.5397913,0.915625,320
+meteoswiss_daily,scattered_standard,Gaussian GPBoost,6,0.6447557,0.9328358,134
+meteoswiss_daily,scattered_standard,Gaussian GPBoost,7,0.7464589,0.8588235,85
+meteoswiss_daily,scattered_standard,Gaussian GPBoost,8,0.8449189,0.9589041,73
+meteoswiss_daily,scattered_standard,Gaussian GPBoost,9,0.9844798,0.9621849,238
+meteoswiss_daily,scattered_standard,Hurdle spatial GP,0,0.03117354,0.01597981,1189
+meteoswiss_daily,scattered_standard,Hurdle spatial GP,1,0.1441193,0.1320755,265
+meteoswiss_daily,scattered_standard,Hurdle spatial GP,2,0.2445096,0.2115385,156
+meteoswiss_daily,scattered_standard,Hurdle spatial GP,3,0.3477445,0.3015873,126
+meteoswiss_daily,scattered_standard,Hurdle spatial GP,4,0.453314,0.4954128,109
+meteoswiss_daily,scattered_standard,Hurdle spatial GP,5,0.5467889,0.6190476,126
+meteoswiss_daily,scattered_standard,Hurdle spatial GP,6,0.6497646,0.7352941,136
+meteoswiss_daily,scattered_standard,Hurdle spatial GP,7,0.7528723,0.8133333,150
+meteoswiss_daily,scattered_standard,Hurdle spatial GP,8,0.8536887,0.8980583,206
+meteoswiss_daily,scattered_standard,Hurdle spatial GP,9,0.971684,0.9764079,1314
+meteoswiss_daily,scattered_standard,Hurdle trees,0,0.02576892,0.03783383,1348
+meteoswiss_daily,scattered_standard,Hurdle trees,1,0.1419691,0.1971831,213
+meteoswiss_daily,scattered_standard,Hurdle trees,2,0.2473097,0.3603604,111
+meteoswiss_daily,scattered_standard,Hurdle trees,3,0.3435487,0.4285714,84
+meteoswiss_daily,scattered_standard,Hurdle trees,4,0.4487876,0.4025974,77
+meteoswiss_daily,scattered_standard,Hurdle trees,5,0.5521976,0.5684211,95
+meteoswiss_daily,scattered_standard,Hurdle trees,6,0.6479563,0.6178862,123
+meteoswiss_daily,scattered_standard,Hurdle trees,7,0.7570552,0.7177419,124
+meteoswiss_daily,scattered_standard,Hurdle trees,8,0.8535845,0.8598726,157
+meteoswiss_daily,scattered_standard,Hurdle trees,9,0.9749021,0.9640138,1445
+meteoswiss_daily,scattered_standard,IDW,0,0.01081272,0.02124542,1365
+meteoswiss_daily,scattered_standard,IDW,1,0.1462647,0.2176166,193
+meteoswiss_daily,scattered_standard,IDW,2,0.2463904,0.3053435,131
+meteoswiss_daily,scattered_standard,IDW,3,0.348769,0.4772727,88
+meteoswiss_daily,scattered_standard,IDW,4,0.4460534,0.5280899,89
+meteoswiss_daily,scattered_standard,IDW,5,0.5555898,0.5980392,102
+meteoswiss_daily,scattered_standard,IDW,6,0.6523069,0.7128713,101
+meteoswiss_daily,scattered_standard,IDW,7,0.7541241,0.7480315,127
+meteoswiss_daily,scattered_standard,IDW,8,0.8529295,0.8728324,173
+meteoswiss_daily,scattered_standard,IDW,9,0.9872556,0.9715909,1408
+meteoswiss_daily,scattered_standard,Sqrt Gaussian GP,0,0.0140893,0.06358025,1620
+meteoswiss_daily,scattered_standard,Sqrt Gaussian GP,1,0.1442151,0.3644068,236
+meteoswiss_daily,scattered_standard,Sqrt Gaussian GP,2,0.2520254,0.7052632,190
+meteoswiss_daily,scattered_standard,Sqrt Gaussian GP,3,0.3584853,0.8041958,286
+meteoswiss_daily,scattered_standard,Sqrt Gaussian GP,4,0.4550219,0.9611273,1029
+meteoswiss_daily,scattered_standard,Sqrt Gaussian GP,5,0.5274099,0.965251,259
+meteoswiss_daily,scattered_standard,Sqrt Gaussian GP,6,0.6449421,0.9444444,36
+meteoswiss_daily,scattered_standard,Sqrt Gaussian GP,7,0.7386082,1,10
+meteoswiss_daily,scattered_standard,Sqrt Gaussian GP,8,0.8520709,1,2
+meteoswiss_daily,scattered_standard,Sqrt Gaussian GP,9,0.998305,1,109
+meteoswiss_daily,scattered_standard,Tweedie GP,0,0.01696895,0.02471042,1295
+meteoswiss_daily,scattered_standard,Tweedie GP,1,0.1489351,0.1598174,219
+meteoswiss_daily,scattered_standard,Tweedie GP,2,0.2468947,0.2285714,140
+meteoswiss_daily,scattered_standard,Tweedie GP,3,0.3495566,0.4188034,117
+meteoswiss_daily,scattered_standard,Tweedie GP,4,0.4523177,0.5775862,116
+meteoswiss_daily,scattered_standard,Tweedie GP,5,0.5493991,0.6535433,127
+meteoswiss_daily,scattered_standard,Tweedie GP,6,0.6497717,0.6853147,143
+meteoswiss_daily,scattered_standard,Tweedie GP,7,0.7500819,0.8300654,153
+meteoswiss_daily,scattered_standard,Tweedie GP,8,0.8595049,0.8977778,225
+meteoswiss_daily,scattered_standard,Tweedie GP,9,0.9695248,0.9838969,1242
+meteoswiss_daily,scattered_standard,Tweedie GPBoost,0,0.01295604,0.03523608,1419
+meteoswiss_daily,scattered_standard,Tweedie GPBoost,1,0.144747,0.2071006,169
+meteoswiss_daily,scattered_standard,Tweedie GPBoost,2,0.245931,0.3053435,131
+meteoswiss_daily,scattered_standard,Tweedie GPBoost,3,0.3435524,0.4107143,112
+meteoswiss_daily,scattered_standard,Tweedie GPBoost,4,0.4536521,0.68,100
+meteoswiss_daily,scattered_standard,Tweedie GPBoost,5,0.5484628,0.6910569,123
+meteoswiss_daily,scattered_standard,Tweedie GPBoost,6,0.6512757,0.7328244,131
+meteoswiss_daily,scattered_standard,Tweedie GPBoost,7,0.752492,0.8239437,142
+meteoswiss_daily,scattered_standard,Tweedie GPBoost,8,0.8570586,0.9134199,231
+meteoswiss_daily,scattered_standard,Tweedie GPBoost,9,0.9680852,0.9835931,1219
+meteoswiss_daily,scattered_standard,Tweedie trees,0,0.02571782,0.01343785,893
+meteoswiss_daily,scattered_standard,Tweedie trees,1,0.1452838,0.06060606,264
+meteoswiss_daily,scattered_standard,Tweedie trees,2,0.2492514,0.173516,219
+meteoswiss_daily,scattered_standard,Tweedie trees,3,0.3506853,0.2513966,179
+meteoswiss_daily,scattered_standard,Tweedie trees,4,0.4463573,0.3137255,153
+meteoswiss_daily,scattered_standard,Tweedie trees,5,0.5509677,0.4018692,107
+meteoswiss_daily,scattered_standard,Tweedie trees,6,0.6487249,0.5263158,152
+meteoswiss_daily,scattered_standard,Tweedie trees,7,0.7510999,0.6741573,178
+meteoswiss_daily,scattered_standard,Tweedie trees,8,0.8503549,0.8029557,203
+meteoswiss_daily,scattered_standard,Tweedie trees,9,0.9845695,0.9671099,1429
+noaa_florida,scattered_standard,Gaussian GP,0,0.06038434,0.3548387,31
+noaa_florida,scattered_standard,Gaussian GP,1,0.1634391,0.2887324,142
+noaa_florida,scattered_standard,Gaussian GP,2,0.2585026,0.4080882,544
+noaa_florida,scattered_standard,Gaussian GP,3,0.347522,0.6661699,671
+noaa_florida,scattered_standard,Gaussian GP,4,0.4319245,0.8032258,310
+noaa_florida,scattered_standard,Gaussian GP,5,0.5274846,0.755102,49
+noaa_florida,scattered_standard,Gaussian GP,6,0.636171,1,6
+noaa_florida,scattered_standard,Gaussian GP,7,0.7357585,0.6666667,3
+noaa_florida,scattered_standard,Gaussian GP,9,1,0.9411765,17
+noaa_florida,scattered_standard,Gaussian GPBoost,0,0.03878006,0.4565217,46
+noaa_florida,scattered_standard,Gaussian GPBoost,1,0.1588014,0.4146341,82
+noaa_florida,scattered_standard,Gaussian GPBoost,2,0.262385,0.3797909,574
+noaa_florida,scattered_standard,Gaussian GPBoost,3,0.3478605,0.6599241,791
+noaa_florida,scattered_standard,Gaussian GPBoost,4,0.425939,0.8082192,219
+noaa_florida,scattered_standard,Gaussian GPBoost,5,0.5441024,0.8888889,9
+noaa_florida,scattered_standard,Gaussian GPBoost,6,0.6382033,1,16
+noaa_florida,scattered_standard,Gaussian GPBoost,7,0.7621257,1,5
+noaa_florida,scattered_standard,Gaussian GPBoost,8,0.8765823,1,6
+noaa_florida,scattered_standard,Gaussian GPBoost,9,0.9852854,0.96,25
+noaa_florida,scattered_standard,Hurdle spatial GP,0,0.05574902,0.3333333,12
+noaa_florida,scattered_standard,Hurdle spatial GP,1,0.1515773,0.185567,97
+noaa_florida,scattered_standard,Hurdle spatial GP,2,0.2567247,0.2919255,161
+noaa_florida,scattered_standard,Hurdle spatial GP,3,0.3518601,0.3375,240
+noaa_florida,scattered_standard,Hurdle spatial GP,4,0.450627,0.4047619,252
+noaa_florida,scattered_standard,Hurdle spatial GP,5,0.5479349,0.5821596,213
+noaa_florida,scattered_standard,Hurdle spatial GP,6,0.6474489,0.7379679,187
+noaa_florida,scattered_standard,Hurdle spatial GP,7,0.7489476,0.8069307,202
+noaa_florida,scattered_standard,Hurdle spatial GP,8,0.8499216,0.8217054,258
+noaa_florida,scattered_standard,Hurdle spatial GP,9,0.9619572,0.9403974,151
+noaa_florida,scattered_standard,Hurdle trees,0,0.06142961,0.1933333,150
+noaa_florida,scattered_standard,Hurdle trees,1,0.1528383,0.3231707,164
+noaa_florida,scattered_standard,Hurdle trees,2,0.2496053,0.3550725,138
+noaa_florida,scattered_standard,Hurdle trees,3,0.3484011,0.5,122
+noaa_florida,scattered_standard,Hurdle trees,4,0.4436948,0.4919355,124
+noaa_florida,scattered_standard,Hurdle trees,5,0.5504175,0.5099338,151
+noaa_florida,scattered_standard,Hurdle trees,6,0.6502782,0.5804196,143
+noaa_florida,scattered_standard,Hurdle trees,7,0.7476085,0.6622517,151
+noaa_florida,scattered_standard,Hurdle trees,8,0.8573864,0.7528517,263
+noaa_florida,scattered_standard,Hurdle trees,9,0.9533663,0.8719346,367
+noaa_florida,scattered_standard,IDW,0,0.04746327,0.1528662,157
+noaa_florida,scattered_standard,IDW,1,0.1477823,0.2948718,156
+noaa_florida,scattered_standard,IDW,2,0.2492849,0.327044,159
+noaa_florida,scattered_standard,IDW,3,0.3524469,0.3888889,144
+noaa_florida,scattered_standard,IDW,4,0.4502984,0.4901961,153
+noaa_florida,scattered_standard,IDW,5,0.5493566,0.5584416,154
+noaa_florida,scattered_standard,IDW,6,0.6519507,0.6853147,143
+noaa_florida,scattered_standard,IDW,7,0.7541053,0.6811594,138
+noaa_florida,scattered_standard,IDW,8,0.8528306,0.8166667,180
+noaa_florida,scattered_standard,IDW,9,0.9740983,0.907455,389
+noaa_florida,scattered_standard,Sqrt Gaussian GP,0,0.05570909,0.2696629,178
+noaa_florida,scattered_standard,Sqrt Gaussian GP,1,0.1565349,0.3564593,418
+noaa_florida,scattered_standard,Sqrt Gaussian GP,2,0.2462583,0.5498982,491
+noaa_florida,scattered_standard,Sqrt Gaussian GP,3,0.3461989,0.7931818,440
+noaa_florida,scattered_standard,Sqrt Gaussian GP,4,0.4365571,0.8709677,186
+noaa_florida,scattered_standard,Sqrt Gaussian GP,5,0.5313401,0.8611111,36
+noaa_florida,scattered_standard,Sqrt Gaussian GP,6,0.6696441,0.8333333,6
+noaa_florida,scattered_standard,Sqrt Gaussian GP,8,0.8009304,1,1
+noaa_florida,scattered_standard,Sqrt Gaussian GP,9,1,0.9411765,17
+noaa_florida,scattered_standard,Tweedie GP,0,0.05041818,0.1162791,43
+noaa_florida,scattered_standard,Tweedie GP,1,0.1541452,0.2439024,82
+noaa_florida,scattered_standard,Tweedie GP,2,0.2548889,0.2640449,178
+noaa_florida,scattered_standard,Tweedie GP,3,0.3515698,0.3761468,218
+noaa_florida,scattered_standard,Tweedie GP,4,0.4475123,0.4678571,280
+noaa_florida,scattered_standard,Tweedie GP,5,0.547679,0.587156,218
+noaa_florida,scattered_standard,Tweedie GP,6,0.6500625,0.7103825,183
+noaa_florida,scattered_standard,Tweedie GP,7,0.7530217,0.8054299,221
+noaa_florida,scattered_standard,Tweedie GP,8,0.848828,0.8578199,211
+noaa_florida,scattered_standard,Tweedie GP,9,0.9709995,0.9280576,139
+noaa_florida,scattered_standard,Tweedie GPBoost,0,0.0535591,0.2068966,116
+noaa_florida,scattered_standard,Tweedie GPBoost,1,0.1496395,0.25,152
+noaa_florida,scattered_standard,Tweedie GPBoost,2,0.2512152,0.2677596,183
+noaa_florida,scattered_standard,Tweedie GPBoost,3,0.349588,0.430303,165
+noaa_florida,scattered_standard,Tweedie GPBoost,4,0.4484007,0.5073171,205
+noaa_florida,scattered_standard,Tweedie GPBoost,5,0.5506111,0.5990099,202
+noaa_florida,scattered_standard,Tweedie GPBoost,6,0.6529619,0.7587719,228
+noaa_florida,scattered_standard,Tweedie GPBoost,7,0.7481926,0.8119658,234
+noaa_florida,scattered_standard,Tweedie GPBoost,8,0.8498003,0.8544304,158
+noaa_florida,scattered_standard,Tweedie GPBoost,9,0.9602971,0.9692308,130
+noaa_florida,scattered_standard,Tweedie trees,0,0.05868452,0.2222222,36
+noaa_florida,scattered_standard,Tweedie trees,1,0.1553661,0.1904762,63
+noaa_florida,scattered_standard,Tweedie trees,2,0.2568668,0.2803738,107
+noaa_florida,scattered_standard,Tweedie trees,3,0.3509955,0.372093,129
+noaa_florida,scattered_standard,Tweedie trees,4,0.449636,0.3383459,133
+noaa_florida,scattered_standard,Tweedie trees,5,0.5523402,0.4230769,156
+noaa_florida,scattered_standard,Tweedie trees,6,0.6535507,0.4432432,185
+noaa_florida,scattered_standard,Tweedie trees,7,0.7472063,0.5786802,197
+noaa_florida,scattered_standard,Tweedie trees,8,0.8506747,0.6902655,226
+noaa_florida,scattered_standard,Tweedie trees,9,0.9590597,0.8687616,541
+noaa_pacific_nw,scattered_standard,Gaussian GP,0,0.05475509,0.2689655,145
+noaa_pacific_nw,scattered_standard,Gaussian GP,1,0.1506193,0.198895,181
+noaa_pacific_nw,scattered_standard,Gaussian GP,2,0.2559299,0.4947368,190
+noaa_pacific_nw,scattered_standard,Gaussian GP,3,0.354977,0.7819315,321
+noaa_pacific_nw,scattered_standard,Gaussian GP,4,0.4390895,0.9368601,586
+noaa_pacific_nw,scattered_standard,Gaussian GP,5,0.5330678,0.9263804,163
+noaa_pacific_nw,scattered_standard,Gaussian GP,6,0.6519798,0.8695652,23
+noaa_pacific_nw,scattered_standard,Gaussian GP,7,0.752078,0.9,10
+noaa_pacific_nw,scattered_standard,Gaussian GP,8,0.8412946,1,3
+noaa_pacific_nw,scattered_standard,Gaussian GP,9,0.9988256,1,271
+noaa_pacific_nw,scattered_standard,Gaussian GPBoost,0,0.03666803,0.6287879,264
+noaa_pacific_nw,scattered_standard,Gaussian GPBoost,1,0.1508678,0.3602941,272
+noaa_pacific_nw,scattered_standard,Gaussian GPBoost,2,0.246186,0.6754386,228
+noaa_pacific_nw,scattered_standard,Gaussian GPBoost,3,0.3487246,0.6455224,268
+noaa_pacific_nw,scattered_standard,Gaussian GPBoost,4,0.450916,0.9641026,195
+noaa_pacific_nw,scattered_standard,Gaussian GPBoost,5,0.5440023,0.8899083,109
+noaa_pacific_nw,scattered_standard,Gaussian GPBoost,6,0.6363573,0.9753086,81
+noaa_pacific_nw,scattered_standard,Gaussian GPBoost,7,0.7388653,0.9310345,58
+noaa_pacific_nw,scattered_standard,Gaussian GPBoost,8,0.8522474,1,49
+noaa_pacific_nw,scattered_standard,Gaussian GPBoost,9,0.9919922,0.9891599,369
+noaa_pacific_nw,scattered_standard,Hurdle spatial GP,0,0.08251807,0.1333333,150
+noaa_pacific_nw,scattered_standard,Hurdle spatial GP,1,0.1441278,0.2028986,138
+noaa_pacific_nw,scattered_standard,Hurdle spatial GP,2,0.2438568,0.1724138,87
+noaa_pacific_nw,scattered_standard,Hurdle spatial GP,3,0.3494408,0.3518519,54
+noaa_pacific_nw,scattered_standard,Hurdle spatial GP,4,0.4460558,0.4745763,59
+noaa_pacific_nw,scattered_standard,Hurdle spatial GP,5,0.5540071,0.5692308,65
+noaa_pacific_nw,scattered_standard,Hurdle spatial GP,6,0.6468738,0.8604651,43
+noaa_pacific_nw,scattered_standard,Hurdle spatial GP,7,0.7583036,0.8166667,60
+noaa_pacific_nw,scattered_standard,Hurdle spatial GP,8,0.8644672,0.8759124,137
+noaa_pacific_nw,scattered_standard,Hurdle spatial GP,9,0.9679524,0.9727273,1100
+noaa_pacific_nw,scattered_standard,Hurdle trees,0,0.07130535,0.1385281,231
+noaa_pacific_nw,scattered_standard,Hurdle trees,1,0.135699,0.2479339,121
+noaa_pacific_nw,scattered_standard,Hurdle trees,2,0.2454506,0.2941176,68
+noaa_pacific_nw,scattered_standard,Hurdle trees,3,0.3487607,0.375,40
+noaa_pacific_nw,scattered_standard,Hurdle trees,4,0.4517499,0.4193548,31
+noaa_pacific_nw,scattered_standard,Hurdle trees,5,0.5442801,0.6052632,38
+noaa_pacific_nw,scattered_standard,Hurdle trees,6,0.6488254,0.6521739,23
+noaa_pacific_nw,scattered_standard,Hurdle trees,7,0.7519947,0.7777778,36
+noaa_pacific_nw,scattered_standard,Hurdle trees,8,0.8702634,0.8770492,122
+noaa_pacific_nw,scattered_standard,Hurdle trees,9,0.9670554,0.9636517,1183
+noaa_pacific_nw,scattered_standard,IDW,0,0.02873577,0.1181102,254
+noaa_pacific_nw,scattered_standard,IDW,1,0.1433905,0.2666667,90
+noaa_pacific_nw,scattered_standard,IDW,2,0.2427353,0.2407407,54
+noaa_pacific_nw,scattered_standard,IDW,3,0.3477628,0.4509804,51
+noaa_pacific_nw,scattered_standard,IDW,4,0.4487447,0.4807692,52
+noaa_pacific_nw,scattered_standard,IDW,5,0.5606817,0.6530612,49
+noaa_pacific_nw,scattered_standard,IDW,6,0.6577462,0.7704918,61
+noaa_pacific_nw,scattered_standard,IDW,7,0.7555974,0.8235294,68
+noaa_pacific_nw,scattered_standard,IDW,8,0.8532177,0.9029126,103
+noaa_pacific_nw,scattered_standard,IDW,9,0.9892311,0.9720972,1111
+noaa_pacific_nw,scattered_standard,Sqrt Gaussian GP,0,0.03481822,0.2052786,341
+noaa_pacific_nw,scattered_standard,Sqrt Gaussian GP,1,0.1505257,0.4064516,155
+noaa_pacific_nw,scattered_standard,Sqrt Gaussian GP,2,0.2453585,0.6449704,169
+noaa_pacific_nw,scattered_standard,Sqrt Gaussian GP,3,0.3566892,0.8992537,268
+noaa_pacific_nw,scattered_standard,Sqrt Gaussian GP,4,0.4391215,0.9732824,524
+noaa_pacific_nw,scattered_standard,Sqrt Gaussian GP,5,0.5336119,0.9568345,139
+noaa_pacific_nw,scattered_standard,Sqrt Gaussian GP,6,0.6456215,1,17
+noaa_pacific_nw,scattered_standard,Sqrt Gaussian GP,7,0.7600543,1,8
+noaa_pacific_nw,scattered_standard,Sqrt Gaussian GP,8,0.830567,1,4
+noaa_pacific_nw,scattered_standard,Sqrt Gaussian GP,9,0.9999405,1,268
+noaa_pacific_nw,scattered_standard,Tweedie GP,0,0.05520242,0.08280255,157
+noaa_pacific_nw,scattered_standard,Tweedie GP,1,0.1501488,0.1782178,101
+noaa_pacific_nw,scattered_standard,Tweedie GP,2,0.2507986,0.2631579,95
+noaa_pacific_nw,scattered_standard,Tweedie GP,3,0.3503663,0.4390244,82
+noaa_pacific_nw,scattered_standard,Tweedie GP,4,0.4550097,0.4776119,67
+noaa_pacific_nw,scattered_standard,Tweedie GP,5,0.5464046,0.6382979,47
+noaa_pacific_nw,scattered_standard,Tweedie GP,6,0.6487225,0.6451613,62
+noaa_pacific_nw,scattered_standard,Tweedie GP,7,0.7535448,0.8383838,99
+noaa_pacific_nw,scattered_standard,Tweedie GP,8,0.8476847,0.9084507,142
+noaa_pacific_nw,scattered_standard,Tweedie GP,9,0.97956,0.9769452,1041
+noaa_pacific_nw,scattered_standard,Tweedie GPBoost,0,0.03865542,0.06280193,207
+noaa_pacific_nw,scattered_standard,Tweedie GPBoost,1,0.1475279,0.3030303,99
+noaa_pacific_nw,scattered_standard,Tweedie GPBoost,2,0.2574073,0.3,60
+noaa_pacific_nw,scattered_standard,Tweedie GPBoost,3,0.3469096,0.3684211,76
+noaa_pacific_nw,scattered_standard,Tweedie GPBoost,4,0.4536278,0.5087719,57
+noaa_pacific_nw,scattered_standard,Tweedie GPBoost,5,0.5544445,0.6724138,58
+noaa_pacific_nw,scattered_standard,Tweedie GPBoost,6,0.6582211,0.6904762,42
+noaa_pacific_nw,scattered_standard,Tweedie GPBoost,7,0.756155,0.8295455,88
+noaa_pacific_nw,scattered_standard,Tweedie GPBoost,8,0.8582353,0.8950617,162
+noaa_pacific_nw,scattered_standard,Tweedie GPBoost,9,0.9686317,0.9760536,1044
+noaa_pacific_nw,scattered_standard,Tweedie trees,0,0.0563276,0.09756098,82
+noaa_pacific_nw,scattered_standard,Tweedie trees,1,0.1499204,0.05,100
+noaa_pacific_nw,scattered_standard,Tweedie trees,2,0.2412768,0.2432432,74
+noaa_pacific_nw,scattered_standard,Tweedie trees,3,0.3581697,0.2972973,74
+noaa_pacific_nw,scattered_standard,Tweedie trees,4,0.4503862,0.4035088,57
+noaa_pacific_nw,scattered_standard,Tweedie trees,5,0.555867,0.4285714,77
+noaa_pacific_nw,scattered_standard,Tweedie trees,6,0.6535121,0.5652174,69
+noaa_pacific_nw,scattered_standard,Tweedie trees,7,0.7513323,0.6086957,69
+noaa_pacific_nw,scattered_standard,Tweedie trees,8,0.8562736,0.8589744,78
+noaa_pacific_nw,scattered_standard,Tweedie trees,9,0.9887603,0.9612531,1213
