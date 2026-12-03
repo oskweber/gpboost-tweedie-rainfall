@@ -1,0 +1,30 @@
+dataset,scenario,model,status,fits
+meteoswiss_daily,scattered_standard,Gaussian GP,pooled,108
+meteoswiss_daily,scattered_standard,Gaussian GPBoost,pooled,108
+meteoswiss_daily,scattered_standard,Hurdle spatial GP,pooled,108
+meteoswiss_daily,scattered_standard,Hurdle trees,direct,108
+meteoswiss_daily,scattered_standard,IDW,direct,108
+meteoswiss_daily,scattered_standard,Sqrt Gaussian GP,pooled,108
+meteoswiss_daily,scattered_standard,Tweedie GP,pooled,108
+meteoswiss_daily,scattered_standard,Tweedie GPBoost,pooled,108
+meteoswiss_daily,scattered_standard,Tweedie trees,direct,108
+noaa_florida,scattered_standard,Gaussian GP,pooled,108
+noaa_florida,scattered_standard,Gaussian GPBoost,pooled,108
+noaa_florida,scattered_standard,Hurdle spatial GP,pooled,108
+noaa_florida,scattered_standard,Hurdle trees,direct,108
+noaa_florida,scattered_standard,IDW,direct,108
+noaa_florida,scattered_standard,Sqrt Gaussian GP,pooled,108
+noaa_florida,scattered_standard,Tweedie GP,fixed_kernel,12
+noaa_florida,scattered_standard,Tweedie GP,pooled,96
+noaa_florida,scattered_standard,Tweedie GPBoost,fixed_kernel,17
+noaa_florida,scattered_standard,Tweedie GPBoost,pooled,91
+noaa_florida,scattered_standard,Tweedie trees,direct,108
+noaa_pacific_nw,scattered_standard,Gaussian GP,pooled,108
+noaa_pacific_nw,scattered_standard,Gaussian GPBoost,pooled,108
+noaa_pacific_nw,scattered_standard,Hurdle spatial GP,pooled,108
+noaa_pacific_nw,scattered_standard,Hurdle trees,direct,108
+noaa_pacific_nw,scattered_standard,IDW,direct,108
+noaa_pacific_nw,scattered_standard,Sqrt Gaussian GP,pooled,108
+noaa_pacific_nw,scattered_standard,Tweedie GP,pooled,108
+noaa_pacific_nw,scattered_standard,Tweedie GPBoost,pooled,108
+noaa_pacific_nw,scattered_standard,Tweedie trees,direct,108

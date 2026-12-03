@@ -23,6 +23,11 @@ The main Tweedie GPBoost results include 33 fixed-kernel refits out
 of 1,297 fits. Unguarded fits sometimes produced extreme predicted means.
 The sensitivity results and the refit counts are part of the benchmark.
 
+Pooling the GP kernel parameters over the other dates cuts Tweedie
+GPBoost's refits to 9 and removes its extreme unguarded predictions.
+It still leads 3 of 13 settings, and the square-root Gaussian GP still
+leads all four MeteoSwiss settings. See [the pooled comparison](results/pooled/README.md).
+
 ## Reproduce
 
 Use Python 3.12 on a platform supported by the GPBoost wheel. The
@@ -38,6 +43,12 @@ python benchmark.py --workers 4
 python benchmark.py --workers 4 --unguarded --output results/unguarded
 python benchmark.py --workers 4 --power 1.3 --scenario scattered_standard --output results/power_1_3
 python benchmark.py --workers 4 --power 1.7 --scenario scattered_standard --output results/power_1_7
+# Kernel parameters pooled over the other dates (results/pooled/README.md):
+python benchmark.py --workers 4 --pooled --output results/pooled/main
+python benchmark.py --workers 4 --pooled --unguarded --output results/pooled/unguarded
+python benchmark.py --workers 4 --pooled --power 1.3 --scenario scattered_standard --output results/pooled/power_1_3
+python benchmark.py --workers 4 --pooled --power 1.7 --scenario scattered_standard --output results/pooled/power_1_7
+python compare_pooled.py
 # After the two earlier studies have been run as described below:
 python build_page.py
 ```
