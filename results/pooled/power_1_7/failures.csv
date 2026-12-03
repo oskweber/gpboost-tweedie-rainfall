@@ -1,0 +1,7 @@
+dataset,date,scenario,repeat,model,stage,error
+noaa_florida,2022-05-19,scattered_standard,2,Tweedie GP,initial,excessive predictive mean or upper tail
+noaa_florida,2022-05-19,scattered_standard,2,Tweedie GP,refit,excessive predictive mean or upper tail
+noaa_florida,2022-07-28,scattered_standard,2,Tweedie GP,initial,excessive predictive mean or upper tail
+noaa_florida,2022-07-28,scattered_standard,2,Tweedie GP,refit,excessive predictive mean or upper tail
+noaa_pacific_nw,2023-05-19,scattered_standard,1,Tweedie GP,initial,excessive predictive mean or upper tail
+noaa_pacific_nw,2023-05-19,scattered_standard,1,Tweedie GP,refit,excessive predictive mean or upper tail

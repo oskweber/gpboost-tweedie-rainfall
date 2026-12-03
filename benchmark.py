@@ -24,14 +24,25 @@ TREE = dict(verbosity=-1, num_threads=1, learning_rate=0.07, max_depth=3, num_le
 ROUNDS = 40
 
 
-def fit_gp(train_x, y, test_x, likelihood, boosted, trend=False, power=POWER, stabilized=False):
+def fit_gp(train_x, y, test_x, likelihood, boosted, trend=False, power=POWER, stabilized=False,
+           cov_pars=None):
     spatial = train_x[:, :2] / 100
     new_spatial = test_x[:, :2] / 100
     options = {"likelihood_additional_param": power} if likelihood == "tweedie_fixed_p" else {}
     gp = gpb.GPModel(gp_coords=spatial, cov_function="matern", cov_fct_shape=1.5,
                      likelihood=likelihood, num_parallel_threads=1, **options)
     optimization = {"maxit": 150}
-    if stabilized:
+    if cov_pars is not None and not stabilized:
+        # Kernel parameters pooled over the training gauges of the other dates. Log- and logit-scale
+        # variances are comparable across days, so they are fixed with the range. Gaussian variances
+        # are in squared millimetres and change with each day's wetness, so only the range is fixed.
+        if likelihood == "gaussian":
+            spread = max(float(np.var(y)), 0.01)
+            optimization.update(init_cov_pars=[spread / 2, spread / 2, cov_pars[-1]],
+                                estimate_cov_par_index=[1, 1, 0])
+        else:
+            optimization.update(init_cov_pars=list(cov_pars), estimate_cov_par_index=[0] * len(cov_pars))
+    elif stabilized:
         # Fix the kernel using training coordinates and responses only.
         distances = pdist(spatial)
         spatial_range = max(float(np.median(distances)) / 2, 0.01)
@@ -88,7 +99,8 @@ def tweedie_distribution(rng, eta, var, disp, power=POWER):
     return expected, rng.gamma(shape, scale), np.exp(-rate).mean(axis=0)
 
 
-def predict(name, x, y, test, rng, power, stabilized=False):
+def predict(name, x, y, test, rng, power, stabilized=False, pooled=None):
+    pooled = pooled or {}
     wet = y > 0
     if np.ptp(y) < 1e-12:
         return (np.full(len(test), y[0]), np.full((DRAWS, len(test)), y[0]),
@@ -107,7 +119,7 @@ def predict(name, x, y, test, rng, power, stabilized=False):
         sqrt = name == "Sqrt Gaussian GP"
         eta, var, _ = fit_gp(x, np.sqrt(y) if sqrt else y, test, "gaussian",
                              boosted=name == "Gaussian GPBoost", trend=name != "Gaussian GPBoost",
-                             stabilized=stabilized)
+                             stabilized=stabilized, cov_pars=pooled.get("sqrt_gaussian" if sqrt else "gaussian"))
         std = np.sqrt(np.maximum(var, 1e-12))
         z = eta / std
         probability_positive = ndtr(z)
@@ -143,7 +155,8 @@ def predict(name, x, y, test, rng, power, stabilized=False):
             p_wet = np.full(len(test), wet.mean())
         else:
             eta, var, _ = fit_gp(x, wet.astype(float), test, "bernoulli_logit",
-                                 boosted=False, trend=True, stabilized=stabilized)
+                                 boosted=False, trend=True, stabilized=stabilized,
+                                 cov_pars=pooled.get("bernoulli"))
             p_wet = expit(rng.normal(eta, np.sqrt(var), size=shape)).mean(axis=0)
         amounts = y[wet]
         if len(amounts) < 16 or np.ptp(amounts) < 1e-12:
@@ -152,7 +165,7 @@ def predict(name, x, y, test, rng, power, stabilized=False):
             draws_wet_mean = mean_wet
         else:
             eta, var, shape_param = fit_gp(x[wet], amounts, test, "gamma", boosted=False,
-                                           trend=True, stabilized=stabilized)
+                                           trend=True, stabilized=stabilized, cov_pars=pooled.get("gamma"))
             with np.errstate(over="raise"):
                 mean_wet = np.exp(eta + var / 2)
                 draws_wet_mean = np.exp(rng.normal(eta, np.sqrt(var), size=shape))
@@ -162,7 +175,7 @@ def predict(name, x, y, test, rng, power, stabilized=False):
     if name in {"Tweedie GP", "Tweedie GPBoost"}:
         eta, var, phi = fit_gp(x, y, test, "tweedie_fixed_p",
                                boosted=name == "Tweedie GPBoost", trend=name == "Tweedie GP", power=power,
-                               stabilized=stabilized)
+                               stabilized=stabilized, cov_pars=pooled.get("tweedie"))
         return tweedie_distribution(rng, eta, var, phi, power)
     raise ValueError(f"Unknown model {name}")
 
@@ -211,8 +224,79 @@ def check_prediction(mean, samples, p_zero, limit):
 FIT_ERRORS = (gpb.basic.GPBoostError, ValueError, FloatingPointError, RuntimeError)
 
 
+# Kernel families shared by models when hyperparameters are pooled across dates.
+POOLED_FAMILIES = {
+    "Gaussian GP": ("gaussian",), "Gaussian GPBoost": ("gaussian",), "Sqrt Gaussian GP": ("sqrt_gaussian",),
+    "Tweedie GP": ("tweedie",), "Tweedie GPBoost": ("tweedie",), "Hurdle spatial GP": ("bernoulli", "gamma"),
+}
+
+
+def pooled_kernel(frames, family, power):
+    """Fit one kernel to independent same-day fields with a day-specific intercept and elevation slope."""
+    rows = []
+    for frame in frames:
+        y = frame.rain_mm.to_numpy()
+        wet = y > 0
+        if family == "bernoulli":
+            if min(wet.sum(), (~wet).sum()) < 8:
+                continue
+            rows.append((frame, wet.astype(float)))
+        elif family == "gamma":
+            if wet.sum() >= 16 and np.ptp(y[wet]) > 1e-12:
+                rows.append((frame[wet], y[wet]))
+        elif family == "tweedie":
+            if wet.sum() >= 3:
+                rows.append((frame, y))
+        elif np.ptp(y) > 1e-12:
+            rows.append((frame, np.sqrt(y) if family == "sqrt_gaussian" else y))
+    if len(rows) < 5:
+        return None
+    count = len(rows)
+    blocks, labels, coords, clusters = [], [], [], []
+    for index, (frame, response) in enumerate(rows):
+        elev = frame.elevation_m.to_numpy()
+        block = np.zeros((len(frame), 2 * count))
+        block[:, 0] = 1
+        if index:
+            block[:, index] = 1
+        block[:, count + index] = (elev - elev.mean()) / max(elev.std(), 1)
+        blocks.append(block)
+        labels.append(response)
+        coords.append(frame[FEATURES[:2]].to_numpy() / 100)
+        clusters.append(np.full(len(frame), index))
+    likelihood = {"gaussian": "gaussian", "sqrt_gaussian": "gaussian", "tweedie": "tweedie_fixed_p",
+                  "bernoulli": "bernoulli_logit", "gamma": "gamma"}[family]
+    options = {"likelihood_additional_param": power} if family == "tweedie" else {}
+    gp = gpb.GPModel(gp_coords=np.vstack(coords), cluster_ids=np.concatenate(clusters),
+                     cov_function="matern", cov_fct_shape=1.5, likelihood=likelihood,
+                     num_parallel_threads=1, **options)
+    gp.set_optim_params({"maxit": 150})
+    gp.fit(y=np.concatenate(labels), X=np.vstack(blocks))
+    pars = np.asarray(gp.get_cov_pars(format_pandas=False), dtype=float)
+    if not np.all(np.isfinite(pars)) or np.any(pars <= 0):
+        raise ValueError("invalid pooled kernel parameters")
+    return pars.tolist(), count
+
+
+def run_pooled(job):
+    """Kernel parameters for one date from the training gauges of every other date."""
+    key, date, scenario, repeat, frames, power = job
+    pooled, rows, failures = {}, [], []
+    for family in ("gaussian", "sqrt_gaussian", "tweedie", "bernoulli", "gamma"):
+        try:
+            result = pooled_kernel(frames, family, power)
+        except FIT_ERRORS as error:
+            failures.append((key, date, scenario, repeat, f"pooled {family}", "pooled", str(error)))
+            continue
+        if result is None:
+            continue
+        pooled[family], count = result
+        rows.append((key, date, scenario, repeat, family, count, *pooled[family][-2:]))
+    return (key, date, scenario, repeat), pooled, rows, failures
+
+
 def run_one(job):
-    key, date, scenario, repeat, train, test, models, power, unguarded = job
+    key, date, scenario, repeat, train, test, models, power, unguarded, pooled = job
     x, z = train[FEATURES].to_numpy(), test[FEATURES].to_numpy()
     y, observed = train.rain_mm.to_numpy(), test.rain_mm.to_numpy()
     nearest = cdist(z[:, :2], x[:, :2]).min(axis=1)
@@ -223,9 +307,10 @@ def run_one(job):
         start = time.perf_counter()
         rng_seed = seed(f"{key}|{date}|{scenario}|{repeat}|{name}")
         limit = np.inf if unguarded else max(250, 3 * y.max())
-        status = "direct"
+        status = "pooled" if any(f in pooled for f in POOLED_FAMILIES.get(name, ())) else "direct"
         try:
-            mean, samples, p_zero = predict(name, x, y, z, np.random.default_rng(rng_seed), power)
+            mean, samples, p_zero = predict(name, x, y, z, np.random.default_rng(rng_seed), power,
+                                            pooled=pooled)
             check_prediction(mean, samples, p_zero, limit)
         except FIT_ERRORS as error:
             failures.append((key, date, scenario, repeat, name, "initial", str(error)))
@@ -312,6 +397,8 @@ def main():
     parser.add_argument("--power", type=float, default=POWER)
     parser.add_argument("--unguarded", action="store_true")
     parser.add_argument("--output", type=Path, default=ROOT / "results")
+    parser.add_argument("--pooled", action="store_true",
+                        help="fix GP kernel parameters at values pooled over the other dates' training gauges")
     args = parser.parse_args()
     jobs = []
     for path in sorted((ROOT / "data").glob("*.csv")):
@@ -322,11 +409,27 @@ def main():
         for date, day in data.groupby("date", sort=True):
             for scenario, repeat, train, test in split_day(key, day):
                 if not args.scenario or scenario in args.scenario:
-                    jobs.append((key, date, scenario, repeat, train, test, MODELS, args.power, args.unguarded))
+                    jobs.append([key, date, scenario, repeat, train, test, MODELS, args.power, args.unguarded, {}])
     if not jobs:
         parser.error("No data tables match the requested input")
+    predictions, errors, kernels = [], [], []
+    if args.pooled:
+        trains = {}
+        for key, date, scenario, repeat, train, *_ in jobs:
+            trains.setdefault((key, scenario, repeat), {})[date] = train
+        pooled_jobs = [(key, date, scenario, repeat,
+                        [frame for other, frame in trains[key, scenario, repeat].items() if other != date],
+                        args.power) for key, date, scenario, repeat, *_ in jobs]
+        print(f"{len(pooled_jobs)} pooled kernel jobs", flush=True)
+        with ProcessPoolExecutor(args.workers) as pool:
+            pooled = {}
+            for job_key, kernel, rows, failures in pool.map(run_pooled, pooled_jobs, chunksize=4):
+                pooled[job_key] = kernel
+                kernels.extend(rows)
+                errors.extend(failures)
+        for job in jobs:
+            job[-1] = pooled[tuple(job[:4])]
     print(f"{len(jobs)} split-day jobs", flush=True)
-    predictions, errors = [], []
     with ProcessPoolExecutor(args.workers) as pool:
         for index, (rows, failures) in enumerate(pool.map(run_one, jobs), start=1):
             predictions.extend(rows)
@@ -341,6 +444,10 @@ def main():
     pred.to_csv(args.output / "predictions.csv.gz", index=False, float_format="%.8g",
                 compression={"method": "gzip", "mtime": 0})
     error.to_csv(args.output / "failures.csv", index=False)
+    if args.pooled:
+        pd.DataFrame(kernels, columns=["dataset", "date", "scenario", "repeat", "family", "pooled_days",
+                                       "variance", "range_100km"]).to_csv(
+            args.output / "pooled_kernels.csv", index=False, float_format="%.7g")
     fit_status = pred.drop_duplicates(["dataset", "date", "scenario", "repeat", "model"])
     fit_status.groupby(["dataset", "scenario", "model", "status"]).size().rename("fits").to_csv(
         args.output / "fit_status.csv")

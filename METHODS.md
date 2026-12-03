@@ -55,6 +55,37 @@ models have 40 rounds, learning rate 0.07, maximum depth 3, maximum
 7 leaves, and minimum 8 samples per leaf. Boosting uses coordinates and
 elevation as covariates in addition to any GP component.
 
+## Pooled kernel parameters (`--pooled`)
+
+Per-day fits estimate the GP kernel from about 50 gauges, sometimes with
+only a handful of wet ones. On such days the log-scale GP variance can be
+badly overestimated, and the lognormal mean `exp(eta + var / 2)` then
+produces large expected amounts at dry gauges. The `--pooled` option
+replaces each day's kernel estimate by one learned from the other dates.
+
+For each dataset, setup, repeat and target date, a single GPBoost model is
+fit to the *training* gauges of all other dates of that panel. Each date is
+an independent Matérn 3/2 field (`cluster_ids`), with its own intercept and
+elevation slope; the kernel parameters are shared. Test gauges and the
+target date never enter this fit. The families are Gaussian (raw and
+square-root), Tweedie (at the run's power), Bernoulli-logit and Gamma.
+Days enter a family's pooled fit under the same minimum counts the
+per-day models use (at least three wet gauges for Tweedie, eight of each
+class for Bernoulli, sixteen wet gauges for Gamma). At least five
+qualifying dates are required, otherwise the day keeps its own estimate.
+
+The same-day model is then fit with these parameters fixed. Log- and
+logit-scale variances are comparable across days, so the Tweedie,
+Bernoulli and Gamma fits fix both the variance and the range. Gaussian
+variances are in squared millimetres and change with each day's wetness,
+so the Gaussian fits fix only the range and still estimate their error
+and spatial variances. Tweedie dispersion and Gamma shape are still
+estimated per day. Boosted models use the kernel of their likelihood.
+The guard and fixed-kernel fallback are unchanged. SIC97 has a single
+date and keeps the per-day fit. Pooled parameters are written to
+`pooled_kernels.csv`, and fits with pooled parameters have status
+`pooled` in `fit_status.csv`.
+
 ## Numerical diagnostic
 
 Some unconstrained GP fits in the pilot produced explosive predictive
