@@ -81,7 +81,7 @@ footer { padding:1.5rem 0 2rem; color:var(--muted); }
 </section>
 <section id="studies"><h2>Earlier studies reproduced</h2>
 <h3>MeteoSwiss 2024 manual gauges</h3>
-<p>Five folds withheld entire gauges across 48 dates. The remaining gauges supplied same-day readings. Adding a day-specific GP to Tweedie trees reduced MAE by <strong>@@SWISS_GAIN@@</strong>. MAE needs no prediction floor, so it is now the primary score. GPBoost and the spatial GAM were close: the paired MAE difference, GPBoost minus GAM, was @@SWISS_GAM_INTERVAL@@ (95% interval). On Tweedie deviance as issued, GPBoost improved on the trees by @@SWISS_GAIN_ISSUED@@ and the spatial GAM narrowly led overall.</p>
+<p>Five folds withheld entire gauges across 48 dates. The remaining gauges supplied same-day readings. Adding a day-specific GP to Tweedie trees reduced MAE by <strong>@@SWISS_GAIN@@</strong>. MAE needs no prediction floor, so it is now the primary score. GPBoost and the spatial GAM were close: the paired MAE difference, GPBoost minus GAM, was @@SWISS_GAM_INTERVAL@@ (95% interval). On Tweedie deviance as issued, GPBoost improved on the trees by @@SWISS_GAIN_ISSUED@@.</p>
 <div class="table-wrap" role="region" aria-label="Swiss manual gauge scores" tabindex="0"><table><thead>
 <tr><th>Model</th><th>MAE, mm</th><th>RMSE, mm</th><th>Deviance as issued</th></tr>
 </thead><tbody>@@SWISS_ROWS@@</tbody></table></div>

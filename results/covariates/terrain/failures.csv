@@ -1,7 +1,7 @@
 dataset,date,scenario,repeat,model,stage,error
-meteoswiss_daily,2022-06-30,spatial_gap_standard,0,Tweedie GPBoost,initial,excessive predictive mean or upper tail
-meteoswiss_daily,2022-07-14,scattered_standard,0,Tweedie GP,initial,lam value too large
-meteoswiss_daily,2022-07-14,scattered_standard,0,Tweedie GP,refit,lam value too large
+meteoswiss_daily,2022-05-05,scattered_standard,1,Tweedie GPBoost,initial,excessive predictive mean or upper tail
+meteoswiss_daily,2022-06-30,scattered_standard,0,Tweedie GPBoost,initial,excessive predictive mean or upper tail
+meteoswiss_daily,2022-07-14,scattered_standard,0,Tweedie GP,initial,excessive predictive mean or upper tail
 meteoswiss_daily,2022-07-14,scattered_standard,2,Tweedie GP,initial,excessive predictive mean or upper tail
 meteoswiss_daily,2022-07-14,scattered_standard,2,Tweedie GP,refit,excessive predictive mean or upper tail
 meteoswiss_daily,2022-07-14,scattered_sparse,2,Tweedie GP,initial,excessive predictive mean or upper tail
@@ -12,87 +12,79 @@ meteoswiss_daily,2022-08-25,scattered_sparse,0,Tweedie GP,initial,lam value too 
 meteoswiss_daily,2022-08-25,scattered_sparse,0,Tweedie GP,refit,lam value too large
 meteoswiss_daily,2022-08-25,spatial_gap_standard,0,Tweedie GP,initial,excessive predictive mean or upper tail
 meteoswiss_daily,2022-08-25,spatial_gap_standard,0,Tweedie GP,refit,excessive predictive mean or upper tail
+meteoswiss_daily,2022-08-25,spatial_gap_sparse,0,Tweedie GP,initial,excessive predictive mean or upper tail
+meteoswiss_daily,2022-08-25,spatial_gap_sparse,0,Tweedie GP,refit,excessive predictive mean or upper tail
 meteoswiss_daily,2022-08-25,spatial_gap_sparse,1,Tweedie GP,initial,excessive predictive mean or upper tail
 meteoswiss_daily,2022-08-25,spatial_gap_sparse,1,Tweedie GP,refit,excessive predictive mean or upper tail
-meteoswiss_daily,2022-09-22,scattered_standard,1,Tweedie GP,initial,excessive predictive mean or upper tail
-meteoswiss_daily,2022-09-22,scattered_standard,1,Tweedie GP,refit,excessive predictive mean or upper tail
+meteoswiss_daily,2022-09-22,scattered_sparse,1,Tweedie GP,initial,excessive predictive mean or upper tail
+meteoswiss_daily,2022-09-22,scattered_sparse,1,Tweedie GP,refit,lam value too large
 meteoswiss_daily,2022-09-22,scattered_standard,2,Tweedie GP,initial,excessive predictive mean or upper tail
-meteoswiss_daily,2022-09-22,scattered_standard,2,Tweedie GP,refit,excessive predictive mean or upper tail
-meteoswiss_daily,2022-09-22,scattered_sparse,2,Tweedie GP,initial,excessive predictive mean or upper tail
-meteoswiss_daily,2022-09-22,scattered_sparse,2,Tweedie GP,refit,excessive predictive mean or upper tail
 meteoswiss_daily,2022-09-22,spatial_gap_standard,1,Tweedie GP,initial,lam value too large
 meteoswiss_daily,2022-09-22,spatial_gap_standard,1,Tweedie GP,refit,lam value too large
 meteoswiss_daily,2022-09-22,spatial_gap_sparse,1,Tweedie GP,initial,excessive predictive mean or upper tail
 meteoswiss_daily,2022-09-22,spatial_gap_sparse,1,Tweedie GP,refit,excessive predictive mean or upper tail
 meteoswiss_daily,2022-10-06,scattered_sparse,1,Tweedie GP,initial,lam value too large
-meteoswiss_daily,2022-10-06,scattered_sparse,1,Tweedie GP,refit,lam value too large
+meteoswiss_daily,2022-10-06,scattered_sparse,1,Tweedie GP,refit,excessive predictive mean or upper tail
 meteoswiss_daily,2023-07-14,scattered_standard,0,Tweedie GP,initial,lam value too large
 meteoswiss_daily,2023-07-14,scattered_standard,0,Tweedie GP,refit,lam value too large
 meteoswiss_daily,2023-07-14,scattered_sparse,0,Tweedie GP,initial,excessive predictive mean or upper tail
 meteoswiss_daily,2023-07-14,scattered_sparse,0,Tweedie GP,refit,excessive predictive mean or upper tail
 meteoswiss_daily,2023-07-14,scattered_sparse,2,Tweedie GP,initial,excessive predictive mean or upper tail
-meteoswiss_daily,2023-07-14,scattered_sparse,2,Tweedie GP,refit,excessive predictive mean or upper tail
-meteoswiss_daily,2023-07-14,spatial_gap_standard,1,Tweedie GP,initial,excessive predictive mean or upper tail
-meteoswiss_daily,2023-07-14,spatial_gap_sparse,1,Tweedie GP,initial,excessive predictive mean or upper tail
-meteoswiss_daily,2023-07-14,spatial_gap_sparse,1,Tweedie GP,refit,excessive predictive mean or upper tail
-meteoswiss_daily,2023-08-11,scattered_standard,0,Tweedie GP,initial,overflow encountered in exp
-meteoswiss_daily,2023-08-11,scattered_standard,0,Tweedie GP,refit,overflow encountered in exp
-meteoswiss_daily,2023-08-11,scattered_standard,1,Tweedie GP,initial,lam value too large
-meteoswiss_daily,2023-08-11,scattered_standard,1,Tweedie GP,refit,lam value too large
+meteoswiss_daily,2023-07-14,scattered_sparse,2,Tweedie GP,refit,lam value too large
+meteoswiss_daily,2023-08-11,scattered_standard,1,Tweedie GP,initial,overflow encountered in exp
 meteoswiss_daily,2023-08-11,scattered_sparse,2,Tweedie GP,initial,excessive predictive mean or upper tail
-meteoswiss_daily,2023-08-11,scattered_sparse,2,Tweedie GP,refit,excessive predictive mean or upper tail
-meteoswiss_daily,2023-08-11,spatial_gap_standard,1,Tweedie GP,initial,lam value too large
-meteoswiss_daily,2023-08-11,spatial_gap_standard,1,Tweedie GP,refit,lam value too large
+meteoswiss_daily,2023-08-11,spatial_gap_standard,1,Tweedie GP,initial,overflow encountered in exp
+meteoswiss_daily,2023-08-11,spatial_gap_standard,1,Tweedie GP,refit,overflow encountered in exp
 meteoswiss_daily,2023-09-08,spatial_gap_sparse,1,Tweedie GP,initial,excessive predictive mean or upper tail
-meteoswiss_daily,2023-09-08,spatial_gap_sparse,1,Tweedie GP,refit,excessive predictive mean or upper tail
-meteoswiss_daily,2023-09-22,scattered_standard,1,Tweedie GPBoost,initial,excessive predictive mean or upper tail
-meteoswiss_daily,2023-09-22,scattered_sparse,1,Tweedie GPBoost,initial,excessive predictive mean or upper tail
 meteoswiss_daily,2023-09-22,spatial_gap_standard,0,Tweedie GPBoost,initial,excessive predictive mean or upper tail
+meteoswiss_daily,2023-09-22,spatial_gap_standard,0,Tweedie GPBoost,refit,"The 'power' parameter (= 0) is not > 0. This might be due to a problem when estimating the 'power' parameter (e.g., a numerical overflow). You can try either (i) manually setting a different initial value using the 'init_aux_pars' parameter or (ii) not estimating the 'power' parameter at all by setting 'estimate_aux_pars' to 'false'. Both these options can be specified in the 'params' argument by calling, e.g., the 'set_optim_params()' function of a 'GPModel' "
+meteoswiss_daily,2023-09-22,spatial_gap_sparse,0,Tweedie GPBoost,initial,excessive predictive mean or upper tail
+meteoswiss_daily,2023-09-22,spatial_gap_sparse,0,Tweedie GPBoost,refit,excessive predictive mean or upper tail
 meteoswiss_daily,2023-10-06,scattered_standard,2,Tweedie GP,initial,excessive predictive mean or upper tail
-meteoswiss_daily,2023-10-06,scattered_standard,2,Tweedie GP,refit,excessive predictive mean or upper tail
+meteoswiss_daily,2023-10-06,scattered_standard,2,Tweedie GP,refit,lam value too large
 meteoswiss_daily,2023-10-06,spatial_gap_standard,0,Tweedie GP,initial,lam value too large
 meteoswiss_daily,2023-10-06,spatial_gap_standard,0,Tweedie GP,refit,lam value too large
-meteoswiss_daily,2023-10-06,spatial_gap_standard,1,Tweedie GP,initial,lam value too large
-meteoswiss_daily,2023-10-06,spatial_gap_standard,1,Tweedie GP,refit,lam value too large
-meteoswiss_daily,2024-05-05,spatial_gap_standard,1,Tweedie GPBoost,initial,excessive predictive mean or upper tail
-meteoswiss_daily,2024-05-19,spatial_gap_sparse,1,Tweedie GP,initial,excessive predictive mean or upper tail
-meteoswiss_daily,2024-05-19,spatial_gap_sparse,1,Tweedie GP,refit,excessive predictive mean or upper tail
-meteoswiss_daily,2024-06-02,spatial_gap_standard,1,Tweedie GPBoost,initial,excessive predictive mean or upper tail
+meteoswiss_daily,2024-06-02,spatial_gap_standard,0,Tweedie GPBoost,initial,excessive predictive mean or upper tail
 meteoswiss_daily,2024-07-14,scattered_standard,0,Tweedie GP,initial,excessive predictive mean or upper tail
-meteoswiss_daily,2024-07-14,scattered_standard,0,Tweedie GP,refit,excessive predictive mean or upper tail
-meteoswiss_daily,2024-07-14,scattered_sparse,0,Tweedie GP,initial,lam value too large
-meteoswiss_daily,2024-07-14,scattered_sparse,0,Tweedie GP,refit,lam value too large
+meteoswiss_daily,2024-07-14,scattered_sparse,0,Tweedie GP,initial,excessive predictive mean or upper tail
+meteoswiss_daily,2024-07-14,scattered_sparse,0,Tweedie GP,refit,excessive predictive mean or upper tail
 meteoswiss_daily,2024-07-14,scattered_standard,1,Tweedie GP,initial,lam value too large
 meteoswiss_daily,2024-07-14,scattered_standard,1,Tweedie GP,refit,lam value too large
-meteoswiss_daily,2024-07-14,scattered_sparse,1,Tweedie GP,initial,lam value too large
+meteoswiss_daily,2024-07-14,scattered_sparse,1,Tweedie GP,initial,excessive predictive mean or upper tail
 meteoswiss_daily,2024-07-14,scattered_sparse,1,Tweedie GP,refit,lam value too large
 meteoswiss_daily,2024-07-14,spatial_gap_standard,0,Tweedie GP,initial,lam value too large
 meteoswiss_daily,2024-07-14,spatial_gap_standard,0,Tweedie GP,refit,lam value too large
 meteoswiss_daily,2024-07-14,spatial_gap_standard,1,Tweedie GP,initial,excessive predictive mean or upper tail
-meteoswiss_daily,2024-07-14,spatial_gap_standard,1,Tweedie GP,refit,excessive predictive mean or upper tail
-meteoswiss_daily,2024-07-14,spatial_gap_sparse,2,Tweedie GP,initial,lam value too large
-meteoswiss_daily,2024-07-14,spatial_gap_sparse,2,Tweedie GP,refit,lam value too large
+meteoswiss_daily,2024-07-14,spatial_gap_sparse,2,Tweedie GP,initial,overflow encountered in exp
+meteoswiss_daily,2024-07-14,spatial_gap_sparse,2,Tweedie GP,refit,"The 'power' parameter (= 0) is not > 0. This might be due to a problem when estimating the 'power' parameter (e.g., a numerical overflow). You can try either (i) manually setting a different initial value using the 'init_aux_pars' parameter or (ii) not estimating the 'power' parameter at all by setting 'estimate_aux_pars' to 'false'. Both these options can be specified in the 'params' argument by calling, e.g., the 'set_optim_params()' function of a 'GPModel' "
 meteoswiss_daily,2024-07-28,scattered_sparse,0,Hurdle spatial GP,initial,excessive predictive mean or upper tail
 meteoswiss_daily,2024-07-28,scattered_sparse,0,Hurdle spatial GP,refit,excessive predictive mean or upper tail
 meteoswiss_daily,2024-08-11,scattered_standard,0,Hurdle spatial GP,initial,excessive predictive mean or upper tail
 meteoswiss_daily,2024-08-11,scattered_standard,0,Hurdle spatial GP,refit,excessive predictive mean or upper tail
 meteoswiss_daily,2024-08-11,spatial_gap_sparse,1,Tweedie GP,initial,lam value too large
 meteoswiss_daily,2024-08-11,spatial_gap_sparse,1,Tweedie GP,refit,lam value too large
+meteoswiss_daily,2024-09-08,spatial_gap_standard,0,Tweedie GP,initial,excessive predictive mean or upper tail
 meteoswiss_daily,2024-09-08,spatial_gap_standard,0,Tweedie GPBoost,initial,excessive predictive mean or upper tail
-meteoswiss_daily,2024-09-08,spatial_gap_standard,1,Tweedie GP,initial,excessive predictive mean or upper tail
+meteoswiss_daily,2024-09-08,spatial_gap_sparse,0,Tweedie GP,initial,excessive predictive mean or upper tail
+meteoswiss_daily,2024-09-08,spatial_gap_sparse,0,Tweedie GPBoost,initial,excessive predictive mean or upper tail
 meteoswiss_daily,2024-09-08,spatial_gap_standard,1,Tweedie GPBoost,initial,excessive predictive mean or upper tail
 noaa_florida,2022-05-05,scattered_sparse,0,Tweedie GP,initial,excessive predictive mean or upper tail
 noaa_florida,2022-05-05,scattered_sparse,0,Tweedie GP,refit,excessive predictive mean or upper tail
+noaa_florida,2022-05-05,scattered_sparse,2,Tweedie GP,initial,excessive predictive mean or upper tail
+noaa_florida,2022-05-05,scattered_sparse,2,Tweedie GP,refit,excessive predictive mean or upper tail
 noaa_florida,2022-05-05,spatial_gap_sparse,0,Tweedie GP,initial,excessive predictive mean or upper tail
 noaa_florida,2022-05-05,spatial_gap_sparse,0,Tweedie GP,refit,excessive predictive mean or upper tail
 noaa_florida,2022-05-05,spatial_gap_standard,2,Tweedie GP,initial,excessive predictive mean or upper tail
 noaa_florida,2022-05-05,spatial_gap_standard,2,Tweedie GP,refit,excessive predictive mean or upper tail
+noaa_florida,2022-05-19,scattered_sparse,1,Tweedie GP,initial,excessive predictive mean or upper tail
 noaa_florida,2022-05-19,scattered_standard,2,Tweedie GP,initial,excessive predictive mean or upper tail
 noaa_florida,2022-05-19,scattered_standard,2,Tweedie GP,refit,excessive predictive mean or upper tail
+noaa_florida,2022-06-02,scattered_sparse,2,Tweedie GP,initial,excessive predictive mean or upper tail
 noaa_florida,2022-06-02,scattered_sparse,2,Hurdle spatial GP,initial,excessive predictive mean or upper tail
 noaa_florida,2022-06-02,scattered_sparse,2,Hurdle spatial GP,refit,excessive predictive mean or upper tail
 noaa_florida,2022-06-02,spatial_gap_sparse,0,Tweedie GP,initial,excessive predictive mean or upper tail
 noaa_florida,2022-06-02,spatial_gap_sparse,0,Tweedie GP,refit,excessive predictive mean or upper tail
+noaa_florida,2022-06-02,spatial_gap_standard,2,Tweedie GP,initial,excessive predictive mean or upper tail
 noaa_florida,2022-06-02,spatial_gap_sparse,2,Sqrt Gaussian GP,initial,excessive predictive mean or upper tail
 noaa_florida,2022-06-02,spatial_gap_sparse,2,Sqrt Gaussian GP,refit,excessive predictive mean or upper tail
 noaa_florida,2022-06-02,spatial_gap_sparse,2,Tweedie GP,initial,excessive predictive mean or upper tail
@@ -103,11 +95,10 @@ noaa_florida,2022-06-16,scattered_sparse,0,Tweedie GP,initial,excessive predicti
 noaa_florida,2022-06-16,scattered_sparse,0,Tweedie GP,refit,excessive predictive mean or upper tail
 noaa_florida,2022-06-16,scattered_sparse,1,Tweedie GP,initial,excessive predictive mean or upper tail
 noaa_florida,2022-06-16,scattered_sparse,1,Tweedie GP,refit,excessive predictive mean or upper tail
-noaa_florida,2022-06-16,scattered_sparse,2,Tweedie GP,initial,overflow encountered in exp
+noaa_florida,2022-06-16,scattered_sparse,2,Tweedie GP,initial,lam value too large
 noaa_florida,2022-06-16,scattered_sparse,2,Tweedie GP,refit,overflow encountered in exp
-noaa_florida,2022-06-16,spatial_gap_standard,0,Tweedie GP,initial,excessive predictive mean or upper tail
 noaa_florida,2022-06-16,spatial_gap_sparse,1,Tweedie GP,initial,overflow encountered in exp
-noaa_florida,2022-06-16,spatial_gap_sparse,1,Tweedie GP,refit,overflow encountered in exp
+noaa_florida,2022-06-16,spatial_gap_sparse,1,Tweedie GP,refit,excessive predictive mean or upper tail
 noaa_florida,2022-06-16,spatial_gap_standard,2,Tweedie GP,initial,excessive predictive mean or upper tail
 noaa_florida,2022-06-16,spatial_gap_standard,2,Tweedie GP,refit,excessive predictive mean or upper tail
 noaa_florida,2022-06-30,scattered_standard,0,Hurdle spatial GP,initial,excessive predictive mean or upper tail
@@ -116,8 +107,6 @@ noaa_florida,2022-06-30,scattered_standard,1,Hurdle spatial GP,initial,excessive
 noaa_florida,2022-06-30,scattered_standard,1,Hurdle spatial GP,refit,excessive predictive mean or upper tail
 noaa_florida,2022-06-30,scattered_sparse,1,Tweedie GP,initial,excessive predictive mean or upper tail
 noaa_florida,2022-06-30,scattered_sparse,1,Tweedie GP,refit,excessive predictive mean or upper tail
-noaa_florida,2022-06-30,spatial_gap_standard,0,Tweedie GP,initial,excessive predictive mean or upper tail
-noaa_florida,2022-06-30,spatial_gap_standard,0,Tweedie GP,refit,excessive predictive mean or upper tail
 noaa_florida,2022-06-30,spatial_gap_standard,0,Hurdle spatial GP,initial,excessive predictive mean or upper tail
 noaa_florida,2022-06-30,spatial_gap_standard,0,Hurdle spatial GP,refit,excessive predictive mean or upper tail
 noaa_florida,2022-06-30,spatial_gap_sparse,0,Sqrt Gaussian GP,initial,excessive predictive mean or upper tail
@@ -132,6 +121,7 @@ noaa_florida,2022-06-30,spatial_gap_sparse,2,Sqrt Gaussian GP,initial,excessive 
 noaa_florida,2022-06-30,spatial_gap_sparse,2,Sqrt Gaussian GP,refit,excessive predictive mean or upper tail
 noaa_florida,2022-06-30,spatial_gap_sparse,2,Tweedie GP,initial,excessive predictive mean or upper tail
 noaa_florida,2022-06-30,spatial_gap_sparse,2,Tweedie GP,refit,excessive predictive mean or upper tail
+noaa_florida,2022-07-14,scattered_standard,0,Tweedie GP,initial,excessive predictive mean or upper tail
 noaa_florida,2022-07-14,spatial_gap_standard,0,Tweedie GP,initial,excessive predictive mean or upper tail
 noaa_florida,2022-07-14,spatial_gap_standard,2,Tweedie GP,initial,excessive predictive mean or upper tail
 noaa_florida,2022-07-14,spatial_gap_standard,2,Tweedie GP,refit,excessive predictive mean or upper tail
@@ -154,21 +144,25 @@ noaa_florida,2022-08-11,scattered_sparse,1,Tweedie GP,initial,excessive predicti
 noaa_florida,2022-08-11,scattered_sparse,1,Tweedie GP,refit,excessive predictive mean or upper tail
 noaa_florida,2022-08-11,scattered_standard,2,Tweedie GP,initial,excessive predictive mean or upper tail
 noaa_florida,2022-08-11,scattered_standard,2,Tweedie GP,refit,excessive predictive mean or upper tail
-noaa_florida,2022-08-11,scattered_sparse,2,Tweedie GP,initial,excessive predictive mean or upper tail
-noaa_florida,2022-08-11,scattered_sparse,2,Tweedie GP,refit,excessive predictive mean or upper tail
+noaa_florida,2022-08-11,scattered_sparse,2,Tweedie GP,initial,lam value too large
+noaa_florida,2022-08-11,scattered_sparse,2,Tweedie GP,refit,lam value too large
 noaa_florida,2022-08-11,spatial_gap_standard,0,Tweedie GP,initial,excessive predictive mean or upper tail
 noaa_florida,2022-08-11,spatial_gap_sparse,0,Sqrt Gaussian GP,initial,excessive predictive mean or upper tail
 noaa_florida,2022-08-11,spatial_gap_sparse,0,Tweedie GP,initial,overflow encountered in exp
 noaa_florida,2022-08-11,spatial_gap_sparse,0,Tweedie GP,refit,overflow encountered in exp
 noaa_florida,2022-08-11,spatial_gap_sparse,1,Tweedie GP,initial,overflow encountered in exp
 noaa_florida,2022-08-11,spatial_gap_sparse,1,Tweedie GP,refit,overflow encountered in exp
+noaa_florida,2022-08-11,spatial_gap_sparse,2,Tweedie GP,initial,excessive predictive mean or upper tail
 noaa_florida,2022-08-25,scattered_sparse,0,Hurdle spatial GP,initial,excessive predictive mean or upper tail
+noaa_florida,2022-08-25,scattered_sparse,2,Tweedie GP,initial,excessive predictive mean or upper tail
+noaa_florida,2022-08-25,scattered_sparse,2,Tweedie GP,refit,excessive predictive mean or upper tail
 noaa_florida,2022-08-25,spatial_gap_sparse,0,Sqrt Gaussian GP,initial,excessive predictive mean or upper tail
 noaa_florida,2022-08-25,spatial_gap_sparse,0,Sqrt Gaussian GP,refit,excessive predictive mean or upper tail
 noaa_florida,2022-08-25,spatial_gap_sparse,0,Tweedie GP,initial,excessive predictive mean or upper tail
 noaa_florida,2022-08-25,spatial_gap_sparse,0,Tweedie GP,refit,excessive predictive mean or upper tail
 noaa_florida,2022-09-08,scattered_sparse,0,Hurdle spatial GP,initial,excessive predictive mean or upper tail
 noaa_florida,2022-09-08,scattered_sparse,0,Hurdle spatial GP,refit,excessive predictive mean or upper tail
+noaa_florida,2022-09-08,scattered_standard,1,Tweedie GP,initial,excessive predictive mean or upper tail
 noaa_florida,2022-09-08,scattered_sparse,1,Hurdle spatial GP,initial,excessive predictive mean or upper tail
 noaa_florida,2022-09-08,scattered_sparse,1,Hurdle spatial GP,refit,excessive predictive mean or upper tail
 noaa_florida,2022-09-08,spatial_gap_sparse,0,Tweedie GP,initial,excessive predictive mean or upper tail
@@ -190,18 +184,16 @@ noaa_florida,2022-09-08,spatial_gap_sparse,2,Tweedie GP,refit,excessive predicti
 noaa_florida,2022-09-08,spatial_gap_sparse,2,Hurdle spatial GP,initial,excessive predictive mean or upper tail
 noaa_florida,2022-09-08,spatial_gap_sparse,2,Hurdle spatial GP,refit,excessive predictive mean or upper tail
 noaa_florida,2022-09-22,scattered_sparse,1,Tweedie GP,initial,excessive predictive mean or upper tail
-noaa_florida,2022-10-06,scattered_standard,0,Tweedie GP,initial,excessive predictive mean or upper tail
-noaa_florida,2022-10-06,scattered_standard,0,Tweedie GP,refit,excessive predictive mean or upper tail
+noaa_florida,2022-09-22,scattered_sparse,2,Tweedie GP,initial,excessive predictive mean or upper tail
+noaa_florida,2022-10-06,scattered_standard,0,Tweedie GP,initial,lam value too large
+noaa_florida,2022-10-06,scattered_standard,0,Tweedie GP,refit,lam value too large
 noaa_florida,2022-10-06,scattered_standard,1,Tweedie GP,initial,lam value too large
-noaa_florida,2022-10-06,scattered_standard,1,Tweedie GP,refit,lam value too large
+noaa_florida,2022-10-06,scattered_standard,1,Tweedie GP,refit,excessive predictive mean or upper tail
 noaa_florida,2022-10-06,scattered_sparse,1,Tweedie GP,initial,excessive predictive mean or upper tail
-noaa_florida,2022-10-06,scattered_sparse,1,Tweedie GP,refit,excessive predictive mean or upper tail
 noaa_florida,2022-10-06,scattered_standard,2,Tweedie GP,initial,excessive predictive mean or upper tail
 noaa_florida,2022-10-06,scattered_standard,2,Tweedie GP,refit,excessive predictive mean or upper tail
 noaa_florida,2022-10-06,spatial_gap_standard,2,Tweedie GP,initial,lam value too large
 noaa_florida,2022-10-06,spatial_gap_standard,2,Tweedie GP,refit,lam value too large
-noaa_florida,2022-10-06,spatial_gap_sparse,2,Tweedie GP,initial,lam value too large
-noaa_florida,2022-10-06,spatial_gap_sparse,2,Tweedie GP,refit,lam value too large
 noaa_florida,2023-05-19,scattered_sparse,2,Tweedie GP,initial,excessive predictive mean or upper tail
 noaa_florida,2023-05-19,scattered_sparse,2,Tweedie GP,refit,excessive predictive mean or upper tail
 noaa_florida,2023-06-02,scattered_standard,1,Tweedie GP,initial,excessive predictive mean or upper tail
@@ -223,10 +215,13 @@ noaa_florida,2023-06-02,scattered_sparse,2,Tweedie GP,initial,excessive predicti
 noaa_florida,2023-06-02,scattered_sparse,2,Tweedie GP,refit,excessive predictive mean or upper tail
 noaa_florida,2023-06-02,scattered_sparse,2,Hurdle spatial GP,initial,excessive predictive mean or upper tail
 noaa_florida,2023-06-02,scattered_sparse,2,Hurdle spatial GP,refit,excessive predictive mean or upper tail
+noaa_florida,2023-06-02,spatial_gap_standard,0,Tweedie GP,initial,excessive predictive mean or upper tail
 noaa_florida,2023-06-02,spatial_gap_sparse,0,Tweedie GP,initial,excessive predictive mean or upper tail
 noaa_florida,2023-06-02,spatial_gap_sparse,0,Tweedie GP,refit,excessive predictive mean or upper tail
 noaa_florida,2023-06-02,spatial_gap_sparse,1,Hurdle spatial GP,initial,excessive predictive mean or upper tail
 noaa_florida,2023-06-02,spatial_gap_sparse,1,Hurdle spatial GP,refit,excessive predictive mean or upper tail
+noaa_florida,2023-06-02,spatial_gap_standard,2,Tweedie GP,initial,excessive predictive mean or upper tail
+noaa_florida,2023-06-02,spatial_gap_sparse,2,Tweedie GP,initial,excessive predictive mean or upper tail
 noaa_florida,2023-06-02,spatial_gap_sparse,2,Hurdle spatial GP,initial,excessive predictive mean or upper tail
 noaa_florida,2023-06-02,spatial_gap_sparse,2,Hurdle spatial GP,refit,excessive predictive mean or upper tail
 noaa_florida,2023-06-16,scattered_standard,0,Hurdle spatial GP,initial,excessive predictive mean or upper tail
@@ -250,17 +245,17 @@ noaa_florida,2023-07-14,spatial_gap_standard,2,Tweedie GP,initial,excessive pred
 noaa_florida,2023-07-14,spatial_gap_standard,2,Tweedie GP,refit,excessive predictive mean or upper tail
 noaa_florida,2023-07-14,spatial_gap_standard,2,Hurdle spatial GP,initial,excessive predictive mean or upper tail
 noaa_florida,2023-07-14,spatial_gap_standard,2,Hurdle spatial GP,refit,excessive predictive mean or upper tail
+noaa_florida,2023-07-28,scattered_standard,0,Tweedie GP,initial,excessive predictive mean or upper tail
 noaa_florida,2023-07-28,scattered_sparse,1,Tweedie GP,initial,excessive predictive mean or upper tail
 noaa_florida,2023-07-28,scattered_sparse,1,Tweedie GP,refit,excessive predictive mean or upper tail
 noaa_florida,2023-07-28,scattered_sparse,1,Hurdle spatial GP,initial,excessive predictive mean or upper tail
 noaa_florida,2023-07-28,scattered_sparse,1,Hurdle spatial GP,refit,excessive predictive mean or upper tail
 noaa_florida,2023-08-11,scattered_standard,0,Hurdle spatial GP,initial,excessive predictive mean or upper tail
-noaa_florida,2023-08-11,spatial_gap_sparse,1,Tweedie GP,initial,overflow encountered in exp
-noaa_florida,2023-08-11,spatial_gap_sparse,1,Tweedie GP,refit,overflow encountered in exp
+noaa_florida,2023-08-11,spatial_gap_sparse,1,Tweedie GP,initial,lam value too large
+noaa_florida,2023-08-11,spatial_gap_sparse,1,Tweedie GP,refit,lam value too large
 noaa_florida,2023-08-25,scattered_sparse,0,Tweedie GP,initial,excessive predictive mean or upper tail
 noaa_florida,2023-08-25,scattered_sparse,0,Tweedie GP,refit,excessive predictive mean or upper tail
 noaa_florida,2023-08-25,scattered_sparse,2,Tweedie GP,initial,excessive predictive mean or upper tail
-noaa_florida,2023-08-25,scattered_sparse,2,Tweedie GP,refit,excessive predictive mean or upper tail
 noaa_florida,2023-08-25,spatial_gap_sparse,2,Tweedie GP,initial,excessive predictive mean or upper tail
 noaa_florida,2023-08-25,spatial_gap_sparse,2,Tweedie GP,refit,excessive predictive mean or upper tail
 noaa_florida,2023-09-08,scattered_sparse,2,Tweedie GP,initial,excessive predictive mean or upper tail
@@ -270,6 +265,7 @@ noaa_florida,2023-09-08,spatial_gap_sparse,0,Tweedie GP,refit,lam value too larg
 noaa_florida,2023-09-08,spatial_gap_sparse,1,Tweedie GP,initial,excessive predictive mean or upper tail
 noaa_florida,2023-09-08,spatial_gap_sparse,1,Tweedie GP,refit,excessive predictive mean or upper tail
 noaa_florida,2023-09-08,spatial_gap_standard,2,Tweedie GP,initial,excessive predictive mean or upper tail
+noaa_florida,2023-09-08,spatial_gap_standard,2,Tweedie GP,refit,excessive predictive mean or upper tail
 noaa_florida,2023-10-06,scattered_standard,2,Tweedie GP,initial,excessive predictive mean or upper tail
 noaa_florida,2023-10-06,scattered_standard,2,Tweedie GP,refit,excessive predictive mean or upper tail
 noaa_florida,2023-10-06,scattered_sparse,2,Tweedie GP,initial,excessive predictive mean or upper tail
@@ -293,24 +289,32 @@ noaa_florida,2024-05-19,spatial_gap_standard,2,Tweedie GP,refit,excessive predic
 noaa_florida,2024-05-19,spatial_gap_sparse,2,Tweedie GP,initial,excessive predictive mean or upper tail
 noaa_florida,2024-05-19,spatial_gap_sparse,2,Tweedie GP,refit,excessive predictive mean or upper tail
 noaa_florida,2024-06-02,spatial_gap_standard,0,Tweedie GP,initial,overflow encountered in exp
-noaa_florida,2024-06-02,spatial_gap_standard,0,Tweedie GP,refit,overflow encountered in exp
+noaa_florida,2024-06-02,spatial_gap_standard,0,Tweedie GP,refit,excessive predictive mean or upper tail
 noaa_florida,2024-06-02,spatial_gap_standard,1,Tweedie GP,initial,excessive predictive mean or upper tail
 noaa_florida,2024-06-02,spatial_gap_standard,1,Tweedie GP,refit,excessive predictive mean or upper tail
 noaa_florida,2024-06-02,spatial_gap_standard,2,Tweedie GP,initial,overflow encountered in exp
-noaa_florida,2024-06-02,spatial_gap_standard,2,Tweedie GP,refit,overflow encountered in exp
+noaa_florida,2024-06-02,spatial_gap_standard,2,Tweedie GP,refit,"The 'power' parameter (= 0) is not > 0. This might be due to a problem when estimating the 'power' parameter (e.g., a numerical overflow). You can try either (i) manually setting a different initial value using the 'init_aux_pars' parameter or (ii) not estimating the 'power' parameter at all by setting 'estimate_aux_pars' to 'false'. Both these options can be specified in the 'params' argument by calling, e.g., the 'set_optim_params()' function of a 'GPModel' "
 noaa_florida,2024-06-02,spatial_gap_sparse,2,Tweedie GP,initial,lam value too large
-noaa_florida,2024-06-02,spatial_gap_sparse,2,Tweedie GP,refit,lam value too large
+noaa_florida,2024-06-02,spatial_gap_sparse,2,Tweedie GP,refit,excessive predictive mean or upper tail
+noaa_florida,2024-06-16,scattered_sparse,2,Tweedie GP,initial,excessive predictive mean or upper tail
+noaa_florida,2024-06-16,spatial_gap_standard,1,Tweedie GP,initial,excessive predictive mean or upper tail
 noaa_florida,2024-06-16,spatial_gap_sparse,2,Tweedie GP,initial,excessive predictive mean or upper tail
 noaa_florida,2024-06-30,scattered_sparse,0,Hurdle spatial GP,initial,excessive predictive mean or upper tail
 noaa_florida,2024-06-30,scattered_sparse,0,Hurdle spatial GP,refit,excessive predictive mean or upper tail
+noaa_florida,2024-06-30,scattered_standard,1,Tweedie GP,initial,excessive predictive mean or upper tail
+noaa_florida,2024-06-30,scattered_standard,2,Tweedie GP,initial,excessive predictive mean or upper tail
+noaa_florida,2024-06-30,scattered_sparse,2,Tweedie GP,initial,excessive predictive mean or upper tail
 noaa_florida,2024-06-30,scattered_sparse,2,Hurdle spatial GP,initial,excessive predictive mean or upper tail
 noaa_florida,2024-06-30,scattered_sparse,2,Hurdle spatial GP,refit,excessive predictive mean or upper tail
+noaa_florida,2024-06-30,spatial_gap_sparse,2,Tweedie GP,initial,excessive predictive mean or upper tail
+noaa_florida,2024-06-30,spatial_gap_sparse,2,Tweedie GP,refit,excessive predictive mean or upper tail
 noaa_florida,2024-06-30,spatial_gap_sparse,2,Hurdle spatial GP,initial,excessive predictive mean or upper tail
 noaa_florida,2024-06-30,spatial_gap_sparse,2,Hurdle spatial GP,refit,excessive predictive mean or upper tail
 noaa_florida,2024-07-14,scattered_sparse,0,Tweedie GP,initial,excessive predictive mean or upper tail
 noaa_florida,2024-07-14,scattered_sparse,0,Tweedie GP,refit,excessive predictive mean or upper tail
 noaa_florida,2024-07-14,scattered_standard,1,Hurdle spatial GP,initial,excessive predictive mean or upper tail
 noaa_florida,2024-07-14,scattered_standard,1,Hurdle spatial GP,refit,excessive predictive mean or upper tail
+noaa_florida,2024-07-14,scattered_standard,2,Tweedie GP,initial,excessive predictive mean or upper tail
 noaa_florida,2024-07-14,scattered_standard,2,Hurdle spatial GP,initial,excessive predictive mean or upper tail
 noaa_florida,2024-07-14,scattered_standard,2,Hurdle spatial GP,refit,excessive predictive mean or upper tail
 noaa_florida,2024-07-14,scattered_sparse,2,Sqrt Gaussian GP,initial,excessive predictive mean or upper tail
@@ -319,6 +323,7 @@ noaa_florida,2024-07-14,scattered_sparse,2,Tweedie GP,initial,excessive predicti
 noaa_florida,2024-07-14,scattered_sparse,2,Tweedie GP,refit,excessive predictive mean or upper tail
 noaa_florida,2024-07-14,spatial_gap_sparse,0,Hurdle spatial GP,initial,excessive predictive mean or upper tail
 noaa_florida,2024-07-14,spatial_gap_sparse,0,Hurdle spatial GP,refit,excessive predictive mean or upper tail
+noaa_florida,2024-07-28,scattered_standard,0,Tweedie GP,initial,excessive predictive mean or upper tail
 noaa_florida,2024-07-28,scattered_standard,2,Tweedie GP,initial,excessive predictive mean or upper tail
 noaa_florida,2024-07-28,scattered_standard,2,Tweedie GP,refit,excessive predictive mean or upper tail
 noaa_florida,2024-07-28,scattered_standard,2,Hurdle spatial GP,initial,excessive predictive mean or upper tail
@@ -329,8 +334,10 @@ noaa_florida,2024-08-11,scattered_sparse,2,Tweedie GP,initial,excessive predicti
 noaa_florida,2024-08-11,scattered_sparse,2,Tweedie GP,refit,excessive predictive mean or upper tail
 noaa_florida,2024-08-11,spatial_gap_sparse,0,Tweedie GP,initial,excessive predictive mean or upper tail
 noaa_florida,2024-08-11,spatial_gap_sparse,0,Tweedie GP,refit,excessive predictive mean or upper tail
+noaa_florida,2024-08-25,scattered_standard,0,Tweedie GP,initial,excessive predictive mean or upper tail
 noaa_florida,2024-08-25,scattered_sparse,1,Tweedie GP,initial,excessive predictive mean or upper tail
 noaa_florida,2024-08-25,scattered_sparse,1,Tweedie GP,refit,excessive predictive mean or upper tail
+noaa_florida,2024-08-25,scattered_standard,2,Tweedie GP,initial,excessive predictive mean or upper tail
 noaa_florida,2024-08-25,scattered_sparse,2,Tweedie GP,initial,excessive predictive mean or upper tail
 noaa_florida,2024-08-25,scattered_sparse,2,Tweedie GP,refit,excessive predictive mean or upper tail
 noaa_florida,2024-08-25,spatial_gap_standard,0,Tweedie GP,initial,excessive predictive mean or upper tail
@@ -343,16 +350,23 @@ noaa_florida,2024-08-25,spatial_gap_standard,2,Tweedie GP,initial,excessive pred
 noaa_florida,2024-08-25,spatial_gap_standard,2,Tweedie GP,refit,excessive predictive mean or upper tail
 noaa_florida,2024-08-25,spatial_gap_standard,2,Hurdle spatial GP,initial,excessive predictive mean or upper tail
 noaa_florida,2024-08-25,spatial_gap_standard,2,Hurdle spatial GP,refit,excessive predictive mean or upper tail
+noaa_florida,2024-08-25,spatial_gap_sparse,2,Tweedie GP,initial,excessive predictive mean or upper tail
+noaa_florida,2024-08-25,spatial_gap_sparse,2,Tweedie GP,refit,excessive predictive mean or upper tail
 noaa_florida,2024-09-08,scattered_sparse,2,Tweedie GP,initial,excessive predictive mean or upper tail
 noaa_florida,2024-09-08,scattered_sparse,2,Tweedie GP,refit,excessive predictive mean or upper tail
 noaa_florida,2024-09-22,scattered_sparse,0,Tweedie GP,initial,overflow encountered in exp
-noaa_florida,2024-09-22,scattered_sparse,0,Tweedie GP,refit,overflow encountered in exp
+noaa_florida,2024-09-22,scattered_sparse,0,Tweedie GP,refit,lam value too large
+noaa_florida,2024-09-22,scattered_standard,2,Tweedie GP,initial,excessive predictive mean or upper tail
 noaa_florida,2024-09-22,spatial_gap_sparse,0,Tweedie GP,initial,excessive predictive mean or upper tail
 noaa_florida,2024-09-22,spatial_gap_sparse,0,Tweedie GP,refit,excessive predictive mean or upper tail
 noaa_florida,2024-09-22,spatial_gap_sparse,1,Tweedie GP,initial,excessive predictive mean or upper tail
 noaa_florida,2024-09-22,spatial_gap_sparse,1,Tweedie GP,refit,excessive predictive mean or upper tail
 noaa_florida,2024-09-22,spatial_gap_sparse,2,Tweedie GP,initial,excessive predictive mean or upper tail
 noaa_florida,2024-09-22,spatial_gap_sparse,2,Tweedie GP,refit,excessive predictive mean or upper tail
+noaa_florida,2024-10-06,scattered_standard,0,Tweedie GP,initial,excessive predictive mean or upper tail
+noaa_florida,2024-10-06,scattered_standard,1,Tweedie GP,initial,excessive predictive mean or upper tail
+noaa_florida,2024-10-06,scattered_sparse,1,Tweedie GP,initial,excessive predictive mean or upper tail
+noaa_florida,2024-10-06,scattered_sparse,1,Tweedie GP,refit,excessive predictive mean or upper tail
 noaa_florida,2024-10-06,scattered_sparse,1,Hurdle spatial GP,initial,excessive predictive mean or upper tail
 noaa_florida,2024-10-06,scattered_sparse,1,Hurdle spatial GP,refit,excessive predictive mean or upper tail
 noaa_florida,2024-10-06,spatial_gap_standard,0,Tweedie GP,initial,excessive predictive mean or upper tail
@@ -369,6 +383,8 @@ noaa_florida,2024-10-06,spatial_gap_sparse,2,Tweedie GP,initial,excessive predic
 noaa_florida,2024-10-06,spatial_gap_sparse,2,Tweedie GP,refit,excessive predictive mean or upper tail
 noaa_florida,2024-10-06,spatial_gap_sparse,2,Hurdle spatial GP,initial,excessive predictive mean or upper tail
 noaa_florida,2024-10-06,spatial_gap_sparse,2,Hurdle spatial GP,refit,excessive predictive mean or upper tail
+noaa_pacific_nw,2022-05-05,scattered_sparse,0,Tweedie GP,initial,excessive predictive mean or upper tail
+noaa_pacific_nw,2022-05-05,scattered_sparse,0,Tweedie GP,refit,excessive predictive mean or upper tail
 noaa_pacific_nw,2022-05-19,spatial_gap_sparse,1,Hurdle spatial GP,initial,excessive predictive mean or upper tail
 noaa_pacific_nw,2022-05-19,spatial_gap_sparse,1,Hurdle spatial GP,refit,excessive predictive mean or upper tail
 noaa_pacific_nw,2022-06-30,scattered_sparse,2,Tweedie GP,initial,lam value too large
@@ -377,32 +393,29 @@ noaa_pacific_nw,2022-06-30,spatial_gap_sparse,2,Tweedie GP,initial,lam value too
 noaa_pacific_nw,2022-06-30,spatial_gap_sparse,2,Tweedie GP,refit,lam value too large
 noaa_pacific_nw,2022-07-14,scattered_standard,2,Tweedie GP,initial,excessive predictive mean or upper tail
 noaa_pacific_nw,2022-07-14,scattered_standard,2,Tweedie GP,refit,excessive predictive mean or upper tail
-noaa_pacific_nw,2022-07-14,scattered_sparse,2,Tweedie GP,initial,excessive predictive mean or upper tail
+noaa_pacific_nw,2022-07-14,scattered_sparse,2,Tweedie GP,initial,lam value too large
 noaa_pacific_nw,2022-07-14,scattered_sparse,2,Tweedie GP,refit,excessive predictive mean or upper tail
 noaa_pacific_nw,2022-07-14,spatial_gap_standard,1,Tweedie GP,initial,excessive predictive mean or upper tail
-noaa_pacific_nw,2022-07-14,spatial_gap_standard,1,Tweedie GP,refit,excessive predictive mean or upper tail
 noaa_pacific_nw,2022-08-11,scattered_sparse,1,Tweedie GP,initial,excessive predictive mean or upper tail
 noaa_pacific_nw,2022-08-11,scattered_sparse,1,Tweedie GP,refit,excessive predictive mean or upper tail
 noaa_pacific_nw,2022-08-11,spatial_gap_sparse,0,Tweedie GP,initial,excessive predictive mean or upper tail
-noaa_pacific_nw,2022-08-11,spatial_gap_sparse,0,Tweedie GP,refit,excessive predictive mean or upper tail
 noaa_pacific_nw,2022-08-11,spatial_gap_sparse,1,Tweedie GP,initial,excessive predictive mean or upper tail
 noaa_pacific_nw,2022-08-11,spatial_gap_sparse,1,Tweedie GP,refit,excessive predictive mean or upper tail
 noaa_pacific_nw,2022-09-22,scattered_sparse,0,Tweedie GP,initial,excessive predictive mean or upper tail
 noaa_pacific_nw,2022-09-22,scattered_sparse,0,Tweedie GP,refit,excessive predictive mean or upper tail
-noaa_pacific_nw,2022-09-22,spatial_gap_sparse,0,Tweedie GP,initial,excessive predictive mean or upper tail
-noaa_pacific_nw,2022-09-22,spatial_gap_sparse,0,Tweedie GP,refit,excessive predictive mean or upper tail
-noaa_pacific_nw,2022-09-22,spatial_gap_sparse,1,Tweedie GP,initial,excessive predictive mean or upper tail
-noaa_pacific_nw,2022-09-22,spatial_gap_sparse,1,Tweedie GP,refit,excessive predictive mean or upper tail
-noaa_pacific_nw,2022-09-22,spatial_gap_sparse,2,Tweedie GP,initial,lam value too large
+noaa_pacific_nw,2022-09-22,spatial_gap_sparse,2,Tweedie GP,initial,excessive predictive mean or upper tail
 noaa_pacific_nw,2022-09-22,spatial_gap_sparse,2,Tweedie GP,refit,lam value too large
+noaa_pacific_nw,2022-10-06,scattered_sparse,0,Tweedie GP,initial,lam value too large
 noaa_pacific_nw,2022-10-06,scattered_sparse,2,Tweedie GP,initial,excessive predictive mean or upper tail
 noaa_pacific_nw,2022-10-06,scattered_sparse,2,Tweedie GP,refit,excessive predictive mean or upper tail
-noaa_pacific_nw,2022-10-06,spatial_gap_sparse,1,Tweedie GP,initial,excessive predictive mean or upper tail
-noaa_pacific_nw,2022-10-06,spatial_gap_sparse,1,Tweedie GP,refit,excessive predictive mean or upper tail
+noaa_pacific_nw,2022-10-06,spatial_gap_sparse,1,Tweedie GP,initial,lam value too large
+noaa_pacific_nw,2022-10-06,spatial_gap_sparse,1,Tweedie GP,refit,lam value too large
 noaa_pacific_nw,2022-10-06,spatial_gap_standard,2,Tweedie GP,initial,lam value too large
-noaa_pacific_nw,2022-10-06,spatial_gap_standard,2,Tweedie GP,refit,lam value too large
+noaa_pacific_nw,2022-10-06,spatial_gap_standard,2,Tweedie GP,refit,excessive predictive mean or upper tail
 noaa_pacific_nw,2023-05-05,spatial_gap_sparse,0,Hurdle spatial GP,initial,excessive predictive mean or upper tail
 noaa_pacific_nw,2023-05-05,spatial_gap_sparse,0,Hurdle spatial GP,refit,excessive predictive mean or upper tail
+noaa_pacific_nw,2023-05-19,scattered_sparse,0,Tweedie GP,initial,excessive predictive mean or upper tail
+noaa_pacific_nw,2023-05-19,scattered_sparse,0,Tweedie GP,refit,excessive predictive mean or upper tail
 noaa_pacific_nw,2023-05-19,scattered_standard,1,Tweedie GP,initial,excessive predictive mean or upper tail
 noaa_pacific_nw,2023-05-19,scattered_standard,1,Tweedie GP,refit,excessive predictive mean or upper tail
 noaa_pacific_nw,2023-05-19,scattered_sparse,1,Tweedie GP,initial,excessive predictive mean or upper tail
@@ -413,34 +426,35 @@ noaa_pacific_nw,2023-05-19,spatial_gap_sparse,2,Tweedie GP,initial,excessive pre
 noaa_pacific_nw,2023-05-19,spatial_gap_sparse,2,Tweedie GP,refit,excessive predictive mean or upper tail
 noaa_pacific_nw,2023-06-16,scattered_sparse,0,Tweedie GP,initial,overflow encountered in exp
 noaa_pacific_nw,2023-06-16,scattered_sparse,0,Tweedie GP,refit,overflow encountered in exp
-noaa_pacific_nw,2023-06-16,spatial_gap_sparse,0,Tweedie GP,initial,excessive predictive mean or upper tail
-noaa_pacific_nw,2023-06-16,spatial_gap_sparse,0,Tweedie GP,refit,excessive predictive mean or upper tail
 noaa_pacific_nw,2023-06-16,spatial_gap_sparse,1,Tweedie GP,initial,lam value too large
 noaa_pacific_nw,2023-06-16,spatial_gap_sparse,1,Tweedie GP,refit,lam value too large
-noaa_pacific_nw,2023-06-16,spatial_gap_sparse,2,Tweedie GP,initial,excessive predictive mean or upper tail
-noaa_pacific_nw,2023-06-16,spatial_gap_sparse,2,Tweedie GP,refit,excessive predictive mean or upper tail
+noaa_pacific_nw,2023-06-16,spatial_gap_sparse,2,Tweedie GP,initial,lam value too large
+noaa_pacific_nw,2023-06-16,spatial_gap_sparse,2,Tweedie GP,refit,lam value too large
+noaa_pacific_nw,2023-06-30,spatial_gap_standard,1,Tweedie GP,initial,excessive predictive mean or upper tail
+noaa_pacific_nw,2023-06-30,spatial_gap_standard,1,Tweedie GP,refit,lam value too large
 noaa_pacific_nw,2023-08-25,scattered_sparse,2,Tweedie GP,initial,excessive predictive mean or upper tail
 noaa_pacific_nw,2023-08-25,scattered_sparse,2,Tweedie GP,refit,excessive predictive mean or upper tail
 noaa_pacific_nw,2023-09-08,scattered_standard,1,Tweedie GP,initial,lam value too large
 noaa_pacific_nw,2023-09-08,scattered_standard,1,Tweedie GP,refit,lam value too large
-noaa_pacific_nw,2023-09-08,scattered_sparse,1,Tweedie GP,initial,lam value too large
+noaa_pacific_nw,2023-09-08,scattered_sparse,1,Tweedie GP,initial,excessive predictive mean or upper tail
 noaa_pacific_nw,2023-09-08,scattered_sparse,1,Tweedie GP,refit,lam value too large
-noaa_pacific_nw,2023-09-08,scattered_standard,2,Tweedie GP,initial,excessive predictive mean or upper tail
-noaa_pacific_nw,2023-09-08,scattered_standard,2,Tweedie GP,refit,excessive predictive mean or upper tail
 noaa_pacific_nw,2023-09-08,spatial_gap_standard,1,Tweedie GP,initial,lam value too large
-noaa_pacific_nw,2023-09-08,spatial_gap_standard,1,Tweedie GP,refit,lam value too large
+noaa_pacific_nw,2023-09-08,spatial_gap_standard,1,Tweedie GP,refit,excessive predictive mean or upper tail
 noaa_pacific_nw,2023-09-22,scattered_sparse,1,Tweedie GP,initial,lam value too large
 noaa_pacific_nw,2023-09-22,scattered_sparse,1,Tweedie GP,refit,lam value too large
-noaa_pacific_nw,2023-09-22,spatial_gap_standard,1,Tweedie GP,initial,excessive predictive mean or upper tail
-noaa_pacific_nw,2023-09-22,spatial_gap_standard,1,Tweedie GP,refit,excessive predictive mean or upper tail
+noaa_pacific_nw,2023-09-22,spatial_gap_sparse,2,Tweedie GP,initial,excessive predictive mean or upper tail
 noaa_pacific_nw,2023-10-06,spatial_gap_sparse,0,Tweedie GP,initial,overflow encountered in exp
-noaa_pacific_nw,2023-10-06,spatial_gap_sparse,0,Tweedie GP,refit,overflow encountered in exp
+noaa_pacific_nw,2023-10-06,spatial_gap_sparse,0,Tweedie GP,refit,lam value too large
 noaa_pacific_nw,2023-10-06,spatial_gap_standard,1,Tweedie GP,initial,lam value too large
 noaa_pacific_nw,2023-10-06,spatial_gap_standard,1,Tweedie GP,refit,lam value too large
-noaa_pacific_nw,2023-10-06,spatial_gap_sparse,1,Tweedie GP,initial,excessive predictive mean or upper tail
+noaa_pacific_nw,2023-10-06,spatial_gap_sparse,1,Tweedie GP,initial,lam value too large
 noaa_pacific_nw,2023-10-06,spatial_gap_sparse,1,Tweedie GP,refit,excessive predictive mean or upper tail
+noaa_pacific_nw,2024-05-05,spatial_gap_standard,1,Tweedie GP,initial,excessive predictive mean or upper tail
+noaa_pacific_nw,2024-05-05,spatial_gap_sparse,1,Tweedie GP,initial,excessive predictive mean or upper tail
 noaa_pacific_nw,2024-05-05,spatial_gap_sparse,1,Hurdle spatial GP,initial,excessive predictive mean or upper tail
 noaa_pacific_nw,2024-05-05,spatial_gap_sparse,1,Hurdle spatial GP,refit,excessive predictive mean or upper tail
+noaa_pacific_nw,2024-06-02,scattered_standard,1,Tweedie GP,initial,excessive predictive mean or upper tail
+noaa_pacific_nw,2024-06-02,scattered_standard,1,Tweedie GP,refit,excessive predictive mean or upper tail
 noaa_pacific_nw,2024-06-02,scattered_standard,1,Hurdle spatial GP,initial,excessive predictive mean or upper tail
 noaa_pacific_nw,2024-06-02,scattered_standard,1,Hurdle spatial GP,refit,excessive predictive mean or upper tail
 noaa_pacific_nw,2024-06-02,scattered_standard,2,Hurdle spatial GP,initial,excessive predictive mean or upper tail
@@ -449,6 +463,8 @@ noaa_pacific_nw,2024-06-02,scattered_sparse,2,Tweedie GP,initial,excessive predi
 noaa_pacific_nw,2024-06-02,scattered_sparse,2,Tweedie GP,refit,excessive predictive mean or upper tail
 noaa_pacific_nw,2024-06-02,scattered_sparse,2,Hurdle spatial GP,initial,excessive predictive mean or upper tail
 noaa_pacific_nw,2024-06-02,scattered_sparse,2,Hurdle spatial GP,refit,excessive predictive mean or upper tail
+noaa_pacific_nw,2024-06-02,spatial_gap_standard,1,Tweedie GP,initial,excessive predictive mean or upper tail
+noaa_pacific_nw,2024-06-02,spatial_gap_standard,1,Tweedie GP,refit,excessive predictive mean or upper tail
 noaa_pacific_nw,2024-06-02,spatial_gap_standard,1,Hurdle spatial GP,initial,excessive predictive mean or upper tail
 noaa_pacific_nw,2024-06-02,spatial_gap_standard,1,Hurdle spatial GP,refit,excessive predictive mean or upper tail
 noaa_pacific_nw,2024-06-02,spatial_gap_sparse,1,Hurdle spatial GP,initial,excessive predictive mean or upper tail
@@ -458,26 +474,27 @@ noaa_pacific_nw,2024-06-16,scattered_sparse,1,Tweedie GP,initial,excessive predi
 noaa_pacific_nw,2024-06-16,scattered_sparse,1,Tweedie GP,refit,excessive predictive mean or upper tail
 noaa_pacific_nw,2024-06-16,scattered_sparse,1,Hurdle spatial GP,initial,excessive predictive mean or upper tail
 noaa_pacific_nw,2024-06-16,scattered_sparse,1,Hurdle spatial GP,refit,excessive predictive mean or upper tail
+noaa_pacific_nw,2024-06-16,spatial_gap_sparse,0,Tweedie GP,initial,excessive predictive mean or upper tail
+noaa_pacific_nw,2024-06-16,spatial_gap_sparse,0,Tweedie GP,refit,excessive predictive mean or upper tail
+noaa_pacific_nw,2024-06-16,spatial_gap_sparse,1,Tweedie GP,initial,excessive predictive mean or upper tail
 noaa_pacific_nw,2024-06-16,spatial_gap_sparse,1,Hurdle spatial GP,initial,excessive predictive mean or upper tail
 noaa_pacific_nw,2024-06-16,spatial_gap_sparse,1,Hurdle spatial GP,refit,excessive predictive mean or upper tail
-noaa_pacific_nw,2024-06-30,spatial_gap_sparse,1,Tweedie GP,initial,excessive predictive mean or upper tail
-noaa_pacific_nw,2024-06-30,spatial_gap_sparse,1,Tweedie GP,refit,excessive predictive mean or upper tail
 noaa_pacific_nw,2024-07-28,scattered_standard,0,Tweedie GP,initial,lam value too large
-noaa_pacific_nw,2024-07-28,scattered_standard,0,Tweedie GP,refit,lam value too large
+noaa_pacific_nw,2024-07-28,scattered_standard,0,Tweedie GP,refit,excessive predictive mean or upper tail
+noaa_pacific_nw,2024-07-28,scattered_sparse,2,Tweedie GP,initial,excessive predictive mean or upper tail
+noaa_pacific_nw,2024-07-28,scattered_sparse,2,Tweedie GP,refit,excessive predictive mean or upper tail
 noaa_pacific_nw,2024-07-28,spatial_gap_sparse,1,Tweedie GP,initial,excessive predictive mean or upper tail
-noaa_pacific_nw,2024-07-28,spatial_gap_sparse,1,Tweedie GP,refit,excessive predictive mean or upper tail
-noaa_pacific_nw,2024-08-11,scattered_sparse,0,Tweedie GP,initial,excessive predictive mean or upper tail
+noaa_pacific_nw,2024-08-11,scattered_sparse,0,Tweedie GP,initial,lam value too large
 noaa_pacific_nw,2024-08-11,scattered_sparse,0,Tweedie GP,refit,excessive predictive mean or upper tail
 noaa_pacific_nw,2024-08-11,scattered_sparse,2,Tweedie GP,initial,excessive predictive mean or upper tail
 noaa_pacific_nw,2024-08-11,scattered_sparse,2,Tweedie GP,refit,excessive predictive mean or upper tail
 noaa_pacific_nw,2024-08-11,spatial_gap_sparse,1,Tweedie GP,initial,excessive predictive mean or upper tail
-noaa_pacific_nw,2024-08-11,spatial_gap_sparse,1,Tweedie GP,refit,excessive predictive mean or upper tail
+noaa_pacific_nw,2024-08-11,spatial_gap_sparse,1,Tweedie GP,refit,lam value too large
 noaa_pacific_nw,2024-08-11,spatial_gap_sparse,2,Tweedie GP,initial,overflow encountered in exp
 noaa_pacific_nw,2024-08-11,spatial_gap_sparse,2,Tweedie GP,refit,overflow encountered in exp
 noaa_pacific_nw,2024-08-25,scattered_sparse,1,Tweedie GP,initial,excessive predictive mean or upper tail
 noaa_pacific_nw,2024-08-25,scattered_sparse,1,Tweedie GP,refit,excessive predictive mean or upper tail
-noaa_pacific_nw,2024-08-25,spatial_gap_sparse,1,Tweedie GP,initial,excessive predictive mean or upper tail
-noaa_pacific_nw,2024-08-25,spatial_gap_sparse,1,Tweedie GP,refit,excessive predictive mean or upper tail
+noaa_pacific_nw,2024-08-25,spatial_gap_sparse,2,Tweedie GP,initial,excessive predictive mean or upper tail
 noaa_pacific_nw,2024-09-08,scattered_sparse,1,Tweedie GP,initial,lam value too large
 noaa_pacific_nw,2024-09-08,scattered_sparse,1,Tweedie GP,refit,lam value too large
 noaa_pacific_nw,2024-09-08,scattered_standard,2,Tweedie GP,initial,excessive predictive mean or upper tail
@@ -486,17 +503,16 @@ noaa_pacific_nw,2024-09-08,spatial_gap_sparse,0,Tweedie GP,initial,lam value too
 noaa_pacific_nw,2024-09-08,spatial_gap_sparse,0,Tweedie GP,refit,lam value too large
 noaa_pacific_nw,2024-09-08,spatial_gap_sparse,1,Tweedie GP,initial,lam value too large
 noaa_pacific_nw,2024-09-08,spatial_gap_sparse,1,Tweedie GP,refit,lam value too large
-noaa_pacific_nw,2024-09-08,spatial_gap_standard,2,Tweedie GP,initial,lam value too large
+noaa_pacific_nw,2024-09-08,spatial_gap_standard,2,Tweedie GP,initial,excessive predictive mean or upper tail
 noaa_pacific_nw,2024-09-08,spatial_gap_standard,2,Tweedie GP,refit,excessive predictive mean or upper tail
 noaa_pacific_nw,2024-09-22,scattered_standard,0,Tweedie GP,initial,lam value too large
 noaa_pacific_nw,2024-09-22,scattered_standard,0,Tweedie GP,refit,lam value too large
 noaa_pacific_nw,2024-09-22,scattered_sparse,0,Tweedie GP,initial,lam value too large
-noaa_pacific_nw,2024-09-22,scattered_sparse,0,Tweedie GP,refit,lam value too large
+noaa_pacific_nw,2024-09-22,scattered_sparse,0,Tweedie GP,refit,excessive predictive mean or upper tail
 noaa_pacific_nw,2024-10-06,spatial_gap_sparse,0,Tweedie GP,initial,lam value too large
 noaa_pacific_nw,2024-10-06,spatial_gap_sparse,0,Tweedie GP,refit,lam value too large
 noaa_pacific_nw,2024-10-06,spatial_gap_standard,1,Tweedie GP,initial,excessive predictive mean or upper tail
-noaa_pacific_nw,2024-10-06,spatial_gap_standard,1,Tweedie GP,refit,excessive predictive mean or upper tail
-noaa_pacific_nw,2024-10-06,spatial_gap_sparse,1,Tweedie GP,initial,overflow encountered in exp
-noaa_pacific_nw,2024-10-06,spatial_gap_sparse,1,Tweedie GP,refit,overflow encountered in exp
-noaa_pacific_nw,2024-10-06,spatial_gap_sparse,2,Tweedie GP,initial,overflow encountered in exp
-noaa_pacific_nw,2024-10-06,spatial_gap_sparse,2,Tweedie GP,refit,overflow encountered in exp
+noaa_pacific_nw,2024-10-06,spatial_gap_sparse,1,Tweedie GP,initial,lam value too large
+noaa_pacific_nw,2024-10-06,spatial_gap_sparse,1,Tweedie GP,refit,lam value too large
+noaa_pacific_nw,2024-10-06,spatial_gap_sparse,2,Tweedie GP,initial,lam value too large
+noaa_pacific_nw,2024-10-06,spatial_gap_sparse,2,Tweedie GP,refit,"The 'power' parameter (= 0) is not > 0. This might be due to a problem when estimating the 'power' parameter (e.g., a numerical overflow). You can try either (i) manually setting a different initial value using the 'init_aux_pars' parameter or (ii) not estimating the 'power' parameter at all by setting 'estimate_aux_pars' to 'false'. Both these options can be specified in the 'params' argument by calling, e.g., the 'set_optim_params()' function of a 'GPModel' "

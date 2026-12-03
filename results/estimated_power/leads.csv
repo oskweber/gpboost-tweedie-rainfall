@@ -1,8 +1,8 @@
 run,leader_fixed_p,leader_estimated_p
 + ERA5,5,3
-+ terrain,6,6
-+ terrain + ERA5,3,3
++ terrain,6,5
++ terrain + ERA5,3,2
 per-day,2,1
 per-day unguarded,1,0
 pooled,3,1
-pooled unguarded,3,3
+pooled unguarded,3,1

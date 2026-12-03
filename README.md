@@ -48,13 +48,13 @@ and its zero-rain Brier score is clearly higher. The Tweedie GP or Tweedie
 GPBoost has the best 1 mm Brier score in 6 of 12 settings. See `zero_reliability.csv` and the
 `brier_*mm` columns.
 
-**Covariates** (p fixed at 1.5; being re-run with estimated p). Adding [terrain indices and ERA5 reanalysis rainfall](METHODS.md#models)
-gave the trees something to learn, but changed little.
-ERA5 lowered Tweedie trees' CRPS by about 4% in MeteoSwiss and the Pacific
-Northwest and Tweedie GPBoost's by 2% in the Pacific Northwest. Terrain
-did not help, and its six extra linear terms made the Tweedie GP unstable
-(IDW fallbacks in 14% of fits). Taking every model at its best covariate
-set, Tweedie GPBoost still leads 3 of 12 settings by at most 1.4%
+**Covariates.** Adding [terrain indices and ERA5 reanalysis rainfall](METHODS.md#models)
+gave the trees something to learn, but changed little. ERA5 lowered
+Tweedie trees' CRPS by about 4% in MeteoSwiss and the Pacific Northwest;
+Tweedie GPBoost gained at most 0.6%. Terrain did not help, and its six
+extra linear terms made the Tweedie GP unstable (IDW fallbacks in 13% of
+fits). Taking every model at its best covariate set, Tweedie GPBoost leads
+1 of 12 settings (Florida gap/sparse, by 0.7%)
 ([comparison](results/covariates/comparison_best_set.csv)).
 
 The pooled Tweedie GPBoost results include 7 fixed-kernel refits out of
@@ -109,9 +109,10 @@ were reproduced from their matched inputs. They have different predictor
 availability and primary scores from the four-panel benchmark above.
 
 - With other gauges reporting that day, adding the GP to the Swiss
-  Tweedie trees reduced MAE by 7.3%, the primary score now that the
-  0.01 mm deviance floor is dropped. GPBoost and the spatial GAM were
-  within noise of each other; the GAM narrowly led on deviance as issued.
+  Tweedie trees reduced MAE by 9.9% (7.3% with p fixed at 1.5). MAE is
+  the primary score, with no prediction floor. GPBoost also had the lowest
+  deviance as issued; against the spatial GAM the paired MAE interval
+  still includes zero.
 - In Gothenburg, a persistent GP added to radar-and-link trees increased
-  MAE by 33.1%. The published external-drift kriging product had the
-  lowest MAE on the common August test set.
+  MAE by 10.0% (33.1% with p fixed at 1.5). The published external-drift
+  kriging product had the lowest MAE on the common August test set.

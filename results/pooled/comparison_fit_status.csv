@@ -1,22 +1,22 @@
 model,status,per_day,pooled
 Gaussian GP,direct,1297,1
-Gaussian GPBoost,IDW_fallback,1,0
-Gaussian GPBoost,direct,1295,1
-Gaussian GPBoost,fixed_kernel,1,0
+Gaussian GPBoost,IDW_fallback,2,0
+Gaussian GPBoost,direct,1286,1
+Gaussian GPBoost,fixed_kernel,9,0
 Hurdle spatial GP,direct,1297,1
 Hurdle trees,direct,1297,1297
 IDW,direct,1297,1297
 Sqrt Gaussian GP,direct,1297,1
-Tweedie GP,IDW_fallback,6,6
-Tweedie GP,direct,1243,1
-Tweedie GP,fixed_kernel,48,8
-Tweedie GPBoost,direct,1264,1
-Tweedie GPBoost,fixed_kernel,33,8
+Tweedie GP,IDW_fallback,3,3
+Tweedie GP,direct,1112,1
+Tweedie GP,fixed_kernel,182,21
+Tweedie GPBoost,direct,1254,1
+Tweedie GPBoost,fixed_kernel,43,7
 Tweedie trees,direct,1297,1297
 Gaussian GP,pooled,0,1296
 Gaussian GPBoost,pooled,0,1296
 Hurdle spatial GP,fixed_kernel,0,1
 Hurdle spatial GP,pooled,0,1295
 Sqrt Gaussian GP,pooled,0,1296
-Tweedie GP,pooled,0,1282
-Tweedie GPBoost,pooled,0,1288
+Tweedie GP,pooled,0,1272
+Tweedie GPBoost,pooled,0,1289
