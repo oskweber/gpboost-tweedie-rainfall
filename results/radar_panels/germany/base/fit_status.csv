@@ -1,0 +1,47 @@
+dataset,scenario,model,status,fits
+dwd_germany,scattered_sparse,Gaussian GP,pooled,180
+dwd_germany,scattered_sparse,Gaussian GPBoost,pooled,180
+dwd_germany,scattered_sparse,Hurdle spatial GP,IDW_fallback,7
+dwd_germany,scattered_sparse,Hurdle spatial GP,pooled,173
+dwd_germany,scattered_sparse,Hurdle trees,direct,180
+dwd_germany,scattered_sparse,IDW,direct,180
+dwd_germany,scattered_sparse,Sqrt Gaussian GP,pooled,180
+dwd_germany,scattered_sparse,Tweedie GP,IDW_fallback,27
+dwd_germany,scattered_sparse,Tweedie GP,fixed_kernel,2
+dwd_germany,scattered_sparse,Tweedie GP,pooled,151
+dwd_germany,scattered_sparse,Tweedie GPBoost,fixed_kernel,2
+dwd_germany,scattered_sparse,Tweedie GPBoost,pooled,178
+dwd_germany,scattered_sparse,Tweedie trees,direct,180
+dwd_germany,scattered_standard,Gaussian GP,pooled,180
+dwd_germany,scattered_standard,Gaussian GPBoost,pooled,180
+dwd_germany,scattered_standard,Hurdle spatial GP,IDW_fallback,6
+dwd_germany,scattered_standard,Hurdle spatial GP,pooled,174
+dwd_germany,scattered_standard,Hurdle trees,direct,180
+dwd_germany,scattered_standard,IDW,direct,180
+dwd_germany,scattered_standard,Sqrt Gaussian GP,pooled,180
+dwd_germany,scattered_standard,Tweedie GP,IDW_fallback,23
+dwd_germany,scattered_standard,Tweedie GP,fixed_kernel,1
+dwd_germany,scattered_standard,Tweedie GP,pooled,156
+dwd_germany,scattered_standard,Tweedie GPBoost,pooled,180
+dwd_germany,scattered_standard,Tweedie trees,direct,180
+dwd_germany,spatial_gap_sparse,Gaussian GP,pooled,180
+dwd_germany,spatial_gap_sparse,Gaussian GPBoost,pooled,180
+dwd_germany,spatial_gap_sparse,Hurdle spatial GP,pooled,180
+dwd_germany,spatial_gap_sparse,Hurdle trees,direct,180
+dwd_germany,spatial_gap_sparse,IDW,direct,180
+dwd_germany,spatial_gap_sparse,Sqrt Gaussian GP,pooled,180
+dwd_germany,spatial_gap_sparse,Tweedie GP,fixed_kernel,1
+dwd_germany,spatial_gap_sparse,Tweedie GP,pooled,179
+dwd_germany,spatial_gap_sparse,Tweedie GPBoost,pooled,180
+dwd_germany,spatial_gap_sparse,Tweedie trees,direct,180
+dwd_germany,spatial_gap_standard,Gaussian GP,pooled,180
+dwd_germany,spatial_gap_standard,Gaussian GPBoost,pooled,180
+dwd_germany,spatial_gap_standard,Hurdle spatial GP,pooled,180
+dwd_germany,spatial_gap_standard,Hurdle trees,direct,180
+dwd_germany,spatial_gap_standard,IDW,direct,180
+dwd_germany,spatial_gap_standard,Sqrt Gaussian GP,pooled,180
+dwd_germany,spatial_gap_standard,Tweedie GP,fixed_kernel,4
+dwd_germany,spatial_gap_standard,Tweedie GP,pooled,176
+dwd_germany,spatial_gap_standard,Tweedie GPBoost,fixed_kernel,5
+dwd_germany,spatial_gap_standard,Tweedie GPBoost,pooled,175
+dwd_germany,spatial_gap_standard,Tweedie trees,direct,180
