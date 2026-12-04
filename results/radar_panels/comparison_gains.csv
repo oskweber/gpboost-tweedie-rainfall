@@ -1,0 +1,10 @@
+dataset,model,+ radar,+ radar + quality,coordinates + elevation
+noaa_arizona,Gaussian GP,-0.2303,-0.2142,0.0000
+noaa_arizona,Gaussian GPBoost,-0.0218,-0.0211,0.0000
+noaa_arizona,Hurdle spatial GP,-0.1609,-0.1354,0.0000
+noaa_arizona,Hurdle trees,-0.1142,-0.1096,0.0000
+noaa_arizona,IDW,0.0000,0.0000,0.0000
+noaa_arizona,Sqrt Gaussian GP,-0.2735,-0.2608,0.0000
+noaa_arizona,Tweedie GP,-0.1144,-0.1220,0.0000
+noaa_arizona,Tweedie GPBoost,-0.1176,-0.1160,0.0000
+noaa_arizona,Tweedie trees,-0.1988,-0.1924,0.0000

@@ -20,6 +20,8 @@ static station metadata. Daily precipitation can include frozen precipitation
 as liquid-water equivalent and gauge reporting intervals can differ across
 providers and stations.
 
+Panels that come with a radar covariate are in [radar_panels](radar_panels/README.md).
+
 ## SIC97
 
 The original holdout contains 100 calibration and 367 validation gauges.

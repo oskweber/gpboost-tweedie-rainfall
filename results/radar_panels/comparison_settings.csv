@@ -1,0 +1,13 @@
+covariates,dataset,scenario,leader,focal_rank,focal_crps,best_alternative,best_alternative_crps,relative_difference,lower_95,upper_95
+coordinates + elevation,noaa_arizona,scattered_sparse,Tweedie GPBoost,1,1.04457,Hurdle spatial GP,1.06559,-0.019728,-0.0507446,0.00563492
+coordinates + elevation,noaa_arizona,scattered_standard,Tweedie GP,2,1.00609,Tweedie GP,1.00338,0.00269589,-0.0319591,0.0448246
+coordinates + elevation,noaa_arizona,spatial_gap_sparse,Tweedie GPBoost,1,1.17444,Hurdle trees,1.18709,-0.0106572,-0.0409122,0.016465
+coordinates + elevation,noaa_arizona,spatial_gap_standard,Hurdle trees,2,1.16229,Hurdle trees,1.13774,0.0215823,-0.0346037,0.0867336
++ radar,noaa_arizona,scattered_sparse,Sqrt Gaussian GP,3,0.935586,Sqrt Gaussian GP,0.835132,0.120285,0.0108068,0.205736
++ radar,noaa_arizona,scattered_standard,Sqrt Gaussian GP,4,0.85945,Sqrt Gaussian GP,0.758752,0.132715,0.0285046,0.18623
++ radar,noaa_arizona,spatial_gap_sparse,Sqrt Gaussian GP,3,1.06889,Sqrt Gaussian GP,0.949697,0.125506,-0.00450893,0.243728
++ radar,noaa_arizona,spatial_gap_standard,Sqrt Gaussian GP,5,1.01067,Sqrt Gaussian GP,0.901357,0.121281,0.0201503,0.19644
++ radar + quality,noaa_arizona,scattered_sparse,Sqrt Gaussian GP,3,0.933823,Sqrt Gaussian GP,0.84689,0.102649,0.000313658,0.18846
++ radar + quality,noaa_arizona,scattered_standard,Sqrt Gaussian GP,4,0.864968,Sqrt Gaussian GP,0.766839,0.127966,0.0273227,0.180443
++ radar + quality,noaa_arizona,spatial_gap_sparse,Sqrt Gaussian GP,3,1.07259,Sqrt Gaussian GP,0.97765,0.0971122,-0.0578783,0.235007
++ radar + quality,noaa_arizona,spatial_gap_standard,Sqrt Gaussian GP,4,1.00995,Sqrt Gaussian GP,0.916523,0.101934,-0.00415729,0.192192

@@ -57,6 +57,16 @@ fits). Taking every model at its best covariate set, Tweedie GPBoost leads
 1 of 12 settings (Florida gap/sparse, by 0.7%)
 ([comparison](results/covariates/comparison_best_set.csv)).
 
+**Radar covariate (Arizona monsoon).** A [fifth panel](results/radar_panels/README.md)
+has 83 sparse GHCN-Daily gauges in Arizona on 57 monsoon dates (80% of
+readings dry) and NOAA's radar-only MRMS rainfall as the covariate
+(within-day Spearman 0.63 with the gauges, against 0.27–0.39 for ERA5).
+Without covariates, Tweedie GPBoost leads 2 of 4 settings and beats the
+square-root Gaussian GP in all four. With radar, every model improves, but
+the square-root Gaussian GP improves most (27% against 12%) and leads all
+four settings; Tweedie GPBoost drops to rank 3–5. The Tweedie models keep
+far better calibrated zero-rain probabilities.
+
 The pooled Tweedie GPBoost results include 7 fixed-kernel refits out of
 1,297 fits (43 with per-day kernels). Unguarded fits sometimes produced
 extreme predicted means. The sensitivity results and the refit counts are
@@ -87,6 +97,8 @@ python benchmark.py --workers 4 --pooled --covariates terrain --output results/c
 python benchmark.py --workers 4 --pooled --covariates era5 --output results/covariates/era5
 python benchmark.py --workers 4 --pooled --covariates terrain era5 --output results/covariates/terrain_era5
 python compare_covariates.py
+# Arizona panel with a radar covariate (results/radar_panels/README.md):
+python benchmark.py --workers 4 --pooled --data data/radar_panels --covariates radar --output results/radar_panels/radar
 # Simulation study:
 python simulation/simulate.py --workers 4 --replicates 40
 python simulation/report.py

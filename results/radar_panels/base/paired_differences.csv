@@ -1,0 +1,257 @@
+dataset,scenario,metric,baseline,days,difference,lower_95,upper_95
+noaa_arizona,scattered_sparse,crps,Gaussian GP,57,-0.3022415,-0.4158329,-0.2053631
+noaa_arizona,scattered_sparse,crps,Gaussian GPBoost,57,-0.3111736,-0.4141325,-0.2169927
+noaa_arizona,scattered_sparse,crps,Hurdle spatial GP,57,-0.02102224,-0.05074457,0.005634916
+noaa_arizona,scattered_sparse,crps,Hurdle trees,57,-0.02106034,-0.04925825,0.004772099
+noaa_arizona,scattered_sparse,crps,IDW,57,-0.1020248,-0.1531801,-0.05904351
+noaa_arizona,scattered_sparse,crps,Sqrt Gaussian GP,57,-0.07079606,-0.1087045,-0.03398257
+noaa_arizona,scattered_sparse,crps,Tweedie GP,57,-0.08885535,-0.1447832,-0.03821096
+noaa_arizona,scattered_sparse,crps,Tweedie trees,57,-0.06252048,-0.110971,-0.02319336
+noaa_arizona,scattered_sparse,mae,Gaussian GP,57,-0.3694441,-0.5327876,-0.2396144
+noaa_arizona,scattered_sparse,mae,Gaussian GPBoost,57,-0.3891333,-0.5300319,-0.2598931
+noaa_arizona,scattered_sparse,mae,Hurdle spatial GP,57,0.048104,-0.01092797,0.1105957
+noaa_arizona,scattered_sparse,mae,Hurdle trees,57,0.09343039,0.01466003,0.1985707
+noaa_arizona,scattered_sparse,mae,IDW,57,0.1652429,0.0849913,0.2666891
+noaa_arizona,scattered_sparse,mae,Sqrt Gaussian GP,57,0.1694858,0.09861156,0.243873
+noaa_arizona,scattered_sparse,mae,Tweedie GP,57,-1.091932,-1.65351,-0.5875752
+noaa_arizona,scattered_sparse,mae,Tweedie trees,57,0.1704704,0.0897325,0.2591707
+noaa_arizona,scattered_sparse,mse,Gaussian GP,57,-1.825993,-4.303509,0.04800115
+noaa_arizona,scattered_sparse,mse,Gaussian GPBoost,57,-2.028191,-3.977096,-0.6314251
+noaa_arizona,scattered_sparse,mse,Hurdle spatial GP,57,0.1051174,-0.9448367,1.190927
+noaa_arizona,scattered_sparse,mse,Hurdle trees,57,0.8468783,-0.5945139,2.663693
+noaa_arizona,scattered_sparse,mse,IDW,57,-0.3372064,-1.630155,1.231147
+noaa_arizona,scattered_sparse,mse,Sqrt Gaussian GP,57,0.248744,-0.8360045,1.338827
+noaa_arizona,scattered_sparse,mse,Tweedie GP,57,-38.97532,-62.42061,-19.33889
+noaa_arizona,scattered_sparse,mse,Tweedie trees,57,-1.926171,-3.928959,-0.3854716
+noaa_arizona,scattered_sparse,brier,Gaussian GP,57,-0.1173559,-0.1446405,-0.09022987
+noaa_arizona,scattered_sparse,brier,Gaussian GPBoost,57,-0.1243188,-0.1521571,-0.09663021
+noaa_arizona,scattered_sparse,brier,Hurdle spatial GP,57,-0.0006981435,-0.003799974,0.002404204
+noaa_arizona,scattered_sparse,brier,Hurdle trees,57,-0.000733102,-0.004936129,0.004120913
+noaa_arizona,scattered_sparse,brier,IDW,57,0.002715772,-0.004326779,0.009539081
+noaa_arizona,scattered_sparse,brier,Sqrt Gaussian GP,57,-0.1321407,-0.1592619,-0.1049431
+noaa_arizona,scattered_sparse,brier,Tweedie GP,57,0.002120275,-0.001644611,0.006015359
+noaa_arizona,scattered_sparse,brier,Tweedie trees,57,-0.008604561,-0.01404059,-0.003792331
+noaa_arizona,scattered_sparse,brier_1mm,Gaussian GP,57,-0.05471776,-0.07294923,-0.03842104
+noaa_arizona,scattered_sparse,brier_1mm,Gaussian GPBoost,57,-0.05666702,-0.0738383,-0.04016882
+noaa_arizona,scattered_sparse,brier_1mm,Hurdle spatial GP,57,-0.0007942891,-0.003690081,0.002119558
+noaa_arizona,scattered_sparse,brier_1mm,Hurdle trees,57,-0.002681009,-0.007035243,0.001645993
+noaa_arizona,scattered_sparse,brier_1mm,IDW,57,-0.001578575,-0.006935238,0.003587568
+noaa_arizona,scattered_sparse,brier_1mm,Sqrt Gaussian GP,57,-0.0119874,-0.01807035,-0.006440466
+noaa_arizona,scattered_sparse,brier_1mm,Tweedie GP,57,0.000582075,-0.002329721,0.003691219
+noaa_arizona,scattered_sparse,brier_1mm,Tweedie trees,57,-0.006020675,-0.01038484,-0.00200541
+noaa_arizona,scattered_sparse,brier_5mm,Gaussian GP,57,-0.01911045,-0.0277527,-0.01123564
+noaa_arizona,scattered_sparse,brier_5mm,Gaussian GPBoost,57,-0.01874834,-0.02710285,-0.01132517
+noaa_arizona,scattered_sparse,brier_5mm,Hurdle spatial GP,57,-0.001842052,-0.004007242,0.0001286907
+noaa_arizona,scattered_sparse,brier_5mm,Hurdle trees,57,-0.002683502,-0.00484629,-0.0007465859
+noaa_arizona,scattered_sparse,brier_5mm,IDW,57,-0.006037264,-0.009358032,-0.002767504
+noaa_arizona,scattered_sparse,brier_5mm,Sqrt Gaussian GP,57,-0.004180767,-0.006263659,-0.002247934
+noaa_arizona,scattered_sparse,brier_5mm,Tweedie GP,57,-0.002596422,-0.005162995,-0.0001853622
+noaa_arizona,scattered_sparse,brier_5mm,Tweedie trees,57,-0.003759689,-0.006680536,-0.001208932
+noaa_arizona,scattered_sparse,brier_10mm,Gaussian GP,57,-0.007183542,-0.01274568,-0.002939803
+noaa_arizona,scattered_sparse,brier_10mm,Gaussian GPBoost,57,-0.007053381,-0.01170159,-0.003308625
+noaa_arizona,scattered_sparse,brier_10mm,Hurdle spatial GP,57,-0.001362684,-0.003234277,6.793909e-05
+noaa_arizona,scattered_sparse,brier_10mm,Hurdle trees,57,-0.00114885,-0.002678288,6.434779e-05
+noaa_arizona,scattered_sparse,brier_10mm,IDW,57,-0.004551836,-0.007637149,-0.001788629
+noaa_arizona,scattered_sparse,brier_10mm,Sqrt Gaussian GP,57,-0.002513471,-0.004627167,-0.0008880048
+noaa_arizona,scattered_sparse,brier_10mm,Tweedie GP,57,-0.001968961,-0.003396332,-0.0006032964
+noaa_arizona,scattered_sparse,brier_10mm,Tweedie trees,57,-0.002199603,-0.004856703,-0.0001023356
+noaa_arizona,scattered_sparse,brier_20mm,Gaussian GP,57,-0.001660481,-0.003830177,-2.377718e-05
+noaa_arizona,scattered_sparse,brier_20mm,Gaussian GPBoost,57,-0.001677057,-0.003754785,-0.0001079952
+noaa_arizona,scattered_sparse,brier_20mm,Hurdle spatial GP,57,-0.0005939294,-0.001567687,0.000160333
+noaa_arizona,scattered_sparse,brier_20mm,Hurdle trees,57,-0.0001641345,-0.0008638437,0.0002814641
+noaa_arizona,scattered_sparse,brier_20mm,IDW,57,-0.002803184,-0.004371498,-0.001426472
+noaa_arizona,scattered_sparse,brier_20mm,Sqrt Gaussian GP,57,-0.0003518386,-0.001701472,0.0005895259
+noaa_arizona,scattered_sparse,brier_20mm,Tweedie GP,57,-0.001227886,-0.002180243,-0.000359748
+noaa_arizona,scattered_sparse,brier_20mm,Tweedie trees,57,-0.0008490203,-0.001936776,-5.359912e-05
+noaa_arizona,scattered_standard,crps,Gaussian GP,57,-0.2318622,-0.3038315,-0.1639066
+noaa_arizona,scattered_standard,crps,Gaussian GPBoost,57,-0.2639982,-0.338114,-0.1964382
+noaa_arizona,scattered_standard,crps,Hurdle spatial GP,57,-0.004955425,-0.03504325,0.02710238
+noaa_arizona,scattered_standard,crps,Hurdle trees,57,-0.02344869,-0.06318895,0.007625807
+noaa_arizona,scattered_standard,crps,IDW,57,-0.06243594,-0.09919828,-0.03059149
+noaa_arizona,scattered_standard,crps,Sqrt Gaussian GP,57,-0.0180464,-0.04378704,0.01244239
+noaa_arizona,scattered_standard,crps,Tweedie GP,57,0.002705363,-0.03195912,0.04482457
+noaa_arizona,scattered_standard,crps,Tweedie trees,57,-0.01165886,-0.05207368,0.02584514
+noaa_arizona,scattered_standard,mae,Gaussian GP,57,-0.3631242,-0.5079468,-0.2301369
+noaa_arizona,scattered_standard,mae,Gaussian GPBoost,57,-0.3904915,-0.5300941,-0.2550421
+noaa_arizona,scattered_standard,mae,Hurdle spatial GP,57,-0.008021901,-0.1159404,0.09687333
+noaa_arizona,scattered_standard,mae,Hurdle trees,57,0.1429907,0.04893026,0.2542749
+noaa_arizona,scattered_standard,mae,IDW,57,0.1631349,0.08143083,0.2533605
+noaa_arizona,scattered_standard,mae,Sqrt Gaussian GP,57,0.1915435,0.1083243,0.2898392
+noaa_arizona,scattered_standard,mae,Tweedie GP,57,-0.6883761,-1.03686,-0.3849209
+noaa_arizona,scattered_standard,mae,Tweedie trees,57,0.3253593,0.2004015,0.4610112
+noaa_arizona,scattered_standard,mse,Gaussian GP,57,1.200492,-0.6861254,3.772653
+noaa_arizona,scattered_standard,mse,Gaussian GPBoost,57,0.4692754,-1.198517,2.569156
+noaa_arizona,scattered_standard,mse,Hurdle spatial GP,57,1.251667,-0.6302037,3.6062
+noaa_arizona,scattered_standard,mse,Hurdle trees,57,1.727848,-0.4371647,4.148528
+noaa_arizona,scattered_standard,mse,IDW,57,1.560541,-0.485498,4.318115
+noaa_arizona,scattered_standard,mse,Sqrt Gaussian GP,57,2.713046,0.7691816,5.523851
+noaa_arizona,scattered_standard,mse,Tweedie GP,57,-18.56759,-31.88555,-7.532054
+noaa_arizona,scattered_standard,mse,Tweedie trees,57,1.658357,-0.6359005,4.311761
+noaa_arizona,scattered_standard,brier,Gaussian GP,57,-0.130497,-0.1590365,-0.1023663
+noaa_arizona,scattered_standard,brier,Gaussian GPBoost,57,-0.1523094,-0.18846,-0.1194286
+noaa_arizona,scattered_standard,brier,Hurdle spatial GP,57,0.00274725,-0.001263076,0.007146354
+noaa_arizona,scattered_standard,brier,Hurdle trees,57,-0.006612674,-0.01226843,-0.001318788
+noaa_arizona,scattered_standard,brier,IDW,57,0.002150055,-0.003187958,0.007175172
+noaa_arizona,scattered_standard,brier,Sqrt Gaussian GP,57,-0.1468373,-0.1749238,-0.1189941
+noaa_arizona,scattered_standard,brier,Tweedie GP,57,0.004144205,0.00127498,0.007195975
+noaa_arizona,scattered_standard,brier,Tweedie trees,57,-0.01268548,-0.01901677,-0.006726311
+noaa_arizona,scattered_standard,brier_1mm,Gaussian GP,57,-0.05478376,-0.07069346,-0.03965521
+noaa_arizona,scattered_standard,brier_1mm,Gaussian GPBoost,57,-0.0608163,-0.07623625,-0.0462317
+noaa_arizona,scattered_standard,brier_1mm,Hurdle spatial GP,57,3.618454e-06,-0.003490894,0.003522186
+noaa_arizona,scattered_standard,brier_1mm,Hurdle trees,57,-0.004428724,-0.008356231,-0.0005945814
+noaa_arizona,scattered_standard,brier_1mm,IDW,57,-0.002545856,-0.007085166,0.002269782
+noaa_arizona,scattered_standard,brier_1mm,Sqrt Gaussian GP,57,-0.009087883,-0.01349799,-0.004704884
+noaa_arizona,scattered_standard,brier_1mm,Tweedie GP,57,0.00171519,-0.001411578,0.004473368
+noaa_arizona,scattered_standard,brier_1mm,Tweedie trees,57,-0.006314586,-0.01023517,-0.002657397
+noaa_arizona,scattered_standard,brier_5mm,Gaussian GP,57,-0.01555832,-0.02213471,-0.009506352
+noaa_arizona,scattered_standard,brier_5mm,Gaussian GPBoost,57,-0.01601844,-0.02299151,-0.009841283
+noaa_arizona,scattered_standard,brier_5mm,Hurdle spatial GP,57,-0.002601646,-0.005518347,-4.250708e-05
+noaa_arizona,scattered_standard,brier_5mm,Hurdle trees,57,-0.003693012,-0.005964446,-0.0016619
+noaa_arizona,scattered_standard,brier_5mm,IDW,57,-0.004032242,-0.007058969,-0.001104933
+noaa_arizona,scattered_standard,brier_5mm,Sqrt Gaussian GP,57,-0.002097547,-0.004149685,-0.0003593988
+noaa_arizona,scattered_standard,brier_5mm,Tweedie GP,57,-3.403276e-05,-0.001634983,0.001502335
+noaa_arizona,scattered_standard,brier_5mm,Tweedie trees,57,-0.002626261,-0.005199495,-0.0005534821
+noaa_arizona,scattered_standard,brier_10mm,Gaussian GP,57,-0.003860351,-0.007385991,-0.0008821446
+noaa_arizona,scattered_standard,brier_10mm,Gaussian GPBoost,57,-0.004322448,-0.008317627,-0.001032556
+noaa_arizona,scattered_standard,brier_10mm,Hurdle spatial GP,57,-0.00176707,-0.004203688,0.0003480888
+noaa_arizona,scattered_standard,brier_10mm,Hurdle trees,57,-0.001152335,-0.003344864,0.0007963944
+noaa_arizona,scattered_standard,brier_10mm,IDW,57,-0.003292014,-0.005383582,-0.001335005
+noaa_arizona,scattered_standard,brier_10mm,Sqrt Gaussian GP,57,-0.0006363247,-0.002104492,0.0007347317
+noaa_arizona,scattered_standard,brier_10mm,Tweedie GP,57,-2.552027e-05,-0.001167286,0.00114833
+noaa_arizona,scattered_standard,brier_10mm,Tweedie trees,57,-0.0003414395,-0.002624599,0.001520589
+noaa_arizona,scattered_standard,brier_20mm,Gaussian GP,57,0.0005100957,-0.000293472,0.001315445
+noaa_arizona,scattered_standard,brier_20mm,Gaussian GPBoost,57,-2.83899e-05,-0.001074764,0.0009460273
+noaa_arizona,scattered_standard,brier_20mm,Hurdle spatial GP,57,0.0004420714,-0.00057895,0.001348433
+noaa_arizona,scattered_standard,brier_20mm,Hurdle trees,57,0.0003300245,-0.001142199,0.001481852
+noaa_arizona,scattered_standard,brier_20mm,IDW,57,-0.001430474,-0.002668426,-0.0003029298
+noaa_arizona,scattered_standard,brier_20mm,Sqrt Gaussian GP,57,0.0008753904,3.87267e-06,0.001953247
+noaa_arizona,scattered_standard,brier_20mm,Tweedie GP,57,0.000583214,-0.000416444,0.002068265
+noaa_arizona,scattered_standard,brier_20mm,Tweedie trees,57,0.0003339385,-0.0007072791,0.00125851
+noaa_arizona,spatial_gap_sparse,crps,Gaussian GP,57,-0.3664568,-0.5401763,-0.2201878
+noaa_arizona,spatial_gap_sparse,crps,Gaussian GPBoost,57,-0.2642826,-0.3661262,-0.1745503
+noaa_arizona,spatial_gap_sparse,crps,Hurdle spatial GP,57,-0.03800691,-0.09985961,0.01527454
+noaa_arizona,spatial_gap_sparse,crps,Hurdle trees,57,-0.01265158,-0.04091225,0.01646502
+noaa_arizona,spatial_gap_sparse,crps,IDW,57,-0.07400023,-0.1320369,-0.02294851
+noaa_arizona,spatial_gap_sparse,crps,Sqrt Gaussian GP,57,-0.1863087,-0.3947718,-0.04690174
+noaa_arizona,spatial_gap_sparse,crps,Tweedie GP,57,-0.1891403,-0.3620764,-0.04904683
+noaa_arizona,spatial_gap_sparse,crps,Tweedie trees,57,-0.02089085,-0.05682601,0.008506623
+noaa_arizona,spatial_gap_sparse,mae,Gaussian GP,57,-0.4195832,-0.7038549,-0.19652
+noaa_arizona,spatial_gap_sparse,mae,Gaussian GPBoost,57,-0.346008,-0.5725636,-0.1379115
+noaa_arizona,spatial_gap_sparse,mae,Hurdle spatial GP,57,0.02182135,-0.1189092,0.1543191
+noaa_arizona,spatial_gap_sparse,mae,Hurdle trees,57,0.06702102,-0.02917239,0.183588
+noaa_arizona,spatial_gap_sparse,mae,IDW,57,0.1219946,0.02534842,0.2349605
+noaa_arizona,spatial_gap_sparse,mae,Sqrt Gaussian GP,57,-0.0313502,-0.3239614,0.1875708
+noaa_arizona,spatial_gap_sparse,mae,Tweedie GP,57,-0.9258197,-1.443288,-0.4632378
+noaa_arizona,spatial_gap_sparse,mae,Tweedie trees,57,0.1482974,0.02604421,0.2681022
+noaa_arizona,spatial_gap_sparse,mse,Gaussian GP,57,-3.185592,-8.844493,0.6747914
+noaa_arizona,spatial_gap_sparse,mse,Gaussian GPBoost,57,-0.8285082,-3.940438,3.080723
+noaa_arizona,spatial_gap_sparse,mse,Hurdle spatial GP,57,-0.1119571,-2.321008,2.00302
+noaa_arizona,spatial_gap_sparse,mse,Hurdle trees,57,0.8682431,-1.061635,3.488858
+noaa_arizona,spatial_gap_sparse,mse,IDW,57,0.3285277,-1.498769,2.581673
+noaa_arizona,spatial_gap_sparse,mse,Sqrt Gaussian GP,57,-4.698462,-14.39092,1.234289
+noaa_arizona,spatial_gap_sparse,mse,Tweedie GP,57,-35.63076,-65.05855,-13.4367
+noaa_arizona,spatial_gap_sparse,mse,Tweedie trees,57,-0.2492379,-1.669279,1.380763
+noaa_arizona,spatial_gap_sparse,brier,Gaussian GP,57,-0.1207138,-0.1525597,-0.09011684
+noaa_arizona,spatial_gap_sparse,brier,Gaussian GPBoost,57,-0.117491,-0.1490377,-0.08818054
+noaa_arizona,spatial_gap_sparse,brier,Hurdle spatial GP,57,-0.001354732,-0.008021215,0.004267302
+noaa_arizona,spatial_gap_sparse,brier,Hurdle trees,57,0.002232975,-0.001245527,0.006074073
+noaa_arizona,spatial_gap_sparse,brier,IDW,57,0.004453772,-0.001340736,0.01016996
+noaa_arizona,spatial_gap_sparse,brier,Sqrt Gaussian GP,57,-0.1352069,-0.1683486,-0.1018577
+noaa_arizona,spatial_gap_sparse,brier,Tweedie GP,57,-0.001457255,-0.01089667,0.007278633
+noaa_arizona,spatial_gap_sparse,brier,Tweedie trees,57,-0.002996868,-0.008790979,0.002658176
+noaa_arizona,spatial_gap_sparse,brier_1mm,Gaussian GP,57,-0.0601136,-0.08213705,-0.03883768
+noaa_arizona,spatial_gap_sparse,brier_1mm,Gaussian GPBoost,57,-0.05015688,-0.06866696,-0.03370271
+noaa_arizona,spatial_gap_sparse,brier_1mm,Hurdle spatial GP,57,-0.001132346,-0.007173671,0.004682086
+noaa_arizona,spatial_gap_sparse,brier_1mm,Hurdle trees,57,0.00111727,-0.002299409,0.004936825
+noaa_arizona,spatial_gap_sparse,brier_1mm,IDW,57,-0.0002209967,-0.005307422,0.005349702
+noaa_arizona,spatial_gap_sparse,brier_1mm,Sqrt Gaussian GP,57,-0.01715912,-0.02855592,-0.00659195
+noaa_arizona,spatial_gap_sparse,brier_1mm,Tweedie GP,57,-0.00511253,-0.01468646,0.004008844
+noaa_arizona,spatial_gap_sparse,brier_1mm,Tweedie trees,57,-7.588009e-05,-0.005024754,0.004545081
+noaa_arizona,spatial_gap_sparse,brier_5mm,Gaussian GP,57,-0.02144382,-0.03192187,-0.01189205
+noaa_arizona,spatial_gap_sparse,brier_5mm,Gaussian GPBoost,57,-0.01724924,-0.0259445,-0.009855053
+noaa_arizona,spatial_gap_sparse,brier_5mm,Hurdle spatial GP,57,-0.003428186,-0.007660946,1.358414e-05
+noaa_arizona,spatial_gap_sparse,brier_5mm,Hurdle trees,57,-0.002070003,-0.005175972,0.0003662321
+noaa_arizona,spatial_gap_sparse,brier_5mm,IDW,57,-0.002318331,-0.006184525,0.001228296
+noaa_arizona,spatial_gap_sparse,brier_5mm,Sqrt Gaussian GP,57,-0.007625797,-0.0151467,-0.001768967
+noaa_arizona,spatial_gap_sparse,brier_5mm,Tweedie GP,57,-0.006372206,-0.01355084,-0.0001665842
+noaa_arizona,spatial_gap_sparse,brier_5mm,Tweedie trees,57,-0.000284754,-0.003290917,0.002470938
+noaa_arizona,spatial_gap_sparse,brier_10mm,Gaussian GP,57,-0.01059118,-0.02081086,-0.003291221
+noaa_arizona,spatial_gap_sparse,brier_10mm,Gaussian GPBoost,57,-0.006688442,-0.01136293,-0.002793495
+noaa_arizona,spatial_gap_sparse,brier_10mm,Hurdle spatial GP,57,-0.002218928,-0.005653064,0.0004610424
+noaa_arizona,spatial_gap_sparse,brier_10mm,Hurdle trees,57,-0.0012991,-0.00334097,0.0002823181
+noaa_arizona,spatial_gap_sparse,brier_10mm,IDW,57,-0.001080713,-0.002777291,0.0002933681
+noaa_arizona,spatial_gap_sparse,brier_10mm,Sqrt Gaussian GP,57,-0.006545484,-0.01572465,-0.0005148575
+noaa_arizona,spatial_gap_sparse,brier_10mm,Tweedie GP,57,-0.004795399,-0.01014035,-0.0005563577
+noaa_arizona,spatial_gap_sparse,brier_10mm,Tweedie trees,57,-0.0006948586,-0.003165662,0.001304831
+noaa_arizona,spatial_gap_sparse,brier_20mm,Gaussian GP,57,-0.003531459,-0.009094413,0.0001920155
+noaa_arizona,spatial_gap_sparse,brier_20mm,Gaussian GPBoost,57,-0.0006755218,-0.001789926,0.0002295302
+noaa_arizona,spatial_gap_sparse,brier_20mm,Hurdle spatial GP,57,-0.0004794527,-0.001356559,0.0003648097
+noaa_arizona,spatial_gap_sparse,brier_20mm,Hurdle trees,57,-0.0002153718,-0.00084262,0.0004575419
+noaa_arizona,spatial_gap_sparse,brier_20mm,IDW,57,-0.003546397,-0.006050635,-0.00143124
+noaa_arizona,spatial_gap_sparse,brier_20mm,Sqrt Gaussian GP,57,-0.003324995,-0.008904417,0.0003153717
+noaa_arizona,spatial_gap_sparse,brier_20mm,Tweedie GP,57,-0.002767871,-0.005708946,-0.0005822651
+noaa_arizona,spatial_gap_sparse,brier_20mm,Tweedie trees,57,-0.0008250814,-0.001883415,-7.184244e-05
+noaa_arizona,spatial_gap_standard,crps,Gaussian GP,57,-0.2892814,-0.4375467,-0.1667844
+noaa_arizona,spatial_gap_standard,crps,Gaussian GPBoost,57,-0.234995,-0.3280759,-0.1528146
+noaa_arizona,spatial_gap_standard,crps,Hurdle spatial GP,57,-0.1054142,-0.2940527,0.01866053
+noaa_arizona,spatial_gap_standard,crps,Hurdle trees,57,0.0245548,-0.03460366,0.0867336
+noaa_arizona,spatial_gap_standard,crps,IDW,57,-0.03003643,-0.09092334,0.02735038
+noaa_arizona,spatial_gap_standard,crps,Sqrt Gaussian GP,57,-0.09258618,-0.2147324,-0.007394488
+noaa_arizona,spatial_gap_standard,crps,Tweedie GP,57,-0.2686064,-0.5204366,-0.07766431
+noaa_arizona,spatial_gap_standard,crps,Tweedie trees,57,-0.02224665,-0.1005415,0.04015871
+noaa_arizona,spatial_gap_standard,mae,Gaussian GP,57,-0.08876862,-0.3948716,0.2389535
+noaa_arizona,spatial_gap_standard,mae,Gaussian GPBoost,57,-0.01272095,-0.2813302,0.3383626
+noaa_arizona,spatial_gap_standard,mae,Hurdle spatial GP,57,0.07879231,-0.4026485,0.4892082
+noaa_arizona,spatial_gap_standard,mae,Hurdle trees,57,0.540124,0.240539,0.9448598
+noaa_arizona,spatial_gap_standard,mae,IDW,57,0.5068466,0.2551153,0.862268
+noaa_arizona,spatial_gap_standard,mae,Sqrt Gaussian GP,57,0.3919131,0.1178008,0.711007
+noaa_arizona,spatial_gap_standard,mae,Tweedie GP,57,-1.156531,-1.767106,-0.635213
+noaa_arizona,spatial_gap_standard,mae,Tweedie trees,57,0.4729348,0.2276293,0.7824253
+noaa_arizona,spatial_gap_standard,mse,Gaussian GP,57,4.375435,-2.913576,14.91128
+noaa_arizona,spatial_gap_standard,mse,Gaussian GPBoost,57,5.526144,-1.759554,15.80624
+noaa_arizona,spatial_gap_standard,mse,Hurdle spatial GP,57,-12.92653,-42.54456,8.72152
+noaa_arizona,spatial_gap_standard,mse,Hurdle trees,57,8.672553,1.319722,20.71597
+noaa_arizona,spatial_gap_standard,mse,IDW,57,7.326798,-0.03625632,18.71337
+noaa_arizona,spatial_gap_standard,mse,Sqrt Gaussian GP,57,4.497187,-2.305614,12.42512
+noaa_arizona,spatial_gap_standard,mse,Tweedie GP,57,-64.83978,-109.7477,-27.14916
+noaa_arizona,spatial_gap_standard,mse,Tweedie trees,57,4.87953,-2.482338,15.73485
+noaa_arizona,spatial_gap_standard,brier,Gaussian GP,57,-0.1246848,-0.1568705,-0.0924412
+noaa_arizona,spatial_gap_standard,brier,Gaussian GPBoost,57,-0.1349332,-0.1722082,-0.09813135
+noaa_arizona,spatial_gap_standard,brier,Hurdle spatial GP,57,0.0004335678,-0.009168016,0.00958239
+noaa_arizona,spatial_gap_standard,brier,Hurdle trees,57,-0.001523304,-0.008247611,0.005141186
+noaa_arizona,spatial_gap_standard,brier,IDW,57,0.003313922,-0.002537209,0.009248145
+noaa_arizona,spatial_gap_standard,brier,Sqrt Gaussian GP,57,-0.1400827,-0.1714744,-0.1067231
+noaa_arizona,spatial_gap_standard,brier,Tweedie GP,57,0.002220664,-0.006619433,0.0101555
+noaa_arizona,spatial_gap_standard,brier,Tweedie trees,57,-0.007145023,-0.01561799,0.0002249722
+noaa_arizona,spatial_gap_standard,brier_1mm,Gaussian GP,57,-0.05400886,-0.07326916,-0.03580265
+noaa_arizona,spatial_gap_standard,brier_1mm,Gaussian GPBoost,57,-0.05632502,-0.07269111,-0.04087165
+noaa_arizona,spatial_gap_standard,brier_1mm,Hurdle spatial GP,57,-0.001702095,-0.009605329,0.006152302
+noaa_arizona,spatial_gap_standard,brier_1mm,Hurdle trees,57,-0.001906972,-0.007418602,0.003476366
+noaa_arizona,spatial_gap_standard,brier_1mm,IDW,57,-0.000194522,-0.004864992,0.00447714
+noaa_arizona,spatial_gap_standard,brier_1mm,Sqrt Gaussian GP,57,-0.01073518,-0.01997769,-0.002792606
+noaa_arizona,spatial_gap_standard,brier_1mm,Tweedie GP,57,-0.003901712,-0.01371821,0.004216452
+noaa_arizona,spatial_gap_standard,brier_1mm,Tweedie trees,57,-0.002006938,-0.008672,0.004114798
+noaa_arizona,spatial_gap_standard,brier_5mm,Gaussian GP,57,-0.0200873,-0.03060896,-0.01109968
+noaa_arizona,spatial_gap_standard,brier_5mm,Gaussian GPBoost,57,-0.01527879,-0.02230247,-0.008920536
+noaa_arizona,spatial_gap_standard,brier_5mm,Hurdle spatial GP,57,-0.004641975,-0.01060006,-0.0002214068
+noaa_arizona,spatial_gap_standard,brier_5mm,Hurdle trees,57,-0.001604914,-0.004909138,0.001222158
+noaa_arizona,spatial_gap_standard,brier_5mm,IDW,57,-0.002978165,-0.005944693,-0.0001787973
+noaa_arizona,spatial_gap_standard,brier_5mm,Sqrt Gaussian GP,57,-0.006627651,-0.01265814,-0.001642648
+noaa_arizona,spatial_gap_standard,brier_5mm,Tweedie GP,57,-0.006840625,-0.01422692,-0.0008425749
+noaa_arizona,spatial_gap_standard,brier_5mm,Tweedie trees,57,-0.002303395,-0.006153897,0.0007594706
+noaa_arizona,spatial_gap_standard,brier_10mm,Gaussian GP,57,-0.009141669,-0.01794816,-0.002689528
+noaa_arizona,spatial_gap_standard,brier_10mm,Gaussian GPBoost,57,-0.005727342,-0.01047237,-0.001825789
+noaa_arizona,spatial_gap_standard,brier_10mm,Hurdle spatial GP,57,-0.004410404,-0.01136855,0.0002183012
+noaa_arizona,spatial_gap_standard,brier_10mm,Hurdle trees,57,0.0003206156,-0.002023517,0.002327709
+noaa_arizona,spatial_gap_standard,brier_10mm,IDW,57,-0.002130141,-0.004347388,-0.0002335521
+noaa_arizona,spatial_gap_standard,brier_10mm,Sqrt Gaussian GP,57,-0.004873151,-0.01167108,-0.0001139525
+noaa_arizona,spatial_gap_standard,brier_10mm,Tweedie GP,57,-0.006554975,-0.0146813,-0.001252024
+noaa_arizona,spatial_gap_standard,brier_10mm,Tweedie trees,57,-0.00231565,-0.00532244,0.0001175359
+noaa_arizona,spatial_gap_standard,brier_20mm,Gaussian GP,57,-0.001762018,-0.005062666,0.0006801834
+noaa_arizona,spatial_gap_standard,brier_20mm,Gaussian GPBoost,57,-0.0006167254,-0.002798477,0.001005976
+noaa_arizona,spatial_gap_standard,brier_20mm,Hurdle spatial GP,57,-0.001702112,-0.004872705,0.0004265131
+noaa_arizona,spatial_gap_standard,brier_20mm,Hurdle trees,57,0.000759095,-0.0006514364,0.002203638
+noaa_arizona,spatial_gap_standard,brier_20mm,IDW,57,-0.001826259,-0.004210583,-8.78066e-05
+noaa_arizona,spatial_gap_standard,brier_20mm,Sqrt Gaussian GP,57,-0.001662208,-0.005051126,0.0007809785
+noaa_arizona,spatial_gap_standard,brier_20mm,Tweedie GP,57,-0.004658875,-0.008216664,-0.001675404
+noaa_arizona,spatial_gap_standard,brier_20mm,Tweedie trees,57,-0.0009128107,-0.002408414,0.0001573629

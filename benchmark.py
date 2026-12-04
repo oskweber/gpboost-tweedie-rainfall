@@ -538,16 +538,22 @@ def summarize(pred):
 
 
 # Covariate sets built by covariates.py. Terrain is static per gauge, ERA5 is per gauge and date.
+# The radar sets are built by collect_radar.py for the panels in data/radar_panels: log(1 + radar-only
+# 24-hour rainfall) over the window that matches each gauge's reading, and the radar quality index.
 COVARIATES = {
     "terrain": ["slope_deg", "northness", "eastness", "tpi_2km", "tpi_10km", "relief_10km"],
     "era5": ["era5_mm_prev", "era5_mm_next"],
+    "radar": ["radar_log_prev"],
+    "radar_quality": ["radar_quality_prev"],
 }
+# Covariate sets stored in another set's table.
+COVARIATE_TABLES = {"radar_quality": "radar"}
 
 
-def add_covariates(data, key, names):
-    folder = ROOT / "data" / "covariates"
+def add_covariates(data, key, names, folder):
     for name in names:
-        table = pd.read_csv(folder / f"{name}.csv").query("dataset == @key").drop(columns="dataset")
+        table = pd.read_csv(folder / f"{COVARIATE_TABLES.get(name, name)}.csv").query("dataset == @key")
+        table = table[[c for c in table if c in ("station", "date") or c in COVARIATES[name]]]
         on = ["station", "date"] if "date" in table else ["station"]
         merged = data.merge(table, on=on, how="left", validate="many_to_one")
         if merged[COVARIATES[name]].isna().any().any():
@@ -565,6 +571,8 @@ def main():
                         help="fix the Tweedie power of the Tweedie GP models; by default GPBoost estimates it")
     parser.add_argument("--unguarded", action="store_true")
     parser.add_argument("--output", type=Path, default=ROOT / "results")
+    parser.add_argument("--data", type=Path, default=ROOT / "data",
+                        help="folder of panel CSVs, with covariate tables in its covariates/ subfolder")
     parser.add_argument("--pooled", action="store_true",
                         help="fix GP kernel parameters at values pooled over the other dates' training gauges")
     parser.add_argument("--covariates", nargs="+", choices=sorted(COVARIATES), default=[],
@@ -572,7 +580,7 @@ def main():
     args = parser.parse_args()
     features = FEATURES + [column for name in args.covariates for column in COVARIATES[name]]
     jobs = []
-    for path in sorted((ROOT / "data").glob("*.csv")):
+    for path in sorted(args.data.glob("*.csv")):
         key = path.stem
         if args.only and key not in args.only:
             continue
@@ -580,7 +588,7 @@ def main():
         if args.covariates:
             if key == "swiss_sic97":
                 continue  # SIC97 has no georeferenced coordinates for covariate extraction.
-            data = add_covariates(data, key, args.covariates)
+            data = add_covariates(data, key, args.covariates, args.data / "covariates")
         for date, day in data.groupby("date", sort=True):
             for scenario, repeat, train, test in split_day(key, day):
                 if not args.scenario or scenario in args.scenario:

@@ -1,0 +1,109 @@
+dataset,scenario,model,weather,days,crps,brier,mae,evaluations
+noaa_arizona,scattered_sparse,Gaussian GP,mixed,23,1.820504,0.2173083,2.833522,873
+noaa_arizona,scattered_sparse,Gaussian GP,mostly dry,40,0.5286571,0.1793642,0.8343664,1743
+noaa_arizona,scattered_sparse,Gaussian GP,mostly wet,2,4.052652,0.1634954,6.080639,96
+noaa_arizona,scattered_sparse,Gaussian GPBoost,mixed,23,2.500717,0.3185119,4.116151,873
+noaa_arizona,scattered_sparse,Gaussian GPBoost,mostly dry,40,0.5306215,0.2131812,0.9327707,1743
+noaa_arizona,scattered_sparse,Gaussian GPBoost,mostly wet,2,5.09479,0.2239464,7.812375,96
+noaa_arizona,scattered_sparse,Hurdle spatial GP,mixed,23,1.818561,0.1674802,3.122517,873
+noaa_arizona,scattered_sparse,Hurdle spatial GP,mostly dry,40,0.3472737,0.08288721,0.6521298,1743
+noaa_arizona,scattered_sparse,Hurdle spatial GP,mostly wet,2,3.712215,0.2380718,5.406347,96
+noaa_arizona,scattered_sparse,Hurdle trees,mixed,23,1.857491,0.1554354,3.00699,873
+noaa_arizona,scattered_sparse,Hurdle trees,mostly dry,40,0.3476933,0.08288721,0.6521298,1743
+noaa_arizona,scattered_sparse,Hurdle trees,mostly wet,2,4.463475,0.2380718,5.902732,96
+noaa_arizona,scattered_sparse,IDW,mixed,23,2.21962,0.1931249,3.230602,873
+noaa_arizona,scattered_sparse,IDW,mostly dry,40,0.3911734,0.07915333,0.6235035,1743
+noaa_arizona,scattered_sparse,IDW,mostly wet,2,4.81841,0.2289844,6.850856,96
+noaa_arizona,scattered_sparse,Sqrt Gaussian GP,mixed,23,1.442875,0.2554525,1.968112,873
+noaa_arizona,scattered_sparse,Sqrt Gaussian GP,mostly dry,40,0.3731612,0.1893537,0.5202269,1743
+noaa_arizona,scattered_sparse,Sqrt Gaussian GP,mostly wet,2,3.905039,0.1940801,5.624634,96
+noaa_arizona,scattered_sparse,Tweedie GP,mixed,23,1.911068,0.1309415,3.327406,873
+noaa_arizona,scattered_sparse,Tweedie GP,mostly dry,40,0.470116,0.06857863,1.010456,1743
+noaa_arizona,scattered_sparse,Tweedie GP,mostly wet,2,4.266759,0.1838978,7.39966,96
+noaa_arizona,scattered_sparse,Tweedie GPBoost,mixed,23,1.764108,0.1659579,2.830778,873
+noaa_arizona,scattered_sparse,Tweedie GPBoost,mostly dry,40,0.3378735,0.07874994,0.6391994,1743
+noaa_arizona,scattered_sparse,Tweedie GPBoost,mostly wet,2,4.261411,0.2229017,6.44338,96
+noaa_arizona,scattered_sparse,Tweedie trees,mixed,23,1.624609,0.152275,2.071153,873
+noaa_arizona,scattered_sparse,Tweedie trees,mostly dry,40,0.3322956,0.08191463,0.4968593,1743
+noaa_arizona,scattered_sparse,Tweedie trees,mostly wet,2,3.88927,0.1925355,5.804143,96
+noaa_arizona,scattered_standard,Gaussian GP,mixed,22,1.925609,0.2188631,3.150193,936
+noaa_arizona,scattered_standard,Gaussian GP,mostly dry,39,0.4260154,0.190111,0.7671951,1725
+noaa_arizona,scattered_standard,Gaussian GP,mostly wet,1,6.015183,0.1708742,8.898879,51
+noaa_arizona,scattered_standard,Gaussian GPBoost,mixed,22,2.448562,0.2923306,4.138981,936
+noaa_arizona,scattered_standard,Gaussian GPBoost,mostly dry,39,0.4471088,0.2375022,0.8086278,1725
+noaa_arizona,scattered_standard,Gaussian GPBoost,mostly wet,1,7.004133,0.2145124,10.56846,51
+noaa_arizona,scattered_standard,Hurdle spatial GP,mixed,22,1.609844,0.163882,2.708505,936
+noaa_arizona,scattered_standard,Hurdle spatial GP,mostly dry,39,0.3091589,0.06952985,0.7555298,1725
+noaa_arizona,scattered_standard,Hurdle spatial GP,mostly wet,1,5.919324,0.2077616,8.169318,51
+noaa_arizona,scattered_standard,Hurdle trees,mixed,22,1.697412,0.1485443,2.329435,936
+noaa_arizona,scattered_standard,Hurdle trees,mostly dry,39,0.2898275,0.06307702,0.5358795,1725
+noaa_arizona,scattered_standard,Hurdle trees,mostly wet,1,5.982229,0.1797247,7.845394,51
+noaa_arizona,scattered_standard,IDW,mixed,22,2.178074,0.1871491,3.231664,936
+noaa_arizona,scattered_standard,IDW,mostly dry,39,0.3192172,0.07014274,0.5030774,1725
+noaa_arizona,scattered_standard,IDW,mostly wet,1,6.57107,0.1815187,9.153276,51
+noaa_arizona,scattered_standard,Sqrt Gaussian GP,mixed,22,1.485083,0.2540431,2.106625,936
+noaa_arizona,scattered_standard,Sqrt Gaussian GP,mostly dry,39,0.2702042,0.2005308,0.4010922,1725
+noaa_arizona,scattered_standard,Sqrt Gaussian GP,mostly wet,1,5.661949,0.2168395,8.322941,51
+noaa_arizona,scattered_standard,Tweedie GP,mixed,22,1.703982,0.126218,3.629089,936
+noaa_arizona,scattered_standard,Tweedie GP,mostly dry,39,0.4758551,0.05139931,1.030447,1725
+noaa_arizona,scattered_standard,Tweedie GP,mostly wet,1,5.769751,0.171448,10.88789,51
+noaa_arizona,scattered_standard,Tweedie GPBoost,mixed,22,1.680175,0.1584061,2.544642,936
+noaa_arizona,scattered_standard,Tweedie GPBoost,mostly dry,39,0.2850688,0.06626546,0.5159147,1725
+noaa_arizona,scattered_standard,Tweedie GPBoost,mostly wet,1,6.321768,0.204652,9.69362,51
+noaa_arizona,scattered_standard,Tweedie trees,mixed,22,1.583887,0.1531524,1.995152,936
+noaa_arizona,scattered_standard,Tweedie trees,mostly dry,39,0.2877342,0.07194207,0.3848647,1725
+noaa_arizona,scattered_standard,Tweedie trees,mostly wet,1,5.628265,0.1779168,7.486607,51
+noaa_arizona,spatial_gap_sparse,Gaussian GP,mixed,23,1.7989,0.2276906,2.798468,872
+noaa_arizona,spatial_gap_sparse,Gaussian GP,mostly dry,43,0.7694252,0.1874609,1.046688,1789
+noaa_arizona,spatial_gap_sparse,Gaussian GP,mostly wet,1,8.202801,0.1669391,11.65984,51
+noaa_arizona,spatial_gap_sparse,Gaussian GPBoost,mixed,23,2.488449,0.3243314,4.162447,872
+noaa_arizona,spatial_gap_sparse,Gaussian GPBoost,mostly dry,43,0.849782,0.2233616,1.27639,1789
+noaa_arizona,spatial_gap_sparse,Gaussian GPBoost,mostly wet,1,7.075742,0.2051707,10.96502,51
+noaa_arizona,spatial_gap_sparse,Hurdle spatial GP,mixed,23,1.749575,0.1696508,2.917602,872
+noaa_arizona,spatial_gap_sparse,Hurdle spatial GP,mostly dry,43,0.7444872,0.1164954,1.047701,1789
+noaa_arizona,spatial_gap_sparse,Hurdle spatial GP,mostly wet,1,6.706167,0.2236863,9.263475,51
+noaa_arizona,spatial_gap_sparse,Hurdle trees,mixed,23,1.811953,0.1625835,3.068555,872
+noaa_arizona,spatial_gap_sparse,Hurdle trees,mostly dry,43,0.7479378,0.1164954,1.047701,1789
+noaa_arizona,spatial_gap_sparse,Hurdle trees,mostly wet,1,6.425751,0.2236863,8.457332,51
+noaa_arizona,spatial_gap_sparse,IDW,mixed,23,2.17955,0.2204865,3.29223,872
+noaa_arizona,spatial_gap_sparse,IDW,mostly dry,43,0.7593339,0.1124458,1.062984,1789
+noaa_arizona,spatial_gap_sparse,IDW,mostly wet,1,7.901429,0.1877949,12.19791,51
+noaa_arizona,spatial_gap_sparse,Sqrt Gaussian GP,mixed,23,1.390545,0.2579479,1.96493,872
+noaa_arizona,spatial_gap_sparse,Sqrt Gaussian GP,mostly dry,43,0.6272887,0.2005174,0.7659355,1789
+noaa_arizona,spatial_gap_sparse,Sqrt Gaussian GP,mostly wet,1,8.172609,0.1976617,11.72742,51
+noaa_arizona,spatial_gap_sparse,Tweedie GP,mixed,23,1.966769,0.1482421,3.653124,872
+noaa_arizona,spatial_gap_sparse,Tweedie GP,mostly dry,43,0.8556315,0.09390741,1.422324,1789
+noaa_arizona,spatial_gap_sparse,Tweedie GP,mostly wet,1,8.136023,0.1721693,15.01012,51
+noaa_arizona,spatial_gap_sparse,Tweedie GPBoost,mixed,23,1.763533,0.1934873,2.901569,872
+noaa_arizona,spatial_gap_sparse,Tweedie GPBoost,mostly dry,43,0.7218796,0.1065233,1.06934,1789
+noaa_arizona,spatial_gap_sparse,Tweedie GPBoost,mostly wet,1,6.958218,0.2320306,10.46985,51
+noaa_arizona,spatial_gap_sparse,Tweedie trees,mixed,23,1.626569,0.1774808,2.17311,872
+noaa_arizona,spatial_gap_sparse,Tweedie trees,mostly dry,43,0.6533642,0.1050281,0.8389835,1789
+noaa_arizona,spatial_gap_sparse,Tweedie trees,mostly wet,1,6.012645,0.222345,8.714376,51
+noaa_arizona,spatial_gap_standard,Gaussian GP,mixed,26,1.789835,0.2032327,2.952972,954
+noaa_arizona,spatial_gap_standard,Gaussian GP,mostly dry,42,0.8021645,0.196063,1.11561,1709
+noaa_arizona,spatial_gap_standard,Gaussian GP,mostly wet,2,4.575048,0.2399473,7.395067,49
+noaa_arizona,spatial_gap_standard,Gaussian GPBoost,mixed,26,2.447105,0.290588,4.167697,954
+noaa_arizona,spatial_gap_standard,Gaussian GPBoost,mostly dry,42,0.8828192,0.2607705,1.256571,1709
+noaa_arizona,spatial_gap_standard,Gaussian GPBoost,mostly wet,2,4.944507,0.2968932,8.162651,49
+noaa_arizona,spatial_gap_standard,Hurdle spatial GP,mixed,26,1.677002,0.1612272,2.727129,954
+noaa_arizona,spatial_gap_standard,Hurdle spatial GP,mostly dry,42,0.7357129,0.1000977,1.174585,1709
+noaa_arizona,spatial_gap_standard,Hurdle spatial GP,mostly wet,2,3.585378,0.2663266,6.136802,49
+noaa_arizona,spatial_gap_standard,Hurdle trees,mixed,26,1.819737,0.1255743,2.398585,954
+noaa_arizona,spatial_gap_standard,Hurdle trees,mostly dry,42,0.7019883,0.08997457,0.9594317,1709
+noaa_arizona,spatial_gap_standard,Hurdle trees,mostly wet,2,3.185981,0.2780255,5.19874,49
+noaa_arizona,spatial_gap_standard,IDW,mixed,26,2.189165,0.1799443,3.177345,954
+noaa_arizona,spatial_gap_standard,IDW,mostly dry,42,0.7665721,0.1066731,1.050572,1709
+noaa_arizona,spatial_gap_standard,IDW,mostly wet,2,4.288852,0.2766677,7.536427,49
+noaa_arizona,spatial_gap_standard,Sqrt Gaussian GP,mixed,26,1.454764,0.2257734,2.059047,954
+noaa_arizona,spatial_gap_standard,Sqrt Gaussian GP,mostly dry,42,0.657471,0.2133124,0.8078584,1709
+noaa_arizona,spatial_gap_standard,Sqrt Gaussian GP,mostly wet,2,4.449751,0.2848066,7.14712,49
+noaa_arizona,spatial_gap_standard,Tweedie GP,mixed,26,1.69565,0.1185425,3.177246,954
+noaa_arizona,spatial_gap_standard,Tweedie GP,mostly dry,42,0.7543341,0.08124637,1.410562,1709
+noaa_arizona,spatial_gap_standard,Tweedie GP,mostly wet,2,5.021893,0.2361499,9.934244,49
+noaa_arizona,spatial_gap_standard,Tweedie GPBoost,mixed,26,1.710346,0.1609381,2.995999,954
+noaa_arizona,spatial_gap_standard,Tweedie GPBoost,mostly dry,42,0.698271,0.09307935,1.055327,1709
+noaa_arizona,spatial_gap_standard,Tweedie GPBoost,mostly wet,2,4.761996,0.2899928,8.648336,49
+noaa_arizona,spatial_gap_standard,Tweedie trees,mixed,26,1.627577,0.1452377,2.161673,954
+noaa_arizona,spatial_gap_standard,Tweedie trees,mostly dry,42,0.6693341,0.09949404,0.8280725,1709
+noaa_arizona,spatial_gap_standard,Tweedie trees,mostly wet,2,3.689896,0.2682988,5.785906,49
