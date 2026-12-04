@@ -1,0 +1,142 @@
+dataset,date,scenario,repeat,model,stage,error
+dwd_germany,2022-05-09,scattered_standard,1,Tweedie GP,initial,excessive predictive mean or upper tail
+dwd_germany,2022-05-09,scattered_standard,1,Tweedie GP,refit,excessive predictive mean or upper tail
+dwd_germany,2022-05-09,scattered_sparse,1,Tweedie GP,initial,excessive predictive mean or upper tail
+dwd_germany,2022-05-09,scattered_sparse,1,Tweedie GP,refit,excessive predictive mean or upper tail
+dwd_germany,2022-05-17,scattered_standard,1,Tweedie GP,initial,excessive predictive mean or upper tail
+dwd_germany,2022-05-17,scattered_standard,1,Tweedie GP,refit,excessive predictive mean or upper tail
+dwd_germany,2022-05-25,scattered_standard,1,Tweedie GP,initial,excessive predictive mean or upper tail
+dwd_germany,2022-05-25,scattered_standard,1,Tweedie GP,refit,excessive predictive mean or upper tail
+dwd_germany,2022-05-25,scattered_standard,1,Hurdle spatial GP,initial,excessive predictive mean or upper tail
+dwd_germany,2022-05-25,scattered_standard,1,Hurdle spatial GP,refit,excessive predictive mean or upper tail
+dwd_germany,2022-05-25,scattered_sparse,1,Tweedie GP,initial,excessive predictive mean or upper tail
+dwd_germany,2022-05-25,scattered_sparse,1,Tweedie GP,refit,excessive predictive mean or upper tail
+dwd_germany,2022-06-02,scattered_standard,1,Tweedie GP,initial,excessive predictive mean or upper tail
+dwd_germany,2022-06-02,scattered_standard,1,Tweedie GP,refit,excessive predictive mean or upper tail
+dwd_germany,2022-06-02,scattered_sparse,1,Tweedie GP,initial,excessive predictive mean or upper tail
+dwd_germany,2022-06-02,scattered_sparse,1,Tweedie GP,refit,excessive predictive mean or upper tail
+dwd_germany,2022-06-10,scattered_standard,1,Tweedie GP,initial,excessive predictive mean or upper tail
+dwd_germany,2022-06-10,scattered_standard,1,Tweedie GP,refit,excessive predictive mean or upper tail
+dwd_germany,2022-06-10,scattered_sparse,1,Tweedie GP,initial,excessive predictive mean or upper tail
+dwd_germany,2022-06-10,scattered_sparse,1,Tweedie GP,refit,excessive predictive mean or upper tail
+dwd_germany,2022-07-04,scattered_standard,1,Tweedie GP,initial,excessive predictive mean or upper tail
+dwd_germany,2022-07-04,scattered_standard,1,Tweedie GP,refit,excessive predictive mean or upper tail
+dwd_germany,2022-07-04,scattered_sparse,1,Tweedie GP,initial,excessive predictive mean or upper tail
+dwd_germany,2022-07-04,scattered_sparse,1,Tweedie GP,refit,excessive predictive mean or upper tail
+dwd_germany,2022-07-04,scattered_sparse,1,Hurdle spatial GP,initial,excessive predictive mean or upper tail
+dwd_germany,2022-07-04,scattered_sparse,1,Hurdle spatial GP,refit,excessive predictive mean or upper tail
+dwd_germany,2022-07-12,scattered_standard,1,Tweedie GP,initial,overflow encountered in exp
+dwd_germany,2022-07-12,scattered_standard,1,Tweedie GP,refit,lam value too large
+dwd_germany,2022-07-12,scattered_sparse,1,Tweedie GP,initial,lam value too large
+dwd_germany,2022-07-12,scattered_sparse,1,Tweedie GP,refit,lam value too large
+dwd_germany,2022-07-28,scattered_standard,1,Tweedie GP,initial,excessive predictive mean or upper tail
+dwd_germany,2022-07-28,scattered_standard,1,Tweedie GP,refit,excessive predictive mean or upper tail
+dwd_germany,2022-07-28,scattered_standard,1,Hurdle spatial GP,initial,excessive predictive mean or upper tail
+dwd_germany,2022-07-28,scattered_standard,1,Hurdle spatial GP,refit,excessive predictive mean or upper tail
+dwd_germany,2022-07-28,scattered_sparse,1,Tweedie GP,initial,excessive predictive mean or upper tail
+dwd_germany,2022-07-28,scattered_sparse,1,Tweedie GP,refit,excessive predictive mean or upper tail
+dwd_germany,2022-08-13,scattered_standard,1,Tweedie GP,initial,excessive predictive mean or upper tail
+dwd_germany,2022-08-13,scattered_standard,1,Tweedie GP,refit,excessive predictive mean or upper tail
+dwd_germany,2022-08-21,scattered_standard,1,Tweedie GP,initial,excessive predictive mean or upper tail
+dwd_germany,2022-08-21,scattered_standard,1,Tweedie GP,refit,excessive predictive mean or upper tail
+dwd_germany,2022-08-21,scattered_sparse,1,Tweedie GP,initial,excessive predictive mean or upper tail
+dwd_germany,2022-08-21,scattered_sparse,1,Tweedie GP,refit,excessive predictive mean or upper tail
+dwd_germany,2022-08-29,scattered_standard,1,Tweedie GP,initial,excessive predictive mean or upper tail
+dwd_germany,2022-08-29,scattered_standard,1,Tweedie GP,refit,excessive predictive mean or upper tail
+dwd_germany,2022-08-29,scattered_sparse,1,Tweedie GP,initial,excessive predictive mean or upper tail
+dwd_germany,2022-08-29,scattered_sparse,1,Tweedie GP,refit,excessive predictive mean or upper tail
+dwd_germany,2022-09-06,scattered_standard,1,Tweedie GP,initial,excessive predictive mean or upper tail
+dwd_germany,2022-09-06,scattered_standard,1,Tweedie GP,refit,excessive predictive mean or upper tail
+dwd_germany,2022-09-06,scattered_standard,1,Hurdle spatial GP,initial,excessive predictive mean or upper tail
+dwd_germany,2022-09-06,scattered_standard,1,Hurdle spatial GP,refit,excessive predictive mean or upper tail
+dwd_germany,2022-09-06,scattered_sparse,1,Tweedie GP,initial,excessive predictive mean or upper tail
+dwd_germany,2022-09-06,scattered_sparse,1,Tweedie GP,refit,excessive predictive mean or upper tail
+dwd_germany,2022-09-14,scattered_sparse,0,Tweedie GP,initial,excessive predictive mean or upper tail
+dwd_germany,2022-09-14,scattered_sparse,0,Tweedie GPBoost,initial,excessive predictive mean or upper tail
+dwd_germany,2022-09-14,scattered_sparse,1,Tweedie GP,initial,excessive predictive mean or upper tail
+dwd_germany,2022-09-14,scattered_sparse,1,Tweedie GP,refit,excessive predictive mean or upper tail
+dwd_germany,2022-09-14,scattered_sparse,1,Hurdle spatial GP,initial,excessive predictive mean or upper tail
+dwd_germany,2022-09-14,scattered_sparse,1,Hurdle spatial GP,refit,excessive predictive mean or upper tail
+dwd_germany,2022-09-14,scattered_sparse,2,Tweedie GPBoost,initial,excessive predictive mean or upper tail
+dwd_germany,2022-09-14,spatial_gap_standard,2,Tweedie GP,initial,excessive predictive mean or upper tail
+dwd_germany,2022-09-14,spatial_gap_standard,2,Tweedie GPBoost,initial,excessive predictive mean or upper tail
+dwd_germany,2022-09-22,scattered_sparse,1,Tweedie GP,initial,excessive predictive mean or upper tail
+dwd_germany,2022-09-22,scattered_sparse,1,Tweedie GP,refit,excessive predictive mean or upper tail
+dwd_germany,2023-05-09,spatial_gap_standard,2,Tweedie GPBoost,initial,excessive predictive mean or upper tail
+dwd_germany,2023-05-17,scattered_standard,1,Tweedie GP,initial,excessive predictive mean or upper tail
+dwd_germany,2023-05-17,scattered_standard,1,Tweedie GP,refit,excessive predictive mean or upper tail
+dwd_germany,2023-05-17,scattered_sparse,1,Tweedie GP,initial,excessive predictive mean or upper tail
+dwd_germany,2023-05-17,scattered_sparse,1,Tweedie GP,refit,excessive predictive mean or upper tail
+dwd_germany,2023-06-02,scattered_standard,1,Tweedie GP,initial,lam value too large
+dwd_germany,2023-06-02,scattered_standard,1,Tweedie GP,refit,lam value too large
+dwd_germany,2023-06-10,scattered_sparse,1,Tweedie GP,initial,excessive predictive mean or upper tail
+dwd_germany,2023-06-10,scattered_sparse,1,Tweedie GP,refit,excessive predictive mean or upper tail
+dwd_germany,2023-06-26,scattered_sparse,1,Tweedie GP,initial,excessive predictive mean or upper tail
+dwd_germany,2023-06-26,scattered_sparse,1,Tweedie GP,refit,excessive predictive mean or upper tail
+dwd_germany,2023-07-20,scattered_standard,1,Tweedie GP,initial,excessive predictive mean or upper tail
+dwd_germany,2023-07-20,scattered_standard,1,Tweedie GP,refit,excessive predictive mean or upper tail
+dwd_germany,2023-07-20,scattered_sparse,1,Tweedie GP,initial,excessive predictive mean or upper tail
+dwd_germany,2023-07-20,scattered_sparse,1,Tweedie GP,refit,excessive predictive mean or upper tail
+dwd_germany,2023-07-28,spatial_gap_standard,2,Tweedie GP,initial,excessive predictive mean or upper tail
+dwd_germany,2023-07-28,spatial_gap_standard,2,Tweedie GPBoost,initial,excessive predictive mean or upper tail
+dwd_germany,2023-08-05,scattered_sparse,1,Tweedie GP,initial,excessive predictive mean or upper tail
+dwd_germany,2023-08-13,scattered_standard,1,Tweedie GP,initial,excessive predictive mean or upper tail
+dwd_germany,2023-08-13,scattered_standard,1,Tweedie GP,refit,excessive predictive mean or upper tail
+dwd_germany,2023-08-13,scattered_standard,1,Hurdle spatial GP,initial,excessive predictive mean or upper tail
+dwd_germany,2023-08-13,scattered_standard,1,Hurdle spatial GP,refit,excessive predictive mean or upper tail
+dwd_germany,2023-08-13,scattered_sparse,1,Tweedie GP,initial,excessive predictive mean or upper tail
+dwd_germany,2023-08-13,scattered_sparse,1,Tweedie GP,refit,excessive predictive mean or upper tail
+dwd_germany,2023-08-13,scattered_sparse,1,Hurdle spatial GP,initial,excessive predictive mean or upper tail
+dwd_germany,2023-08-13,scattered_sparse,1,Hurdle spatial GP,refit,excessive predictive mean or upper tail
+dwd_germany,2023-08-21,scattered_standard,1,Tweedie GP,initial,excessive predictive mean or upper tail
+dwd_germany,2023-08-21,scattered_sparse,1,Tweedie GP,initial,excessive predictive mean or upper tail
+dwd_germany,2023-08-21,scattered_sparse,1,Tweedie GP,refit,excessive predictive mean or upper tail
+dwd_germany,2023-08-29,scattered_sparse,1,Tweedie GP,initial,excessive predictive mean or upper tail
+dwd_germany,2023-08-29,scattered_sparse,1,Tweedie GP,refit,excessive predictive mean or upper tail
+dwd_germany,2023-09-06,scattered_standard,1,Tweedie GP,initial,excessive predictive mean or upper tail
+dwd_germany,2023-09-06,scattered_standard,1,Tweedie GP,refit,excessive predictive mean or upper tail
+dwd_germany,2023-09-14,scattered_standard,1,Tweedie GP,initial,excessive predictive mean or upper tail
+dwd_germany,2023-09-14,scattered_standard,1,Tweedie GP,refit,excessive predictive mean or upper tail
+dwd_germany,2023-09-14,scattered_sparse,1,Tweedie GP,initial,excessive predictive mean or upper tail
+dwd_germany,2023-09-14,scattered_sparse,1,Tweedie GP,refit,excessive predictive mean or upper tail
+dwd_germany,2023-09-14,spatial_gap_sparse,2,Tweedie GP,initial,excessive predictive mean or upper tail
+dwd_germany,2023-09-22,spatial_gap_standard,2,Tweedie GP,initial,excessive predictive mean or upper tail
+dwd_germany,2023-09-22,spatial_gap_standard,2,Tweedie GPBoost,initial,excessive predictive mean or upper tail
+dwd_germany,2024-05-09,scattered_standard,1,Tweedie GP,initial,excessive predictive mean or upper tail
+dwd_germany,2024-05-09,scattered_standard,1,Tweedie GP,refit,excessive predictive mean or upper tail
+dwd_germany,2024-05-09,scattered_sparse,1,Tweedie GP,initial,excessive predictive mean or upper tail
+dwd_germany,2024-05-09,scattered_sparse,1,Tweedie GP,refit,excessive predictive mean or upper tail
+dwd_germany,2024-05-17,spatial_gap_standard,2,Tweedie GP,initial,excessive predictive mean or upper tail
+dwd_germany,2024-05-17,spatial_gap_standard,2,Tweedie GPBoost,initial,excessive predictive mean or upper tail
+dwd_germany,2024-05-25,scattered_sparse,1,Tweedie GP,initial,excessive predictive mean or upper tail
+dwd_germany,2024-05-25,scattered_sparse,1,Tweedie GP,refit,excessive predictive mean or upper tail
+dwd_germany,2024-06-02,scattered_standard,1,Hurdle spatial GP,initial,excessive predictive mean or upper tail
+dwd_germany,2024-06-02,scattered_standard,1,Hurdle spatial GP,refit,excessive predictive mean or upper tail
+dwd_germany,2024-06-02,scattered_sparse,1,Tweedie GP,initial,excessive predictive mean or upper tail
+dwd_germany,2024-06-02,scattered_sparse,1,Tweedie GP,refit,excessive predictive mean or upper tail
+dwd_germany,2024-06-02,scattered_sparse,1,Hurdle spatial GP,initial,excessive predictive mean or upper tail
+dwd_germany,2024-06-02,scattered_sparse,1,Hurdle spatial GP,refit,excessive predictive mean or upper tail
+dwd_germany,2024-06-10,scattered_standard,1,Tweedie GP,initial,excessive predictive mean or upper tail
+dwd_germany,2024-06-10,scattered_standard,1,Tweedie GP,refit,excessive predictive mean or upper tail
+dwd_germany,2024-06-10,scattered_sparse,1,Tweedie GP,initial,excessive predictive mean or upper tail
+dwd_germany,2024-06-10,scattered_sparse,1,Tweedie GP,refit,excessive predictive mean or upper tail
+dwd_germany,2024-06-10,scattered_sparse,1,Hurdle spatial GP,initial,excessive predictive mean or upper tail
+dwd_germany,2024-06-10,scattered_sparse,1,Hurdle spatial GP,refit,excessive predictive mean or upper tail
+dwd_germany,2024-07-12,scattered_sparse,1,Hurdle spatial GP,initial,excessive predictive mean or upper tail
+dwd_germany,2024-07-12,scattered_sparse,1,Hurdle spatial GP,refit,excessive predictive mean or upper tail
+dwd_germany,2024-07-28,scattered_standard,1,Tweedie GP,initial,excessive predictive mean or upper tail
+dwd_germany,2024-07-28,scattered_standard,1,Tweedie GP,refit,excessive predictive mean or upper tail
+dwd_germany,2024-07-28,scattered_sparse,1,Tweedie GP,initial,excessive predictive mean or upper tail
+dwd_germany,2024-07-28,scattered_sparse,1,Tweedie GP,refit,excessive predictive mean or upper tail
+dwd_germany,2024-08-05,scattered_standard,1,Tweedie GP,initial,excessive predictive mean or upper tail
+dwd_germany,2024-08-05,scattered_standard,1,Tweedie GP,refit,excessive predictive mean or upper tail
+dwd_germany,2024-09-06,scattered_sparse,1,Tweedie GP,initial,excessive predictive mean or upper tail
+dwd_germany,2024-09-06,scattered_sparse,1,Tweedie GP,refit,excessive predictive mean or upper tail
+dwd_germany,2024-09-14,scattered_standard,1,Tweedie GP,initial,excessive predictive mean or upper tail
+dwd_germany,2024-09-14,scattered_standard,1,Tweedie GP,refit,excessive predictive mean or upper tail
+dwd_germany,2024-09-14,scattered_standard,1,Hurdle spatial GP,initial,excessive predictive mean or upper tail
+dwd_germany,2024-09-14,scattered_standard,1,Hurdle spatial GP,refit,excessive predictive mean or upper tail
+dwd_germany,2024-09-14,scattered_sparse,1,Tweedie GP,initial,excessive predictive mean or upper tail
+dwd_germany,2024-09-14,scattered_sparse,1,Tweedie GP,refit,excessive predictive mean or upper tail
+dwd_germany,2024-09-14,scattered_sparse,1,Hurdle spatial GP,initial,excessive predictive mean or upper tail
+dwd_germany,2024-09-14,scattered_sparse,1,Hurdle spatial GP,refit,excessive predictive mean or upper tail

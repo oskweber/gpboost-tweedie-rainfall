@@ -12,11 +12,11 @@ model, with the Tweedie power estimated by GPBoost. Kernels are pooled over
 the other dates (`--pooled`) unless noted otherwise.
 
 ```bash
-python collect_radar.py   # optional: rebuilds data/radar_panels from NOAA's AWS buckets
-python benchmark.py --workers 4 --pooled --data data/radar_panels --output results/radar_panels/base
-python benchmark.py --workers 4 --pooled --data data/radar_panels --covariates radar --output results/radar_panels/radar
-python benchmark.py --workers 4 --pooled --data data/radar_panels --covariates radar radar_quality --output results/radar_panels/radar_radar_quality
-python benchmark.py --workers 4 --data data/radar_panels --covariates radar --output results/radar_panels/radar_per_day
+python collect_radar.py --panels noaa_arizona   # optional: rebuilds the panel from NOAA's AWS buckets
+python benchmark.py --workers 4 --pooled --data data/radar_panels --only noaa_arizona --output results/radar_panels/base
+python benchmark.py --workers 4 --pooled --data data/radar_panels --only noaa_arizona --covariates radar --output results/radar_panels/radar
+python benchmark.py --workers 4 --pooled --data data/radar_panels --only noaa_arizona --covariates radar radar_quality --output results/radar_panels/radar_radar_quality
+python benchmark.py --workers 4 --data data/radar_panels --only noaa_arizona --covariates radar --output results/radar_panels/radar_per_day
 python compare_radar.py
 ```
 
