@@ -1,0 +1,109 @@
+dataset,scenario,model,weather,days,crps,brier,mae,evaluations
+dwd_germany,scattered_sparse,Gaussian GP,mixed,25,1.37214,0.155836,2.01276,1386
+dwd_germany,scattered_sparse,Gaussian GP,mostly dry,26,0.1008989,0.2263766,0.1489212,1554
+dwd_germany,scattered_sparse,Gaussian GP,mostly wet,15,1.916416,0.08632209,2.722679,840
+dwd_germany,scattered_sparse,Gaussian GPBoost,mixed,25,1.842258,0.226669,2.854771,1386
+dwd_germany,scattered_sparse,Gaussian GPBoost,mostly dry,26,0.179544,0.2705985,0.2833066,1554
+dwd_germany,scattered_sparse,Gaussian GPBoost,mostly wet,15,2.859557,0.09924848,4.268404,840
+dwd_germany,scattered_sparse,Hurdle spatial GP,mixed,25,1.426658,0.110252,2.209808,1386
+dwd_germany,scattered_sparse,Hurdle spatial GP,mostly dry,26,0.1140519,0.08076872,0.1956093,1554
+dwd_germany,scattered_sparse,Hurdle spatial GP,mostly wet,15,1.804066,0.1083037,2.453864,840
+dwd_germany,scattered_sparse,Hurdle trees,mixed,25,1.517038,0.08739694,2.130494,1386
+dwd_germany,scattered_sparse,Hurdle trees,mostly dry,26,0.1138916,0.08076872,0.1956093,1554
+dwd_germany,scattered_sparse,Hurdle trees,mostly wet,15,2.210162,0.1083037,2.873624,840
+dwd_germany,scattered_sparse,IDW,mixed,25,1.61212,0.1513924,2.240063,1386
+dwd_germany,scattered_sparse,IDW,mostly dry,26,0.1123466,0.06404589,0.169767,1554
+dwd_germany,scattered_sparse,IDW,mostly wet,15,2.852763,0.07823338,4.076667,840
+dwd_germany,scattered_sparse,Sqrt Gaussian GP,mixed,25,1.005642,0.193392,1.289365,1386
+dwd_germany,scattered_sparse,Sqrt Gaussian GP,mostly dry,26,0.09529599,0.2396941,0.1134479,1554
+dwd_germany,scattered_sparse,Sqrt Gaussian GP,mostly wet,15,1.572569,0.06037042,2.20676,840
+dwd_germany,scattered_sparse,Tweedie GP,mixed,25,1.529204,0.1035028,2.057713,1386
+dwd_germany,scattered_sparse,Tweedie GP,mostly dry,26,0.4255117,0.05575838,0.6104641,1554
+dwd_germany,scattered_sparse,Tweedie GP,mostly wet,15,1.731875,0.06726828,2.407026,840
+dwd_germany,scattered_sparse,Tweedie GPBoost,mixed,25,1.246866,0.1172419,1.756898,1386
+dwd_germany,scattered_sparse,Tweedie GPBoost,mostly dry,26,0.1046193,0.06255961,0.1856484,1554
+dwd_germany,scattered_sparse,Tweedie GPBoost,mostly wet,15,2.416971,0.07918466,3.275805,840
+dwd_germany,scattered_sparse,Tweedie trees,mixed,25,1.133485,0.1117208,1.419853,1386
+dwd_germany,scattered_sparse,Tweedie trees,mostly dry,26,0.08830423,0.06176053,0.1041023,1554
+dwd_germany,scattered_sparse,Tweedie trees,mostly wet,15,1.944133,0.08593795,2.661942,840
+dwd_germany,scattered_standard,Gaussian GP,mixed,24,1.295657,0.1426691,2.006908,1344
+dwd_germany,scattered_standard,Gaussian GP,mostly dry,25,0.09883786,0.2459322,0.1609485,1554
+dwd_germany,scattered_standard,Gaussian GP,mostly wet,15,1.855408,0.07496839,2.637069,882
+dwd_germany,scattered_standard,Gaussian GPBoost,mixed,24,1.62214,0.2011371,2.577363,1344
+dwd_germany,scattered_standard,Gaussian GPBoost,mostly dry,25,0.1782405,0.2841064,0.2776871,1554
+dwd_germany,scattered_standard,Gaussian GPBoost,mostly wet,15,2.592408,0.08762212,3.80035,882
+dwd_germany,scattered_standard,Hurdle spatial GP,mixed,24,0.856435,0.117764,1.213029,1344
+dwd_germany,scattered_standard,Hurdle spatial GP,mostly dry,25,0.1083988,0.06638994,0.2167785,1554
+dwd_germany,scattered_standard,Hurdle spatial GP,mostly wet,15,1.766102,0.07559173,2.42904,882
+dwd_germany,scattered_standard,Hurdle trees,mixed,24,1.142947,0.07601774,1.324103,1344
+dwd_germany,scattered_standard,Hurdle trees,mostly dry,25,0.09981358,0.05230322,0.1678576,1554
+dwd_germany,scattered_standard,Hurdle trees,mostly wet,15,1.980838,0.0590978,2.328157,882
+dwd_germany,scattered_standard,IDW,mixed,24,1.508021,0.1256955,2.138435,1344
+dwd_germany,scattered_standard,IDW,mostly dry,25,0.1059454,0.05591867,0.1628755,1554
+dwd_germany,scattered_standard,IDW,mostly wet,15,2.633749,0.06916134,3.665177,882
+dwd_germany,scattered_standard,Sqrt Gaussian GP,mixed,24,0.8760122,0.1747366,1.161462,1344
+dwd_germany,scattered_standard,Sqrt Gaussian GP,mostly dry,25,0.08854341,0.2583033,0.109329,1554
+dwd_germany,scattered_standard,Sqrt Gaussian GP,mostly wet,15,1.497781,0.05414575,2.116346,882
+dwd_germany,scattered_standard,Tweedie GP,mixed,24,1.153051,0.09187269,1.679471,1344
+dwd_germany,scattered_standard,Tweedie GP,mostly dry,25,0.2517581,0.04975718,1.342412,1554
+dwd_germany,scattered_standard,Tweedie GP,mostly wet,15,1.652469,0.06408356,2.288576,882
+dwd_germany,scattered_standard,Tweedie GPBoost,mixed,24,1.085738,0.09825921,1.467908,1344
+dwd_germany,scattered_standard,Tweedie GPBoost,mostly dry,25,0.08937524,0.04591748,0.1521315,1554
+dwd_germany,scattered_standard,Tweedie GPBoost,mostly wet,15,1.995553,0.06841124,2.645642,882
+dwd_germany,scattered_standard,Tweedie trees,mixed,24,0.9595729,0.0864351,1.230666,1344
+dwd_germany,scattered_standard,Tweedie trees,mostly dry,25,0.07788384,0.05043389,0.09021956,1554
+dwd_germany,scattered_standard,Tweedie trees,mostly wet,15,1.620299,0.05920556,2.167215,882
+dwd_germany,spatial_gap_sparse,Gaussian GP,mixed,26,1.329875,0.1489662,1.955247,1470
+dwd_germany,spatial_gap_sparse,Gaussian GP,mostly dry,27,0.1101407,0.2048681,0.2083703,1512
+dwd_germany,spatial_gap_sparse,Gaussian GP,mostly wet,14,2.264432,0.08118686,3.171423,798
+dwd_germany,spatial_gap_sparse,Gaussian GPBoost,mixed,26,1.897563,0.2576136,3.068476,1470
+dwd_germany,spatial_gap_sparse,Gaussian GPBoost,mostly dry,27,0.2135025,0.2806677,0.4124778,1512
+dwd_germany,spatial_gap_sparse,Gaussian GPBoost,mostly wet,14,3.815332,0.1207902,5.660918,798
+dwd_germany,spatial_gap_sparse,Hurdle spatial GP,mixed,26,1.081348,0.1195818,1.674616,1470
+dwd_germany,spatial_gap_sparse,Hurdle spatial GP,mostly dry,27,0.1025933,0.06230803,0.2524853,1512
+dwd_germany,spatial_gap_sparse,Hurdle spatial GP,mostly wet,14,1.823631,0.1447071,2.4213,798
+dwd_germany,spatial_gap_sparse,Hurdle trees,mixed,26,1.401024,0.08109202,1.948222,1470
+dwd_germany,spatial_gap_sparse,Hurdle trees,mostly dry,27,0.1028229,0.06230803,0.2524853,1512
+dwd_germany,spatial_gap_sparse,Hurdle trees,mostly wet,14,2.817724,0.1447071,3.581744,798
+dwd_germany,spatial_gap_sparse,IDW,mixed,26,1.670673,0.1531813,2.370906,1470
+dwd_germany,spatial_gap_sparse,IDW,mostly dry,27,0.1025583,0.05651425,0.194634,1512
+dwd_germany,spatial_gap_sparse,IDW,mostly wet,14,3.66407,0.1164941,5.22498,798
+dwd_germany,spatial_gap_sparse,Sqrt Gaussian GP,mixed,26,0.9237611,0.1823802,1.175596,1470
+dwd_germany,spatial_gap_sparse,Sqrt Gaussian GP,mostly dry,27,0.07716304,0.2177184,0.09689812,1512
+dwd_germany,spatial_gap_sparse,Sqrt Gaussian GP,mostly wet,14,1.806147,0.06445513,2.500715,798
+dwd_germany,spatial_gap_sparse,Tweedie GP,mixed,26,0.9633375,0.1007945,1.478768,1470
+dwd_germany,spatial_gap_sparse,Tweedie GP,mostly dry,27,0.1801323,0.04103351,0.3970416,1512
+dwd_germany,spatial_gap_sparse,Tweedie GP,mostly wet,14,1.685777,0.09585711,2.385496,798
+dwd_germany,spatial_gap_sparse,Tweedie GPBoost,mixed,26,1.319034,0.1279374,1.835498,1470
+dwd_germany,spatial_gap_sparse,Tweedie GPBoost,mostly dry,27,0.09739072,0.05300166,0.1703968,1512
+dwd_germany,spatial_gap_sparse,Tweedie GPBoost,mostly wet,14,3.074613,0.1321666,4.433103,798
+dwd_germany,spatial_gap_sparse,Tweedie trees,mixed,26,1.079933,0.1124876,1.362589,1470
+dwd_germany,spatial_gap_sparse,Tweedie trees,mostly dry,27,0.08466242,0.05010284,0.09506188,1512
+dwd_germany,spatial_gap_sparse,Tweedie trees,mostly wet,14,2.368635,0.123774,3.222138,798
+dwd_germany,spatial_gap_standard,Gaussian GP,mixed,25,1.213707,0.1470996,1.951512,1470
+dwd_germany,spatial_gap_standard,Gaussian GP,mostly dry,25,0.09369983,0.2407108,0.1593974,1512
+dwd_germany,spatial_gap_standard,Gaussian GP,mostly wet,13,2.26442,0.07676873,3.13634,798
+dwd_germany,spatial_gap_standard,Gaussian GPBoost,mixed,25,1.794501,0.2322654,2.906786,1470
+dwd_germany,spatial_gap_standard,Gaussian GPBoost,mostly dry,25,0.1583997,0.292663,0.2554779,1512
+dwd_germany,spatial_gap_standard,Gaussian GPBoost,mostly wet,13,3.281774,0.1109215,4.833358,798
+dwd_germany,spatial_gap_standard,Hurdle spatial GP,mixed,25,0.6773277,0.113456,0.9434592,1470
+dwd_germany,spatial_gap_standard,Hurdle spatial GP,mostly dry,25,0.08743534,0.06651366,0.2526221,1512
+dwd_germany,spatial_gap_standard,Hurdle spatial GP,mostly wet,13,1.721032,0.1271058,2.206117,798
+dwd_germany,spatial_gap_standard,Hurdle trees,mixed,25,1.015598,0.07600686,1.270384,1470
+dwd_germany,spatial_gap_standard,Hurdle trees,mostly dry,25,0.06485551,0.03184695,0.1221836,1512
+dwd_germany,spatial_gap_standard,Hurdle trees,mostly wet,13,2.536256,0.1187983,3.067964,798
+dwd_germany,spatial_gap_standard,IDW,mixed,25,1.634022,0.1427929,2.356227,1470
+dwd_germany,spatial_gap_standard,IDW,mostly dry,25,0.07290097,0.04395383,0.1140603,1512
+dwd_germany,spatial_gap_standard,IDW,mostly wet,13,3.461843,0.1057899,4.732059,798
+dwd_germany,spatial_gap_standard,Sqrt Gaussian GP,mixed,25,0.8228691,0.1773268,1.081825,1470
+dwd_germany,spatial_gap_standard,Sqrt Gaussian GP,mostly dry,25,0.05864607,0.256548,0.07541796,1512
+dwd_germany,spatial_gap_standard,Sqrt Gaussian GP,mostly wet,13,1.693866,0.06400517,2.338336,798
+dwd_germany,spatial_gap_standard,Tweedie GP,mixed,25,0.7894496,0.09016731,1.390832,1470
+dwd_germany,spatial_gap_standard,Tweedie GP,mostly dry,25,0.06951542,0.03369235,0.6036961,1512
+dwd_germany,spatial_gap_standard,Tweedie GP,mostly wet,13,1.570057,0.0977036,2.210522,798
+dwd_germany,spatial_gap_standard,Tweedie GPBoost,mixed,25,1.159563,0.1096185,1.674971,1470
+dwd_germany,spatial_gap_standard,Tweedie GPBoost,mostly dry,25,0.06401439,0.03871624,0.1122562,1512
+dwd_germany,spatial_gap_standard,Tweedie GPBoost,mostly wet,13,2.53845,0.1155672,3.686234,798
+dwd_germany,spatial_gap_standard,Tweedie trees,mixed,25,0.9056172,0.08450319,1.186582,1470
+dwd_germany,spatial_gap_standard,Tweedie trees,mostly dry,25,0.0603887,0.0422821,0.06984157,1512
+dwd_germany,spatial_gap_standard,Tweedie trees,mostly wet,13,2.086098,0.1061777,2.820683,798
