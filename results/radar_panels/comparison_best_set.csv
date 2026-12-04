@@ -1,0 +1,5 @@
+dataset,scenario,leader,leader_covariates,focal_rank,focal_crps,focal_covariates,best_alternative,alternative_covariates,best_alternative_crps,relative_difference
+noaa_arizona,scattered_sparse,Sqrt Gaussian GP,+ radar,3,0.933823,+ radar + quality,Sqrt Gaussian GP,+ radar,0.835132,0.118173
+noaa_arizona,scattered_standard,Sqrt Gaussian GP,+ radar,4,0.85945,+ radar,Sqrt Gaussian GP,+ radar,0.758752,0.132715
+noaa_arizona,spatial_gap_sparse,Sqrt Gaussian GP,+ radar,3,1.06889,+ radar,Sqrt Gaussian GP,+ radar,0.949697,0.125506
+noaa_arizona,spatial_gap_standard,Sqrt Gaussian GP,+ radar,5,1.00995,+ radar + quality,Sqrt Gaussian GP,+ radar,0.901357,0.120476

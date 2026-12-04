@@ -1,0 +1,53 @@
+dataset,scenario,model,status,fits
+noaa_arizona,scattered_sparse,Gaussian GP,direct,171
+noaa_arizona,scattered_sparse,Gaussian GPBoost,direct,170
+noaa_arizona,scattered_sparse,Gaussian GPBoost,fixed_kernel,1
+noaa_arizona,scattered_sparse,Hurdle spatial GP,direct,171
+noaa_arizona,scattered_sparse,Hurdle trees,direct,171
+noaa_arizona,scattered_sparse,IDW,direct,171
+noaa_arizona,scattered_sparse,Sqrt Gaussian GP,direct,171
+noaa_arizona,scattered_sparse,Tweedie GP,IDW_fallback,11
+noaa_arizona,scattered_sparse,Tweedie GP,direct,148
+noaa_arizona,scattered_sparse,Tweedie GP,fixed_kernel,12
+noaa_arizona,scattered_sparse,Tweedie GPBoost,direct,168
+noaa_arizona,scattered_sparse,Tweedie GPBoost,fixed_kernel,3
+noaa_arizona,scattered_sparse,Tweedie trees,direct,171
+noaa_arizona,scattered_standard,Gaussian GP,direct,171
+noaa_arizona,scattered_standard,Gaussian GPBoost,IDW_fallback,1
+noaa_arizona,scattered_standard,Gaussian GPBoost,direct,170
+noaa_arizona,scattered_standard,Hurdle spatial GP,direct,171
+noaa_arizona,scattered_standard,Hurdle trees,direct,171
+noaa_arizona,scattered_standard,IDW,direct,171
+noaa_arizona,scattered_standard,Sqrt Gaussian GP,direct,171
+noaa_arizona,scattered_standard,Tweedie GP,IDW_fallback,6
+noaa_arizona,scattered_standard,Tweedie GP,direct,142
+noaa_arizona,scattered_standard,Tweedie GP,fixed_kernel,23
+noaa_arizona,scattered_standard,Tweedie GPBoost,direct,163
+noaa_arizona,scattered_standard,Tweedie GPBoost,fixed_kernel,8
+noaa_arizona,scattered_standard,Tweedie trees,direct,171
+noaa_arizona,spatial_gap_sparse,Gaussian GP,direct,171
+noaa_arizona,spatial_gap_sparse,Gaussian GPBoost,IDW_fallback,1
+noaa_arizona,spatial_gap_sparse,Gaussian GPBoost,direct,170
+noaa_arizona,spatial_gap_sparse,Hurdle spatial GP,direct,171
+noaa_arizona,spatial_gap_sparse,Hurdle trees,direct,171
+noaa_arizona,spatial_gap_sparse,IDW,direct,171
+noaa_arizona,spatial_gap_sparse,Sqrt Gaussian GP,direct,171
+noaa_arizona,spatial_gap_sparse,Tweedie GP,IDW_fallback,11
+noaa_arizona,spatial_gap_sparse,Tweedie GP,direct,149
+noaa_arizona,spatial_gap_sparse,Tweedie GP,fixed_kernel,11
+noaa_arizona,spatial_gap_sparse,Tweedie GPBoost,direct,167
+noaa_arizona,spatial_gap_sparse,Tweedie GPBoost,fixed_kernel,4
+noaa_arizona,spatial_gap_sparse,Tweedie trees,direct,171
+noaa_arizona,spatial_gap_standard,Gaussian GP,direct,171
+noaa_arizona,spatial_gap_standard,Gaussian GPBoost,IDW_fallback,1
+noaa_arizona,spatial_gap_standard,Gaussian GPBoost,direct,170
+noaa_arizona,spatial_gap_standard,Hurdle spatial GP,direct,171
+noaa_arizona,spatial_gap_standard,Hurdle trees,direct,171
+noaa_arizona,spatial_gap_standard,IDW,direct,171
+noaa_arizona,spatial_gap_standard,Sqrt Gaussian GP,direct,171
+noaa_arizona,spatial_gap_standard,Tweedie GP,IDW_fallback,12
+noaa_arizona,spatial_gap_standard,Tweedie GP,direct,140
+noaa_arizona,spatial_gap_standard,Tweedie GP,fixed_kernel,19
+noaa_arizona,spatial_gap_standard,Tweedie GPBoost,direct,159
+noaa_arizona,spatial_gap_standard,Tweedie GPBoost,fixed_kernel,12
+noaa_arizona,spatial_gap_standard,Tweedie trees,direct,171

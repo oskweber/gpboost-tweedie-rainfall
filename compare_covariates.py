@@ -10,20 +10,19 @@ FOCAL = "Tweedie GPBoost"
 METRICS = ["crps", "brier", "brier_1mm", "brier_10mm", "zero_ece", "mae", "rmse"]
 
 
-def main():
+def main(runs=RUNS, out=ROOT / "results" / "covariates"):
     frames = []
-    for label, folder in RUNS.items():
+    for label, folder in runs.items():
         summary = pd.read_csv(ROOT / folder / "summary.csv").query("dataset != 'swiss_sic97'")
         frames.append(summary.assign(covariates=label)[["covariates", "dataset", "scenario", "model", *METRICS]])
     scores = pd.concat(frames, ignore_index=True)
-    out = ROOT / "results" / "covariates"
     scores.to_csv(out / "comparison_scores.csv", index=False, float_format="%.6g")
     rows = []
     for (label, dataset, scenario), frame in scores.groupby(["covariates", "dataset", "scenario"], sort=False):
         frame = frame.sort_values("crps").reset_index(drop=True)
         focal = frame[frame.model.eq(FOCAL)].iloc[0]
         best_other = frame[~frame.model.eq(FOCAL)].iloc[0]
-        paired = pd.read_csv(ROOT / RUNS[label] / "paired_differences.csv").query(
+        paired = pd.read_csv(ROOT / runs[label] / "paired_differences.csv").query(
             "dataset == @dataset and scenario == @scenario and metric == 'crps' and baseline == @best_other.model")
         rows.append((label, dataset, scenario, frame.model.iloc[0], int(frame.index[frame.model.eq(FOCAL)][0]) + 1,
                      focal.crps, best_other.model, best_other.crps, focal.crps / best_other.crps - 1,

@@ -7,3 +7,4 @@ rdata==1.1.0
 matplotlib==3.11.2
 numcodecs==0.17.1
 pillow==13.0.0
+eccodes==2.50.0
