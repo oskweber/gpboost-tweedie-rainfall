@@ -67,6 +67,19 @@ the square-root Gaussian GP improves most (27% against 12%) and leads all
 four settings; Tweedie GPBoost drops to rank 3–5. The Tweedie models keep
 far better calibrated zero-rain probabilities.
 
+**Radar covariate (southern Germany).** A [sixth panel](results/radar_panels/germany/README.md)
+has 85 manual DWD gauges that report daily totals only, on 60 warm-season
+dates (59% dry), with DWD RADOLAN rainfall as the covariate. RADOLAN is
+adjusted to DWD's hourly gauges, so the panel keeps only gauges that are not
+among them; the field is still partly gauge-based (within-day Spearman 0.87).
+Without covariates, Tweedie GPBoost is second in both sparse settings but
+leads none (IDW and the square-root Gaussian GP lead). With radar it falls to
+rank 5–7, 28–56% behind the leader (square-root Gaussian GP in 3 of 4
+settings); it gains 25% from radar, against 40% for Tweedie trees and 46% for
+the square-root Gaussian GP. Tweedie and hurdle models keep the best
+zero-rain Brier scores, but with radar the square-root Gaussian GP has the
+best 1 mm Brier score.
+
 The pooled Tweedie GPBoost results include 7 fixed-kernel refits out of
 1,297 fits (43 with per-day kernels). Unguarded fits sometimes produced
 extreme predicted means. The sensitivity results and the refit counts are
@@ -98,7 +111,9 @@ python benchmark.py --workers 4 --pooled --covariates era5 --output results/cova
 python benchmark.py --workers 4 --pooled --covariates terrain era5 --output results/covariates/terrain_era5
 python compare_covariates.py
 # Arizona panel with a radar covariate (results/radar_panels/README.md):
-python benchmark.py --workers 4 --pooled --data data/radar_panels --covariates radar --output results/radar_panels/radar
+python benchmark.py --workers 4 --pooled --data data/radar_panels --only noaa_arizona --covariates radar --output results/radar_panels/radar
+# Southern Germany panel with RADOLAN (results/radar_panels/germany/README.md):
+python benchmark.py --workers 4 --pooled --data data/radar_panels --only dwd_germany --covariates radar --output results/radar_panels/germany/radar
 # Simulation study:
 python simulation/simulate.py --workers 4 --replicates 40
 python simulation/report.py

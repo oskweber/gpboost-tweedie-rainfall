@@ -1,0 +1,10 @@
+dataset,model,+ radar,coordinates + elevation
+dwd_germany,Gaussian GP,-0.3665,0.0000
+dwd_germany,Gaussian GPBoost,-0.0513,0.0000
+dwd_germany,Hurdle spatial GP,-0.4158,0.0000
+dwd_germany,Hurdle trees,-0.2975,0.0000
+dwd_germany,IDW,0.0000,0.0000
+dwd_germany,Sqrt Gaussian GP,-0.4649,0.0000
+dwd_germany,Tweedie GP,-0.3916,0.0000
+dwd_germany,Tweedie GPBoost,-0.2524,0.0000
+dwd_germany,Tweedie trees,-0.4009,0.0000

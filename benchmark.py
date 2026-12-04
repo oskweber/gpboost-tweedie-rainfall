@@ -538,7 +538,7 @@ def summarize(pred):
 
 
 # Covariate sets built by covariates.py. Terrain is static per gauge, ERA5 is per gauge and date.
-# The radar sets are built by collect_radar.py for the panels in data/radar_panels: log(1 + radar-only
+# The radar sets are built by collect_radar.py for the panels in data/radar_panels: log(1 + radar
 # 24-hour rainfall) over the window that matches each gauge's reading, and the radar quality index.
 COVARIATES = {
     "terrain": ["slope_deg", "northness", "eastness", "tpi_2km", "tpi_10km", "relief_10km"],
