@@ -2,37 +2,35 @@
 Daily rainfall at a gauge is often exactly zero and otherwise skewed, which
 makes the Tweedie compound Poisson--Gamma distribution a natural likelihood
 for spatial interpolation. GPBoost combines a boosted tree ensemble for the
-mean with a latent Gaussian process for residual spatial correlation, and it
-can be fitted with a Tweedie likelihood. This semester paper asks when this
-combination, Tweedie GPBoost, predicts rainfall at ungauged sites better than
-simpler alternatives: inverse distance weighting, Gaussian and square-root
-Gaussian process regression, an unboosted Tweedie GP, Tweedie trees without a
-spatial effect, and two hurdle models.
+mean with a latent Gaussian process (GP) for residual spatial correlation,
+and it can be fitted with a Tweedie likelihood. This semester paper compares
+this combination, Tweedie GPBoost, with eight simpler models for predicting
+daily rainfall at ungauged sites: inverse distance weighting, Gaussian and
+square-root Gaussian GP regression, an unboosted Tweedie GP, Tweedie trees
+without a spatial effect, and two hurdle models. It uses a simulation study
+with 108 settings, five daily gauge networks (MeteoSwiss, Florida, the
+Pacific Northwest, Arizona and southern Germany), and radar rainfall as a
+covariate on the last two.
 
-A simulation study with 108 settings and 40 fields each shows that Tweedie
-GPBoost needs three things to beat the best of eight alternatives on the
-continuous ranked probability score (CRPS): a nonlinear covariate effect that
-a linear trend cannot capture, a large share of dry gauges, and a sparse to
-moderately dense network. With a linear covariate effect it wins in only 1 of
-24 settings, at 20\,\% dry gauges it is worse in 9 of 14, and at 200 gauges
-its advantage fades. Overall it is better in 27 settings, worse in 25 and not
-clearly different in 56. The clearest gain is in the probability of no rain:
-its Brier score is lower than that of the square-root Gaussian GP in 103 of
-108 settings.
+The most consistent result concerns the probability of no rain. Tweedie
+GPBoost and the unboosted Tweedie GP give close to calibrated probabilities
+of a dry gauge on every simulated and real data set, with and without radar
+(expected calibration error 0.02 to 0.09 on the gauges). The square-root
+Gaussian GP, the classic transformed-Gaussian approach, does not (0.21 to
+0.35), and Tweedie GPBoost has a lower zero-rain Brier score than it in 103
+of 108 simulation cells and in all 28 multi-day gauge settings. This is a
+property of the Tweedie likelihood rather than of boosting.
 
-On three real gauge networks (MeteoSwiss, Florida and the Pacific Northwest,
-36 dates each) and one historical benchmark, Tweedie GPBoost has the lowest
-mean CRPS in only 1 of 13 settings (Florida, by 1.9\,\%), and the bootstrap
-interval of that lead includes zero. The square-root Gaussian GP leads all
-four MeteoSwiss settings, although its probability of no rain is poorly
-calibrated (calibration error 0.21 to 0.35, against 0.02 to 0.07 for the
-Tweedie GP and Tweedie GPBoost). GPBoost estimates the Tweedie power; on the
-gauge panels the pooled estimates are 1.18 to 1.50, and compared with a fixed
-power of 1.5 they give slightly better zero-rain Brier scores but a 1.9\,\%
-higher CRPS on average. Pooling kernel parameters across dates removed most
-numerical failures of the Tweedie GPs. Reanalysis and terrain covariates
-changed the ranking little. Tweedie GPBoost is therefore a reasonable choice
-when zero-rain probabilities matter, dry gauges are common and informative
-nonlinear covariates exist, but it is not a general improvement over
-transformed Gaussian kriging.
+On the continuous ranked probability score (CRPS) the picture is mixed. In
+simulation, Tweedie GPBoost beats the best alternative only with a nonlinear
+covariate effect, many dry gauges and a sparse to moderately dense network.
+On the sparse, mostly dry Florida and Arizona networks without informative
+covariates, it has a lower CRPS than the square-root Gaussian GP in all eight
+settings and the lowest of all models in three, within noise. On the dense
+MeteoSwiss network the square-root Gaussian GP leads, and once radar is a
+covariate it leads 7 of 8 settings, with Tweedie GPBoost 12 to 52\,\% behind:
+a strong, roughly linear covariate suits a GP with a linear trend better than
+the trees. Tweedie GPBoost is therefore a good choice when calibrated probabilities of
+no rain matter, the network is sparse and the covariates are weak, but it
+is not a general improvement over transformed Gaussian kriging.
 \end{abstract}

@@ -69,9 +69,10 @@ alternatives, so these counts are conservative for Tweedie GPBoost.
 \section{Gauge data}
 \label{sec:data}
 
-\Cref{tab:data} summarises the four real panels. The three multi-day panels
-use the same 36 dates, every 14 days from 5~May to mid-October in 2022, 2023
-and 2024, chosen by calendar alone and not by rainfall.
+\Cref{tab:data} summarises the six real panels. All dates are chosen by
+calendar alone, not by rainfall, and fall in the warm season of 2022, 2023
+and 2024. The first three multi-day panels use the same 36 dates, every 14
+days from 5~May to mid-October.
 \begin{itemize}
   \item \textbf{MeteoSwiss}: automatic precipitation stations of the Swiss
   federal office for meteorology, daily totals, LV95 coordinates and station
@@ -81,6 +82,18 @@ and 2024, chosen by calendar alone and not by rainfall.
   \citep{menne2012ghcnd}, selected by farthest-point sampling on coordinates
   alone. Florida is flat with convective summer rain; the Pacific Northwest
   is mostly dry in this season (median daily dry share 93\,\%).
+  \item \textbf{Arizona}: 83 GHCN-Daily gauges in south-central Arizona
+  (31.3--35.0\,°N, 109.0--114.8\,°W), selected by the same rules, on 57
+  monsoon dates (every 5 days from 1~July to 30~September). It is the driest
+  panel (80\,\% of readings are zero) and sparse (median 32\,km to the nearest
+  gauge). Most gauges are CoCoRaHS volunteers reading at 07:00 local time.
+  \item \textbf{Southern Germany}: 85 manual (Hellmann) daily gauges of the
+  Deutscher Wetterdienst (DWD) in Baden-Württemberg, Bavaria and
+  neighbouring states, on 60 dates (every 8 days from 1~May to
+  30~September), selected by farthest-point sampling from the 388 gauges that
+  report daily totals only (median 35\,km to the nearest gauge, 59\,\% dry
+  readings). Why only these gauges qualify is explained with the radar
+  covariate below.
   \item \textbf{SIC97}: the 8~May 1986 rainfall field over Switzerland from
   the Spatial Interpolation Comparison 1997 \citep{dubois2003sic97}, with its
   original split into 100 training and 367 test gauges. Almost no gauge is
@@ -90,7 +103,7 @@ and 2024, chosen by calendar alone and not by rainfall.
 \begin{table}[ht]
 \centering
 \small
-\caption{Gauge panels. Gauges per day is the median number of reporting
+\caption{Gauge panels. Stations is the number of distinct gauges; gauges per day is the median number of reporting
 gauges; dry share is the share of all observations equal to zero.}
 \label{tab:data}
 \begin{adjustbox}{max width=\textwidth}\input{tables/data_panels.tex}\end{adjustbox}
@@ -104,17 +117,33 @@ to a random anchor gauge, so that test sites lie in a contiguous region
 without training gauges. The \emph{standard} variants train on all other
 gauges, the \emph{sparse} variants on half of them (at least 15). Station
 selection uses coordinates and identifiers only, never rainfall. This gives
-12 multi-day settings plus the SIC97 split.
+20 multi-day settings plus the SIC97 split, and 8 more with the radar
+covariate.
 
 \paragraph{Covariates.}
-By default every model sees coordinates and elevation. Two optional sets
-are tested: \emph{terrain} indices from a digital elevation model (slope,
+By default every model sees coordinates and elevation. On the first three
+multi-day panels, two optional sets are tested: \emph{terrain} indices from a digital elevation model (slope,
 northness, eastness, topographic position at 2 and 10\,km, relief), and
 \emph{ERA5} reanalysis precipitation \citep{hersbach2020era5}, interpolated to
 each gauge and summed over the 24 hours before and after the reading time.
 ERA5 precipitation is a model forecast field that does not assimilate these
 gauge readings. Its within-day Spearman correlation with the gauge totals
 has a median of 0.27 to 0.39 across panels.
+
+The two newer panels have a \emph{radar} covariate, $\log(1+r)$ for the
+24-hour radar rainfall $r$ averaged over the $3\times3$ pixels around each
+gauge, over the window that matches the gauge's reading time. In Arizona it
+is NOAA's Multi-Radar Multi-Sensor (MRMS) radar-only product, which uses no
+gauge data; its within-day Spearman correlation with the gauge totals has a
+median of 0.63. In Germany it is DWD's RADOLAN SF product, the only daily
+radar sum in DWD's public archive, which is adjusted to DWD's hourly
+automatic gauges. The German panel therefore keeps only manual gauges with
+no hourly record and no hourly gauge within 2\,km, so that no scored gauge
+enters the adjustment. The field still carries information from nearby
+hourly gauges and is a much stronger covariate (median Spearman 0.87; the
+radar sum is within 2\,\% of the gauge sum). The radar panels are run
+without and with this covariate; a radar quality index for Arizona changed
+little and is not reported.
 
 \section{Evaluation protocol}
 \label{sec:eval}
@@ -125,15 +154,10 @@ dates with equal weight. Differences between two models are tested with
 repeats and stations within a date together. The resulting 95\,\% intervals
 are pointwise; with many comparisons, some intervals excluding zero are
 expected by chance, so they are read as exploratory. SIC97 has a single
-date and no interval. As a descriptive check, days are also grouped into
-\emph{mostly dry} (training dry share at least 75\,\%), \emph{mostly wet}
-(below 25\,\%) and \emph{mixed}.
+date and no interval.
 
 \paragraph{Earlier studies.}
-Two earlier rainfall studies were reproduced with the same software, but
-with different inputs and primary scores, so they are reported separately
-in \cref{sec:res-earlier}: 60 MeteoSwiss \emph{manual} gauges on 48 dates in
-2024, with a same-day IDW interpolation as an extra covariate, and the
-OpenMRG panel in Gothenburg \citep{andersson2022openmrg}, where radar and
-commercial microwave links are the covariates and published merged
-products \citep{oydvin2026merging} serve as references.
+Two earlier rainfall studies, on MeteoSwiss manual gauges and on the OpenMRG
+panel in Gothenburg \citep{andersson2022openmrg}, were reproduced with the
+same software but with different inputs and primary scores; they are
+summarised in \cref{sec:res-earlier}.

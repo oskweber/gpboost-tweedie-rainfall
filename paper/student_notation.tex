@@ -6,8 +6,8 @@
 On a given day, gauges at locations $s_1,\dots,s_n\in\R^2$ (projected
 coordinates in kilometres) report daily totals $y_1,\dots,y_n\ge 0$ in
 millimetres. Each site has a covariate vector $x(s)\in\R^d$, which always
-contains the coordinates and the elevation and may contain terrain indices
-or reanalysis rainfall. The task is to issue a \emph{predictive
+contains the coordinates and the elevation and may contain terrain indices,
+reanalysis or radar rainfall. The task is to issue a \emph{predictive
 distribution} $F_0$ for the total $Y_0$ at a site $s_0$ that is not used for
 fitting. Each day is fitted separately, so dates act as replicate weather
 situations rather than as a time series.

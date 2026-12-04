@@ -39,7 +39,22 @@ plt.rcParams.update({
 })
 
 DATASETS = {"meteoswiss_daily": "MeteoSwiss", "noaa_florida": "Florida",
-            "noaa_pacific_nw": "Pacific NW", "swiss_sic97": "SIC97"}
+            "noaa_pacific_nw": "Pacific NW", "noaa_arizona": "Arizona",
+            "dwd_germany": "S. Germany", "swiss_sic97": "SIC97"}
+MULTI = [d for d in DATASETS if d != "swiss_sic97"]
+# The Arizona and southern Germany panels live in data/radar_panels and have their own result folders;
+# their base runs use the same protocol (pooled kernels, estimated power, coordinates and elevation).
+RADAR_DATA = {"noaa_arizona", "dwd_germany"}
+BASE_RUNS = ["results/pooled/main", "results/radar_panels/base", "results/radar_panels/germany/base"]
+RADAR_RUNS = ["results/radar_panels/radar", "results/radar_panels/germany/radar"]
+
+
+def read_runs(runs, name):
+    return pd.concat([pd.read_csv(REPO / r / name) for r in runs], ignore_index=True)
+
+
+def panel_path(key):
+    return REPO / ("data/radar_panels" if key in RADAR_DATA else "data") / f"{key}.csv"
 SCEN = {"scattered_standard": "scattered, standard", "scattered_sparse": "scattered, sparse",
         "spatial_gap_standard": "gap, standard", "spatial_gap_sparse": "gap, sparse",
         "original": "original split"}
@@ -108,32 +123,6 @@ for ax, fam, title in zip(axes, ["tweedie", "censored"],
         s.set_visible(False)
 axes[0].set_ylabel("covariate signal")
 fig.savefig(FIG / "sim_dry_signal.pdf")
-plt.close(fig)
-
-# Figure: gauge density slice
-dens = cells[cells.designs.str.contains("density")].copy()
-fig, axes = plt.subplots(1, 2, figsize=(6.2, 2.5), sharey=True)
-series = [(0.4, "none", BLUE, "40% dry, no signal"), (0.8, "none", ORANGE, "80% dry, no signal"),
-          (0.4, "nonlinear", AQUA, "40% dry, nonlinear"), (0.8, "nonlinear", YELLOW, "80% dry, nonlinear")]
-for ax, fam, title in zip(axes, ["tweedie", "censored"],
-                          ["Tweedie-generated data", "Censored power-Gaussian data"]):
-    ax.axhline(0, color=TEXT2, lw=0.8)
-    ax.yaxis.grid(True, color=GRID, lw=0.6)
-    ax.set_axisbelow(True)
-    for dry, shape, col, lab in series:
-        s = dens[(dens.family == fam) & (dens.dry_target == dry) & (dens.signal_shape == shape)].sort_values("n_train")
-        y = 100 * s.relative_difference
-        ax.plot(s.n_train, y, color=col, marker="o", ms=4, label=lab)
-        sig = s.outcome != "no clear difference"
-        ax.scatter(s.n_train[sig], y[sig], s=46, facecolors="none", edgecolors=col, lw=1.2)
-    ax.set_xscale("log")
-    ax.set_xticks([30, 60, 100, 200], ["30", "60", "100", "200"])
-    ax.minorticks_off()
-    ax.set_xlabel("training gauges")
-    ax.set_title(title)
-axes[0].set_ylabel("CRPS vs best alternative (%)")
-axes[1].legend(frameon=False, loc="upper left", bbox_to_anchor=(1.0, 1.0))
-fig.savefig(FIG / "sim_density.pdf")
 plt.close(fig)
 
 # Figure: zero-rain calibration error across 108 cells, by model
@@ -214,14 +203,16 @@ for _, r in cells.sort_values("cell").iterrows():
 write("sim_cells_rows.tex", "\n".join(lines) + "\n")
 
 # ---------------------------------------------------------------- gauge benchmark
-summ = pd.read_csv(REPO / "results/pooled/main/summary.csv")
-paired = pd.read_csv(REPO / "results/pooled/main/paired_differences.csv")
+summ = read_runs(BASE_RUNS, "summary.csv")
+paired = read_runs(BASE_RUNS, "paired_differences.csv")
+rsumm = read_runs(RADAR_RUNS, "summary.csv")
+rpaired = read_runs(RADAR_RUNS, "paired_differences.csv")
 
 # Data panel table
 lines = ["\\begin{tabular}{lrrrrrr}", "\\toprule",
          "Panel & Dates & Stations & Gauges/day & Dry share & Mean (mm) & Elevation (m) \\\\", "\\midrule"]
 for key in DATASETS:
-    d = pd.read_csv(REPO / f"data/{key}.csv")
+    d = pd.read_csv(panel_path(key))
     lines.append(f"{DATASETS[key]} & {d.date.nunique()} & {d.station.nunique()} & "
                  f"{d.groupby('date').size().median():.0f} & {(d.rain_mm == 0).mean()*100:.0f}\\,\\% & "
                  f"{d.rain_mm.mean():.1f} & {d.elevation_m.min():.0f}--{d.elevation_m.max():.0f} \\\\")
@@ -251,31 +242,22 @@ for _, r in tab.iterrows():
 lines += ["\\bottomrule", "\\end{tabular}"]
 write("bench_crps.tex", "\n".join(lines) + "\n")
 
-# Leader / gap table + figure
+# Gap of Tweedie GPBoost to the best other model in each setting (figure; no covariates)
 rows = []
 for (d, s), gdf in summ.groupby(["dataset", "scenario"]):
     gdf = gdf.set_index("model")
     focal = gdf.loc["Tweedie GPBoost", "crps"]
     alt = gdf.drop("Tweedie GPBoost").crps
     ba = alt.idxmin()
-    rank = int((gdf.crps < focal).sum() + 1)
     pr = paired[(paired.dataset == d) & (paired.scenario == s) & (paired.metric == "crps") & (paired.baseline == ba)]
     lo = hi = np.nan
     if len(pr) and not np.isnan(pr.lower_95.iloc[0]):
         lo, hi = 100 * pr.lower_95.iloc[0] / alt[ba], 100 * pr.upper_95.iloc[0] / alt[ba]
-    rows.append(dict(dataset=d, scenario=s, leader=gdf.crps.idxmin(), rank=rank, focal=focal,
-                     best_alt=ba, alt=alt[ba], rel=100 * (focal / alt[ba] - 1), lo=lo, hi=hi))
+    rows.append(dict(dataset=d, scenario=s, leader=gdf.crps.idxmin(), rank=int((gdf.crps < focal).sum() + 1),
+                     focal=focal, best_alt=ba, alt=alt[ba], rel=100 * (focal / alt[ba] - 1), lo=lo, hi=hi))
 lead = order_settings(pd.DataFrame(rows))
-lines = ["\\begin{tabular}{llrrlr}", "\\toprule",
-         "Setting & Leader & Rank & TwGPB & Best alternative & Gap (\\%) \\\\", "\\midrule"]
-for _, r in lead.iterrows():
-    ci = "" if np.isnan(r.lo) else f" [{r.lo:+.1f}, {r.hi:+.1f}]"
-    lines.append(f"{setting_label(r.dataset, r.scenario)} & {SHORT[r.leader]} & {r['rank']} & {r.focal:.3f} & "
-                 f"{SHORT[r.best_alt]} ({r.alt:.3f}) & {r.rel:+.1f}{ci} \\\\")
-lines += ["\\bottomrule", "\\end{tabular}"]
-write("bench_leaders.tex", "\n".join(lines) + "\n")
 
-fig, ax = plt.subplots(figsize=(6.2, 3.4))
+fig, ax = plt.subplots(figsize=(6.2, 4.6))
 lb = lead[lead.dataset != "swiss_sic97"].reset_index(drop=True)
 ax.axvline(0, color=TEXT2, lw=0.8)
 ax.xaxis.grid(True, color=GRID, lw=0.6)
@@ -283,76 +265,122 @@ ax.set_axisbelow(True)
 for i, r in lb.iterrows():
     col = BLUE if r.rel < 0 else ORANGE
     ax.plot([r.lo, r.hi], [i, i], color=col, lw=2, solid_capstyle="round", alpha=0.6)
-    ax.plot([r.rel], [i], "o", color=col, ms=6, mec="white", mew=1)
-    ax.text(max(r.hi, r.rel) + 0.6, i, f"vs {r.best_alt}", va="center", fontsize=7, color=TEXT2)
-ax.set_yticks(range(len(lb)), [setting_label(d, s) for d, s in zip(lb.dataset, lb.scenario)])
+    ax.plot([r.rel], [i], "o", color=col, ms=5.5, mec="white", mew=1)
+    ax.text(max(r.hi, r.rel) + 0.6, i, f"vs {r.best_alt}", va="center", fontsize=6.5, color=TEXT2)
+for k in range(4, len(lb), 4):
+    ax.axhline(k - 0.5, color=GRID, lw=0.8)
+ax.set_yticks(range(len(lb)), [setting_label(d, s) for d, s in zip(lb.dataset, lb.scenario)], fontsize=7)
 ax.invert_yaxis()
 ax.set_xlabel("Tweedie GPBoost CRPS relative to the best alternative (%), 95% bootstrap interval")
-ax.set_xlim(min(-6, lb.lo.min() - 1), lb.hi.max() + 12)
+ax.set_xlim(min(-6, lb.lo.min() - 1), lb.hi.max() + 14)
 fig.savefig(FIG / "bench_gap.pdf")
 plt.close(fig)
 
-# Zero-rain probability: Brier and ECE per dataset for selected models
-sel = ["Sqrt Gaussian GP", "Gaussian GP", "Tweedie GP", "Tweedie GPBoost", "Tweedie trees", "Hurdle spatial GP", "IDW"]
+# ---------------------------------------------------------------- probability of no rain
+# Calibration error of P(Y=0): range over the four holdouts, per panel, without and with radar.
+zsel = ["Sqrt Gaussian GP", "Gaussian GP", "Gaussian GPBoost", "IDW", "Tweedie trees", "Hurdle trees",
+        "Hurdle spatial GP", "Tweedie GP", "Tweedie GPBoost"]
 z = summ[summ.dataset != "swiss_sic97"]
-agg = z.groupby(["dataset", "model"])[["brier", "zero_ece", "brier_1mm", "brier_10mm"]].agg(["min", "max"])
-lines = ["\\begin{tabular}{lllll}", "\\toprule",
-         "Model & \\multicolumn{2}{c}{Brier score, $P(Y=0)$} & \\multicolumn{2}{c}{Calibration error, $P(Y=0)$} \\\\",
-         "\\cmidrule(lr){2-3}\\cmidrule(lr){4-5}",
-         " & MeteoSwiss & NOAA (FL, PNW) & MeteoSwiss & NOAA (FL, PNW) \\\\", "\\midrule"]
-for m in sel:
-    ms = z[(z.model == m) & (z.dataset == "meteoswiss_daily")]
-    no = z[(z.model == m) & (z.dataset != "meteoswiss_daily")]
-    lines.append(f"{m} & {ms.brier.min():.3f}--{ms.brier.max():.3f} & {no.brier.min():.3f}--{no.brier.max():.3f} & "
-                 f"{ms.zero_ece.min():.3f}--{ms.zero_ece.max():.3f} & {no.zero_ece.min():.3f}--{no.zero_ece.max():.3f} \\\\")
+cols = [(d, z[z.dataset == d]) for d in MULTI] + [(d + "_radar", rsumm[rsumm.dataset == d]) for d in ["noaa_arizona", "dwd_germany"]]
+lines = ["\\begin{tabular}{l" + "c" * len(cols) + "}", "\\toprule",
+         " & \\multicolumn{5}{c}{Coordinates and elevation} & \\multicolumn{2}{c}{With radar} \\\\",
+         "\\cmidrule(lr){2-6}\\cmidrule(lr){7-8}",
+         "Model & " + " & ".join([DATASETS[d] for d in MULTI] + ["Arizona", "S. Germany"]) + " \\\\", "\\midrule"]
+for m in zsel:
+    vals = []
+    for _, df in cols:
+        q = df[df.model == m].zero_ece
+        vals.append(f"{q.min():.2f}--{q.max():.2f}")
+    lines.append(f"{m} & " + " & ".join(vals) + " \\\\")
+    if m == "Gaussian GPBoost":
+        lines.append("\\addlinespace")
 lines += ["\\bottomrule", "\\end{tabular}"]
 write("bench_zero.tex", "\n".join(lines) + "\n")
 
-# Who has the best threshold Brier score in each of the 12 multi-day settings
-lines = ["\\begin{tabular}{lll}", "\\toprule", "Score & Best model (number of settings out of 12) \\\\", "\\midrule"]
-lab = {"brier": "$P(Y=0)$", "brier_1mm": "$P(Y\\ge 1)$", "brier_5mm": "$P(Y\\ge 5)$",
-       "brier_10mm": "$P(Y\\ge 10)$", "brier_20mm": "$P(Y\\ge 20)$", "crps": "CRPS"}
-for met in ["crps", "brier", "brier_1mm", "brier_5mm", "brier_10mm", "brier_20mm"]:
-    w = z.loc[z.groupby(["dataset", "scenario"])[met].idxmin()].model.value_counts()
-    lines.append(f"{lab[met]} & " + ", ".join(f"{k} ({v})" for k, v in w.items()) + " \\\\")
+# Paired zero-rain Brier comparisons of Tweedie GPBoost over all gauge settings (95% date-level intervals)
+def paired_counts(df, metric, baseline):
+    q = df[(df.metric == metric) & (df.baseline == baseline) & df.lower_95.notna()]
+    return (q.upper_95 < 0).sum(), (q.lower_95 > 0).sum(), len(q)
+lines = ["\\begin{tabular}{llrrrr}", "\\toprule",
+         " & & \\multicolumn{2}{c}{No covariates (20)} & \\multicolumn{2}{c}{With radar (8)} \\\\",
+         "\\cmidrule(lr){3-4}\\cmidrule(lr){5-6}",
+         "Score & Tweedie GPBoost vs & Better & Worse & Better & Worse \\\\", "\\midrule"]
+names = {"brier": "Brier, $P(Y=0)$", "brier_1mm": "Brier, $P(Y\\ge 1)$", "crps": "CRPS"}
+for met in ["brier", "brier_1mm", "crps"]:
+    for b in ["Sqrt Gaussian GP", "Tweedie GP", "IDW"]:
+        b0, w0, _ = paired_counts(paired, met, b)
+        b1, w1, _ = paired_counts(rpaired, met, b)
+        lines.append(f"{names[met]} & {b} & {b0} & {w0} & {b1} & {w1} \\\\")
+    if met != "crps":
+        lines.append("\\addlinespace")
 lines += ["\\bottomrule", "\\end{tabular}"]
-write("bench_winners_rows.tex", "\n".join(lines[4:-2]) + "\n")
+write("bench_zero_paired.tex", "\n".join(lines) + "\n")
+
+# Who has the best score in each multi-day setting, without and with radar
+lab = {"brier": "$P(Y=0)$", "brier_1mm": "$P(Y\\ge 1)$", "brier_5mm": "$P(Y\\ge 5)$",
+       "brier_10mm": "$P(Y\\ge 10)$", "brier_20mm": "$P(Y\\ge 20)$", "crps": "CRPS", "zero_ece": "ECE, $P(Y=0)$"}
+def winners(df, met):
+    w = df.loc[df.groupby(["dataset", "scenario"])[met].idxmin()].model.value_counts()
+    return ", ".join(f"{SHORT[k]} ({v})" for k, v in w.items())
+lines = []
+for met in ["crps", "zero_ece", "brier", "brier_1mm", "brier_5mm", "brier_10mm", "brier_20mm"]:
+    lines.append(f"{lab[met]} & {winners(z, met)} & {winners(rsumm, met)} \\\\")
+write("bench_winners_rows.tex", "\n".join(lines) + "\n")
 
 # Reliability diagrams pooled over the four holdouts of each panel
-rel = pd.read_csv(REPO / "results/pooled/main/zero_reliability.csv")
-fig, axes = plt.subplots(1, 3, figsize=(6.2, 2.4), sharey=True)
-for ax, d in zip(axes, ["meteoswiss_daily", "noaa_florida", "noaa_pacific_nw"]):
+rel = read_runs(BASE_RUNS, "zero_reliability.csv")
+rrel = read_runs(RADAR_RUNS, "zero_reliability.csv")
+fig, axes = plt.subplots(2, 3, figsize=(6.2, 4.4), sharey=True, sharex=True)
+panels = [(d, rel, DATASETS[d]) for d in MULTI] + [("dwd_germany", rrel, "S. Germany, with radar")]
+for ax, (d, src, title) in zip(axes.flat, panels):
     ax.plot([0, 1], [0, 1], color=TEXT2, lw=0.8, ls=(0, (3, 2)))
     for m, col in MODEL_COLOR.items():
-        r = rel[(rel.dataset == d) & (rel.model == m)].copy()
+        r = src[(src.dataset == d) & (src.model == m)].copy()
         r["fw"], r["ow"] = r.forecast * r.n, r.observed * r.n
         b = r.groupby("bin")[["fw", "ow", "n"]].sum()
         b = b[b.n >= 20]
-        ax.plot(b.fw / b.n, b.ow / b.n, color=col, marker="o", ms=3.5, lw=1.6, label=m)
-    ax.set_title(DATASETS[d])
+        ax.plot(b.fw / b.n, b.ow / b.n, color=col, marker="o", ms=3, lw=1.4, label=m)
+    ax.set_title(title)
     ax.set_xlim(0, 1); ax.set_ylim(0, 1)
     ax.set_aspect("equal")
+for ax in axes[1]:
     ax.set_xlabel("forecast P(no rain)")
-axes[0].set_ylabel("observed dry frequency")
-axes[2].legend(frameon=False, loc="upper left", bbox_to_anchor=(1.02, 1.0))
+for ax in axes[:, 0]:
+    ax.set_ylabel("observed dry frequency")
+h, l = axes[0, 0].get_legend_handles_labels()
+fig.legend(h, l, frameon=False, loc="lower center", ncol=3, bbox_to_anchor=(0.5, -0.04))
 fig.savefig(FIG / "bench_reliability.pdf")
 plt.close(fig)
 
-# Per-day vs pooled comparison
-cmp = pd.read_csv(REPO / "results/pooled/comparison_settings.csv", header=[0, 1], index_col=[0, 1])
-cmp.index.names = ["dataset", "scenario"]
-cmp = cmp.reset_index()
-cmp.columns = ["dataset", "scenario"] + [f"{a}_{b}" for a, b in cmp.columns[2:]]
-cmp = order_settings(cmp)
-lines = ["\\begin{tabular}{lllrr}", "\\toprule",
-         "Setting & Leader, per-day kernels & Leader, pooled kernels & \\multicolumn{2}{c}{TwGPB rank} \\\\",
-         "\\cmidrule(lr){4-5}", " & & & per day & pooled \\\\", "\\midrule"]
-for _, r in cmp.iterrows():
-    lines.append(f"{setting_label(r.dataset, r.scenario)} & {SHORT[r.per_day_leader]} & {SHORT[r.pooled_leader]} & "
-                 f"{int(r.per_day_focal_rank)} & {int(r.pooled_focal_rank)} \\\\")
+# ---------------------------------------------------------------- radar covariate
+rlead = []
+for (d, s), gdf in rsumm.groupby(["dataset", "scenario"]):
+    gdf = gdf.set_index("model")
+    b0 = summ[(summ.dataset == d) & (summ.scenario == s)].set_index("model")
+    focal = gdf.loc["Tweedie GPBoost", "crps"]
+    sq = gdf.loc["Sqrt Gaussian GP", "crps"]
+    pr = rpaired[(rpaired.dataset == d) & (rpaired.scenario == s) & (rpaired.metric == "crps")
+                 & (rpaired.baseline == "Sqrt Gaussian GP")].iloc[0]
+    rlead.append(dict(dataset=d, scenario=s, leader0=b0.crps.idxmin(), rank0=int((b0.crps < b0.loc["Tweedie GPBoost", "crps"]).sum() + 1),
+                      leader=gdf.crps.idxmin(), rank=int((gdf.crps < focal).sum() + 1),
+                      twgpb=focal, sq=sq, twgp=gdf.loc["Tweedie GP", "crps"], twt=gdf.loc["Tweedie trees", "crps"],
+                      rel=100 * (focal / sq - 1), lo=100 * pr.lower_95 / sq, hi=100 * pr.upper_95 / sq))
+rlead = order_settings(pd.DataFrame(rlead))
+lines = ["\\begin{tabular}{lllrrrrrl}", "\\toprule",
+         " & \\multicolumn{2}{c}{Leader (TwGPB rank)} & \\multicolumn{4}{c}{CRPS with radar (mm)} & \\multicolumn{2}{c}{TwGPB vs $\\sqrt{}$GGP} \\\\",
+         "\\cmidrule(lr){2-3}\\cmidrule(lr){4-7}\\cmidrule(lr){8-9}",
+         "Setting & no covariates & with radar & $\\sqrt{}$GGP & TwGP & TwT & TwGPB & \\% & 95\\,\\% interval \\\\", "\\midrule"]
+prev = None
+for _, r in rlead.iterrows():
+    if prev is not None and r.dataset != prev:
+        lines.append("\\addlinespace")
+    prev = r.dataset
+    lines.append(f"{setting_label(r.dataset, r.scenario)} & {SHORT[r.leader0]} ({r.rank0}) & {SHORT[r.leader]} ({r['rank']}) & "
+                 f"{r.sq:.3f} & {r.twgp:.3f} & {r.twt:.3f} & {r.twgpb:.3f} & {r.rel:+.1f} & [{r.lo:+.1f}, {r.hi:+.1f}] \\\\")
 lines += ["\\bottomrule", "\\end{tabular}"]
-write("bench_pooled.tex", "\n".join(lines) + "\n")
+write("radar_settings.tex", "\n".join(lines) + "\n")
 
+# ---------------------------------------------------------------- sensitivity analyses (appendix)
 # Power: fixed p (earlier version of the code, commit d5b9b78) vs GPBoost's estimate (current)
 import subprocess, io
 def old_csv(path):
@@ -384,13 +412,13 @@ order = [("per-day", "Per-day kernels", 13), ("pooled", "Pooled kernels (main)",
          ("pooled unguarded", "Pooled kernels, unguarded", 13), ("+ ERA5", "Pooled, + ERA5", 12),
          ("+ terrain", "Pooled, + terrain", 12), ("+ terrain + ERA5", "Pooled, + terrain + ERA5", 12)]
 lines = ["\\begin{tabular}{lrr}", "\\toprule", "Run & $p=1.5$ fixed & $p$ estimated \\\\", "\\midrule"]
-for k, lab, n in order:
+for k, lab_, n in order:
     r = leads.loc[k]
-    lines.append(f"{lab} & {r.leader_fixed_p} of {n} & {r.leader_estimated_p} of {n} \\\\")
+    lines.append(f"{lab_} & {r.leader_fixed_p} of {n} & {r.leader_estimated_p} of {n} \\\\")
 lines += ["\\bottomrule", "\\end{tabular}"]
 write("power_leads.tex", "\n".join(lines) + "\n")
 
-# Covariates: best-set comparison
+# Covariates: best-set comparison (ERA5 and terrain, first three panels)
 cb = order_settings(pd.read_csv(REPO / "results/covariates/comparison_best_set.csv"))
 lines = ["\\begin{tabular}{lllrl}", "\\toprule",
          "Setting & Leader (covariates) & TwGPB covariates & Rank & Gap to best alternative \\\\", "\\midrule"]
@@ -400,42 +428,27 @@ for _, r in cb.iterrows():
 lines += ["\\bottomrule", "\\end{tabular}"]
 write("cov_best.tex", "\n".join(lines) + "\n")
 
-# Fit status
+# Fit status: first three panels per day and pooled, the two radar panels pooled, and the simulation
 fs = pd.read_csv(REPO / "results/pooled/comparison_fit_status.csv")
 sf = pd.read_csv(REPO / "results/simulation/fit_status.csv")
-lines = ["\\begin{tabular}{lrrrrr}", "\\toprule",
-         " & \\multicolumn{2}{c}{Gauges, per-day kernels} & \\multicolumn{2}{c}{Gauges, pooled kernels} & Simulation \\\\",
-         "\\cmidrule(lr){2-3}\\cmidrule(lr){4-5}\\cmidrule(lr){6-6}",
-         "Model & fixed kernel & IDW fallback & fixed kernel & IDW fallback & fixed / IDW \\\\", "\\midrule"]
+rfs = read_runs(BASE_RUNS[1:] + RADAR_RUNS, "fit_status.csv")
+nr = rfs[rfs.model == "IDW"].fits.sum()
+lines = ["\\begin{tabular}{lrrrrrr}", "\\toprule",
+         " & \\multicolumn{2}{c}{First four panels} & \\multicolumn{2}{c}{First four panels} & Arizona, S. Germany & Simulation \\\\",
+         " & \\multicolumn{2}{c}{per-day kernels} & \\multicolumn{2}{c}{pooled kernels} & pooled, $\\pm$ radar & pooled \\\\",
+         "\\cmidrule(lr){2-3}\\cmidrule(lr){4-5}\\cmidrule(lr){6-6}\\cmidrule(lr){7-7}",
+         "Model & fixed kernel & IDW & fixed kernel & IDW & fixed / IDW & fixed / IDW \\\\", "\\midrule"]
 for m in ["Tweedie GP", "Tweedie GPBoost", "Hurdle spatial GP", "Gaussian GPBoost"]:
     def get(col, st):
         q = fs[(fs.model == m) & (fs.status == st)][col]
         return int(q.sum()) if len(q) else 0
-    def gs(st):
-        q = sf[(sf.model == m) & (sf.status == st)].fits
+    def gs(df, st, col="fits"):
+        q = df[(df.model == m) & (df.status == st)][col]
         return int(q.sum()) if len(q) else 0
     lines.append(f"{m} & {get('per_day','fixed_kernel')} & {get('per_day','IDW_fallback')} & "
-                 f"{get('pooled','fixed_kernel')} & {get('pooled','IDW_fallback')} & {gs('fixed_kernel')} / {gs('IDW_fallback')} \\\\")
+                 f"{get('pooled','fixed_kernel')} & {get('pooled','IDW_fallback')} & "
+                 f"{gs(rfs, 'fixed_kernel')} / {gs(rfs, 'IDW_fallback')} & {gs(sf, 'fixed_kernel')} / {gs(sf, 'IDW_fallback')} \\\\")
 lines += ["\\bottomrule", "\\end{tabular}"]
 write("fit_status.tex", "\n".join(lines) + "\n")
-
+print("radar-panel fits per model:", nr)
 print("done")
-
-# Weather regimes (averaged over the four holdouts; exploratory)
-w = pd.read_csv(REPO / "results/pooled/main/weather_regimes.csv")
-w = w[w.dataset != "swiss_sic97"]
-ms = ["Sqrt Gaussian GP", "Tweedie GP", "Tweedie GPBoost"]
-q = w[w.model.isin(ms)].pivot_table(index=["dataset", "weather"], columns="model", values="crps")
-dd = w[w.model == "Tweedie GPBoost"].groupby(["dataset", "weather"]).days.mean()
-lines = ["\\begin{tabular}{llrrrr}", "\\toprule",
-         "Panel & Training-day regime & Days & Sqrt Gaussian GP & Tweedie GP & Tweedie GPBoost \\\\", "\\midrule"]
-prev = None
-for (d, reg), r in q.iterrows():
-    if prev is not None and d != prev:
-        lines.append("\\addlinespace")
-    prev = d
-    best = r.min()
-    vals = [("\\textbf{%.3f}" if np.isclose(r[m], best) else "%.3f") % r[m] for m in ms]
-    lines.append(f"{DATASETS[d]} & {reg} & {dd[(d, reg)]:.0f} & " + " & ".join(vals) + " \\\\")
-lines += ["\\bottomrule", "\\end{tabular}"]
-write("bench_weather.tex", "\n".join(lines) + "\n")

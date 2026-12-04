@@ -1,0 +1,19 @@
+\begin{tabular}{llrrrr}
+\toprule
+ & & \multicolumn{2}{c}{No covariates (20)} & \multicolumn{2}{c}{With radar (8)} \\
+\cmidrule(lr){3-4}\cmidrule(lr){5-6}
+Score & Tweedie GPBoost vs & Better & Worse & Better & Worse \\
+\midrule
+Brier, $P(Y=0)$ & Sqrt Gaussian GP & 20 & 0 & 8 & 0 \\
+Brier, $P(Y=0)$ & Tweedie GP & 2 & 3 & 0 & 7 \\
+Brier, $P(Y=0)$ & IDW & 1 & 0 & 7 & 0 \\
+\addlinespace
+Brier, $P(Y\ge 1)$ & Sqrt Gaussian GP & 11 & 0 & 0 & 8 \\
+Brier, $P(Y\ge 1)$ & Tweedie GP & 4 & 1 & 0 & 7 \\
+Brier, $P(Y\ge 1)$ & IDW & 3 & 0 & 8 & 0 \\
+\addlinespace
+CRPS & Sqrt Gaussian GP & 7 & 5 & 0 & 7 \\
+CRPS & Tweedie GP & 6 & 4 & 1 & 2 \\
+CRPS & IDW & 7 & 3 & 8 & 0 \\
+\bottomrule
+\end{tabular}

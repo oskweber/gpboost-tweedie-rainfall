@@ -26,13 +26,81 @@ Cell & Data & Dry & Signal & Range & Gauges & Skew & Best alt. & Gap & Verdict \
 \end{longtable}
 }
 
+\chapter{Supplementary Results}
+\label{app:sens}
+
+\providecommand{\tablebox}[1]{\begin{adjustbox}{max width=\textwidth}\input{tables/#1.tex}\end{adjustbox}}
+
+\begin{table}[ht]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\caption{Fixed-kernel refits and IDW fallbacks triggered by the numerical
+guard. The first four panels have 1297 fits per model and run; the two radar
+panels 2808 over their runs with and without radar; the simulation 4316.
+Models not listed needed none.}
+\label{tab:fit-status}
+\tablebox{fit_status}
+\end{table}
+
+\begin{table}[ht]
+\centering
+\small
+\caption{Number of settings in which Tweedie GPBoost has the lowest mean
+CRPS on the first four panels, with $p$ fixed at 1.5 (earlier version) and
+with $p$ estimated by GPBoost. Covariate runs omit SIC97.}
+\label{tab:power-leads}
+\tablebox{power_leads}
+\end{table}
+
+\begin{table}[ht]
+\centering
+\footnotesize
+\caption{Mean CRPS (mm) of the Tweedie GP models for fixed powers and for
+the estimated power (median pooled estimate in parentheses),
+scattered/standard holdout, pooled kernels. Fixed-power runs are from the
+earlier version of the code, which also drew the latent samples
+differently.}
+\label{tab:power}
+\tablebox{bench_power}
+\end{table}
+
+\begin{table}[ht]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\caption{ERA5 and terrain covariates on the first three panels: every model
+at its best covariate set (base: coordinates and elevation). Gap is Tweedie
+GPBoost at its best set against the best other model at its best set.}
+\label{tab:cov}
+\tablebox{cov_best}
+\end{table}
+
+\section{Two earlier rainfall studies}
+\label{sec:res-earlier}
+
+Two earlier rainfall studies were reproduced with the same software, but
+with different inputs and primary scores. On 60 MeteoSwiss \emph{manual}
+gauges on 48 dates in 2024, with a same-day IDW interpolation as an extra
+covariate, adding the spatial GP to Tweedie trees reduced the MAE by
+9.9\,\% (2.024 against 2.247\,mm, 95\,\% interval of the difference 0.108 to
+0.360\,mm); its advantage over a spatial Tweedie GAM (2.081\,mm) has an
+interval that includes zero. On the OpenMRG panel in Gothenburg
+\citep{andersson2022openmrg}, with radar and commercial microwave links as
+covariates, a persistent spatial GP added to the Tweedie trees
+\emph{increased} the hourly MAE by 10.0\,\% (0.075 against 0.068\,mm, interval
+including zero), and the published kriging-with-external-drift product
+\citep{oydvin2026merging} had the lowest MAE (0.037\,mm). Both point the same
+way as \cref{sec:res-radar}: with a strong rainfall covariate, the boosted
+GP adds little.
+
 \chapter{Reproducibility}
 \label{app:repro}
 
 All results come from the repository
 \begin{center}\url{https://github.com/oskweber/gpboost-tweedie-rainfall}\end{center}
 at commit
-\texttt{688845c} (4 December 2026), which contains the gauge snapshots with
+\texttt{f0ad1ae} (4 December 2026), which contains the gauge snapshots with
 checksums, the benchmark and simulation code, and every result table used
 here. The fixed-power results ($p=1.5$) that \cref{sec:res-power} compares
 with are those of commit \texttt{d5b9b78}; the 1.3 and 1.7 sensitivity runs
@@ -45,18 +113,24 @@ python benchmark.py --workers 4 --pooled --unguarded --output results/pooled/ung
 python benchmark.py --workers 4 --pooled --power 1.3 --scenario scattered_standard \
     --output results/pooled/power_1_3
 python benchmark.py --workers 4 --pooled --covariates era5 --output results/covariates/era5
+python benchmark.py --workers 4 --pooled --data data/radar_panels \
+    --only noaa_arizona --covariates radar --output results/radar_panels/radar
+python benchmark.py --workers 4 --pooled --data data/radar_panels \
+    --only dwd_germany --covariates radar --output results/radar_panels/germany/radar
 python simulation/simulate.py --workers 4 --replicates 40
 python compare_power.py <checkout of d5b9b78>             # fixed vs estimated p
 \end{lstlisting}
 The full list of commands, including the unguarded, power and covariate
-runs and the two earlier studies, is in the repository's README. The
-figures and tables of this paper are generated from the committed CSV
-files by the script \texttt{make\_figures.py} that accompanies the \LaTeX{}
-sources.
+runs, the radar panels without covariates and the two earlier studies, is
+in the repository's README. The \LaTeX{} sources of this paper are in the
+repository's \texttt{paper} folder; its script \texttt{make\_figures.py}
+generates every figure and table from the committed CSV files.
 
 Gauge data are from MeteoSwiss (automatic precipitation stations; terms of
 use at \url{https://opendatadocs.meteoswiss.ch}), NOAA NCEI GHCN-Daily
-\citep{menne2012ghcnd}, the SIC97 data set distributed with the R packages
+\citep{menne2012ghcnd}, the Deutscher Wetterdienst Climate Data Center
+(daily precipitation and RADOLAN, CC BY 4.0), NOAA MRMS radar-only
+rainfall from the NOAA Open Data Dissemination programme, the SIC97 data set distributed with the R packages
 \texttt{gstat} and \texttt{geoR}, and OpenMRG \citep{andersson2022openmrg}.
 ERA5 is accessed through the ARCO ERA5 store \citep{hersbach2020era5}.
 
