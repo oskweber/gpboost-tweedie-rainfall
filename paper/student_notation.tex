@@ -1,0 +1,134 @@
+\chapter{Notation and Preliminaries}
+\label{ch:notation}
+
+\section{Setting and notation}
+
+On a given day, gauges at locations $s_1,\dots,s_n\in\R^2$ (projected
+coordinates in kilometres) report daily totals $y_1,\dots,y_n\ge 0$ in
+millimetres. Each site has a covariate vector $x(s)\in\R^d$, which always
+contains the coordinates and the elevation and may contain terrain indices,
+reanalysis or radar rainfall. The task is to issue a \emph{predictive
+distribution} $F_0$ for the total $Y_0$ at a site $s_0$ that is not used for
+fitting. Each day is fitted separately, so dates act as replicate weather
+situations rather than as a time series.
+
+\begin{center}
+\small
+\begin{tabular}{ll}
+\toprule
+Symbol & Meaning \\
+\midrule
+$s, s_0$ & gauge location, prediction location \\
+$y_i$, $Y_0$ & observed total at gauge $i$, unknown total at $s_0$ \\
+$x(s)$ & covariates at $s$ \\
+$\mu(s)$ & conditional mean $\E{Y(s)\mid x(s), b(s)}$ \\
+$p$, $\phi$ & Tweedie power and dispersion \\
+$F(\cdot)$ & tree ensemble (on the log scale for Tweedie models) \\
+$b(\cdot)$ & latent zero-mean Gaussian process \\
+$\sigma^2$, $\rho$ & GP marginal variance and range \\
+$F_0$ & predictive cumulative distribution function at $s_0$ \\
+$\pi_0$ & predicted probability of no rain, $\Prob{Y_0=0}$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{The Tweedie distribution}
+
+Tweedie distributions are the exponential dispersion models
+\citep{jorgensen1987edm} with a power variance function,
+\begin{equation}
+  \E{Y}=\mu,\qquad \Var{Y}=\phi\,\mu^{p}.
+  \label{eq:tweedie-var}
+\end{equation}
+For $1<p<2$ the distribution is \emph{compound Poisson--Gamma}: let
+$N\sim\mathrm{Poisson}(\lambda)$ and, independently,
+$G_1,G_2,\dots\sim\mathrm{Gamma}(\alpha,\gamma)$ with shape $\alpha$ and scale
+$\gamma$. Then $Y=\sum_{j=1}^{N}G_j$, with $Y=0$ when $N=0$, has mean and
+variance \eqref{eq:tweedie-var} when
+\begin{equation}
+  \lambda=\frac{\mu^{2-p}}{\phi\,(2-p)},\qquad
+  \alpha=\frac{2-p}{p-1},\qquad
+  \gamma=\phi\,(p-1)\,\mu^{p-1}.
+  \label{eq:cpg}
+\end{equation}
+The probability of no rain follows in closed form,
+\begin{equation}
+  \Prob{Y=0}=\Exp{-\lambda}=\Exp*{-\frac{\mu^{2-p}}{\phi\,(2-p)}}.
+  \label{eq:p0}
+\end{equation}
+This is the property that makes the family attractive for rainfall
+\citep{dunn2004precipitation}: one mean $\mu$ and one dispersion $\phi$
+determine both the chance of a dry gauge and the distribution of the wet
+amount. A smaller mean gives a larger dry probability. The positive part has
+no closed-form density; it is evaluated by the series of
+\citet{dunn2005series}. The power $p$ controls the skewness of the wet
+amounts and, through \eqref{eq:p0}, how fast the dry probability falls as the
+mean grows. In the Tweedie GP models it is estimated by GPBoost
+(\cref{sec:power}); Tweedie trees keep $p=1.5$. Models use the log link,
+$\log\mu(s)=\eta(s)$.
+
+\section{Gaussian processes}
+
+A Gaussian process $b(\cdot)$ with mean zero and covariance function $k$ is a
+random function whose values at any finite set of locations are jointly
+Gaussian with covariance matrix $K_{ij}=k(s_i,s_j)$
+\citep{rasmussen2006gpml}. All GP models in this paper use the isotropic
+Matérn covariance with smoothness $3/2$,
+\begin{equation}
+  k(s,s')=\sigma^2\Paren*{1+\frac{\sqrt3\,r}{\rho}}\Exp*{-\frac{\sqrt3\,r}{\rho}},
+  \qquad r=\norm{s-s'},
+  \label{eq:matern}
+\end{equation}
+with marginal variance $\sigma^2$ and range $\rho$. For a Gaussian response,
+$y=m(x)+b(s)+\eps$ with independent noise $\eps$, the predictive distribution
+at $s_0$ is Gaussian with the usual kriging mean and variance. For a
+non-Gaussian response such as Tweedie, $\eta(s)=m(x)+b(s)$ enters through the
+link, the posterior of $b$ is not Gaussian, and fitting and prediction use the
+Laplace approximation \citep{sigrist2023lgmb}: the posterior of the latent
+values is approximated by a Gaussian centred at its mode.
+
+\section{Proper scoring rules}
+
+A scoring rule $S(F,y)$ assigns a penalty to a predictive distribution $F$
+when $y$ materialises. It is \emph{proper} if the expected penalty is
+minimised by issuing the true distribution \citep{gneiting2007scoring}.
+Proper scores reward calibration and sharpness together
+\citep{gneiting2007calibration}. Lower is better for all scores below.
+
+\paragraph{Continuous ranked probability score.}
+The CRPS \citep{matheson1976scoring} is
+\begin{equation}
+  \mathrm{CRPS}(F,y)=\int_{-\infty}^{\infty}\Paren*{F(z)-\mathbf 1\{y\le z\}}^2\,dz
+  =\E{\abs{X-y}}-\tfrac12\,\E{\abs{X-X'}},
+  \label{eq:crps}
+\end{equation}
+where $X,X'$ are independent draws from $F$ \citep{gneiting2007scoring}. It is
+in the unit of the data (mm), reduces to the absolute error for a point
+forecast, and handles a point mass at zero without special treatment. It is
+estimated here from $M=1024$ seeded draws per prediction by replacing both
+expectations in \eqref{eq:crps} with sample averages.
+
+\paragraph{Brier scores.}
+For a binary event $A$ forecast with probability $\pi$, the Brier score
+\citep{brier1950verification} is $(\pi-\mathbf 1_A)^2$. We use $A=\{Y=0\}$ (no
+recorded rain) and threshold events $A=\{Y\ge t\}$ for
+$t\in\{1,5,10,20\}$\,mm. Probabilities come from the same draws as the CRPS,
+except for models with a closed-form $\Prob{Y=0}$.
+
+\paragraph{Calibration of the zero-rain probability.}
+Grouping forecasts $\pi_0$ into ten equal-width bins with $n_k$ forecasts,
+mean forecast $\bar\pi_k$ and observed dry frequency $\bar o_k$, the
+\emph{expected calibration error} is
+\begin{equation}
+  \mathrm{ECE}=\sum_{k=1}^{10}\frac{n_k}{n}\,\abs{\bar\pi_k-\bar o_k}.
+  \label{eq:ece}
+\end{equation}
+The Brier score decomposes as reliability minus resolution plus uncertainty
+\citep{murphy1973partition}. A model can have a low Brier score and a poor
+reliability term if it separates dry and wet sites well. The ECE and the
+reliability diagram show calibration directly.
+
+\paragraph{Point scores.}
+The mean absolute error (MAE) and root mean squared error (RMSE) score the
+predictive mean. They are reported for completeness, but they do not
+evaluate the distribution and are not the primary criterion.

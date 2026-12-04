@@ -1,0 +1,18 @@
+\begin{tabular}{lllrl}
+\toprule
+Setting & Leader (covariates) & TwGPB covariates & Rank & Gap to best alternative \\
+\midrule
+MeteoSwiss, scattered, standard & $\sqrt{}$GGP (base) & + ERA5 & 8 & +23.2\,\% \\
+MeteoSwiss, scattered, sparse & $\sqrt{}$GGP (base) & base & 8 & +18.8\,\% \\
+MeteoSwiss, gap, standard & $\sqrt{}$GGP (+ ERA5) & base & 7 & +13.5\,\% \\
+MeteoSwiss, gap, sparse & $\sqrt{}$GGP (+ ERA5) & + terrain + ERA5 & 6 & +12.8\,\% \\
+Florida, scattered, standard & HuGP (base) & base & 3 & +1.7\,\% \\
+Florida, scattered, sparse & TwT (+ ERA5) & base & 3 & +1.6\,\% \\
+Florida, gap, standard & HuGP (base) & + ERA5 & 2 & +1.2\,\% \\
+Florida, gap, sparse & TwGPB (+ ERA5) & + ERA5 & 1 & -0.7\,\% \\
+Pacific NW, scattered, standard & TwT (+ terrain + ERA5) & + ERA5 & 4 & +2.7\,\% \\
+Pacific NW, scattered, sparse & TwT (+ ERA5) & + terrain & 2 & +5.8\,\% \\
+Pacific NW, gap, standard & TwT (+ terrain + ERA5) & base & 7 & +15.3\,\% \\
+Pacific NW, gap, sparse & TwT (+ terrain + ERA5) & base & 5 & +1.6\,\% \\
+\bottomrule
+\end{tabular}

@@ -1,0 +1,17 @@
+\begin{tabular}{llrr}
+\toprule
+Score & Tweedie GPBoost vs & Better & Worse \\
+\midrule
+CRPS & Sqrt Gaussian GP & 64 & 15 \\
+CRPS & Tweedie GP & 33 & 19 \\
+CRPS & Tweedie trees & 71 & 2 \\
+\addlinespace
+Brier, $P(Y=0)$ & Sqrt Gaussian GP & 103 & 1 \\
+Brier, $P(Y=0)$ & Tweedie GP & 21 & 28 \\
+Brier, $P(Y=0)$ & Tweedie trees & 95 & 0 \\
+\addlinespace
+Brier, $P(Y\ge 10)$ & Sqrt Gaussian GP & 35 & 15 \\
+Brier, $P(Y\ge 10)$ & Tweedie GP & 19 & 26 \\
+Brier, $P(Y\ge 10)$ & Tweedie trees & 65 & 2 \\
+\bottomrule
+\end{tabular}

@@ -1,0 +1,166 @@
+\chapter{Methods}
+\label{ch:methods}
+
+This chapter describes Tweedie GPBoost, the eight models it is compared
+with, how their predictive distributions are formed, and two protocol
+choices that turned out to matter for a fair comparison: pooling kernel
+parameters across dates and estimating the dispersion of the tree baselines
+out of sample.
+
+\section{Gaussian process boosting}
+\label{sec:gpboost}
+
+GPBoost \citep{sigrist2022gpboost} models the latent predictor as the sum of
+a function of the covariates, learned by tree boosting, and a Gaussian
+process in space,
+\begin{equation}
+  \eta(s)=F\bigl(x(s)\bigr)+b(s),\qquad b\sim\mathrm{GP}(0,k),
+  \label{eq:gpboost}
+\end{equation}
+with $k$ the Matérn kernel \eqref{eq:matern}. For a Gaussian response,
+$y=\eta(s)+\eps$. For other likelihoods \citep{sigrist2023lgmb}, $\eta$ enters
+through a link; for Tweedie GPBoost, $\mu(s)=\exp\eta(s)$ and
+$Y(s)\mid\eta(s)\sim\mathrm{Tw}_p(\mu(s),\phi)$.
+
+The trees $F$ and the covariance parameters $\theta=(\sigma^2,\rho)$ are
+learned jointly. Each boosting iteration adds a regression tree fitted to
+the negative gradient of the (Laplace-approximated) marginal
+log-likelihood with respect to $F$, with the GP integrated out, and the
+covariance and likelihood parameters are updated in between
+\citep{sigrist2022gpboost,sigrist2023lgmb}. The key difference from fitting
+trees first and kriging their residuals is that the trees are fitted to
+the part of the signal that the GP does not already explain, and the GP
+is fitted to the residual of the current trees. The implementation is the
+\texttt{gpboost} Python package, version 1.8.0 \citep{gpboost2026docs}. All GP
+and boosted-GP models in this paper, including the pooled fits of
+\cref{sec:pooled}, are fitted by GPBoost alone, and the tree baselines without
+a GP use its tree booster.
+
+\paragraph{Prediction.}
+At a new site, GPBoost returns the Laplace-approximated latent posterior
+$\eta_0\mid y\approx\mathcal N(m_0,v_0)$, with $m_0=F(x(s_0))+\E{b(s_0)\mid y}$,
+together with $M=1024$ samples $\eta^{(j)}$ from it. The predictive
+distribution of $Y_0$ is the Tweedie distribution mixed over this posterior.
+For each latent sample, $\mu^{(j)}=\exp\eta^{(j)}$, and one rainfall draw is
+generated from the Poisson number of events and the Gamma sum in
+\eqref{eq:cpg}, with GPBoost's estimated $\phi$ and $p$. This is the only step
+done outside GPBoost. The predictive mean is GPBoost's response mean
+$\exp(m_0+v_0/2)$, and the zero probability is the average of
+$\exp(-\lambda^{(j)})$ over the samples, which is exact given them.
+
+\section{Compared models}
+\label{sec:models}
+
+All models receive the same training gauges, the same covariates and the
+same fixed hyperparameters; none is tuned on test data.
+\Cref{tab:models} lists them. All tree ensembles use 40 boosting rounds,
+learning rate 0.07, maximum depth 3, at most 7 leaves and at least 8
+observations per leaf. All GPs use the Matérn $3/2$ kernel on horizontal
+coordinates.
+
+\begin{table}[ht]
+\centering
+\small
+\caption{The nine compared models. Abbreviations are used in wide tables.
+``Trend'' means a linear term in each covariate (elevation by default).}
+\label{tab:models}
+\begin{tabular}{p{0.21\textwidth}lp{0.58\textwidth}}
+\toprule
+Model & Abbr. & Specification \\
+\midrule
+IDW & IDW & 12 nearest gauges, inverse-square distance weights. The same weights on the observed values define an empirical predictive distribution. \\
+Gaussian GP & GGP & Linear trend plus Matérn GP and nugget; Gaussian predictive distribution censored at zero. \\
+Sqrt Gaussian GP & $\sqrt{}$GGP & As Gaussian GP, fitted to $\sqrt{y}$; draws are censored at zero and squared; the mean is back-transformed analytically. \\
+Gaussian GPBoost & GGPB & Trees plus Matérn GP with a Gaussian likelihood, censored at zero. \\
+Tweedie trees & TwT & Tweedie boosting without spatial effect; dispersion by cross-fitted maximum likelihood (\cref{sec:dispersion}). \\
+Tweedie GP & TwGP & Tweedie likelihood with estimated $p$, log link, intercept, linear trend and Matérn GP. \\
+Tweedie GPBoost & TwGPB & Tweedie likelihood with estimated $p$, trees plus Matérn GP, fitted jointly (\cref{sec:gpboost}). \\
+Hurdle trees & HuT & Boosted Bernoulli model for wet versus dry, boosted Gamma model for wet amounts. \\
+Hurdle spatial GP & HuGP & Bernoulli-logit GP and Gamma GP, each with a linear trend. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The square-root Gaussian GP is the most important baseline. It is the
+classic meta-Gaussian approach to precipitation: a transformed Gaussian
+latent variable whose negative values are read as zero
+\citep{erdin2012transformation,frei2019ensemble}. Its probability of no rain
+is $1-\Phi(m_0/\sqrt{v_0})$, which depends on the same mean and variance that
+describe the amounts. The hurdle models separate occurrence and amount, as
+in classical two-part rainfall models \citep{stern1984rainfall}. They use the
+training wet fraction when either class has fewer than eight gauges, and a
+constant amount when fewer than sixteen gauges are wet.
+
+\section{Out-of-sample dispersion for the tree baselines}
+\label{sec:dispersion}
+
+A boosted ensemble fits its training data closely, so a dispersion estimated
+from in-sample residuals is too small. For Tweedie trees this makes the
+predictive distribution too narrow and, through \eqref{eq:p0}, puts too
+little mass at zero. An earlier version of the benchmark had exactly this
+problem and reported gains of Tweedie GPBoost over Tweedie trees of 4.7 and
+7.4\,\% in the scattered/standard holdout of the two NOAA panels; after the
+fix the two are within 0.4\,\% there. The tree baselines therefore use
+5-fold cross-fitting: the mean of each training gauge is predicted by a model
+fitted without its fold. Tweedie trees, which keep $p=1.5$, then use the
+maximum-likelihood dispersion given these means, computed with the series density of
+\citet{dunn2005series}. Unlike a Pearson moment estimate, the likelihood also
+accounts for the observed number of zeros. Hurdle trees use a Pearson
+estimate of the Gamma dispersion from cross-fitted wet means.
+
+\section{Pooled kernel parameters}
+\label{sec:pooled}
+
+Each day has between about 15 and 105 training gauges, and on a dry day only a few of them
+are wet. A per-day Tweedie GP then sometimes estimates a very large
+log-scale variance $\sigma^2$, and the lognormal mean $\exp(m_0+v_0/2)$ predicts
+large amounts at dry gauges. In one Pacific Northwest example with 52 training
+gauges, four of them wet and the largest 4.6\,mm, Tweedie GPBoost predicted
+a mean of 89.9\,mm at a dry test gauge.
+
+The main comparison therefore \emph{pools} kernel parameters across dates.
+For each target date, a single model is fitted to the \emph{training} gauges
+of all other dates of the same panel, with an independent Matérn field per
+date and shared kernel parameters. Neither the target date nor any test
+gauge enters this fit. The model of the target date is then fitted with the
+pooled parameters held fixed. On the log and logit scales, variances are
+comparable across days, so the Tweedie, Bernoulli and Gamma fits fix both
+$\sigma^2$ and $\rho$; the Tweedie fits also fix the power $p$
+(\cref{sec:power}). Gaussian variances are in squared millimetres and
+change with each day's wetness, so Gaussian fits fix only the range.
+Dispersion and Gamma shape are still estimated per day.
+
+A kernel pooled under a linear trend also absorbs whatever nonlinear signal
+the trend misses, so its variance is too large for a boosted model whose
+trees capture that signal. Boosted models therefore get their own pooled
+kernel, learned jointly with the same tree ensemble on the other dates, with
+each day's level as a fixed offset. At least five qualifying dates are
+required; otherwise a day keeps its own estimate. SIC97 has one date and is
+always fitted per day.
+
+\section{Estimating the Tweedie power}
+\label{sec:power}
+
+GPBoost's \texttt{tweedie} likelihood estimates the power $p$ jointly with the
+other parameters by (approximate) maximum likelihood. With pooled kernels,
+$p$ is estimated on the same pooled fit as the kernel, from the training
+gauges of the other dates (with GPBoost's own trees for Tweedie GPBoost),
+and then fixed in the same-day fit. With per-day kernels, GPBoost estimates
+$p$ from each day's gauges; on mostly dry days this estimate often sits at
+GPBoost's lower bound of 1.01. Fixed powers of 1.3, 1.5 and 1.7 are reported
+as a sensitivity analysis (\cref{sec:res-power}). An earlier version of this
+study fixed $p=1.5$ for all Tweedie models; \cref{sec:res-power} compares the
+two.
+
+\section{Numerical guard}
+\label{sec:guard}
+
+All runs apply a common check that uses training data only. A prediction
+fails it if it is not finite, if its mean exceeds
+$\max(250\,\mathrm{mm},\,3\max_i y_i)$, or if more than 1\,\% of its draws
+exceed four times that limit. A GP model that fails is refitted with fixed
+kernel parameters derived from the training geometry (range equal to half
+the median pairwise distance, log-scale variance one); a second failure
+falls back to IDW. All refits are recorded. An unguarded run is also
+reported. The guard was designed on pilot runs, which is a limitation
+discussed in \cref{sec:limitations}.

@@ -1,0 +1,13 @@
+\begin{tabular}{lrrrrrr}
+\toprule
+ & \multicolumn{2}{c}{First four panels} & \multicolumn{2}{c}{First four panels} & Arizona, S. Germany & Simulation \\
+ & \multicolumn{2}{c}{per-day kernels} & \multicolumn{2}{c}{pooled kernels} & pooled, $\pm$ radar & pooled \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-6}\cmidrule(lr){7-7}
+Model & fixed kernel & IDW & fixed kernel & IDW & fixed / IDW & fixed / IDW \\
+\midrule
+Tweedie GP & 182 & 3 & 21 & 3 & 214 / 148 & 405 / 31 \\
+Tweedie GPBoost & 43 & 0 & 7 & 0 & 7 / 0 & 16 / 0 \\
+Hurdle spatial GP & 0 & 0 & 1 & 0 & 1 / 16 & 6 / 13 \\
+Gaussian GPBoost & 9 & 2 & 0 & 0 & 0 / 0 & 0 / 0 \\
+\bottomrule
+\end{tabular}

@@ -1,0 +1,33 @@
+\chapter{Conclusion}
+\label{ch:conclusion}
+
+This paper asked when a Tweedie likelihood combined with Gaussian process
+boosting improves the interpolation of daily rainfall at ungauged sites, and
+how well it predicts whether a gauge stays dry.
+
+The second question has the clearer answer. Across 108 simulation settings,
+five daily gauge networks and two radar covariates, Tweedie GPBoost and the
+unboosted Tweedie GP gave calibrated probabilities of no rain, and the
+square-root Gaussian GP did not. Tweedie GPBoost had the lower zero-rain
+Brier score in 103 of 108 simulation cells and in all 28 multi-day gauge
+settings. The gain comes from the likelihood, not from the trees.
+
+On the whole predictive distribution, Tweedie GPBoost helps only under
+specific conditions. In simulation it needs a nonlinear covariate effect, a
+high share of dry gauges and a sparse to moderately dense network. On the
+sparse, mostly dry Florida and Arizona networks without informative
+covariates, it was better than the square-root Gaussian GP in every setting
+and led three, within noise. On the dense MeteoSwiss network, and on both
+radar panels once radar was a covariate, the square-root Gaussian GP led,
+by 12 to 52\,\% over Tweedie GPBoost with radar. Pooling GP kernel parameters
+across dates and estimating the dispersion of the baselines out of sample
+were necessary for a stable and fair comparison.
+
+\paragraph{Practical recommendation.}
+When calibrated probabilities of no rain are needed, use a model with a
+Tweedie (or hurdle) likelihood; the unboosted Tweedie GP is the simplest.
+When the amounts matter most and a strong covariate such as radar is
+available, a square-root Gaussian GP with a linear trend is the stronger
+default. Tweedie GPBoost is worth its extra complexity when dry gauges are
+common, the network is sparse and the available covariates are weak or act
+nonlinearly.
