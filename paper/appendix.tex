@@ -1,0 +1,70 @@
+\chapter{All Simulation Cells}
+\label{app:cells}
+
+\Cref{tab:all-cells} lists every simulation cell. Data is the generating
+family (Tw: Tweedie, Cen: censored power-Gaussian). Dry gives the target and
+the realised share of dry gauges in percent. Range is the covariate range in
+km. Best alt.\ is the best alternative, abbreviated as in \cref{tab:models}. Gap is the mean CRPS of Tweedie GPBoost relative to the best alternative
+in percent, and the last column gives the bootstrap verdict.
+
+{\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{longtable}{llllrrllrl}
+\caption{Every simulation cell, ordered by cell identifier.}
+\label{tab:all-cells}\\
+\toprule
+Cell & Data & Dry & Signal & Range & Gauges & Skew & Best alt. & Gap & Verdict \\
+\midrule
+\endfirsthead
+\toprule
+Cell & Data & Dry & Signal & Range & Gauges & Skew & Best alt. & Gap & Verdict \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\csname @@input\endcsname tables/sim_cells_rows.tex
+\end{longtable}
+}
+
+\chapter{Reproducibility}
+\label{app:repro}
+
+All results come from the repository
+\begin{center}\url{https://github.com/oskweber/gpboost-tweedie-rainfall}\end{center}
+at commit
+\texttt{688845c} (4 December 2026), which contains the gauge snapshots with
+checksums, the benchmark and simulation code, and every result table used
+here. The fixed-power results ($p=1.5$) that \cref{sec:res-power} compares
+with are those of commit \texttt{d5b9b78}; the 1.3 and 1.7 sensitivity runs
+are unchanged since then. The benchmark uses Python 3.12 and \texttt{gpboost} 1.8.0. The main
+results are produced by
+\begin{lstlisting}
+python benchmark.py --workers 4                       # per-day kernels
+python benchmark.py --workers 4 --pooled --output results/pooled/main
+python benchmark.py --workers 4 --pooled --unguarded --output results/pooled/unguarded
+python benchmark.py --workers 4 --pooled --power 1.3 --scenario scattered_standard \
+    --output results/pooled/power_1_3
+python benchmark.py --workers 4 --pooled --covariates era5 --output results/covariates/era5
+python simulation/simulate.py --workers 4 --replicates 40
+python compare_power.py <checkout of d5b9b78>             # fixed vs estimated p
+\end{lstlisting}
+The full list of commands, including the unguarded, power and covariate
+runs and the two earlier studies, is in the repository's README. The
+figures and tables of this paper are generated from the committed CSV
+files by the script \texttt{make\_figures.py} that accompanies the \LaTeX{}
+sources.
+
+Gauge data are from MeteoSwiss (automatic precipitation stations; terms of
+use at \url{https://opendatadocs.meteoswiss.ch}), NOAA NCEI GHCN-Daily
+\citep{menne2012ghcnd}, the SIC97 data set distributed with the R packages
+\texttt{gstat} and \texttt{geoR}, and OpenMRG \citep{andersson2022openmrg}.
+ERA5 is accessed through the ARCO ERA5 store \citep{hersbach2020era5}.
+
+\chapter{Use of Generative AI}
+\label{app:ai}
+
+\textcolor{red}{[TODO (author): ETH Zurich requires that the use of generative
+artificial intelligence be declared and agreed with the supervisor. Describe
+here which tools were used and for what (for example drafting text,
+writing code, generating figures), and choose the matching option on the
+declaration of originality. Remove this note when done.]}

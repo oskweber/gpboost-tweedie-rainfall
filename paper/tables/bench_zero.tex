@@ -1,0 +1,15 @@
+\begin{tabular}{lllll}
+\toprule
+Model & \multicolumn{2}{c}{Brier score, $P(Y=0)$} & \multicolumn{2}{c}{Calibration error, $P(Y=0)$} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+ & MeteoSwiss & NOAA (FL, PNW) & MeteoSwiss & NOAA (FL, PNW) \\
+\midrule
+Sqrt Gaussian GP & 0.179--0.200 & 0.214--0.324 & 0.210--0.263 & 0.250--0.348 \\
+Gaussian GP & 0.174--0.195 & 0.211--0.294 & 0.148--0.215 & 0.221--0.309 \\
+Tweedie GP & 0.071--0.096 & 0.084--0.215 & 0.020--0.026 & 0.025--0.066 \\
+Tweedie GPBoost & 0.073--0.096 & 0.081--0.212 & 0.029--0.040 & 0.032--0.070 \\
+Tweedie trees & 0.086--0.112 & 0.089--0.213 & 0.045--0.070 & 0.038--0.136 \\
+Hurdle spatial GP & 0.070--0.099 & 0.082--0.216 & 0.012--0.031 & 0.023--0.072 \\
+IDW & 0.069--0.097 & 0.082--0.211 & 0.024--0.034 & 0.036--0.093 \\
+\bottomrule
+\end{tabular}

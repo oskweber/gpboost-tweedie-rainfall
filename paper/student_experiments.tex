@@ -1,0 +1,139 @@
+\chapter{Experimental Design}
+\label{ch:experiments}
+
+Two kinds of experiments answer the research question. A simulation study
+controls the properties that might favour Tweedie GPBoost, so that it can
+say \emph{when} the model helps. A benchmark on real gauge networks shows
+how often those conditions hold in practice. Both use the models and
+protocol of \cref{ch:methods} unchanged.
+
+\section{Simulation study}
+\label{sec:sim-design}
+
+\paragraph{Fields.}
+Each simulated day is a $100\,\mathrm{km}\times100\,\mathrm{km}$ square with
+gauges at uniformly random locations. Three covariate fields $c_1,c_2,c_3$
+are independent Gaussian processes with a squared-exponential kernel; $c_3$
+carries no signal. The latent field is
+\begin{equation}
+  \eta(s)=\beta_0+\sqrt{r}\,g\bigl(c_1(s),c_2(s)\bigr)+\sqrt{1-r}\,u(s),
+  \label{eq:sim-latent}
+\end{equation}
+where $u$ is a standardised Matérn $3/2$ field with a 25\,km range, $g$ is
+the covariate effect standardised to unit variance, and $r$ is the share of
+latent variance explained by covariates. The linear effect is
+$g\propto c_1+c_2$. The nonlinear effect combines a threshold, a saturating
+interaction and a bounded quadratic term,
+\begin{multline}
+  g\propto\Paren*{1.2\cdot\mathbf 1\{c_2>0.3\}-0.6\cdot\mathbf 1\{c_2\le0.3\}}\tanh(2c_1)\\
+  +0.8\,\min\bigl(\max(c_2,0),1.5\bigr)^2 .
+\end{multline}
+Rainfall is then generated in one of two ways, so that the study is not won
+by construction by the Tweedie models:
+\begin{itemize}
+  \item \textbf{Tweedie}: $Y(s)\sim\mathrm{Tw}_p(e^{\eta(s)},\phi)$ with
+  $p\in\{1.2,1.5,1.8\}$.
+  \item \textbf{Censored power-Gaussian}: $Y(s)=a\max\bigl(\eta(s)+\eps(s),0\bigr)^k$
+  with nugget $\eps\sim\mathcal N(0,0.5^2)$ and $k\in\{1,2,3\}$. For $k=2$
+  this is the model that the square-root Gaussian GP assumes.
+\end{itemize}
+The intercept $\beta_0$ is chosen by Monte Carlo to give the target share of
+dry gauges, and the scale $a$ or dispersion $\phi$ targets a mean wet amount
+of 8\,mm. Amounts are rounded to 0.1\,mm, like gauge reports. In each cell,
+GPBoost estimates the Tweedie power once on the calibration fields, together
+with the pooled kernel (\cref{sec:power}); on Tweedie data this tests whether
+the true power is recovered, and on censored data the power is misspecified
+by construction. Tweedie trees keep $p=1.5$. The models see coordinates and
+the three covariates.
+
+\paragraph{Design.}
+The factors are the share of dry gauges (20, 40, 60, 80\,\%), the covariate
+signal (none, or $r\in\{0.25,0.5,0.75\}$ with a linear or nonlinear $g$), the
+covariate range (15\,km, smooth; or 3\,km, finer than the gauge spacing like
+terrain indices), the number of training gauges (30, 60, 100, 200) and the
+skewness (low, medium, high). A full dry share $\times$ signal grid uses 100
+gauges, medium skewness and 15\,km covariates. One-factor slices vary the
+number of gauges, the skewness and the covariate range at 40\,\% and 80\,\%
+dry. Together these give 108 distinct cells. Each cell has 40 independent
+fields, each scored at 50 held-out locations, and 12 further calibration
+fields from which pooled kernel parameters are learned (\cref{sec:pooled}).
+
+\paragraph{Verdict per cell.}
+In each cell, Tweedie GPBoost is compared with the \emph{best alternative},
+the model with the lowest mean CRPS among the other eight. A 95\,\%
+bootstrap interval over the 40 fields for the CRPS difference classifies
+the cell as \emph{better}, \emph{worse} or \emph{no clear difference}.
+Choosing the best alternative after seeing the scores favours the
+alternatives, so these counts are conservative for Tweedie GPBoost.
+
+\section{Gauge data}
+\label{sec:data}
+
+\Cref{tab:data} summarises the four real panels. The three multi-day panels
+use the same 36 dates, every 14 days from 5~May to mid-October in 2022, 2023
+and 2024, chosen by calendar alone and not by rainfall.
+\begin{itemize}
+  \item \textbf{MeteoSwiss}: automatic precipitation stations of the Swiss
+  federal office for meteorology, daily totals, LV95 coordinates and station
+  elevation. This is the densest network and spans 224 to 2473\,m.
+  \item \textbf{Florida} and \textbf{Pacific Northwest}: up to 85 gauges per
+  region from NOAA's Global Historical Climatology Network--Daily
+  \citep{menne2012ghcnd}, selected by farthest-point sampling on coordinates
+  alone. Florida is flat with convective summer rain; the Pacific Northwest
+  is mostly dry in this season (median daily dry share 93\,\%).
+  \item \textbf{SIC97}: the 8~May 1986 rainfall field over Switzerland from
+  the Spatial Interpolation Comparison 1997 \citep{dubois2003sic97}, with its
+  original split into 100 training and 367 test gauges. Almost no gauge is
+  dry.
+\end{itemize}
+
+\begin{table}[ht]
+\centering
+\small
+\caption{Gauge panels. Gauges per day is the median number of reporting
+gauges; dry share is the share of all observations equal to zero.}
+\label{tab:data}
+\begin{adjustbox}{max width=\textwidth}\input{tables/data_panels.tex}\end{adjustbox}
+\end{table}
+
+\paragraph{Holdouts.}
+Each date of a multi-day panel is split in four ways, each with three
+deterministic random repeats. \emph{Scattered} holdouts test 25\,\% of the
+day's gauges chosen at random; \emph{gap} holdouts test the 25\,\% closest
+to a random anchor gauge, so that test sites lie in a contiguous region
+without training gauges. The \emph{standard} variants train on all other
+gauges, the \emph{sparse} variants on half of them (at least 15). Station
+selection uses coordinates and identifiers only, never rainfall. This gives
+12 multi-day settings plus the SIC97 split.
+
+\paragraph{Covariates.}
+By default every model sees coordinates and elevation. Two optional sets
+are tested: \emph{terrain} indices from a digital elevation model (slope,
+northness, eastness, topographic position at 2 and 10\,km, relief), and
+\emph{ERA5} reanalysis precipitation \citep{hersbach2020era5}, interpolated to
+each gauge and summed over the 24 hours before and after the reading time.
+ERA5 precipitation is a model forecast field that does not assimilate these
+gauge readings. Its within-day Spearman correlation with the gauge totals
+has a median of 0.27 to 0.39 across panels.
+
+\section{Evaluation protocol}
+\label{sec:eval}
+
+Scores are averaged over the test evaluations within a date and then over
+dates with equal weight. Differences between two models are tested with
+4000 bootstrap resamples of date-level score differences, which keeps the
+repeats and stations within a date together. The resulting 95\,\% intervals
+are pointwise; with many comparisons, some intervals excluding zero are
+expected by chance, so they are read as exploratory. SIC97 has a single
+date and no interval. As a descriptive check, days are also grouped into
+\emph{mostly dry} (training dry share at least 75\,\%), \emph{mostly wet}
+(below 25\,\%) and \emph{mixed}.
+
+\paragraph{Earlier studies.}
+Two earlier rainfall studies were reproduced with the same software, but
+with different inputs and primary scores, so they are reported separately
+in \cref{sec:res-earlier}: 60 MeteoSwiss \emph{manual} gauges on 48 dates in
+2024, with a same-day IDW interpolation as an extra covariate, and the
+OpenMRG panel in Gothenburg \citep{andersson2022openmrg}, where radar and
+commercial microwave links are the covariates and published merged
+products \citep{oydvin2026merging} serve as references.

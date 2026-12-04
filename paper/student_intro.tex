@@ -1,0 +1,94 @@
+\chapter{Introduction}
+\label{ch:intro}
+
+Rain gauges measure precipitation at points, but hydrology, agriculture and
+climate monitoring need it everywhere. Spatial interpolation of gauge
+measurements is therefore one of the oldest tasks in applied geostatistics,
+and it remains the basis of gridded precipitation products
+\citep{frei2019ensemble}. Daily rainfall is hard to interpolate for two
+reasons. First, a large share of gauges record exactly zero on most days,
+so the distribution at a site has a point mass at zero. Second, the positive
+amounts are strongly right-skewed. Standard kriging assumes a Gaussian field
+and handles neither property directly. A common remedy is to transform the
+data, for example with a square root, and to censor the Gaussian prediction
+at zero \citep{erdin2012transformation}.
+
+A different route is to choose a likelihood that has both properties. For a
+power parameter $1<p<2$, the Tweedie distribution is a compound Poisson sum of
+Gamma variables. It has an exact point mass at zero and a continuous, skewed
+positive part, and \citet{dunn2004precipitation} showed that it models the
+occurrence and the amount of precipitation in a single model. A Tweedie
+generalised linear model with a latent spatial Gaussian process (GP) is a
+model-based geostatistical model in the sense of \citet{diggle1998mbg}.
+
+Covariates such as elevation, terrain and numerical weather model output
+often relate to rainfall nonlinearly. Gradient-boosted trees
+\citep{friedman2001gbm,ke2017lightgbm} learn such relations without a
+parametric form and are increasingly used for spatial prediction
+\citep{hengl2018rfsp}. Tree boosting with a Tweedie loss is well established
+in insurance \citep{yang2018tweedieboost}. Trees alone ignore spatial
+correlation in the residuals, however, and a GP alone needs a parametric
+mean. GPBoost \citep{sigrist2022gpboost,sigrist2023lgmb} combines the two: a
+tree ensemble models the mean function, a latent GP models residual
+spatial correlation, and both are learned jointly. With a Tweedie likelihood,
+this gives a model that, in principle, handles zeros, skewness, nonlinear
+covariate effects and spatial dependence at once.
+
+This paper asks a narrow question: \emph{under which conditions does Tweedie
+GPBoost predict daily rainfall at ungauged sites better than simpler
+alternatives?} The answer is not obvious. A flexible model fitted to fifty or
+a hundred gauges on a single day can overfit, a non-Gaussian latent GP must
+be fitted with approximations, and an expressive tree ensemble has little to
+learn from coordinates and elevation alone. The question is therefore
+answered empirically, with fixed model settings and proper scoring rules.
+
+\section*{Contributions}
+
+\begin{itemize}
+  \item A \textbf{simulation study} with 108 settings that vary the share of
+  dry gauges, the strength and shape of a covariate effect, the spatial
+  scale of the covariates, the number of gauges and the skewness of the
+  amounts. It maps where Tweedie GPBoost beats the best of eight
+  alternatives (\cref{sec:res-sim}).
+  \item A \textbf{gauge benchmark} on three daily networks (MeteoSwiss, Florida,
+  Pacific Northwest) and the SIC97 Swiss rainfall event, with scattered and
+  contiguous holdouts at two network densities (\cref{sec:res-bench}).
+  \item An evaluation of the \textbf{predictive distribution}, not only of the
+  mean: the continuous ranked probability score (CRPS), Brier scores for no
+  rain and for exceeding 1 to 20\,mm, and the calibration of the predicted
+  probability of no rain (\cref{sec:res-zero}).
+  \item Two changes to the fitting protocol that make the comparison fair: GP
+  kernel parameters pooled across dates, which removed most numerical
+  failures, and a cross-fitted dispersion estimate for the tree baselines
+  (\cref{ch:methods}).
+  \item An assessment of letting GPBoost estimate the Tweedie power instead of
+  fixing it, in simulation (where the true power is known) and on the gauge
+  panels (\cref{sec:res-power}).
+\end{itemize}
+
+\section*{Main findings}
+
+The short answer is that Tweedie GPBoost helps under specific conditions and
+not in general. In simulation it needs a nonlinear covariate effect, many
+dry gauges and a sparse to moderately dense network. On real gauges it has
+the lowest mean CRPS in only 1 of 13 settings, by 1.9\,\% and within noise,
+and the square-root Gaussian GP is better on the densest network
+(MeteoSwiss). Its
+clearest advantage is a well-calibrated probability of no rain, which the
+square-root Gaussian GP lacks. The Tweedie GP without trees is often as good
+on these probabilities.
+
+\section*{Outline}
+
+\Cref{ch:notation} introduces notation, the Tweedie distribution, Gaussian
+processes and the scoring rules. \Cref{ch:methods} describes GPBoost and the
+nine compared models. \Cref{ch:experiments} describes the simulation design,
+the data and the evaluation protocol. \Cref{ch:results} reports the results,
+\cref{ch:discussion} discusses them and their limitations, and
+\cref{ch:conclusion} concludes. The appendix lists all simulation settings
+and how to reproduce every number.
+
+All numbers, tables and figures in this paper are generated from the results
+committed to the public repository
+\url{https://github.com/oskweber/gpboost-tweedie-rainfall} (commit
+\texttt{688845c}).

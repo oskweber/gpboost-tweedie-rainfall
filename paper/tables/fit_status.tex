@@ -1,0 +1,12 @@
+\begin{tabular}{lrrrrr}
+\toprule
+ & \multicolumn{2}{c}{Gauges, per-day kernels} & \multicolumn{2}{c}{Gauges, pooled kernels} & Simulation \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-6}
+Model & fixed kernel & IDW fallback & fixed kernel & IDW fallback & fixed / IDW \\
+\midrule
+Tweedie GP & 182 & 3 & 21 & 3 & 405 / 31 \\
+Tweedie GPBoost & 43 & 0 & 7 & 0 & 16 / 0 \\
+Hurdle spatial GP & 0 & 0 & 1 & 0 & 6 / 13 \\
+Gaussian GPBoost & 9 & 2 & 0 & 0 & 0 / 0 \\
+\bottomrule
+\end{tabular}

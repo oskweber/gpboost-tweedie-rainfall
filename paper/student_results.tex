@@ -1,0 +1,394 @@
+\chapter{Results}
+\label{ch:results}
+
+The simulation results come first, because they show which conditions favour
+Tweedie GPBoost. The gauge benchmark then shows how often those conditions
+hold for real networks. Throughout, a relative difference is the CRPS of
+Tweedie GPBoost divided by that of the comparator, minus one; negative values
+favour Tweedie GPBoost. Unless stated otherwise, the Tweedie GP models use
+the power estimated by GPBoost and pooled kernel parameters.
+
+\newcommand{\tablebox}[1]{\begin{adjustbox}{max width=\textwidth}\input{tables/#1.tex}\end{adjustbox}}
+
+\section{Simulation study}
+\label{sec:res-sim}
+
+\Cref{tab:sim-counts} counts the cells in which Tweedie GPBoost has a lower
+(\emph{better}), higher (\emph{worse}) or not clearly different mean CRPS than
+the best alternative. Across all 108 cells it is better in 27, worse in 25
+and not clearly different in 56. The overall count hides a clear pattern,
+shown for the full grid in \cref{fig:sim-grid}.
+
+\begin{table}[ht]
+\centering
+\small
+\caption{Simulation outcomes against the best alternative on mean CRPS,
+classified by a 95\,\% bootstrap interval over 40 fields. ``Grid'' rows use the
+56 cells of the dry share $\times$ signal grid (100 gauges, medium skewness,
+15\,km covariates); covariate-range rows use the slice at 40\,\% and 80\,\%
+dry with a 50\,\% nonlinear signal.}
+\label{tab:sim-counts}
+\tablebox{sim_counts}
+\end{table}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\textwidth]{figures/sim_dry_signal.pdf}
+\caption{Mean CRPS of Tweedie GPBoost relative to the best of the eight other
+models, in percent, for every cell of the dry share $\times$ signal grid (100
+gauges, medium skewness, 15\,km covariates). Blue favours Tweedie GPBoost, red
+the best alternative. Bold values with an asterisk have a 95\,\% bootstrap
+interval that excludes zero.}
+\label{fig:sim-grid}
+\end{figure}
+
+\paragraph{Trees need a nonlinear signal.}
+With a linear covariate effect, Tweedie GPBoost is better than the best
+alternative in only 1 of 24 grid cells (80\,\% dry, 25\,\% linear signal,
+Tweedie data, $-2.4$\,\%) and worse in 11. A GP with a linear trend already
+represents the effect exactly, so the trees add variance without adding
+information. With a nonlinear effect it is better in 7 of 24 cells and worse
+in one. Gains are largest when the covariates vary on a 3\,km scale, finer
+than the gauge spacing (better in 4 of 8 cells of that slice, against 2 of 8
+at 15\,km). Kriging the neighbours cannot recover such an effect, but trees
+on the covariates can. In the censored data at 40\,\% dry with a 50\,\%
+nonlinear signal on 3\,km covariates, Tweedie GPBoost has a 9.3\,\% lower CRPS
+than Tweedie trees, the best alternative, and 16.5\,\% lower than the
+square-root Gaussian GP.
+
+\paragraph{Many dry gauges favour it, few do not.}
+At 20\,\% dry gauges, the best alternative is better in 9 of 14 grid cells.
+There is little point mass to model, and the square-root Gaussian GP (on
+censored data) or the Tweedie GP (on Tweedie data) is sufficient. At 60 to
+80\,\% dry gauges, Tweedie GPBoost is never worse (4 better, 24 not clearly
+different). With no covariate signal at 80\,\% dry it beats the square-root
+Gaussian GP by 9.5\,\% even on censored data, which is the model that this GP
+assumes.
+
+\paragraph{Sparse to moderate networks.}
+\Cref{fig:sim-density} shows the density slice. Between 30 and 100 training
+gauges, Tweedie GPBoost is better in 10 of 24 cells and worse in one. At 200
+gauges it is better in one of eight and worse in three: with a dense network,
+the GPs predict well from neighbours alone and the extra flexibility of the
+trees stops paying.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\textwidth]{figures/sim_density.pdf}
+\caption{Mean CRPS of Tweedie GPBoost relative to the best alternative as the
+number of training gauges grows, for four combinations of dry share and
+signal (50\,\% nonlinear signal where present). Open rings mark cells whose
+bootstrap interval excludes zero.}
+\label{fig:sim-density}
+\end{figure}
+
+\paragraph{Skewness matters less than the dry share.}
+The skewness slice has no consistent direction: Tweedie GPBoost is better in
+7 of 24 cells and worse in 3, spread over low, medium and high skewness. In
+the eight high-skewness cells, the best alternative is the Tweedie GP in five
+and a hurdle model in three.
+
+\paragraph{Recovering the Tweedie power.}
+On Tweedie-generated data, the power estimated for Tweedie GPBoost is on
+average 1.19, 1.47 and 1.69 for true values of 1.2, 1.5 and 1.8. The
+unboosted Tweedie GP recovers the two lower values (1.20 and 1.44) but
+underestimates $p=1.8$ (1.31 on average), so the trees also help to
+estimate the shape of the amounts. Compared with a fixed $p=1.5$ in an
+earlier run of the same design, the verdicts barely change (27 cells better
+instead of 23, 25 worse instead of 26).
+
+\paragraph{Probabilities.}
+\Cref{tab:sim-paired} compares Tweedie GPBoost with three individual
+baselines rather than with the best alternative. For the probability of no
+rain, it has a lower Brier score than the square-root Gaussian GP in 103 of
+108 cells and a higher one in 1. \Cref{fig:sim-ece} shows why: the
+square-root GP's probability of no rain is badly calibrated (median ECE
+0.28), while Tweedie GPBoost (0.05), the Tweedie GP (0.04) and the hurdle
+spatial GP (0.04) are close to calibrated. The square-root GP can place mass
+at zero only through the lower tail of a Gaussian whose mean and variance
+also describe the amounts. This advantage is not specific to boosting:
+against the unboosted Tweedie GP, Tweedie GPBoost is better on the zero-rain
+Brier score in 21 cells and worse in 28. For the probability of at least
+10\,mm the picture is mixed (35 better, 15 worse against the square-root GP).
+
+\begin{table}[ht]
+\centering
+\small
+\caption{Number of simulation cells (out of 108) in which the 95\,\% bootstrap
+interval of the difference Tweedie GPBoost minus baseline lies entirely below
+zero (better) or above zero (worse).}
+\label{tab:sim-paired}
+\tablebox{sim_paired}
+\end{table}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\textwidth]{figures/sim_zero_ece.pdf}
+\caption{Expected calibration error \eqref{eq:ece} of the predicted
+probability of no rain, one point per simulation cell. Black bars show the
+interquartile range and the median.}
+\label{fig:sim-ece}
+\end{figure}
+
+\paragraph{Numerical stability.}
+With pooled kernels, Tweedie GPBoost needed a fixed-kernel refit in 16 of
+4316 fits and never fell back to IDW; the Tweedie GP needed 405 refits and
+31 IDW fallbacks (\cref{tab:fit-status}).
+
+\section{Gauge benchmark}
+\label{sec:res-bench}
+
+\Cref{tab:bench-crps} reports the mean CRPS of all nine models in all 13
+settings. \Cref{tab:bench-leaders} and \cref{fig:bench-gap} compare Tweedie
+GPBoost with the best alternative in each setting.
+
+\begin{table}[ht]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3.2pt}
+\caption{Mean CRPS (mm) on the gauge panels, pooled kernel parameters,
+estimated Tweedie power, default covariates (coordinates and elevation). The
+lowest value per row is in bold. Abbreviations as in \cref{tab:models}.}
+\label{tab:bench-crps}
+\tablebox{bench_crps}
+\end{table}
+
+\begin{table}[ht]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\caption{Leader and rank (out of nine) of Tweedie GPBoost per setting, and its
+CRPS gap to the best other model with a 95\,\% date-level bootstrap
+interval.}
+\label{tab:bench-leaders}
+\tablebox{bench_leaders}
+\end{table}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\textwidth]{figures/bench_gap.pdf}
+\caption{CRPS of Tweedie GPBoost relative to the best other model in each
+multi-day setting, with 95\,\% bootstrap intervals over the 36 dates. Blue
+points favour Tweedie GPBoost.}
+\label{fig:bench-gap}
+\end{figure}
+
+\paragraph{Tweedie GPBoost leads 1 of 13 settings, within noise.}
+It has the lowest mean CRPS only in Florida gap/sparse, 1.9\,\% below Tweedie
+trees, and the bootstrap interval of that difference ($-4.8$ to $+0.9$\,\%)
+includes zero. In five further NOAA settings it ranks second or third,
+within 1.7\,\% of the leader. These are the panels where the simulation
+predicts an advantage: many dry gauges (57\,\% and 74\,\% of all observations)
+and about 25 to 50 training gauges per day. The leaders there are varied
+(hurdle models, Tweedie trees, the square-root Gaussian GP), and the
+differences between the top models are small.
+
+\paragraph{The square-root Gaussian GP wins MeteoSwiss.}
+On the densest network, the square-root Gaussian GP leads all four
+settings, and Tweedie GPBoost ranks fifth to eighth, 9 to 25\,\% behind, with
+all four intervals excluding zero. Tweedie GPBoost also trails the unboosted
+Tweedie GP in all four MeteoSwiss settings, so the trees do not help on this
+network. On SIC97, a single wet event with almost no dry gauges, the Tweedie
+GP leads and Tweedie GPBoost is 53\,\% worse; this is a single date, and
+Tweedie trees are worse still, which points to the trees on 100 gauges as the
+problem.
+
+\paragraph{Mostly dry days.}
+\Cref{tab:bench-weather} splits the scores by the training dry share of
+each day (descriptive only). On mostly dry days, Tweedie GPBoost has the
+lowest CRPS of all nine models in Florida and the Pacific Northwest. In
+MeteoSwiss its mostly dry days are close to the Tweedie GP and behind the
+hurdle spatial GP (0.184\,mm). On mostly wet days it is behind the
+square-root GP in MeteoSwiss and the Pacific Northwest. The MeteoSwiss result
+is driven by its wet and mixed days, which dominate the CRPS because errors
+are larger in millimetres when it rains.
+
+\begin{table}[ht]
+\centering
+\footnotesize
+\caption{Mean CRPS (mm) by training-day weather regime for three models,
+averaged over the four holdouts; the lowest of the three is in bold. Days is
+the mean number of dates per regime across the holdouts. Exploratory.}
+\label{tab:bench-weather}
+\tablebox{bench_weather}
+\end{table}
+
+\paragraph{Pooled versus per-day kernels.}
+\Cref{tab:bench-pooled} compares the leaders with per-day and with pooled
+kernel parameters. The leaders are the same; pooling improved the rank of
+Tweedie GPBoost in six settings and worsened it in one. Its main effect is
+on stability (\cref{tab:fit-status}): fixed-kernel refits of Tweedie
+GPBoost fell from 43 to 7 in 1297 fits, and those of the Tweedie GP from 182
+to 21. Without the guard, per-day fits of Tweedie GPBoost occasionally
+explode: the worst setting-level mean CRPS of the unguarded per-day run is
+about $9.4\times10^4$\,mm, against 4.71\,mm with pooled kernels. With pooled
+kernels the guard therefore no longer drives the scores of Tweedie GPBoost.
+The unguarded Tweedie GP still produces extreme predictions on a few days
+even with pooled kernels.
+
+\begin{table}[ht]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\caption{Leader and rank of Tweedie GPBoost with per-day and with pooled
+kernel parameters.}
+\label{tab:bench-pooled}
+\tablebox{bench_pooled}
+\end{table}
+
+\begin{table}[ht]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\caption{Fixed-kernel refits and IDW fallbacks triggered by the numerical
+guard. The gauge benchmark has 1297 fits per model and run; the simulation
+4316. Models not listed needed none.}
+\label{tab:fit-status}
+\tablebox{fit_status}
+\end{table}
+
+\section{Probability of no rain and threshold events}
+\label{sec:res-zero}
+
+CRPS rewards the whole predictive distribution, but most of the score comes
+from the wet amounts. For many applications the probability of no rain
+matters on its own. \Cref{fig:bench-reliability} shows reliability
+diagrams for $\pi_0$ and \cref{tab:bench-zero} the Brier scores and
+calibration errors.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\textwidth]{figures/bench_reliability.pdf}
+\caption{Reliability of the predicted probability of no rain, pooled over
+the four holdouts of each panel. Bins with fewer than 20 forecasts are
+omitted. The dashed diagonal is perfect calibration.}
+\label{fig:bench-reliability}
+\end{figure}
+
+\begin{table}[ht]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\caption{Range over holdouts of the Brier score and the expected
+calibration error of the predicted probability of no rain.}
+\label{tab:bench-zero}
+\tablebox{bench_zero}
+\end{table}
+
+The square-root Gaussian GP, which leads MeteoSwiss on CRPS, has the worst
+calibrated zero probability of all models: its curve lies far above the
+diagonal, so it predicts rain at sites that stay dry, and its zero-rain
+Brier score is 1.5 to 3.1 times that of Tweedie GPBoost. The Tweedie GP and
+Tweedie GPBoost are close to calibrated (ECE 0.02 to 0.07). Calibration
+is necessary but not sufficient: the lowest zero-rain Brier score in 6 of
+12 settings belongs to IDW, whose zero probability is simply the weighted
+share of dry neighbours (\cref{tab:bench-winners}). For at least 1\,mm, the
+Tweedie GP or Tweedie GPBoost has the lowest Brier score in 6 of 12
+settings; for at least 5\,mm, Tweedie GPBoost and the square-root GP have
+five each.
+
+\begin{table}[ht]
+\centering
+\footnotesize
+\caption{Model with the lowest score in each of the 12 multi-day settings,
+with the number of settings in parentheses.}
+\label{tab:bench-winners}
+\begin{tabular}{lp{0.78\textwidth}}
+\toprule
+Score & Best model (number of settings out of 12) \\
+\midrule
+\csname @@input\endcsname tables/bench_winners_rows.tex
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Tweedie power: estimated or fixed}
+\label{sec:res-power}
+
+On the gauge panels, the pooled power estimates lie between 1.18 and 1.50
+and are lower than 1.5 in every panel: about 1.31 in MeteoSwiss, 1.37 (Tweedie
+GP) and 1.50 (Tweedie GPBoost) in Florida, and 1.18 and 1.27 in the Pacific
+Northwest. Compared with the earlier version of this study, which fixed
+$p=1.5$, the estimated power raised the CRPS of Tweedie GPBoost by 1.9\,\% on
+average over the 13 settings ($-0.2$ to $+5.9$\,\%) and that of the Tweedie GP
+by 2.9\,\%, while lowering their zero-rain Brier scores by 1.4\,\% on average.
+\Cref{tab:power-leads} shows the consequence for the ranking: Tweedie GPBoost
+leads fewer settings in every run.
+
+The maximum-likelihood estimate of $p$ is driven to a large extent by the
+many zeros and small amounts, and a lower $p$ improves the fit of
+$\Prob{Y=0}$, which is what the Brier scores reward. The CRPS is dominated by
+the wet amounts, which a higher power describes better: in the fixed-power
+sensitivity run (\cref{tab:power}), $p=1.7$ gives Tweedie GPBoost its best
+CRPS in Florida (3.652\,mm, which would lead that setting) and in MeteoSwiss,
+while $p=1.3$ is worse than $p=1.5$ for both models in all three panels.
+No power closes the MeteoSwiss gap to the square-root Gaussian GP
+(1.204\,mm). The fixed-power columns come from the earlier version of the
+code, which also drew the latent samples differently, so the comparison with
+the estimated-power column mixes the two changes. Choosing $p$ per panel by
+CRPS would be a form of tuning on the test scores, which this study avoids.
+
+\begin{table}[ht]
+\centering
+\small
+\caption{Number of settings in which Tweedie GPBoost has the lowest mean
+CRPS, with $p$ fixed at 1.5 (earlier version) and with $p$ estimated by
+GPBoost. Covariate runs omit SIC97.}
+\label{tab:power-leads}
+\tablebox{power_leads}
+\end{table}
+
+\begin{table}[ht]
+\centering
+\footnotesize
+\caption{Mean CRPS (mm) of the Tweedie GP models for fixed powers and for
+the estimated power (median pooled estimate in parentheses),
+scattered/standard holdout, pooled kernels. Fixed-power runs are from the
+earlier version of the code.}
+\label{tab:power}
+\tablebox{bench_power}
+\end{table}
+
+\section{Covariates}
+\label{sec:res-cov}
+
+Adding ERA5 rainfall lowered the CRPS of Tweedie trees by about 4\,\% in
+MeteoSwiss and the Pacific Northwest, but Tweedie GPBoost gained at most
+0.6\,\%. The terrain indices did not help, and their six extra linear terms
+destabilised the Tweedie GP, which fell back to IDW in 13\,\% of its fits.
+\Cref{tab:cov} takes every model at its best covariate set: Tweedie GPBoost
+then leads 1 of 12 multi-day settings (Florida gap/sparse, by 0.7\,\%), and
+the square-root Gaussian GP still leads MeteoSwiss by 13 to 23\,\%.
+
+\begin{table}[ht]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\caption{Every model at its best covariate set (base: coordinates and
+elevation). Gap is Tweedie GPBoost at its best set against the best other
+model at its best set.}
+\label{tab:cov}
+\tablebox{cov_best}
+\end{table}
+
+\section{Two earlier rainfall studies}
+\label{sec:res-earlier}
+
+\paragraph{MeteoSwiss manual gauges.}
+When the regression models also see a same-day IDW interpolation of the
+other gauges, adding the spatial GP to Tweedie trees reduces the MAE by
+9.9\,\% (2.024 against 2.247\,mm, 95\,\% interval of the difference
+0.108 to 0.360\,mm). GPBoost also has the lowest Tweedie deviance of all
+models (1.441 against 1.496 for a spatial Tweedie GAM), but its MAE advantage
+over the spatial GAM (2.024 against 2.081\,mm) has an interval that includes
+zero ($-0.012$ to $0.147$\,mm).
+
+\paragraph{Gothenburg (OpenMRG).}
+With radar and microwave-link covariates, a persistent spatial GP added to
+the Tweedie trees \emph{increased} the MAE by 10.0\,\% (0.075 against
+0.068\,mm per hour), although the interval of the difference includes zero.
+On the 35 heavy hours ($\ge5$\,mm) it had a lower MAE than the trees (1.77
+against 3.07\,mm; descriptive). The published kriging-with-external-drift
+product had the lowest MAE overall (0.037\,mm). With eleven gauges, a GP
+learned from past locations has little to transfer, and the merged radar
+products already contain the spatial information.

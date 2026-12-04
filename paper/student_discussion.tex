@@ -1,0 +1,128 @@
+\chapter{Discussion}
+\label{ch:discussion}
+
+\section{When is Tweedie GPBoost superior?}
+
+The simulation and the gauge benchmark agree on a consistent, if modest,
+answer. Tweedie GPBoost is most useful when three conditions hold at once.
+
+\begin{enumerate}
+  \item \textbf{A nonlinear covariate signal.} Its trees are the only part of
+  the model that a Tweedie GP does not have. When the covariate effect is
+  linear, or when there is no informative covariate, the trees add variance
+  and the Tweedie GP or a transformed Gaussian GP is as good or better.
+  Coordinates and elevation alone carry little nonlinear signal for daily
+  rainfall, which explains why the real-data gains are small. The gain is
+  largest when the covariates vary on scales finer than the gauge spacing,
+  because then the neighbours do not reveal the covariate effect.
+  \item \textbf{Many dry gauges.} The Tweedie likelihood links the
+  probability of no rain to the mean through \eqref{eq:p0}. When most gauges
+  are dry, getting this point mass right is a large part of the score, and
+  the censored Gaussian models get it wrong. When few gauges are dry, a
+  transformed Gaussian is sufficient.
+  \item \textbf{A sparse to moderately dense network.} With 30 to 100 gauges,
+  the GP alone cannot interpolate the field well and the trees can help. With
+  200 gauges the neighbours carry most of the information. MeteoSwiss, with
+  about 105 training gauges per day in the standard holdout and a median dry
+  share of 52\,\%, is at the edge of the favourable region, and the
+  square-root Gaussian GP wins there.
+\end{enumerate}
+
+The NOAA panels satisfy the second and third conditions but not the first,
+which matches the result: Tweedie GPBoost is competitive there, ranks first
+in one setting and second or third in five others, but all these differences
+are within 2\,\% and within noise. Adding ERA5 reanalysis rainfall, a covariate that
+should carry real signal, helped the tree models but did not change this
+picture. At 0.25$^\circ$ resolution, ERA5 is too coarse to vary between
+neighbouring gauges and therefore behaves like a smooth covariate.
+
+\section{The choice of score matters}
+
+A model can lead on CRPS and still give poor probabilities of no rain. The
+square-root Gaussian GP is the clearest case: it leads MeteoSwiss on CRPS,
+yet its zero-rain probability is the worst calibrated of all models, with a
+calibration error above 0.2 in every setting. The reason is structural.
+Its probability of no rain is the lower tail of a Gaussian whose mean and
+variance are fitted to describe the amounts, so the two tasks compete. The
+Tweedie models also tie occurrence to the mean, but through a likelihood
+that is fitted to the zeros, and they are close to calibrated.
+
+For applications where dry versus wet matters, such as irrigation or
+pollutant wash-off, this is the strongest argument for Tweedie GPBoost in
+this study. It is, however, an argument for a Tweedie likelihood rather than
+for boosting: the unboosted Tweedie GP is equally well calibrated and often
+has a lower Brier score. That IDW, which only counts dry neighbours, has the
+best zero-rain Brier score in 6 of 12 settings is a reminder that a simple
+local estimate is hard to beat when the dry area is spatially coherent.
+
+The Tweedie power shows the same tension inside one model. Estimated by
+maximum likelihood, $p$ is pulled towards values that fit the many zeros and
+small amounts (1.18 to 1.50 on the gauge panels), which slightly improves the
+zero-rain Brier score but worsens the CRPS by about 2\,\% compared with a
+fixed $p=1.5$. In simulation, where the data really come from a Tweedie
+distribution, GPBoost recovers the true power well, so the discrepancy on
+real data suggests that gauge rainfall is not exactly Tweedie: no single $p$
+describes both the dry probability and the wet amounts. A hurdle structure,
+or a power that depends on covariates, would relax this constraint.
+
+\section{Stability is part of the method}
+
+The results depend on choices that are easy to overlook. With per-day kernel
+estimation, the non-Gaussian GPs occasionally produced extreme predictive
+means on nearly dry days, and in an unguarded per-day run the worst
+setting-level mean CRPS of Tweedie GPBoost is of the order of $10^5$\,mm.
+Pooling kernel parameters (and the Tweedie power) across dates largely solved
+this for Tweedie GPBoost (4.71\,mm in the same unguarded comparison), and the
+guard now rarely triggers. A second choice, the dispersion of the tree baselines, changed an
+earlier conclusion: with in-sample dispersion, Tweedie GPBoost appeared to
+beat Tweedie trees by 4.7 (Pacific Northwest) and 7.4\,\% (Florida) in the
+scattered/standard holdout; with cross-fitted dispersion the two were within
+0.4\,\% there (per-day kernels, fixed power). A third choice, estimating the
+Tweedie power instead of fixing it, reduced the number of settings led by
+Tweedie GPBoost from three to one. A fair benchmark of a flexible model therefore needs
+equally careful baselines.
+
+\section{Limitations}
+\label{sec:limitations}
+
+\begin{itemize}
+  \item \textbf{Data.} The multi-day panels cover 36 warm-season dates in three
+  regions. They do not include winter precipitation, other climates, or
+  held-out years, so the real-data results are not a general performance
+  claim. SIC97 is a single event.
+  \item \textbf{Fixed settings.} All tree models use the same 40 rounds and
+  learning rate. The Tweedie power of the GP models is estimated by
+  likelihood rather than chosen for CRPS, and Tweedie trees keep $p=1.5$.
+  Tuning could help the boosted models, particularly in the nonlinear
+  simulation cells, but tuning on 36 dates would risk overfitting the
+  comparison. The fixed-power sensitivity runs come from an earlier version
+  of the code.
+  \item \textbf{Numerical rule.} The guard and its thresholds were designed on
+  pilot runs. Pooling makes the guarded and unguarded results of Tweedie
+  GPBoost nearly agree, but the Tweedie GP still depends on it in some
+  Pacific Northwest settings.
+  \item \textbf{Approximations.} Non-Gaussian GPs use the Laplace
+  approximation, and CRPS and threshold probabilities are estimated from 1024
+  draws, which is less precise for heavy-tailed predictions.
+  \item \textbf{Multiple comparisons.} Bootstrap intervals are pointwise. With
+  nine models, thirteen settings and several scores, some intervals will
+  exclude zero by chance.
+  \item \textbf{Simulation scope.} The simulation uses one kernel shape, one
+  domain size, isotropic fields and two specific covariate effects. The
+  ``best alternative'' is chosen after scoring, which favours the
+  alternatives.
+  \item \textbf{Covariates.} ERA5 is coarse and terrain indices from a 100\,m
+  model were not informative here. Finer covariates such as radar might
+  change the picture, but in the Gothenburg study, where radar and microwave
+  links were available, adding a GP to the trees made the predictions worse.
+\end{itemize}
+
+\section{Future work}
+
+Three extensions follow directly from the results. First, a covariate with
+real sub-gauge-scale signal, such as radar rainfall or a high-resolution
+weather model, would test the first condition on real data. Second, pooling
+across dates suggests a space--time model in which kernel parameters, and
+possibly trees, are shared across days by design rather than by a protocol.
+Third, a hurdle model with a boosted mean and a latent GP would combine the
+strengths of the hurdle models for skewed amounts with those of GPBoost.
