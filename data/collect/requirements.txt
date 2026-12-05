@@ -1,0 +1,5 @@
+# Only needed to rebuild the data snapshots from the providers (not to reproduce the paper).
+rdata==1.1.0
+numcodecs==0.17.1
+pillow==13.0.0
+eccodes==2.50.0

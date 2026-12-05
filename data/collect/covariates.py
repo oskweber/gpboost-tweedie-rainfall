@@ -19,7 +19,7 @@ import numpy as np
 import pandas as pd
 from PIL import Image
 
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parents[2]
 OUT = ROOT / "data" / "covariates"
 CACHE = ROOT / "data" / "raw" / "covariates"
 TILES = "https://s3.amazonaws.com/elevation-tiles-prod/terrarium"

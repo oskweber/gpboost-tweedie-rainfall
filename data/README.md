@@ -1,7 +1,7 @@
 # Gauge data snapshots
 
 The CSVs contain the exact inputs for the reported experiment. Verify them with
-`(cd data && sha256sum -c SHA256SUMS)`. The acquisition script can rebuild them
+`(cd data && sha256sum -c SHA256SUMS)`. The scripts in `collect/` can rebuild them
 from the providers. Upstream archives may revise historical records, so a
 refresh can change the checksums. The snapshot was retrieved on 1 December 2026.
 
@@ -61,7 +61,7 @@ The schedule was chosen without ranking dates by precipitation.
 
 ## Covariates
 
-`covariates.py` builds `covariates/terrain.csv` (one row per gauge) and
+`collect/covariates.py` builds `covariates/terrain.csv` (one row per gauge) and
 `covariates/era5.csv` (one row per gauge and date) for the three daily
 panels. Station coordinates are converted back to WGS84 (swisstopo's
 approximate LV95 formulas; the inverse of the NOAA local projection).

@@ -12,7 +12,7 @@ import pandas as pd
 import rdata
 from scipy.spatial.distance import cdist
 
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parents[2]
 DATA = ROOT / "data"
 RAW = DATA / "raw"
 NOAA = "https://www.ncei.noaa.gov/pub/data/ghcn/daily"
