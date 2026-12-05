@@ -33,7 +33,7 @@ import pandas as pd
 
 from collect import select_spread
 
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parents[2]
 OUT = ROOT / "data" / "radar_panels"
 RAW = ROOT / "data" / "raw" / "radar_panels"
 GHCN = "https://noaa-ghcn-pds.s3.amazonaws.com"

@@ -5,8 +5,7 @@ import numpy as np
 import pandas as pd
 
 ROOT = Path(__file__).resolve().parent
-RUNS = {"main": "results", "unguarded": "results/unguarded",
-        "power_1_3": "results/power_1_3", "power_1_7": "results/power_1_7"}
+RUNS = {"main": "results", "unguarded": "results/unguarded"}
 FOCAL = "Tweedie GPBoost"
 
 

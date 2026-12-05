@@ -1,6 +1,6 @@
 # Gauge panels with a radar covariate
 
-`collect_radar.py` builds these files. They are kept apart from `data/*.csv` so
+`../collect/collect_radar.py` builds these files. They are kept apart from `data/*.csv` so
 that the four-panel benchmark and its committed results stay unchanged. Run the
 benchmark on them with `--data data/radar_panels --only <panel>`. Verify the files with
 `(cd data/radar_panels && sha256sum -c SHA256SUMS)`. Retrieved on 4 December 2026.
@@ -13,7 +13,7 @@ benchmark on them with `--data data/radar_panels --only <panel>`. Verify the fil
 
 ## Arizona monsoon panel
 
-- **Gauges.** Same rules as the NOAA panels in `collect.py`: U.S. cooperative,
+- **Gauges.** Same rules as the NOAA panels in `../collect/collect.py`: U.S. cooperative,
   ASOS or CoCoRaHS gauge IDs with `PRCP` inventory spanning 2022–2024 in the box
   31.3–35.0°N, 114.8–109.0°W, one gauge per coordinate, up to 85 chosen by
   farthest-point sampling on coordinates alone. The median distance to the
