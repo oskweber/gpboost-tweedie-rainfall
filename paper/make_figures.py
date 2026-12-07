@@ -381,7 +381,7 @@ lines += ["\\bottomrule", "\\end{tabular}"]
 write("radar_settings.tex", "\n".join(lines) + "\n")
 
 # ---------------------------------------------------------------- sensitivity analyses (appendix)
-# Power: fixed p (earlier version of the code, commit d5b9b78) vs GPBoost's estimate (current)
+# Power: fixed p (p = 1.5 read from commit d5b9b78) vs GPBoost's estimate
 import subprocess, io
 def old_csv(path):
     out = subprocess.run(["git", "-C", str(REPO), "show", f"d5b9b78:{path}"], capture_output=True, check=True).stdout
