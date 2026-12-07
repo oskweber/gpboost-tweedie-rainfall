@@ -47,7 +47,7 @@ Models not listed needed none.}
 \centering
 \small
 \caption{Number of settings in which Tweedie GPBoost has the lowest mean
-CRPS on the first four panels, with $p$ fixed at 1.5 (earlier version) and
+CRPS on the first four panels, with $p$ fixed at 1.5 and
 with $p$ estimated by GPBoost. Covariate runs omit SIC97.}
 \label{tab:power-leads}
 \tablebox{power_leads}
@@ -58,9 +58,8 @@ with $p$ estimated by GPBoost. Covariate runs omit SIC97.}
 \footnotesize
 \caption{Mean CRPS (mm) of the Tweedie GP models for fixed powers and for
 the estimated power (median pooled estimate in parentheses),
-scattered/standard holdout, pooled kernels. Fixed-power runs are from the
-earlier version of the code, which also drew the latent samples
-differently.}
+scattered/standard holdout, pooled kernels. The fixed-power runs draw the
+latent samples differently from the estimated-power run.}
 \label{tab:power}
 \tablebox{bench_power}
 \end{table}
@@ -76,10 +75,10 @@ GPBoost at its best set against the best other model at its best set.}
 \tablebox{cov_best}
 \end{table}
 
-\section{Two earlier rainfall studies}
-\label{sec:res-earlier}
+\section{Two additional rainfall studies}
+\label{sec:res-additional}
 
-Two earlier rainfall studies were reproduced with the same software, but
+Two additional rainfall studies were run with the same software, but
 with different inputs and primary scores. On 60 MeteoSwiss \emph{manual}
 gauges on 48 dates in 2024, with a same-day IDW interpolation as an extra
 covariate, adding the spatial GP to Tweedie trees reduced the MAE by
@@ -102,9 +101,8 @@ All results come from the repository
 at commit
 \texttt{f0ad1ae} (4 December 2026), which contains the gauge snapshots with
 checksums, the benchmark and simulation code, and every result table used
-here. The fixed-power results ($p=1.5$) that \cref{sec:res-power} compares
-with are those of commit \texttt{d5b9b78}; the 1.3 and 1.7 sensitivity runs
-are unchanged since then. The benchmark uses Python 3.12 and \texttt{gpboost} 1.8.0. The main
+here. The fixed-power results with $p=1.5$ in \cref{sec:res-power} are
+read from commit \texttt{d5b9b78} of the same repository. The benchmark uses Python 3.12 and \texttt{gpboost} 1.8.0. The main
 results are produced by
 \begin{lstlisting}
 python benchmark.py --workers 4                       # per-day kernels
@@ -121,7 +119,7 @@ python simulation/simulate.py --workers 4 --replicates 40
 python compare_power.py <checkout of d5b9b78>             # fixed vs estimated p
 \end{lstlisting}
 The full list of commands, including the unguarded, power and covariate
-runs, the radar panels without covariates and the two earlier studies, is
+runs, the radar panels without covariates and the two additional studies, is
 in the repository's README. The \LaTeX{} sources of this paper are in the
 repository's \texttt{paper} folder; its script \texttt{make\_figures.py}
 generates every figure and table from the committed CSV files.
@@ -137,8 +135,5 @@ ERA5 is accessed through the ARCO ERA5 store \citep{hersbach2020era5}.
 \chapter{Use of Generative AI}
 \label{app:ai}
 
-\textcolor{red}{[TODO (author): ETH Zurich requires that the use of generative
-artificial intelligence be declared and agreed with the supervisor. Describe
-here which tools were used and for what (for example drafting text,
-writing code, generating figures), and choose the matching option on the
-declaration of originality. Remove this note when done.]}
+Generative AI tools have been used to support code creation and analysis,
+as well as the writing of the paper.

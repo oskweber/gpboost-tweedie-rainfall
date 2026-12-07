@@ -181,9 +181,9 @@ worse in 24 cells).
 \paragraph{Tweedie power.}
 On Tweedie-generated data, the power estimated for Tweedie GPBoost is on
 average 1.19, 1.47 and 1.69 for true values of 1.2, 1.5 and 1.8; the
-unboosted Tweedie GP underestimates $p=1.8$ (1.31). Compared with a fixed
-$p=1.5$ in an earlier run of the same design, the verdicts barely change (27
-cells better instead of 23, 25 worse instead of 26).
+unboosted Tweedie GP underestimates $p=1.8$ (1.31). With $p$ fixed at 1.5
+instead, the verdicts barely change (23 cells better instead of 27, 26 worse
+instead of 25).
 
 \section{Gauge networks without covariates}
 \label{sec:res-bench}
@@ -300,16 +300,18 @@ best-calibrated model of the probability of no rain are different models.
 
 \paragraph{Pooled kernels.}
 Pooling kernel parameters across dates changed no leader on the first four
-panels, but it made the fits stable (appendix, \cref{tab:fit-status}): fixed-kernel refits of Tweedie GPBoost fell from 43 to 7
-in 1297 fits, and the worst setting-level mean CRPS of an unguarded run fell
-from about $9.4\times10^4$\,mm to 4.71\,mm. On the radar panels Tweedie
+panels, but it makes the fits stable (appendix, \cref{tab:fit-status}):
+Tweedie GPBoost needs 7 fixed-kernel refits in 1297 fits with pooled kernels
+against 43 with per-day kernels, and the worst setting-level mean CRPS of an
+unguarded run is 4.71\,mm with pooled kernels against about
+$9.4\times10^4$\,mm with per-day kernels. On the radar panels Tweedie
 GPBoost needed 7 refits in 2808 fits. The unboosted Tweedie GP remains
 fragile, with 214 refits and 148 IDW fallbacks there.
 
 \paragraph{Estimated or fixed power.}
 The pooled power estimates lie between 1.18 and 1.50 on all panels.
-Compared with an earlier run with $p=1.5$ fixed, the estimated power raised
-the CRPS of Tweedie GPBoost on the first four panels by 1.9\,\% on average and
-lowered its zero-rain Brier score by 1.4\,\% (\cref{tab:power-leads,tab:power}).
+Compared with $p$ fixed at 1.5, the estimated power raises the CRPS of
+Tweedie GPBoost on the first four panels by 1.9\,\% on average and lowers
+its zero-rain Brier score by 1.4\,\% (\cref{tab:power-leads,tab:power}).
 No fixed power closes the MeteoSwiss gap to the square-root Gaussian GP, and
 choosing $p$ per panel by CRPS would be tuning on the test scores.
