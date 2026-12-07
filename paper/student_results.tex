@@ -19,10 +19,11 @@ parameters. Abbreviations follow \cref{tab:models}.
 The square-root Gaussian GP's probability of no rain is badly calibrated in
 almost every simulation cell (median ECE 0.28, \cref{fig:sim-ece}), while
 Tweedie GPBoost (0.05), the Tweedie GP (0.04) and the hurdle spatial GP (0.04)
-are close to calibrated. Tweedie GPBoost has a lower zero-rain Brier score
+have much lower errors. Tweedie GPBoost has a lower zero-rain Brier score
 than the square-root Gaussian GP in 103 of 108 cells and a higher one in 1
 (\cref{tab:sim-paired}). This holds on the censored power-Gaussian data as
-well, which is the model that the square-root GP assumes.
+well, whose form the square-root GP's predictive distribution shares,
+although it is fitted without a censored likelihood (\cref{sec:limitations}).
 
 \begin{figure}[!htbp]
 \centering
@@ -163,13 +164,18 @@ With a linear covariate effect, Tweedie GPBoost is better than the best
 alternative in only 1 of 24 grid cells and worse in 11: a GP with a linear
 trend already represents the effect exactly, so the trees add variance
 without adding information. With a nonlinear effect it is better in 7 of 24
-and worse in one. Gains are largest when the covariates vary on a 3\,km
+and worse in one. The effect is a tendency, not a requirement: in the grid
+Tweedie GPBoost is also clearly better in one cell with a linear effect
+(80\,\% dry, 25\,\% signal, Tweedie data) and in one with no covariate signal
+(80\,\% dry, censored data), and over all 108 cells 8 of its 27 wins have no
+nonlinear effect. Gains are largest when the covariates vary on a 3\,km
 scale, finer than the gauge spacing (better in 4 of 8 cells, against 2 of 8
 at 15\,km), because then kriging the neighbours cannot recover the effect but
 trees on the covariates can.
 
 \paragraph{Many dry gauges, sparse networks.}
-At 20\,\% dry gauges the best alternative is better in 9 of 14 grid cells;
+At 20\,\% dry gauges the best alternative is better in 9 of 14 grid cells,
+though Tweedie GPBoost still wins two with a nonlinear effect;
 at 60 to 80\,\% Tweedie GPBoost is never worse (4 better, 24 not clearly
 different). With no covariate signal at 80\,\% dry it beats the square-root
 Gaussian GP by 9.5\,\% even on censored data. Between 30 and 100 training

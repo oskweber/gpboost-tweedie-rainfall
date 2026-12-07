@@ -106,7 +106,10 @@ where $X,X'$ are independent draws from $F$ \citep{gneiting2007scoring}. It is
 in the unit of the data (mm), reduces to the absolute error for a point
 forecast, and handles a point mass at zero without special treatment. It is
 estimated here from $M=1024$ seeded draws per prediction by replacing both
-expectations in \eqref{eq:crps} with sample averages.
+expectations in \eqref{eq:crps} with sample averages. Because it scores the
+whole distribution, the CRPS mixes occurrence and amount: on a mostly dry
+panel, a lower CRPS need not mean better predictions of how much rain falls
+where it rains. It is therefore read as overall predictive performance.
 
 \paragraph{Brier scores.}
 For a binary event $A$ forecast with probability $\pi$, the Brier score
