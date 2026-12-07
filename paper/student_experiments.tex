@@ -37,14 +37,43 @@ by construction by the Tweedie models:
   with nugget $\eps\sim\mathcal N(0,0.5^2)$ and $k\in\{1,2,3\}$. For $k=2$
   this is the model that the square-root Gaussian GP assumes.
 \end{itemize}
-The intercept $\beta_0$ is chosen by Monte Carlo to give the target share of
-dry gauges, and the scale $a$ or dispersion $\phi$ targets a mean wet amount
-of 8\,mm. Amounts are rounded to 0.1\,mm, like gauge reports. In each cell,
+Amounts are rounded to 0.1\,mm, like gauge reports, and the intercept
+$\beta_0$ is chosen by Monte Carlo to give the target share of dry gauges
+after rounding. For censored data the scale $a$ sets the mean wet amount to
+8\,mm. For Tweedie data $\phi$ is set so that a field with constant mean
+would have the target dry share and a mean wet amount of 8\,mm; the spatial
+variation of $\eta$ raises the realised wet mean to about 10--17\,mm, and to
+35--46\,mm for $p=1.8$. In each cell,
 GPBoost estimates the Tweedie power once on the calibration fields, together
 with the pooled kernel (\cref{sec:power}); on Tweedie data this tests whether
 the true power is recovered, and on censored data the power is misspecified
 by construction. Tweedie trees keep $p=1.5$. The models see coordinates and
 the three covariates.
+
+\paragraph{Why the data are generated this way.}
+The real panels cannot show \emph{why} a model wins, because the truth is
+unknown and the properties of a day cannot be changed one at a time. The
+simulation varies each property that should matter for Tweedie GPBoost while
+holding the others fixed. The latent field \eqref{eq:sim-latent} has the
+structure that the models assume, a covariate effect plus a spatial field,
+and $u$ belongs to the same Matérn $3/2$ family as the fitted kernels, so
+that differences between models come from the mean function, the likelihood
+and the zeros rather than from a misspecified kernel. Since $g$ and $u$ have
+unit variance, the weights $\sqrt r$ and $\sqrt{1-r}$ keep the variance of
+$\eta$ at one: $r$ changes where the variation comes from, not how much
+there is. The linear $g$ is what a GP with a linear trend represents exactly
+and serves as the control. The nonlinear $g$ is built from shapes that a few
+tree splits capture but a linear trend cannot, and it is bounded so that the
+log link cannot produce implausible amounts. The covariate $c_3$ tests
+whether models are misled by an input without signal. With a 3\,km range,
+the covariates vary faster than the gauge spacing (about 10\,km at 100
+gauges), so their effect cannot be recovered by kriging the neighbouring
+gauges; only a model that uses the covariates can capture it. The two
+generators produce zeros by different mechanisms, no rain event under the
+Tweedie model and censoring of a continuous variable under the power-Gaussian
+model, and the latter matches the assumptions of the square-root Gaussian
+GP. Calibrating $\beta_0$ fixes the dry share in every cell, so that signal
+and skewness are not confounded with how often it rains.
 
 \paragraph{Design.}
 The factors are the share of dry gauges (20, 40, 60, 80\,\%), the covariate
@@ -54,7 +83,17 @@ terrain indices), the number of training gauges (30, 60, 100, 200) and the
 skewness (low, medium, high). A full dry share $\times$ signal grid uses 100
 gauges, medium skewness and 15\,km covariates. One-factor slices vary the
 number of gauges, the skewness and the covariate range at 40\,\% and 80\,\%
-dry. Together these give 108 distinct cells. Each cell has 40 independent
+dry. Together these give 108 distinct cells. A full factorial would need
+1344 cells, so only dry share and signal, the two factors expected to
+interact most, are crossed completely; interactions of the other factors are
+explored only at two dry shares. The levels are anchored in the real panels
+(\cref{tab:data}): 20 to 80\,\% dry extends the observed 51 to 80\,\%
+downwards, and 30 to 200 gauges covers the roughly 15 to 105 training gauges
+per day of the real holdouts plus a dense case. Gauge density is meant
+relative to the 25\,km range of $u$: with 100 gauges the nearest gauge is
+about 5\,km away, much closer than in the sparse real panels (32 to 35\,km),
+so the simulation's sparse cells are sparse relative to the field rather
+than in absolute distance. Each cell has 40 independent
 fields, each scored at 50 held-out locations, and 12 further calibration
 fields from which pooled kernel parameters are learned (\cref{sec:pooled}).
 
