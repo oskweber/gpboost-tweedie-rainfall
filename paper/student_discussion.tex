@@ -73,15 +73,15 @@ signal before the 40 boosting rounds can learn it; this was not tested.
 The results depend on choices that are easy to overlook. With per-day kernel
 estimation, the non-Gaussian GPs occasionally produced extreme predictive
 means on nearly dry days. Pooling kernel parameters and the Tweedie power
-across dates largely solved this for Tweedie GPBoost, and the guard now
+across dates largely solves this for Tweedie GPBoost, and the guard
 rarely triggers for it; the unboosted Tweedie GP remains fragile, most of all
-with radar in southern Germany. The dispersion of the tree baselines changed
-an earlier conclusion: with in-sample dispersion, Tweedie GPBoost appeared to
-beat Tweedie trees by 4.7 and 7.4\,\% in the scattered/standard holdout of the
-two first NOAA panels, and with cross-fitted dispersion the two were within
-0.4\,\% there. Estimating the Tweedie power instead of fixing it reduced the
-number of settings led by Tweedie GPBoost on the first four panels from three
-to one. A fair benchmark of a flexible model needs equally careful baselines.
+with radar in southern Germany. The dispersion of the tree baselines
+matters as much: estimated in sample, it makes Tweedie trees too narrow and
+too rarely dry, and any comparison against them flatters the GP models, so it
+is estimated out of sample by cross-fitting (\cref{sec:dispersion}). The
+Tweedie power matters too: with $p$ fixed at 1.5, Tweedie GPBoost would lead
+three settings on the first four panels, against one with $p$ estimated
+(\cref{tab:power-leads}). A fair benchmark of a flexible model needs equally careful baselines.
 
 \section{Limitations}
 \label{sec:limitations}
@@ -98,8 +98,9 @@ to one. A fair benchmark of a flexible model needs equally careful baselines.
   \item \textbf{Fixed settings.} All tree models use the same 40 rounds and
   learning rate on every panel, with and without radar. Tuning could help
   the boosted models, particularly with radar, but tuning on 36 to 60 dates
-  would risk overfitting the comparison. The fixed-power sensitivity runs come
-  from an earlier version of the code.
+  would risk overfitting the comparison. The fixed-power sensitivity runs
+  draw the latent samples differently from the main runs, so they are not
+  exactly comparable with them.
   \item \textbf{Numerical rule.} The guard and its thresholds were designed on
   pilot runs. Pooling makes the guarded and unguarded results of Tweedie
   GPBoost nearly agree, but the Tweedie GP still depends on it.

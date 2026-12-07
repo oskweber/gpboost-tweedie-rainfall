@@ -3,7 +3,7 @@
 
 This chapter describes Tweedie GPBoost, the eight models it is compared
 with, how their predictive distributions are formed, and two protocol
-choices that turned out to matter for a fair comparison: pooling kernel
+choices that matter for a fair comparison: pooling kernel
 parameters across dates and estimating the dispersion of the tree baselines
 out of sample.
 
@@ -97,11 +97,8 @@ constant amount when fewer than sixteen gauges are wet.
 A boosted ensemble fits its training data closely, so a dispersion estimated
 from in-sample residuals is too small. For Tweedie trees this makes the
 predictive distribution too narrow and, through \eqref{eq:p0}, puts too
-little mass at zero. An earlier version of the benchmark had exactly this
-problem and reported gains of Tweedie GPBoost over Tweedie trees of 4.7 and
-7.4\,\% in the scattered/standard holdout of the two NOAA panels; after the
-fix the two are within 0.4\,\% there. The tree baselines therefore use
-5-fold cross-fitting: the mean of each training gauge is predicted by a model
+little mass at zero, which flatters any model compared against it. The
+tree baselines therefore use 5-fold cross-fitting: the mean of each training gauge is predicted by a model
 fitted without its fold. Tweedie trees, which keep $p=1.5$, then use the
 maximum-likelihood dispersion given these means, computed with the series density of
 \citet{dunn2005series}. Unlike a Pearson moment estimate, the likelihood also
@@ -148,9 +145,7 @@ gauges of the other dates (with GPBoost's own trees for Tweedie GPBoost),
 and then fixed in the same-day fit. With per-day kernels, GPBoost estimates
 $p$ from each day's gauges; on mostly dry days this estimate often sits at
 GPBoost's lower bound of 1.01. Fixed powers of 1.3, 1.5 and 1.7 are reported
-as a sensitivity analysis (\cref{sec:res-power}). An earlier version of this
-study fixed $p=1.5$ for all Tweedie models; \cref{sec:res-power} compares the
-two.
+as a sensitivity analysis (\cref{sec:res-power}).
 
 \section{Numerical guard}
 \label{sec:guard}
