@@ -70,7 +70,7 @@ Model & Abbr. & Specification \\
 \midrule
 IDW & IDW & 12 nearest gauges, inverse-square distance weights. The same weights on the observed values define an empirical predictive distribution. \\
 Gaussian GP & GGP & Linear trend plus Matérn GP and nugget; Gaussian predictive distribution censored at zero. \\
-Sqrt Gaussian GP & $\sqrt{}$GGP & As Gaussian GP, fitted to $\sqrt{y}$; draws are censored at zero and squared; the mean is back-transformed analytically. \\
+Sqrt Gaussian GP & $\sqrt{}$GGP & As Gaussian GP, fitted to $\sqrt{y}$ with zeros treated as observed values (no censored likelihood); draws are censored at zero and squared; the mean is back-transformed analytically. \\
 Gaussian GPBoost & GGPB & Trees plus Matérn GP with a Gaussian likelihood, censored at zero. \\
 Tweedie trees & TwT & Tweedie boosting without spatial effect; dispersion by cross-fitted maximum likelihood (\cref{sec:dispersion}). \\
 Tweedie GP & TwGP & Tweedie likelihood with estimated $p$, log link, intercept, linear trend and Matérn GP. \\
@@ -86,7 +86,11 @@ classic meta-Gaussian approach to precipitation: a transformed Gaussian
 latent variable whose negative values are read as zero
 \citep{erdin2012transformation,frei2019ensemble}. Its probability of no rain
 is $1-\Phi(m_0/\sqrt{v_0})$, which depends on the same mean and variance that
-describe the amounts. The hurdle models separate occurrence and amount, as
+describe the amounts. Censoring is applied to the predictions only: the GP is
+fitted with a Gaussian likelihood to $\sqrt{y}$, so a dry training gauge
+counts as an observed value of zero rather than as a latent value at or below
+zero, as it would under a censored likelihood. The same holds for the other
+two Gaussian models. The hurdle models separate occurrence and amount, as
 in classical two-part rainfall models \citep{stern1984rainfall}. They use the
 training wet fraction when either class has fewer than eight gauges, and a
 constant amount when fewer than sixteen gauges are wet.

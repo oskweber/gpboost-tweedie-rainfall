@@ -44,8 +44,9 @@ second question is narrower and, as it turns out, has the clearer answer:
 \emph{how well does each model predict whether a gauge stays dry?} The
 probability of no rain matters on its own, for example for irrigation
 scheduling or for deciding whether a site needs a wet-day correction, and a
-score of the whole predictive distribution such as the CRPS is dominated by
-the wet amounts and hides it. Both questions are answered empirically, with
+score of the whole predictive distribution such as the CRPS mixes occurrence
+and amount and hides it. The CRPS results are therefore read as overall
+predictive performance, not as accuracy of the wet amounts. Both questions are answered empirically, with
 fixed model settings and proper scoring rules.
 
 \section*{Contributions}
@@ -54,10 +55,10 @@ fixed model settings and proper scoring rules.
   \item An evaluation of the \textbf{probability of no rain} across a
   simulation study and five daily gauge networks, with and without a radar
   covariate: its calibration, Brier scores, and Brier scores for exceeding
-  1 to 20\,mm (\cref{sec:res-zero}). Models with a Tweedie likelihood give
-  calibrated probabilities of no rain everywhere; transformed and censored
-  Gaussian GPs, including the square-root Gaussian GP that often wins on
-  CRPS, do not.
+  1 to 20\,mm (\cref{sec:res-zero}). Models with a Tweedie likelihood have a
+  consistently lower calibration error for the probability of no rain than
+  transformed and censored Gaussian GPs, including the square-root Gaussian
+  GP that often wins on CRPS.
   \item A \textbf{simulation study} with 108 settings that vary the share of
   dry gauges, the strength and shape of a covariate effect, the spatial
   scale of the covariates, the number of gauges and the skewness of the
@@ -79,23 +80,31 @@ fixed model settings and proper scoring rules.
 \section*{Main findings}
 
 The clearest result concerns the probability of no rain. Tweedie GPBoost and
-the unboosted Tweedie GP are close to calibrated on every simulated and
-real data set (calibration error 0.02 to 0.09 on the gauges), while the
-square-root Gaussian GP is not (0.21 to 0.35), and Tweedie GPBoost has a
-lower zero-rain Brier score than the square-root Gaussian GP in 103 of 108
-simulation cells and in all 28 multi-day gauge settings. This is a property of the
-Tweedie likelihood rather than of boosting: the unboosted Tweedie GP is as
-well calibrated.
+the unboosted Tweedie GP have a consistently lower calibration error than
+the square-root Gaussian GP on every simulated and real data set (0.02 to
+0.09 against 0.21 to 0.35 on the gauges, pooled over holdouts), and Tweedie
+GPBoost has a lower zero-rain Brier score than the square-root Gaussian GP
+in 103 of 108 simulation cells and in all 28 multi-day gauge settings. This
+is a property of the Tweedie likelihood rather than of boosting: the
+unboosted Tweedie GP does as well.
 
-On the whole predictive distribution, Tweedie GPBoost helps under specific
-conditions and not in general. In simulation it needs a nonlinear covariate
-effect, many dry gauges and a sparse to moderately dense network. On sparse,
-mostly dry networks without informative covariates (Florida and Arizona) it
-has a lower CRPS than the square-root Gaussian GP in all eight settings and
-leads three, though never by a clear margin. On the dense MeteoSwiss
-network, and on both radar panels once radar is a covariate, the
-square-root Gaussian GP leads clearly: a strong, roughly linear covariate
-suits the linear trend of the GP models better than the trees.
+The best model depends on the event. With radar as a covariate, Tweedie
+GPBoost has the lower Brier score for exactly zero rain in all 8 settings,
+but the square-root Gaussian GP has the lower Brier score for at least 1\,mm
+in all 8 and the lowest CRPS of all models in 7.
+
+On the whole predictive distribution, Tweedie GPBoost helps in some
+conditions and not in general. In simulation it beats the best alternative
+in 27 of 108 cells, loses in 25 and is not clearly different in 56. Wins are
+more frequent with a nonlinear covariate effect and losses rarer with many
+dry gauges and a sparse to moderately dense network, but these are
+tendencies, not necessary conditions. On sparse, mostly dry networks without
+informative covariates (Florida and Arizona) it has a lower CRPS than the
+square-root Gaussian GP in all eight settings and leads three, though never
+by a clear margin. On the dense MeteoSwiss network, and on both radar panels
+once radar is a covariate, the square-root Gaussian GP leads clearly: a
+strong, roughly linear covariate suits the linear trend of the GP models
+better than the trees.
 
 \section*{Outline}
 
