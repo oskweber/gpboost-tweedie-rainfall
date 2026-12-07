@@ -5,7 +5,7 @@ the results committed in this repository at commit f0ad1ae (Arizona and
 southern Germany radar panels, PR 5 and PR 7). The fixed-power comparison
 reads commit d5b9b78 with git, so run the figure script on a git checkout.
 
-- `thesis.pdf`: compiled draft (46 pages).
+- `thesis.pdf`: compiled paper.
 - `make`: rebuilds the PDF (pdflatex + bibtex, three passes, output in build/pdf).
 - `python make_figures.py .. .` (from this folder): regenerates `figures/` and
   `tables/` from the repository's CSV results (needs pandas and matplotlib).
@@ -14,7 +14,5 @@ reads commit d5b9b78 with git, so run the figure script on a git checkout.
   cells, supplementary results, reproducibility, use of generative AI); abstract in
   student_abstract.tex.
 
-Before submission: fill the placeholders in thesis.tex (author, supervisors,
-department, date) and acknowledgments.tex, complete the generative-AI appendix,
-sign the declaration of originality, and delete the reminder page
-(declaration_note.tex).
+The signed declaration of originality (`declaration-originality.pdf`, blank
+form) is handed in separately and is not part of the compiled PDF.
