@@ -12,8 +12,8 @@ probability of no rain than the square-root Gaussian GP. For the zero-rain
 Brier score, the 95\,\% bootstrap interval favoured Tweedie GPBoost in 103
 of 108 simulation cells, favoured the square-root Gaussian GP in one and
 included zero in four, and it favoured Tweedie GPBoost in all 28 multi-day
-gauge settings. The gain comes from the likelihood, not from the
-trees. Because the square-root Gaussian GP was fitted without a censored
+gauge settings. Since the unboosted Tweedie GP did as well, this suggests
+that the gain comes from the likelihood rather than from the trees. Because the square-root Gaussian GP was fitted without a censored
 likelihood, part of its deficit may come from the fit rather than from the
 censored Gaussian model itself.
 

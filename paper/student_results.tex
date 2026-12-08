@@ -90,9 +90,9 @@ zero (better) or above zero (worse).}
 \tablebox{bench_zero_paired}
 \end{table}
 
-\paragraph{A property of the likelihood, not of boosting.}
-The calibration comes from a likelihood with an explicit point mass at zero,
-not from the trees. The unboosted Tweedie GP is as well calibrated as
+\paragraph{A property of the likelihood rather than of boosting?}
+The results suggest that the calibration comes from a likelihood with an
+explicit point mass at zero rather than from the trees. The unboosted Tweedie GP is as well calibrated as
 Tweedie GPBoost, has the lowest calibration error in 8 of 20 settings, and
 the interval of its zero-rain Brier score difference to Tweedie GPBoost
 favours it in 3 settings without covariates and in 7 of 8 with radar. The
@@ -166,17 +166,17 @@ interval that excludes zero.}
 
 \paragraph{Wins are more frequent with a nonlinear covariate effect.}
 With a linear covariate effect, Tweedie GPBoost is better than the best
-alternative in only 1 of 24 grid cells and worse in 11: a GP with a linear
-trend already represents the effect exactly, so the trees add variance
-without adding information. With a nonlinear effect it is better in 7 of 24
+alternative in only 1 of 24 grid cells and worse in 11. A likely reason is
+that a GP with a linear trend already represents this effect exactly, so the
+trees add variance without adding information. With a nonlinear effect it is better in 7 of 24
 and worse in one. The effect is a tendency, not a requirement: in the grid
 Tweedie GPBoost is also clearly better in one cell with a linear effect
 (80\,\% dry, 25\,\% signal, Tweedie data) and in one with no covariate signal
 (80\,\% dry, censored data), and over all 108 cells 8 of its 27 wins have no
 nonlinear effect. Gains are largest when the covariates vary on a 3\,km
 scale, finer than the gauge spacing (better in 4 of 8 cells, against 2 of 8
-at 15\,km), because then kriging the neighbours cannot recover the effect but
-trees on the covariates can.
+at 15\,km), consistent with the idea that kriging the neighbours cannot
+recover such an effect but trees on the covariates can.
 
 \paragraph{Many dry gauges, sparse networks.}
 At 20\,\% dry gauges the best alternative is better in 9 of 14 grid cells,
@@ -185,8 +185,8 @@ at 60 to 80\,\% Tweedie GPBoost is never worse (4 better, 24 not clearly
 different). With no covariate signal at 80\,\% dry it beats the square-root
 Gaussian GP by 9.5\,\% even on censored data. Between 30 and 100 training
 gauges it is better in 10 of 24 cells of the density slice and worse in one;
-at 200 gauges it is better in one of eight and worse in three, because
-the GPs then predict well from neighbours alone. Skewness has no consistent effect (7 better, 3
+at 200 gauges it is better in one of eight and worse in three, presumably
+because the GPs then predict well from neighbours alone. Skewness has no consistent effect (7 better, 3
 worse in 24 cells).
 
 \paragraph{Tweedie power.}
@@ -241,15 +241,15 @@ sixth.
 On MeteoSwiss, the densest network, the square-root Gaussian GP leads all
 four settings and Tweedie GPBoost ranks fifth to eighth, 9 to 25\,\% behind,
 with all four intervals excluding zero; it also trails the unboosted Tweedie
-GP there, so the trees do not help. Southern Germany lies in between. Its
+GP there, so the trees did not help on this panel. Southern Germany lies in between. Its
 gauges are as sparse as the NOAA ones (median 35\,km to the nearest gauge)
 but only 59\,\% of readings are dry. Tweedie GPBoost is second in both sparse
 settings, within 3.1\,\% of the leader, and beats the square-root Gaussian GP
 clearly in scattered/sparse ($-14.3$\,\%), but it ranks fifth in both
 standard settings, where IDW and the square-root Gaussian GP lead. On SIC97,
 a single wet event with almost no dry gauges, the Tweedie GP leads and
-Tweedie GPBoost is 53\,\% worse; Tweedie trees are worse still, which points
-to the trees on 100 gauges as the problem.
+Tweedie GPBoost is 53\,\% worse; Tweedie trees are worse still, which suggests
+that the trees on 100 gauges are the problem.
 
 \section{Radar as a covariate}
 \label{sec:res-radar}
@@ -285,7 +285,7 @@ Germany, and its mean CRPS is 12 to 13\,\% (Arizona) and 28 to 52\,\%
 (Germany) higher than that of the square-root Gaussian GP; 7 of the 8
 intervals exclude zero. With per-day instead of pooled kernels
 the picture is the same (\texttt{radar\_per\_day} in the repository), so
-pooling is not the cause.
+pooling does not appear to be the cause.
 
 \paragraph{Possible explanation.}
 Radar is a strong predictor with a monotone relation to the gauge totals
