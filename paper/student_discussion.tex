@@ -5,8 +5,9 @@
 
 The one result that holds in every experiment is about the probability of no
 rain. On five gauge networks, with and without radar, and across all 108
-simulation cells, the Tweedie models have a consistently lower calibration
-error than the Gaussian GP models, including the square-root Gaussian GP.
+simulation cells, the Tweedie models have a lower calibration error than
+the square-root Gaussian GP; on the gauge networks they also beat the other
+two Gaussian GP models in every setting.
 Part of the reason is structural. The square-root Gaussian GP can place mass at zero only
 through the lower tail of a Gaussian whose mean and variance are fitted to
 describe the amounts, so the two tasks compete, and its calibration error
@@ -21,12 +22,12 @@ lowers the predicted dry probability. A GP fitted with a censored likelihood
 might close some of the gap; this was not tested
 (\cref{sec:limitations}).
 
-Three qualifications keep this result honest. First, it is an argument for a
-Tweedie likelihood, not for boosting: the unboosted Tweedie GP is as well
-calibrated and often has the lower Brier score, and the hurdle models are
-calibrated too. Second, calibration is not sharpness. IDW, which only counts
+The unboosted Tweedie GP was as well calibrated as Tweedie GPBoost and often
+had the lower Brier score, and the hurdle models are calibrated too, so the
+result is an argument for a Tweedie likelihood, not for boosting.
+Calibration is also not sharpness. IDW, which only counts
 dry neighbours, has the lowest zero-rain Brier score in half of the settings
-without covariates, because dry areas are spatially coherent. Third, the
+without covariates, because dry areas are spatially coherent. Finally, the
 advantage does not extend to all thresholds: once radar is available, the
 square-root Gaussian GP has a lower Brier score than Tweedie GPBoost for at
 least 1\,mm in all 8 radar settings, the reverse of the ranking for exactly
@@ -68,14 +69,16 @@ dense and only half dry, and the square-root Gaussian GP wins. Southern
 Germany is sparse but only 59\,\% dry and falls in between.
 
 Radar was meant to supply the first condition, and it did not. It is the
-strongest covariate in this study, but after the log transform its relation
-to gauge rainfall is close to linear, and a GP with a linear trend in log
-radar uses it better than trees do. With radar, the square-root Gaussian GP
-leads 7 of 8 settings, and Tweedie GPBoost is 12 to 13\,\% behind in Arizona
-and 28 to 52\,\% behind in southern Germany, where the gauge-adjusted RADOLAN
-field almost reproduces the gauge totals. Covariates that a GP can use
-linearly favour the simpler model, so the simulation's first condition must
-be read strictly: the signal must be nonlinear, not merely strong. A
+strongest covariate in this study, and a GP with a linear trend in log
+radar used it better than the trees did. With radar, the square-root
+Gaussian GP leads 7 of 8 settings, and the mean CRPS of Tweedie GPBoost is
+12 to 13\,\% higher in Arizona and 28 to 52\,\% higher in southern Germany,
+where the gauge-adjusted RADOLAN field almost reproduces the gauge totals.
+The rank correlations show a strong monotone relation, not a linear one; a
+relation that is close to linear after the log transform would explain the
+ranking, but this was not checked. The simulation's first condition should
+therefore be read strictly: a strong covariate is not enough if a linear
+trend already captures most of its effect. A
 separate, unexplained finding is that Tweedie GPBoost gains less from radar
 than Tweedie trees with the same tree settings and ends behind them. One
 possible reason is that the jointly fitted GP absorbs part of the radar
@@ -135,10 +138,11 @@ three settings on the first four panels, against one with $p$ estimated
   censored Gaussian predictive distribution with those of this fitting
   procedure, and the study cannot say how much each contributes. A GP fitted
   with a censored likelihood would be the natural comparison.
-  \item \textbf{Calibration evidence.} The calibration errors and
-  reliability diagrams pool the four holdouts of each panel, which share
-  dates and gauges, and are reported without uncertainty bands or bin
-  counts. The 28 multi-day settings are not independent replicates. The
+  \item \textbf{Calibration evidence.} The calibration errors are
+  computed per holdout setting and reported as ranges over the four
+  holdouts of each panel; the reliability diagrams pool the four holdouts.
+  The holdouts share dates and gauges, and neither is reported with
+  uncertainty bands or bin counts. The 28 multi-day settings are not independent replicates. The
   supported statement is that the Tweedie models have a consistently lower
   calibration error than the square-root Gaussian GP across the five
   networks, not that they are exactly calibrated.

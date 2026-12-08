@@ -19,9 +19,11 @@ parameters. Abbreviations follow \cref{tab:models}.
 The square-root Gaussian GP's probability of no rain is badly calibrated in
 almost every simulation cell (median ECE 0.28, \cref{fig:sim-ece}), while
 Tweedie GPBoost (0.05), the Tweedie GP (0.04) and the hurdle spatial GP (0.04)
-have much lower errors. Tweedie GPBoost has a lower zero-rain Brier score
-than the square-root Gaussian GP in 103 of 108 cells and a higher one in 1
-(\cref{tab:sim-paired}). This holds on the censored power-Gaussian data as
+have much lower errors. For the zero-rain Brier score, the 95\,\% bootstrap interval of the
+difference favours Tweedie GPBoost over the square-root Gaussian GP in 103 of
+108 cells, favours the square-root Gaussian GP in one and includes zero in
+four (\cref{tab:sim-paired}); the point estimate favours Tweedie GPBoost in
+105 cells. This holds on the censored power-Gaussian data as
 well, whose form the square-root GP's predictive distribution shares,
 although it is fitted without a censored likelihood (\cref{sec:limitations}).
 
@@ -159,7 +161,7 @@ interval that excludes zero.}
 \label{fig:sim-grid}
 \end{figure}
 
-\paragraph{Trees need a nonlinear signal.}
+\paragraph{Wins are more frequent with a nonlinear covariate effect.}
 With a linear covariate effect, Tweedie GPBoost is better than the best
 alternative in only 1 of 24 grid cells and worse in 11: a GP with a linear
 trend already represents the effect exactly, so the trees add variance
@@ -252,7 +254,7 @@ to the trees on 100 gauges as the problem.
 The covariates of the first three panels carry little signal. Adding ERA5
 rainfall lowered the CRPS of Tweedie trees by about 4\,\% in MeteoSwiss and
 the Pacific Northwest, but that of Tweedie GPBoost by at most 0.6\,\%; terrain
-indices did not help and destabilised the Tweedie GP (appendix, \cref{tab:cov}). Radar is a much stronger covariate: its within-day rank
+indices did not help and destabilised the Tweedie GP (\cref{tab:cov}). Radar is a much stronger covariate: its within-day rank
 correlation with the gauge totals is 0.63 in Arizona and 0.87 in southern
 Germany, against 0.27 to 0.39 for ERA5. \Cref{tab:radar} shows the
 result.
@@ -276,18 +278,22 @@ Germany, against 20 and 40\,\% for Tweedie trees and 11 and 39\,\% for the
 Tweedie GP. It
 leads 7 of the 8 radar settings (the Tweedie GP leads the eighth). Tweedie
 GPBoost gains 12 and 25\,\%, falls to rank 3 to 5 in Arizona and 5 to 7 in
-Germany, and is 12 to 13\,\% and 28 to 52\,\% behind the square-root Gaussian
-GP; 7 of the 8 intervals exclude zero. With per-day instead of pooled kernels
+Germany, and its mean CRPS is 12 to 13\,\% (Arizona) and 28 to 52\,\%
+(Germany) higher than that of the square-root Gaussian GP; 7 of the 8
+intervals exclude zero. With per-day instead of pooled kernels
 the picture is the same (\texttt{radar\_per\_day} in the repository), so
 pooling is not the cause.
 
-\paragraph{Why.}
-After the log transform, radar acts as a strong and roughly linear predictor,
-which suits the linear trend of the GP models. In southern Germany the
-RADOLAN field is also adjusted to DWD's hourly gauges, none of which is
-scored here, and its daily sum is within 2\,\% of the gauge sum. This is not
-the nonlinear, sub-gauge-scale signal for which the simulation predicts a
-gain from boosting. One part of the result is not explained by this
+\paragraph{Possible explanation.}
+Radar is a strong predictor with a monotone relation to the gauge totals
+(rank correlations of 0.63 and 0.87). If, after the log transform, this
+relation is also close to linear, it suits the linear trend of the GP models
+better than the trees; this was not checked directly, so it is a possible
+explanation rather than an established one. In southern Germany the RADOLAN
+field is also adjusted to DWD's hourly gauges, none of which is scored here,
+and its daily sum is within 2\,\% of the gauge sum. Neither property is the
+nonlinear, sub-gauge-scale signal for which the simulation predicts a gain
+from boosting. One part of the result is not explained by this
 reasoning: Tweedie GPBoost gains less from radar than Tweedie trees with the
 same tree settings (12 against 20\,\% in Arizona, 25 against 40\,\% in
 Germany) and ends behind them in all 8 settings. The boosting was not tuned
@@ -306,7 +312,7 @@ best-calibrated model of the probability of no rain are different models.
 
 \paragraph{Pooled kernels.}
 Pooling kernel parameters across dates changed no leader on the first four
-panels, but it makes the fits stable (appendix, \cref{tab:fit-status}):
+panels, but it makes the fits stable (\cref{tab:fit-status}):
 Tweedie GPBoost needs 7 fixed-kernel refits in 1297 fits with pooled kernels
 against 43 with per-day kernels, and the worst setting-level mean CRPS of an
 unguarded run is 4.71\,mm with pooled kernels against about
