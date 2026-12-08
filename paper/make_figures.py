@@ -457,21 +457,31 @@ print("done")
 dens = pd.read_csv(REPO / "results/density/density_accuracy.csv")
 METHOD_STYLE = {"series": ("Series (GPBoost)", BLUE, "o"), "fourier": ("Fourier inversion", AQUA, "s"),
                 "saddle": ("Saddlepoint", ORANGE, "^")}
-fig, axes = plt.subplots(2, 2, figsize=(6.2, 4.4), sharex=True, sharey="row")
+fig, axes = plt.subplots(3, 2, figsize=(6.2, 5.6), sharex=True, sharey="row",
+                         gridspec_kw=dict(height_ratios=[1, 0.55, 1]))
+PTICKS = [1.001, 1.01, 1.1, 1.5, 1.9, 1.99, 1.999]
 for j, phi in enumerate([0.1, 1.0]):
     for m, (lab_, col, mk) in METHOD_STYLE.items():
         d = dens[(dens.phi == phi) & (dens.method == m)].sort_values("p")
-        axes[0, j].plot(d.p, d.max_abs_error.clip(lower=1e-16), color=col, marker=mk, ms=4, lw=1.5, label=lab_)
-        axes[1, j].plot(d.p, d.microseconds, color=col, marker=mk, ms=4, lw=1.5, label=lab_)
+        x = d.p - 1  # logit scale in p - 1 spreads out both edges of the range
+        axes[0, j].plot(x, d.max_abs_error.clip(lower=1e-16), color=col, marker=mk, ms=4, lw=1.5, label=lab_)
+        axes[1, j].plot(x, 100 * d.failures / d.points, color=col, marker=mk, ms=4, lw=1.5, label=lab_)
+        axes[2, j].plot(x, d.microseconds, color=col, marker=mk, ms=4, lw=1.5, label=lab_)
     axes[0, j].set_title(f"$\\mu=1$, $\\varphi={phi:g}$")
-    axes[1, j].set_xlabel("Tweedie power $p$")
-    for ax in axes[:, j]:
-        ax.set_yscale("log")
+    axes[2, j].set_xlabel("Tweedie power $p$")
+    for i, ax in enumerate(axes[:, j]):
+        if i != 1:
+            ax.set_yscale("log")
         ax.grid(axis="y", color=GRID, lw=0.6)
-        ax.set_xticks([1.0, 1.2, 1.4, 1.6, 1.8, 2.0])
-axes[0, 0].set_ylabel("max. abs. error of log density")
-axes[1, 0].set_ylabel("time per evaluation ($\\mu$s)")
-axes[0, 0].legend(frameon=False, loc="center left")
+        ax.set_xscale("logit")
+        ax.set_xticks([t - 1 for t in PTICKS], [f"{t:g}" for t in PTICKS])
+        ax.minorticks_off()
+axes[0, 0].set_ylabel("max. abs. error\nof log density")
+axes[1, 0].set_ylabel("failed\nevaluations (%)")
+axes[2, 0].set_ylabel("time per\nevaluation ($\\mu$s)")
+axes[0, 0].legend(frameon=False, loc="center", bbox_to_anchor=(0.5, 0.55))
+for ax in axes[-1]:
+    ax.tick_params(axis="x", labelrotation=45)
 fig.tight_layout()
 fig.savefig(FIG / "density_methods.pdf")
 plt.close(fig)
@@ -484,9 +494,9 @@ lines = ["\\begin{tabular}{l" + "r" * 8 + "}", "\\toprule",
          "$p$ & Series & Fourier & Saddle & GPBoost & Series & Fourier & Saddle & GPBoost \\\\", "\\midrule"]
 for p, g in est.groupby("p"):
     g = g.set_index("method")
-    b = [f"{g.bias[c]:+.3f} ({g.rmse[c]:.3f})".replace("-0.000 ", "+0.000 ") for c in cols]
+    b = [f"{g.bias[c]:+.4f} ({g.rmse[c]:.4f})".replace("-0.0000 ", "+0.0000 ") for c in cols]
     t = [f"{g.seconds[c]:.2f}" if g.seconds[c] < 10 else f"{g.seconds[c]:.0f}" for c in cols]
-    lines.append(f"{p:.2f} & " + " & ".join(b + t) + " \\\\")
+    lines.append(f"{p:g} & " + " & ".join(b + t) + " \\\\")
 lines += ["\\bottomrule", "\\end{tabular}"]
 write("density_power.tex", "\n".join(lines) + "\n")
 print("density done")

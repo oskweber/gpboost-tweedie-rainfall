@@ -7,7 +7,7 @@ saddlepoint approximation, and compared with a 40-digit reference.
 Part 2 (estimation): n observations with log mu_i = b_g(i), b_g ~ N(0, 0.5^2) for 50 groups, phi = 1.
 (p, phi) are estimated by maximum likelihood with each density, given the true means (so that only the
 density differs), and GPBoost (likelihood "tweedie", grouped random effect, intercept) estimates p
-from the responses alone.
+from the responses alone (GPBoost 1.8.0 keeps p in [1.01, 1.99]).
 
 Usage: python density/experiment.py --output results/density [--replicates 20] [--workers 4]
 """
@@ -26,12 +26,13 @@ from scipy.optimize import minimize
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import tweedie_density as td  # noqa: E402
 
-DENSITY_POWERS = [1.01, 1.02, 1.05, 1.1, 1.3, 1.5, 1.7, 1.9, 1.95, 1.98, 1.99]
+DENSITY_POWERS = [1.001, 1.002, 1.005, 1.01, 1.02, 1.05, 1.1, 1.3, 1.5, 1.7, 1.9, 1.95, 1.98, 1.99,
+                  1.995, 1.998, 1.999]
 DENSITY_PHIS = [0.1, 1.0]
 DENSITY_POINTS = 100
-EST_POWERS = [1.02, 1.05, 1.5, 1.95, 1.98]
+EST_POWERS = [1.002, 1.02, 1.05, 1.5, 1.95, 1.98, 1.998]
 GROUPS, PER_GROUP, PHI = 50, 10, 1.0
-P_BOUNDS = (1.005, 1.995)
+P_BOUNDS = (1.0005, 1.9995)
 GRID_POINTS = 60
 
 
@@ -122,7 +123,7 @@ def fit_gpboost(y, groups):
 def estimation_cell(args):
     p, rep = args
     warnings.simplefilter("ignore")
-    y, mu, groups = simulate_groups(p, 1000 * rep + int(round(p * 100)))
+    y, mu, groups = simulate_groups(p, 1000 * rep + int(round(p * 1000)))
     rows = []
     for method in td.METHODS:
         try:
