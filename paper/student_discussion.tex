@@ -105,6 +105,16 @@ three settings on the first four panels, against one with $p$ estimated
 \label{sec:limitations}
 
 \begin{itemize}
+  \item \textbf{Same-day holdout.} A test gauge is held out on its target
+  date only. With pooled kernels, its readings on other dates can inform
+  the shared kernel parameters, so the test sites are not fully ungauged.
+  Excluding them changed the CRPS of the checked models by at most
+  2.4\,\% in one repeat of every setting (\cref{sec:app-checks}).
+  \item \textbf{Recorded zeros.} A gauge records zero when its amount is
+  below the reporting resolution, but the scored forecast is $\Prob{Y=0}$.
+  Forecasting the recorded event instead narrows the calibration gap of the
+  square-root Gaussian GP considerably, although the Tweedie models stay
+  ahead (\cref{sec:app-checks}).
   \item \textbf{Data.} The five multi-day panels cover 36 to 60 warm-season
   dates in five regions. They include no winter precipitation and no
   held-out years, so the real-data results are not a general performance

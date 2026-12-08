@@ -16,7 +16,9 @@ The best model depends on what is predicted. For the probability of no
 recorded rain, Tweedie GPBoost and the unboosted Tweedie GP have a
 consistently lower calibration error than the square-root Gaussian GP, the
 classic transformed-Gaussian approach, on all five networks (0.02 to 0.09
-against 0.21 to 0.35 across holdout settings). For the zero-rain Brier
+against 0.21 to 0.35 across holdout settings). Forecasting a recorded
+zero (an amount below half the reporting unit) instead of exactly zero
+narrows this gap (0.01 to 0.09 against 0.07 to 0.24) but does not close it. For the zero-rain Brier
 score, the 95\,\% bootstrap interval favours Tweedie GPBoost over the
 square-root Gaussian GP in 103 of 108 simulation cells, favours the
 square-root Gaussian GP in one and includes zero in four, and it favours
@@ -31,14 +33,15 @@ On the continuous ranked probability score (CRPS), which scores the whole
 predictive distribution and so mixes occurrence and amount, the picture is
 mixed. In simulation, Tweedie GPBoost beats the best alternative in 27 of 108
 cells, loses in 25 and is not clearly different in 56; wins are more common
-with a nonlinear covariate effect and losses rarer with many dry gauges, but
-neither condition is necessary or sufficient. On the sparse, mostly dry
+with a nonlinear covariate effect. On the sparse, mostly dry
 Florida and Arizona networks it has a lower CRPS than the square-root
 Gaussian GP in all eight settings and the lowest of all models in three,
 within sampling uncertainty. On the dense MeteoSwiss network, and on both
 radar panels with radar as a covariate, the square-root Gaussian GP leads;
 with radar, the mean CRPS of Tweedie GPBoost is 12 to 52\,\% higher than
 that of the square-root Gaussian GP. A Tweedie likelihood is therefore the better choice for
-the probability of no rain, but Tweedie GPBoost is not a general improvement
+the probability of no rain than a square-root Gaussian GP fitted without a
+censored likelihood; how a Gaussian GP fitted with a censored likelihood
+would rank was not tested. Tweedie GPBoost is not a general improvement
 over transformed Gaussian kriging in overall predictive performance.
 \end{abstract}

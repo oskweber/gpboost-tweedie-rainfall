@@ -123,8 +123,14 @@ a mean of 89.9\,mm at a dry test gauge.
 The main comparison therefore \emph{pools} kernel parameters across dates.
 For each target date, a single model is fitted to the \emph{training} gauges
 of all other dates of the same panel, with an independent Matérn field per
-date and shared kernel parameters. Neither the target date nor any test
-gauge enters this fit. The model of the target date is then fitted with the
+date and shared kernel parameters. The target date does not enter this fit,
+so no test reading does. The holdout is a same-day holdout, however:
+test gauges are drawn per date from the gauges that report that day, so a
+gauge that is a test gauge on the target date can be a training gauge on
+another date, and its readings on that date can inform the shared kernel
+parameters. This concerns 1\,\% (MeteoSwiss, southern Germany) to 31\,\%
+(Arizona) of the test gauge-dates. Refitting the pooled parameters without
+these gauges changed the results little (\cref{sec:app-checks}). The model of the target date is then fitted with the
 pooled parameters held fixed. On the log and logit scales, variances are
 comparable across days, so the Tweedie, Bernoulli and Gamma fits fix both
 $\sigma^2$ and $\rho$; the Tweedie fits also fix the power $p$

@@ -15,7 +15,9 @@ included zero in four, and it favoured Tweedie GPBoost in all 28 multi-day
 gauge settings. Since the unboosted Tweedie GP did as well, this suggests
 that the gain comes from the likelihood rather than from the trees. Because the square-root Gaussian GP was fitted without a censored
 likelihood, part of its deficit may come from the fit rather than from the
-censored Gaussian model itself.
+censored Gaussian model itself. When each model forecasts a recorded zero, an
+amount below half the reporting unit, rather than exactly zero, the gap
+narrows considerably but the ordering holds.
 
 Which model is best depends on the event, and this is the distinction that
 matters most in practice. Predicting exactly zero rain and predicting at

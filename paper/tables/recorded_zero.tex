@@ -1,0 +1,27 @@
+\begin{tabular}{llcccc}
+\toprule
+ & & \multicolumn{2}{c}{ECE} & \multicolumn{2}{c}{Brier score} \\
+\cmidrule(lr){3-4}\cmidrule(lr){5-6}
+Panel ($c$, mm) & Model & $\Prob{Y=0}$ & $\Prob{Y<c}$ & $\Prob{Y=0}$ & $\Prob{Y<c}$ \\
+\midrule
+MeteoSwiss (0.05) & Sqrt Gaussian GP & 0.19--0.26 & 0.08--0.11 & 0.156--0.209 & 0.087--0.125 \\
+ & Tweedie GP & 0.02--0.04 & 0.01--0.04 & 0.072--0.105 & 0.071--0.104 \\
+ & Tweedie GPBoost & 0.03--0.04 & 0.03--0.04 & 0.074--0.104 & 0.072--0.100 \\
+\addlinespace
+Florida (0.13) & Sqrt Gaussian GP & 0.32--0.33 & 0.22--0.24 & 0.316--0.321 & 0.252--0.269 \\
+ & Tweedie GP & 0.05--0.10 & 0.06--0.09 & 0.202--0.231 & 0.201--0.229 \\
+ & Tweedie GPBoost & 0.05--0.09 & 0.05--0.08 & 0.195--0.216 & 0.194--0.214 \\
+\addlinespace
+Pacific NW (0.13) & Sqrt Gaussian GP & 0.29--0.37 & 0.07--0.10 & 0.225--0.265 & 0.094--0.110 \\
+ & Tweedie GP & 0.04--0.07 & 0.04--0.07 & 0.086--0.095 & 0.085--0.095 \\
+ & Tweedie GPBoost & 0.04--0.06 & 0.04--0.06 & 0.084--0.089 & 0.083--0.088 \\
+\addlinespace
+Arizona (0.13) & Sqrt Gaussian GP & 0.27--0.33 & 0.11--0.15 & 0.246--0.268 & 0.145--0.155 \\
+ & Tweedie GP & 0.03--0.08 & 0.03--0.08 & 0.110--0.151 & 0.110--0.147 \\
+ & Tweedie GPBoost & 0.03--0.06 & 0.02--0.07 & 0.115--0.142 & 0.115--0.143 \\
+\addlinespace
+S. Germany (0.05) & Sqrt Gaussian GP & 0.26--0.31 & 0.11--0.14 & 0.211--0.227 & 0.110--0.126 \\
+ & Tweedie GP & 0.02--0.06 & 0.02--0.05 & 0.085--0.099 & 0.085--0.097 \\
+ & Tweedie GPBoost & 0.03--0.06 & 0.03--0.06 & 0.083--0.099 & 0.082--0.096 \\
+\bottomrule
+\end{tabular}
