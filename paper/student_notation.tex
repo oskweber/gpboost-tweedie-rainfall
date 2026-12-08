@@ -88,6 +88,7 @@ Laplace approximation \citep{sigrist2023lgmb}: the posterior of the latent
 values is approximated by a Gaussian centred at its mode.
 
 \section{Proper scoring rules}
+\label{sec:scores}
 
 A scoring rule $S(F,y)$ assigns a penalty to a predictive distribution $F$
 when $y$ materialises. It is \emph{proper} if the expected penalty is
@@ -113,10 +114,22 @@ where it rains. It is therefore read as overall predictive performance.
 
 \paragraph{Brier scores.}
 For a binary event $A$ forecast with probability $\pi$, the Brier score
-\citep{brier1950verification} is $(\pi-\mathbf 1_A)^2$. We use $A=\{Y=0\}$ (no
-recorded rain) and threshold events $A=\{Y\ge t\}$ for
+\citep{brier1950verification} is $(\pi-\mathbf 1_A)^2$. We use $A=\{Y=0\}$, scored as a
+\emph{recorded} zero, and threshold events $A=\{Y\ge t\}$ for
 $t\in\{1,5,10,20\}$\,mm. Probabilities come from the same draws as the CRPS,
 except for models with a closed-form $\Prob{Y=0}$.
+
+\paragraph{Recorded zeros.}
+The outcome of the zero-rain scores is a recorded zero, $\mathbf 1\{y=0\}$
+for the reported amount $y$, not exactly zero rainfall. A gauge reports zero
+when the amount is below its resolution: 0.1\,mm for MeteoSwiss, DWD and
+the simulated gauges, and 0.01\,inch for the NOAA gauges, whose zeros also
+include reported traces (rain that fell but did not reach 0.01\,inch). All
+statements about the ``probability of no rain'' in this paper therefore
+concern recorded zeros; the data do not distinguish a dry day from a trace.
+The forecast is nevertheless $\Prob{Y=0}$; \cref{sec:app-checks} checks how
+the results change when it is replaced by the probability of an amount below
+an assumed recording threshold.
 
 \paragraph{Calibration of the zero-rain probability.}
 Grouping forecasts $\pi_0$ into ten equal-width bins with $n_k$ forecasts,

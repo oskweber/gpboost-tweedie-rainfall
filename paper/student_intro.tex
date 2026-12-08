@@ -6,7 +6,7 @@ climate monitoring need it everywhere. Spatial interpolation of gauge
 measurements is therefore one of the oldest tasks in applied geostatistics,
 and it remains the basis of gridded precipitation products
 \citep{frei2019ensemble}. Daily rainfall is hard to interpolate for two
-reasons. First, a large share of gauges record exactly zero on most days,
+reasons. First, a large share of gauges record zero on most days,
 so the distribution at a site has a point mass at zero. Second, the positive
 amounts are strongly right-skewed. Kriging is the best linear unbiased
 predictor without any distributional assumption, but reading its mean and
@@ -43,7 +43,7 @@ fitted to fifty or a hundred gauges on a single day can overfit, a
 non-Gaussian latent GP must be fitted with approximations, and an expressive
 tree ensemble has little to learn from coordinates and elevation alone. The
 second question is narrower and, as it turns out, has the clearer answer:
-\emph{how well does each model predict whether a gauge stays dry?} The
+\emph{how well does each model predict whether a gauge records zero rain?} The
 probability of no rain matters on its own, for example for irrigation
 scheduling or for deciding whether a site needs a wet-day correction, and a
 score of the whole predictive distribution such as the CRPS mixes occurrence
@@ -91,9 +91,9 @@ conditions, more often with a nonlinear covariate effect
 mostly dry panels without leading by a clear margin
 (\cref{sec:res-bench}). With radar as a covariate, the square-root Gaussian
 GP is the better model for at least 1\,mm of rain and on the CRPS, while
-Tweedie GPBoost remains better for exactly zero rain
+Tweedie GPBoost remains better for a recorded zero
 (\cref{sec:res-radar}). Which model to use therefore depends on whether the
-event of interest is no rain or at least 1\,mm.
+event of interest is a recorded zero or at least 1\,mm.
 
 \section*{Outline}
 

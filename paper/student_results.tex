@@ -62,16 +62,17 @@ two Brier scores is 1.5 to 3.1.
 
 \paragraph{Recorded zeros.}
 These results score $\Prob{Y=0}$ against recorded zeros, but a gauge also
-records zero when its amount is below the reporting resolution. A check on
-one repeat of every setting (\cref{sec:app-checks}) forecasts the recorded
-event $\{Y<c\}$, with $c$ half the reporting unit, instead. The square-root
+records zero when its amount is below the reporting resolution, and NOAA
+zeros include traces. A sensitivity check on one repeat of every setting
+(\cref{sec:app-checks}) forecasts $\{Y<c\}$ instead, with an assumed
+recording threshold $c$ of half the reporting unit. The square-root
 Gaussian GP, whose predictive draws put considerable mass just above zero,
 then has calibration errors of 0.07 to 0.24 instead of 0.19 to 0.37, while
 the Tweedie models change little (0.01 to 0.09). Tweedie GPBoost keeps the
 lower calibration error and Brier score in all 20 settings, but the ratio of
-the Brier scores falls to 1.1 to 1.4. The ordering is robust; its size
-depends partly on scoring a forecast of exactly zero against recorded
-zeros.
+the Brier scores falls to 1.1 to 1.4. The ordering holds under this
+assumption; its size depends on how the forecast is matched to what gauges
+record as zero.
 
 \begin{figure}[!htbp]
 \centering
