@@ -8,7 +8,7 @@ rain. On five gauge networks, with and without radar, and across all 108
 simulation cells, the Tweedie models have a lower calibration error than
 the square-root Gaussian GP; on the gauge networks they also beat the other
 two Gaussian GP models in every setting.
-Part of the reason is structural. The square-root Gaussian GP can place mass at zero only
+Part of the reason may be structural. The square-root Gaussian GP can place mass at zero only
 through the lower tail of a Gaussian whose mean and variance are fitted to
 describe the amounts, so the two tasks compete, and its calibration error
 stays above 0.2 even where it wins on CRPS. The Tweedie likelihood also ties
@@ -24,8 +24,9 @@ might close some of the gap; this was not tested
 
 The unboosted Tweedie GP was as well calibrated as Tweedie GPBoost and often
 had the lower Brier score, and the hurdle models also had relatively low
-estimated calibration errors, so the
-result is an argument for a Tweedie likelihood, not for boosting.
+estimated calibration errors. This suggests that the result is an argument
+for a Tweedie likelihood rather than for boosting, although two models from
+the same family sharing an effect does not by itself establish its cause.
 Calibration is also not sharpness. IDW, which only counts
 dry neighbours, has the lowest zero-rain Brier score in half of the settings
 without covariates, because dry areas are spatially coherent. Finally, the

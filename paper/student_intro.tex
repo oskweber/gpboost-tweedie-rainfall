@@ -34,9 +34,9 @@ spatial correlation, and both are learned jointly. With a Tweedie likelihood,
 this gives a model that, in principle, handles zeros, skewness, nonlinear
 covariate effects and spatial dependence at once.
 
-This paper asks two questions. The first is whether Tweedie GPBoost
-predicts daily rainfall at ungauged sites better than simpler alternatives,
-and under which conditions. The answer is not obvious. A flexible model
+This paper asks two questions. The first is: \emph{does Tweedie GPBoost
+predict daily rainfall at ungauged sites better than simpler alternatives,
+and under which conditions?} The answer is not obvious. A flexible model
 fitted to fifty or a hundred gauges on a single day can overfit, a
 non-Gaussian latent GP must be fitted with approximations, and an expressive
 tree ensemble has little to learn from coordinates and elevation alone. The
@@ -70,7 +70,7 @@ fixed model settings and proper scoring rules.
   network densities (\cref{sec:res-bench}), and a test of \textbf{radar
   rainfall as a covariate} on the Arizona and German networks
   (\cref{sec:res-radar}).
-  \item Two design choices that make the comparison fair: GP
+  \item Two \textbf{design choices} that make the comparison fair: GP
   kernel parameters pooled across dates, which removed most numerical
   failures, and a cross-fitted dispersion estimate for the tree baselines
   (\cref{ch:methods}), together with an assessment of letting GPBoost
@@ -80,8 +80,9 @@ fixed model settings and proper scoring rules.
 \section*{Main findings}
 
 Models with a Tweedie likelihood give a better calibrated probability of no
-rain than the square-root Gaussian GP in every experiment, and
-this comes from the likelihood rather than from boosting
+rain than the square-root Gaussian GP in every experiment; since the
+unboosted Tweedie GP does as well, this suggests that the gain comes from the
+likelihood rather than from boosting
 (\cref{sec:res-zero}). On the CRPS, Tweedie GPBoost helps in some simulated
 conditions, more often with a nonlinear covariate effect
 (\cref{sec:res-sim}), and on the real networks it is competitive on sparse,
