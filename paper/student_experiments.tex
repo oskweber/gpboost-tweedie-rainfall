@@ -96,6 +96,9 @@ so the simulation's sparse cells are sparse relative to the field rather
 than in absolute distance. Each cell has 40 independent
 fields, each scored at 50 held-out locations, and 12 further calibration
 fields from which pooled kernel parameters are learned (\cref{sec:pooled}).
+A field whose training gauges are all dry cannot be fitted and is skipped.
+This happened for 3 fields of cell c034 and 1 of cell c043 (both 80\,\%
+dry), so 4316 of the $108\times40=4320$ fields are scored.
 
 \paragraph{Verdict per cell.}
 In each cell, Tweedie GPBoost is compared with the \emph{best alternative},
@@ -108,9 +111,9 @@ alternatives, so these counts are conservative for Tweedie GPBoost.
 \section{Gauge data}
 \label{sec:data}
 
-\Cref{tab:data} summarises the six real panels. All dates are chosen by
-calendar alone, not by rainfall, and fall in the warm season of 2022, 2023
-and 2024. The first three multi-day panels use the same 36 dates, every 14
+\Cref{tab:data} summarises the six real panels. Dates of the five multi-day
+panels are chosen by calendar alone, not by rainfall, and fall in the warm
+season of 2022, 2023 and 2024. The first three multi-day panels use the same 36 dates, every 14
 days from 5~May to mid-October.
 \begin{itemize}
   \item \textbf{MeteoSwiss}: automatic precipitation stations of the Swiss

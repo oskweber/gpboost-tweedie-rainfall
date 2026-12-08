@@ -8,17 +8,23 @@ how well it predicts whether a gauge stays dry.
 The second question has the clearer answer. Across 108 simulation settings,
 five daily gauge networks and two radar covariates, Tweedie GPBoost and the
 unboosted Tweedie GP had a consistently lower calibration error for the
-probability of no rain than the square-root Gaussian GP. Tweedie GPBoost had
-the lower zero-rain Brier score in 103 of 108 simulation cells and in all 28
-multi-day gauge settings. The gain comes from the likelihood, not from the
+probability of no rain than the square-root Gaussian GP. For the zero-rain
+Brier score, the 95\,\% bootstrap interval favoured Tweedie GPBoost in 103
+of 108 simulation cells, favoured the square-root Gaussian GP in one and
+included zero in four, and it favoured Tweedie GPBoost in all 28 multi-day
+gauge settings. The gain comes from the likelihood, not from the
 trees. Because the square-root Gaussian GP was fitted without a censored
 likelihood, part of its deficit may come from the fit rather than from the
 censored Gaussian model itself.
 
-Which model is best depends on the event. With radar, Tweedie GPBoost had the
-lower Brier score for exactly zero rain in all 8 settings, while the
-square-root Gaussian GP had the lower Brier score for at least 1\,mm in all 8
-and the lowest CRPS in 7.
+Which model is best depends on the event, and this is the distinction that
+matters most in practice. Predicting exactly zero rain and predicting at
+least 1\,mm lead to different model choices once a strong covariate is
+available. With radar, Tweedie GPBoost had the lower Brier score for exactly
+zero rain in all 8 settings, while the square-root Gaussian GP had the lower
+Brier score for at least 1\,mm in all 8 and the lowest CRPS in 7. Without
+covariates, a Tweedie model had the lowest Brier score for at least 1\,mm in
+13 of 20 settings.
 
 On overall predictive performance, measured by the CRPS, Tweedie GPBoost helps
 in some conditions and not in general. In simulation it beat the best
@@ -27,18 +33,21 @@ alternative in 27 of 108 cells, lost in 25 and was not clearly different in
 and a sparse to moderately dense network, but also occurred without them. On
 the sparse, mostly dry Florida and Arizona networks without informative
 covariates, it was better than the square-root Gaussian GP in every setting
-and led three, within noise. On the dense MeteoSwiss network, and on both
-radar panels once radar was a covariate, the square-root Gaussian GP led,
-by 12 to 52\,\% over Tweedie GPBoost with radar. Pooling GP kernel parameters
+and led three, within sampling uncertainty. On the dense MeteoSwiss
+network, and on both radar panels once radar was a covariate, the
+square-root Gaussian GP led; with radar, the mean CRPS of Tweedie GPBoost was
+12 to 52\,\% higher than that of the square-root Gaussian GP. Pooling GP kernel parameters
 across dates and estimating the dispersion of the baselines out of sample
 were necessary for a stable and fair comparison.
 
 \paragraph{Practical recommendation.}
 When the probability of no rain matters, use a model with a Tweedie (or
 hurdle) likelihood; the unboosted Tweedie GP is the simplest. When overall
-predictive performance or exceedance of 1\,mm or more matters most and a
-strong covariate such as radar is available, a square-root Gaussian GP with a
-linear trend is the stronger default. Tweedie GPBoost is worth trying when dry
+predictive performance or the probability of at least 1\,mm matters most and
+a strong covariate such as radar is available, a square-root Gaussian GP with
+a linear trend is the stronger default. This does not extend to heavy rain:
+for at least 20\,mm with radar, it had the lowest Brier score in only 1 of
+8 settings, and the hurdle spatial GP in 4. Tweedie GPBoost is worth trying when dry
 gauges are common, the network is sparse and the covariates act
 nonlinearly; on the gauge networks studied here its gains over models
 without boosting were within sampling uncertainty.

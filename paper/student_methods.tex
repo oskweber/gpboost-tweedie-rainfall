@@ -24,8 +24,9 @@ $Y(s)\mid\eta(s)\sim\mathrm{Tw}_p(\mu(s),\phi)$.
 
 The trees $F$ and the covariance parameters $\theta=(\sigma^2,\rho)$ are
 learned jointly. Each boosting iteration adds a regression tree fitted to
-the negative gradient of the (Laplace-approximated) marginal
-log-likelihood with respect to $F$, with the GP integrated out, and the
+the gradient of the (Laplace-approximated) marginal log-likelihood with
+respect to $F$, that is, the negative gradient of the loss that GPBoost
+minimises, with the GP integrated out, and the
 covariance and likelihood parameters are updated in between
 \citep{sigrist2022gpboost,sigrist2023lgmb}. The key difference from fitting
 trees first and kriging their residuals is that the trees are fitted to
