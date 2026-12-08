@@ -1,5 +1,5 @@
 dataset,scenario,leader,leader_covariates,focal_rank,focal_crps,focal_covariates,best_alternative,alternative_covariates,best_alternative_crps,relative_difference
 dwd_germany,scattered_sparse,Sqrt Gaussian GP,+ radar,6,1.10563,+ radar,Sqrt Gaussian GP,+ radar,0.79235,0.395376
 dwd_germany,scattered_standard,Sqrt Gaussian GP,+ radar,5,0.909924,+ radar,Sqrt Gaussian GP,+ radar,0.71302,0.276156
-dwd_germany,spatial_gap_sparse,Sqrt Gaussian GP,+ radar,6,1.18974,+ radar,Sqrt Gaussian GP,+ radar,0.783197,0.519084
-dwd_germany,spatial_gap_standard,Tweedie GP,+ radar,7,1.03468,+ radar,Tweedie GP,+ radar,0.663897,0.558493
+dwd_germany,spatial_gap_sparse,Tweedie GP,+ radar,6,1.18974,+ radar,Tweedie GP,+ radar,0.765736,0.553724
+dwd_germany,spatial_gap_standard,Tweedie GP,+ radar,7,1.03468,+ radar,Tweedie GP,+ radar,0.650064,0.591658

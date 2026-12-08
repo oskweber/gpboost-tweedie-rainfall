@@ -5,5 +5,5 @@ coordinates + elevation,dwd_germany,spatial_gap_sparse,Sqrt Gaussian GP,2,1.4435
 coordinates + elevation,dwd_germany,spatial_gap_standard,Sqrt Gaussian GP,5,1.48967,Sqrt Gaussian GP,1.30352,0.142807,0.0378675,0.399912
 + radar,dwd_germany,scattered_sparse,Sqrt Gaussian GP,6,1.10563,Sqrt Gaussian GP,0.79235,0.395376,0.147553,0.52768
 + radar,dwd_germany,scattered_standard,Sqrt Gaussian GP,5,0.909924,Sqrt Gaussian GP,0.71302,0.276156,0.112409,0.2907
-+ radar,dwd_germany,spatial_gap_sparse,Sqrt Gaussian GP,6,1.18974,Sqrt Gaussian GP,0.783197,0.519084,0.23651,0.604905
-+ radar,dwd_germany,spatial_gap_standard,Tweedie GP,7,1.03468,Tweedie GP,0.663897,0.558493,0.176795,0.584132
++ radar,dwd_germany,spatial_gap_sparse,Tweedie GP,6,1.18974,Tweedie GP,0.765736,0.553724,0.207887,0.665296
++ radar,dwd_germany,spatial_gap_standard,Tweedie GP,7,1.03468,Tweedie GP,0.650064,0.591658,0.196825,0.585996

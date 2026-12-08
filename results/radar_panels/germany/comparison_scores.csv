@@ -41,7 +41,7 @@ coordinates + elevation,dwd_germany,spatial_gap_standard,Tweedie trees,1.51558,0
 + radar,dwd_germany,scattered_sparse,Hurdle trees,1.15833,0.0842744,0.0746291,0.0397656,0.0226584,1.5909,4.46438
 + radar,dwd_germany,scattered_sparse,IDW,1.34414,0.0983277,0.0829577,0.0453743,0.0311849,1.89183,4.80398
 + radar,dwd_germany,scattered_sparse,Sqrt Gaussian GP,0.79235,0.180199,0.0404394,0.025364,0.257044,1.05256,3.37843
-+ radar,dwd_germany,scattered_sparse,Tweedie GP,1.10069,0.0732509,0.0445796,0.0286258,0.0305648,1.50861,8.00815
++ radar,dwd_germany,scattered_sparse,Tweedie GP,1.09045,0.0748255,0.0457203,0.028229,0.0253031,1.42213,7.61625
 + radar,dwd_germany,scattered_sparse,Tweedie GPBoost,1.10563,0.0833703,0.0557823,0.0361751,0.0514676,1.54041,5.02594
 + radar,dwd_germany,scattered_sparse,Tweedie trees,0.932604,0.0818479,0.05624,0.0317375,0.0268439,1.21701,3.80527
 + radar,dwd_germany,scattered_standard,Gaussian GP,0.957543,0.171469,0.0593858,0.0294284,0.218444,1.43147,3.48753
@@ -50,7 +50,7 @@ coordinates + elevation,dwd_germany,spatial_gap_standard,Tweedie trees,1.51558,0
 + radar,dwd_germany,scattered_standard,Hurdle trees,0.928418,0.0634912,0.054854,0.0324791,0.0150998,1.10855,3.4481
 + radar,dwd_germany,scattered_standard,IDW,1.22168,0.0856264,0.0732726,0.0431406,0.0310924,1.7208,4.4598
 + radar,dwd_germany,scattered_standard,Sqrt Gaussian GP,0.71302,0.182034,0.0352924,0.0219512,0.277204,0.969559,2.99639
-+ radar,dwd_germany,scattered_standard,Tweedie GP,0.891504,0.0683487,0.0401812,0.0259402,0.03038,1.67181,7.13406
++ radar,dwd_germany,scattered_standard,Tweedie GP,0.849965,0.0719773,0.0420678,0.0246452,0.0366438,1.16101,5.25646
 + radar,dwd_germany,scattered_standard,Tweedie GPBoost,0.909924,0.0702837,0.0451663,0.0308505,0.0514033,1.22812,3.65871
 + radar,dwd_germany,scattered_standard,Tweedie trees,0.766567,0.0653867,0.0418874,0.0264329,0.0277261,0.996328,3.2227
 + radar,dwd_germany,spatial_gap_sparse,Gaussian GP,1.05466,0.155088,0.0566113,0.0327704,0.196008,1.522,3.92582
@@ -59,7 +59,7 @@ coordinates + elevation,dwd_germany,spatial_gap_standard,Tweedie trees,1.51558,0
 + radar,dwd_germany,spatial_gap_sparse,Hurdle trees,1.2115,0.0793436,0.0793987,0.0371392,0.0399526,1.63912,4.68173
 + radar,dwd_germany,spatial_gap_sparse,IDW,1.48586,0.0993521,0.0878971,0.0479488,0.0363305,2.0961,5.30902
 + radar,dwd_germany,spatial_gap_sparse,Sqrt Gaussian GP,0.783197,0.169652,0.0343675,0.0220247,0.258373,1.04093,3.286
-+ radar,dwd_germany,spatial_gap_sparse,Tweedie GP,0.797651,0.0742398,0.0392243,0.0205918,0.0618861,1.21057,4.46951
++ radar,dwd_germany,spatial_gap_sparse,Tweedie GP,0.765736,0.0733055,0.0393537,0.0209686,0.0627419,1.0901,3.5508
 + radar,dwd_germany,spatial_gap_sparse,Tweedie GPBoost,1.18974,0.0916341,0.0543732,0.0407298,0.0887985,1.67481,4.90432
 + radar,dwd_germany,spatial_gap_sparse,Tweedie trees,0.976911,0.084059,0.0602616,0.0281607,0.0251182,1.28367,4.08753
 + radar,dwd_germany,spatial_gap_standard,Gaussian GP,1.00882,0.169007,0.058915,0.0283487,0.226984,1.51785,3.78758
@@ -68,6 +68,6 @@ coordinates + elevation,dwd_germany,spatial_gap_standard,Tweedie trees,1.51558,0
 + radar,dwd_germany,spatial_gap_standard,Hurdle trees,0.975575,0.0662363,0.055074,0.0295958,0.0319828,1.20829,3.99738
 + radar,dwd_germany,spatial_gap_standard,IDW,1.43019,0.0929521,0.0805599,0.0489116,0.0372958,2.00404,5.15629
 + radar,dwd_germany,spatial_gap_standard,Sqrt Gaussian GP,0.712939,0.183528,0.0318136,0.0195207,0.289861,0.959663,3.09372
-+ radar,dwd_germany,spatial_gap_standard,Tweedie GP,0.663897,0.0674108,0.0345837,0.0188818,0.0548884,1.21837,4.52953
++ radar,dwd_germany,spatial_gap_standard,Tweedie GP,0.650064,0.0712099,0.0357946,0.0178739,0.0567369,0.938228,2.87092
 + radar,dwd_germany,spatial_gap_standard,Tweedie GPBoost,1.03468,0.0803158,0.0400481,0.0348121,0.0827604,1.50048,4.70498
 + radar,dwd_germany,spatial_gap_standard,Tweedie trees,0.830772,0.0687001,0.0412747,0.0226651,0.0224248,1.10033,3.70814
