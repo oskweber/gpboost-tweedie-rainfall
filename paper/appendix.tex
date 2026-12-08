@@ -40,7 +40,9 @@ guard. The first four panels have 1297 fits per model and run; the two radar
 panels 2808 over their runs with and without radar; the simulation 4316,
 because 4 of the $108\times40$ fields had only dry training gauges and were
 skipped (\cref{sec:sim-design}).
-Models not listed needed none.}
+A fixed-kernel refit is counted only if it passed the guard; an IDW
+fallback is a fit whose fixed-kernel refit also failed, and it is not
+counted as a refit. Models not listed needed none.}
 \label{tab:fit-status}
 \tablebox{fit_status}
 \end{table}

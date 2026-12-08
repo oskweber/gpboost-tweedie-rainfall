@@ -164,6 +164,7 @@ $\max(250\,\mathrm{mm},\,3\max_i y_i)$, or if more than 1\,\% of its draws
 exceed four times that limit. A GP model that fails is refitted with fixed
 kernel parameters derived from the training geometry (range equal to half
 the median pairwise distance, log-scale variance one); a second failure
-falls back to IDW. All refits are recorded. An unguarded run is also
+falls back to IDW. Every IDW fallback therefore follows a failed
+refit. All refits and fallbacks are recorded. An unguarded run is also
 reported. The guard was designed on pilot runs, which is a limitation
 discussed in \cref{sec:limitations}.

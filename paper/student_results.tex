@@ -94,9 +94,10 @@ zero (better) or above zero (worse).}
 The calibration comes from a likelihood with an explicit point mass at zero,
 not from the trees. The unboosted Tweedie GP is as well calibrated as
 Tweedie GPBoost, has the lowest calibration error in 8 of 20 settings, and
-its zero-rain Brier score is lower than that of Tweedie GPBoost in 3 settings
-without covariates and in 7 of 8 with radar. The hurdle models, which
-model occurrence separately, are also calibrated.
+the interval of its zero-rain Brier score difference to Tweedie GPBoost
+favours it in 3 settings without covariates and in 7 of 8 with radar. The
+hurdle models, which model occurrence separately, also had relatively low
+estimated calibration errors.
 
 \paragraph{Calibration is necessary but not sufficient.}
 A calibrated forecast must also separate dry from wet sites. IDW, whose zero
@@ -106,8 +107,9 @@ zero-rain Brier score in 10 of 20 settings without covariates
 radar shows where it rained, it no longer does, and the Tweedie GP leads in
 6 of 8. For threshold events the picture depends on the covariates. Without
 them, a Tweedie model has the lowest Brier score for at least 1\,mm in 13 of
-20 settings and Tweedie GPBoost beats the square-root Gaussian GP for this
-event in 11 settings and loses in none. With radar, the square-root Gaussian
+20 settings, and against the square-root Gaussian GP the interval
+favoured Tweedie GPBoost in 11 of 20 settings and included zero in the other
+nine. With radar, the square-root Gaussian
 GP has the best 1\,mm Brier score in 7 of 8 settings: once the covariate
 locates the rain, its continuous predictive distribution places the 1\,mm
 threshold well, even though its zero probability remains miscalibrated.
@@ -142,7 +144,8 @@ the pattern behind these counts.
 \centering
 \small
 \caption{Simulation outcomes against the best alternative on mean CRPS,
-classified by a 95\,\% bootstrap interval over 40 fields. ``Grid'' rows use the
+classified by a 95\,\% bootstrap interval over the scored fields of each
+cell (40, except 37 and 39 in two cells). ``Grid'' rows use the
 56 cells of the dry share $\times$ signal grid (100 gauges, medium skewness,
 15\,km covariates); covariate-range rows use the slice at 40\,\% and 80\,\%
 dry with a 50\,\% nonlinear signal.}

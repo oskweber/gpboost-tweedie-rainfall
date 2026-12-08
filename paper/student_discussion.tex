@@ -23,7 +23,8 @@ might close some of the gap; this was not tested
 (\cref{sec:limitations}).
 
 The unboosted Tweedie GP was as well calibrated as Tweedie GPBoost and often
-had the lower Brier score, and the hurdle models are calibrated too, so the
+had the lower Brier score, and the hurdle models also had relatively low
+estimated calibration errors, so the
 result is an argument for a Tweedie likelihood, not for boosting.
 Calibration is also not sharpness. IDW, which only counts
 dry neighbours, has the lowest zero-rain Brier score in half of the settings
@@ -59,24 +60,24 @@ finer than the gauge spacing; \textbf{many dry gauges}, so that the point mass
 at zero is a large part of the score; and a \textbf{sparse to moderately
 dense network}, where the neighbours alone do not determine the field.
 
-The gauge networks match the second and third conditions in part and the
-first not at all. Florida and Arizona are sparse and mostly dry, and there
+The gauge networks match the second and third conditions in part; no
+covariate was shown to have the nonlinear effect of the first. Florida and Arizona are sparse and mostly dry, and there
 Tweedie GPBoost beats the square-root Gaussian GP in every setting and leads
 three, but without a clear margin over the best alternative. These three
-leads show that it is competitive there, not that boosting is needed: the
-other five Florida and Arizona settings are led by models without boosting. MeteoSwiss is
+leads show that it is competitive there, not that boosting is needed: of
+the remaining five settings, the hurdle spatial GP led two, hurdle trees led
+two and the unboosted Tweedie GP led one. MeteoSwiss is
 dense and only half dry, and the square-root Gaussian GP wins. Southern
 Germany is sparse but only 59\,\% dry and falls in between.
 
-Radar was meant to supply the first condition, and it did not. It is the
-strongest covariate in this study, and a GP with a linear trend in log
-radar used it better than the trees did. With radar, the square-root
+Radar was the strongest covariate tested, but adding it benefited the
+square-root Gaussian GP more than Tweedie GPBoost. With radar, the square-root
 Gaussian GP leads 7 of 8 settings, and the mean CRPS of Tweedie GPBoost is
 12 to 13\,\% higher in Arizona and 28 to 52\,\% higher in southern Germany,
 where the gauge-adjusted RADOLAN field almost reproduces the gauge totals.
-The rank correlations show a strong monotone relation, not a linear one; a
-relation that is close to linear after the log transform would explain the
-ranking, but this was not checked. The simulation's first condition should
+The rank correlations show a strong monotone association. We did not test
+whether the relationship was approximately linear after the log
+transformation. The simulation's first condition should
 therefore be read strictly: a strong covariate is not enough if a linear
 trend already captures most of its effect. A
 separate, unexplained finding is that Tweedie GPBoost gains less from radar
