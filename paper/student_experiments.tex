@@ -103,7 +103,8 @@ dry), so 4316 of the $108\times40=4320$ fields are scored.
 \paragraph{Verdict per cell.}
 In each cell, Tweedie GPBoost is compared with the \emph{best alternative},
 the model with the lowest mean CRPS among the other eight. A 95\,\%
-bootstrap interval over the 40 fields for the CRPS difference classifies
+bootstrap interval over the scored fields in each cell for the CRPS
+difference classifies
 the cell as \emph{better}, \emph{worse} or \emph{no clear difference}.
 Choosing the best alternative after seeing the scores favours the
 alternatives, so these counts are conservative for Tweedie GPBoost.
