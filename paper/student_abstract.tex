@@ -1,5 +1,5 @@
 \begin{abstract}
-Daily rainfall at a gauge is often exactly zero and otherwise skewed, which
+Daily rainfall at a gauge is often recorded as zero and otherwise skewed, which
 makes the Tweedie compound Poisson--Gamma distribution a natural likelihood
 for spatial interpolation. GPBoost combines a boosted tree ensemble for the
 mean with a latent Gaussian process (GP) for residual spatial correlation,
@@ -16,8 +16,8 @@ The best model depends on what is predicted. For the probability of no
 recorded rain, Tweedie GPBoost and the unboosted Tweedie GP have a
 consistently lower calibration error than the square-root Gaussian GP, the
 classic transformed-Gaussian approach, on all five networks (0.02 to 0.09
-against 0.21 to 0.35 across holdout settings). Forecasting a recorded
-zero (an amount below half the reporting unit) instead of exactly zero
+against 0.21 to 0.35 across holdout settings). Scoring
+instead the probability of an amount below an assumed recording threshold
 narrows this gap (0.01 to 0.09 against 0.07 to 0.24) but does not close it. For the zero-rain Brier
 score, the 95\,\% bootstrap interval favours Tweedie GPBoost over the
 square-root Gaussian GP in 103 of 108 simulation cells, favours the
@@ -25,7 +25,7 @@ square-root Gaussian GP in one and includes zero in four, and it favours
 Tweedie GPBoost in all 28 multi-day gauge settings. The unboosted Tweedie GP does as well, which suggests that this is a
 property of the Tweedie likelihood rather than of boosting. With radar as a
 covariate the ranking reverses with the event: in all 8 radar settings
-Tweedie GPBoost has the lower Brier score for exactly zero rain, but the
+Tweedie GPBoost has the lower Brier score for a recorded zero, but the
 square-root Gaussian GP has the lower Brier score for at least 1\,mm, and it
 has the lowest CRPS of all models in 7.
 

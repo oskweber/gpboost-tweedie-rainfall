@@ -128,10 +128,15 @@ three had the lowest CRPS in any setting.
 
 \paragraph{Recorded zeros.}
 A gauge records zero when its amount is below the reporting resolution, and
-the simulator rounds to 0.1\,mm. The event scored as dry is therefore
-$\{Y<c\}$, with $c$ half the reporting unit (0.05\,mm for MeteoSwiss, DWD and
-the simulation; 0.127\,mm, half of 0.01\,inch, for the NOAA gauges), while
-the forecast in the main results is $\Prob{Y=0}$. \Cref{tab:recorded-zero}
+the simulator rounds to 0.1\,mm. The main results score $\Prob{Y=0}$ against
+recorded zeros. This check replaces it by $\Prob{Y<c}$ with an assumed
+recording threshold $c$ of half the reporting unit: 0.05\,mm for MeteoSwiss,
+DWD and the simulation, where it matches the rounding, and 0.127\,mm, half
+of 0.01\,inch, for the NOAA gauges. For the NOAA gauges this threshold is a
+sensitivity assumption: their zeros include reported traces, which
+CoCoRaHS observers record when rain fell but did not reach 0.01\,inch, and
+the actual threshold below which an amount is recorded as zero is not
+known. \Cref{tab:recorded-zero}
 compares the two forecasts; $\Prob{Y<c}$ adds the share of predictive draws
 in $(0,c)$. For the square-root Gaussian GP, whose censored draws put
 considerable mass just above zero, forecasting the recorded event lowers the
