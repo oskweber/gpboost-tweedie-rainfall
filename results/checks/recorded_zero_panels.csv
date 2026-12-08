@@ -1,0 +1,61 @@
+panel,sc,model,ece0,eceR,b0,bR
+meteoswiss_daily,scattered_standard,Sqrt Gaussian GP,0.258,0.082,0.1857,0.0868
+meteoswiss_daily,scattered_standard,Tweedie GP,0.02,0.018,0.0721,0.0713
+meteoswiss_daily,scattered_standard,Tweedie GPBoost,0.032,0.027,0.0738,0.0722
+meteoswiss_daily,scattered_sparse,Sqrt Gaussian GP,0.189,0.088,0.1563,0.0975
+meteoswiss_daily,scattered_sparse,Tweedie GP,0.017,0.014,0.0791,0.0779
+meteoswiss_daily,scattered_sparse,Tweedie GPBoost,0.036,0.034,0.082,0.0793
+meteoswiss_daily,spatial_gap_standard,Sqrt Gaussian GP,0.256,0.1,0.2088,0.1206
+meteoswiss_daily,spatial_gap_standard,Tweedie GP,0.044,0.044,0.1052,0.1032
+meteoswiss_daily,spatial_gap_standard,Tweedie GPBoost,0.045,0.038,0.104,0.0996
+meteoswiss_daily,spatial_gap_sparse,Sqrt Gaussian GP,0.224,0.11,0.1936,0.1251
+meteoswiss_daily,spatial_gap_sparse,Tweedie GP,0.044,0.044,0.1054,0.104
+meteoswiss_daily,spatial_gap_sparse,Tweedie GPBoost,0.043,0.03,0.1023,0.0988
+noaa_florida,scattered_standard,Sqrt Gaussian GP,0.327,0.22,0.3157,0.2523
+noaa_florida,scattered_standard,Tweedie GP,0.054,0.057,0.202,0.2014
+noaa_florida,scattered_standard,Tweedie GPBoost,0.054,0.048,0.1952,0.1941
+noaa_florida,scattered_sparse,Sqrt Gaussian GP,0.316,0.22,0.3214,0.2672
+noaa_florida,scattered_sparse,Tweedie GP,0.096,0.089,0.2305,0.2294
+noaa_florida,scattered_sparse,Tweedie GPBoost,0.079,0.072,0.2158,0.2141
+noaa_florida,spatial_gap_standard,Sqrt Gaussian GP,0.323,0.239,0.3189,0.2648
+noaa_florida,spatial_gap_standard,Tweedie GP,0.054,0.057,0.2019,0.2014
+noaa_florida,spatial_gap_standard,Tweedie GPBoost,0.078,0.056,0.2023,0.2009
+noaa_florida,spatial_gap_sparse,Sqrt Gaussian GP,0.321,0.235,0.321,0.2689
+noaa_florida,spatial_gap_sparse,Tweedie GP,0.065,0.07,0.2127,0.2117
+noaa_florida,spatial_gap_sparse,Tweedie GPBoost,0.092,0.079,0.2139,0.2123
+noaa_pacific_nw,scattered_standard,Sqrt Gaussian GP,0.366,0.075,0.2645,0.0939
+noaa_pacific_nw,scattered_standard,Tweedie GP,0.051,0.049,0.0856,0.0854
+noaa_pacific_nw,scattered_standard,Tweedie GPBoost,0.049,0.045,0.0842,0.0833
+noaa_pacific_nw,scattered_sparse,Sqrt Gaussian GP,0.293,0.086,0.2253,0.1006
+noaa_pacific_nw,scattered_sparse,Tweedie GP,0.067,0.067,0.0946,0.0946
+noaa_pacific_nw,scattered_sparse,Tweedie GPBoost,0.044,0.039,0.0875,0.0865
+noaa_pacific_nw,spatial_gap_standard,Sqrt Gaussian GP,0.364,0.091,0.2642,0.1027
+noaa_pacific_nw,spatial_gap_standard,Tweedie GP,0.039,0.036,0.0867,0.0865
+noaa_pacific_nw,spatial_gap_standard,Tweedie GPBoost,0.064,0.06,0.0885,0.0872
+noaa_pacific_nw,spatial_gap_sparse,Sqrt Gaussian GP,0.306,0.105,0.2391,0.1098
+noaa_pacific_nw,spatial_gap_sparse,Tweedie GP,0.041,0.037,0.0889,0.0887
+noaa_pacific_nw,spatial_gap_sparse,Tweedie GPBoost,0.06,0.055,0.0888,0.0876
+noaa_arizona,scattered_standard,Sqrt Gaussian GP,0.327,0.149,0.2572,0.1449
+noaa_arizona,scattered_standard,Tweedie GP,0.025,0.03,0.1104,0.1101
+noaa_arizona,scattered_standard,Tweedie GPBoost,0.028,0.024,0.1151,0.1145
+noaa_arizona,scattered_sparse,Sqrt Gaussian GP,0.291,0.145,0.246,0.1544
+noaa_arizona,scattered_sparse,Tweedie GP,0.038,0.04,0.1256,0.1255
+noaa_arizona,scattered_sparse,Tweedie GPBoost,0.043,0.036,0.1234,0.1232
+noaa_arizona,spatial_gap_standard,Sqrt Gaussian GP,0.308,0.119,0.2677,0.1512
+noaa_arizona,spatial_gap_standard,Tweedie GP,0.067,0.067,0.1407,0.1407
+noaa_arizona,spatial_gap_standard,Tweedie GPBoost,0.055,0.062,0.1357,0.1367
+noaa_arizona,spatial_gap_sparse,Sqrt Gaussian GP,0.274,0.112,0.2538,0.1548
+noaa_arizona,spatial_gap_sparse,Tweedie GP,0.08,0.079,0.151,0.1469
+noaa_arizona,spatial_gap_sparse,Tweedie GPBoost,0.063,0.07,0.1423,0.1431
+dwd_germany,scattered_standard,Sqrt Gaussian GP,0.294,0.117,0.2136,0.1102
+dwd_germany,scattered_standard,Tweedie GP,0.024,0.02,0.0851,0.0846
+dwd_germany,scattered_standard,Tweedie GPBoost,0.034,0.032,0.083,0.0816
+dwd_germany,scattered_sparse,Sqrt Gaussian GP,0.264,0.111,0.2113,0.126
+dwd_germany,scattered_sparse,Tweedie GP,0.025,0.021,0.0965,0.096
+dwd_germany,scattered_sparse,Tweedie GPBoost,0.035,0.03,0.0957,0.0945
+dwd_germany,spatial_gap_standard,Sqrt Gaussian GP,0.313,0.141,0.2269,0.1246
+dwd_germany,spatial_gap_standard,Tweedie GP,0.051,0.048,0.0892,0.0882
+dwd_germany,spatial_gap_standard,Tweedie GPBoost,0.06,0.054,0.0916,0.0894
+dwd_germany,spatial_gap_sparse,Sqrt Gaussian GP,0.293,0.135,0.2168,0.1241
+dwd_germany,spatial_gap_sparse,Tweedie GP,0.058,0.051,0.099,0.0974
+dwd_germany,spatial_gap_sparse,Tweedie GPBoost,0.064,0.055,0.0988,0.0964

@@ -107,6 +107,56 @@ without it, but not clearly on a spatial Tweedie GAM; in the second, with
 radar and microwave links, adding the GP to Tweedie trees did not help and
 kriging with external drift was best.
 
+\section{Sensitivity checks}
+\label{sec:app-checks}
+
+Two checks were run after the main experiments, for the square-root
+Gaussian GP, the Tweedie GP and Tweedie GPBoost, on the first repeat of
+every holdout setting of the five multi-day panels (without radar) and, for
+the second check, on the first 10 fields of every simulation cell.
+
+\paragraph{Test gauges in the pooled fits.}
+Holdouts are drawn per date, so a test gauge of the target date can be a
+training gauge on another date and enter the pooled kernel fit
+(\cref{sec:pooled}). This holds for 1.1\,\% of the test gauge-dates on
+MeteoSwiss, 25\,\% on Florida, 11\,\% on the Pacific Northwest, 31\,\% on
+Arizona and 0.9\,\% on southern Germany. Refitting the pooled parameters
+without the target date's test gauges changed the mean CRPS of the three
+models by $-2.4$ to $+2.2$\,\%, the zero-rain Brier score by at most 0.002
+and the calibration error by at most 0.004, and did not change which of the
+three had the lowest CRPS in any setting.
+
+\paragraph{Recorded zeros.}
+A gauge records zero when its amount is below the reporting resolution, and
+the simulator rounds to 0.1\,mm. The event scored as dry is therefore
+$\{Y<c\}$, with $c$ half the reporting unit (0.05\,mm for MeteoSwiss, DWD and
+the simulation; 0.127\,mm, half of 0.01\,inch, for the NOAA gauges), while
+the forecast in the main results is $\Prob{Y=0}$. \Cref{tab:recorded-zero}
+compares the two forecasts; $\Prob{Y<c}$ adds the share of predictive draws
+in $(0,c)$. For the square-root Gaussian GP, whose censored draws put
+considerable mass just above zero, forecasting the recorded event lowers the
+calibration error from 0.19--0.37 to 0.07--0.24. The Tweedie models change
+little (0.01--0.09). Tweedie GPBoost keeps the lower calibration error and
+Brier score in all 20 settings, but the ratio of the two Brier scores falls
+from 1.5--3.1 in the main results to 1.1--1.4. In simulation, the median
+calibration error of the square-root Gaussian GP falls from 0.28 to 0.23,
+against 0.06 for Tweedie GPBoost, which keeps the lower calibration error
+in 103 of 108 cells and the lower Brier score in 103; all exceptions have 20
+or 40\,\% dry gauges. The ordering of the main
+results therefore holds, but their size depends on matching the forecast to
+the recorded event.
+
+\begin{table}[ht]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\caption{Forecasting the recorded event $\{Y<c\}$ instead of $\{Y=0\}$:
+calibration error and Brier score against recorded zeros, range over the
+four holdouts of each panel (first repeat, no radar).}
+\label{tab:recorded-zero}
+\tablebox{recorded_zero}
+\end{table}
+
 \chapter{Evaluating the Tweedie Density near the Edges of the Power Range}
 \label{app:density}
 
@@ -233,9 +283,13 @@ needs no other density: it would remove the bias of estimates clamped at
 All results come from the repository
 \begin{center}\url{https://github.com/oskweber/gpboost-tweedie-rainfall}\end{center}
 at commit
-\texttt{f0ad1ae} (4 December 2026), which contains the gauge snapshots with
-checksums, the benchmark and simulation code, and every result table used
-here. The fixed-power results with $p=1.5$ in \cref{sec:res-power} are
+\texttt{098823e} (8 December 2026), which contains the gauge snapshots with
+checksums, the benchmark and simulation code, every result table used here,
+the density experiment of \cref{app:density} with its results, the
+sensitivity checks of \cref{sec:app-checks} (folder \texttt{checks}), and
+the figure script \texttt{paper/make\_figures.py}. The benchmark and
+simulation results were produced at commit \texttt{f0ad1ae} (4 December
+2026) and are unchanged since. The fixed-power results with $p=1.5$ in \cref{sec:res-power} are
 read from commit \texttt{d5b9b78} of the same repository. The benchmark uses Python 3.12 and \texttt{gpboost} 1.8.0. The main
 results are produced by
 \begin{lstlisting}

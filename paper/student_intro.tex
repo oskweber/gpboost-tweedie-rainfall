@@ -8,8 +8,10 @@ and it remains the basis of gridded precipitation products
 \citep{frei2019ensemble}. Daily rainfall is hard to interpolate for two
 reasons. First, a large share of gauges record exactly zero on most days,
 so the distribution at a site has a point mass at zero. Second, the positive
-amounts are strongly right-skewed. Standard kriging assumes a Gaussian field
-and handles neither property directly. A common remedy is to transform the
+amounts are strongly right-skewed. Kriging is the best linear unbiased
+predictor without any distributional assumption, but reading its mean and
+variance as a full predictive distribution assumes a Gaussian field, which
+has neither property. A common remedy is to transform the
 data, for example with a square root, and to censor the Gaussian prediction
 at zero \citep{erdin2012transformation}.
 
@@ -107,4 +109,4 @@ reproduce every number.
 All numbers, tables and figures in this paper are generated from the results
 committed to the public repository
 \url{https://github.com/oskweber/gpboost-tweedie-rainfall} (commit
-\texttt{f0ad1ae}).
+\texttt{098823e}; see \cref{app:repro}).
