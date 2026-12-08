@@ -144,7 +144,7 @@ def fourier_logpdf(y, mu, phi, p, rel_tol=1e-10):
         s, _ = quad(_INTEGRAND, 0, np.inf, args=(lam, alpha, 1.0), weight="sin", wvar=x,
                     epsabs=tol, limlst=200, limit=200)
         val = (c + s) / (math.pi * gam)
-        out[i] = math.log(val) if val > 0 else np.nan
+        out[i] = math.log(val) if np.isfinite(val) and val > 0 else np.nan  # failure
     return out
 
 
