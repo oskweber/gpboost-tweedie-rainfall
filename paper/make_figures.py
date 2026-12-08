@@ -452,3 +452,41 @@ lines += ["\\bottomrule", "\\end{tabular}"]
 write("fit_status.tex", "\n".join(lines) + "\n")
 print("radar-panel fits per model:", nr)
 print("done")
+
+# ---------------------------------------------------------------- Tweedie density evaluation near the edges of p
+dens = pd.read_csv(REPO / "results/density/density_accuracy.csv")
+METHOD_STYLE = {"series": ("Series (GPBoost)", BLUE, "o"), "fourier": ("Fourier inversion", AQUA, "s"),
+                "saddle": ("Saddlepoint", ORANGE, "^")}
+fig, axes = plt.subplots(2, 2, figsize=(6.2, 4.4), sharex=True, sharey="row")
+for j, phi in enumerate([0.1, 1.0]):
+    for m, (lab_, col, mk) in METHOD_STYLE.items():
+        d = dens[(dens.phi == phi) & (dens.method == m)].sort_values("p")
+        axes[0, j].plot(d.p, d.max_abs_error.clip(lower=1e-16), color=col, marker=mk, ms=4, lw=1.5, label=lab_)
+        axes[1, j].plot(d.p, d.microseconds, color=col, marker=mk, ms=4, lw=1.5, label=lab_)
+    axes[0, j].set_title(f"$\\mu=1$, $\\varphi={phi:g}$")
+    axes[1, j].set_xlabel("Tweedie power $p$")
+    for ax in axes[:, j]:
+        ax.set_yscale("log")
+        ax.grid(axis="y", color=GRID, lw=0.6)
+        ax.set_xticks([1.0, 1.2, 1.4, 1.6, 1.8, 2.0])
+axes[0, 0].set_ylabel("max. abs. error of log density")
+axes[1, 0].set_ylabel("time per evaluation ($\\mu$s)")
+axes[0, 0].legend(frameon=False, loc="center left")
+fig.tight_layout()
+fig.savefig(FIG / "density_methods.pdf")
+plt.close(fig)
+
+est = pd.read_csv(REPO / "results/density/power_summary.csv")
+cols = ["series", "fourier", "saddle", "gpboost"]
+lines = ["\\begin{tabular}{l" + "r" * 8 + "}", "\\toprule",
+         " & \\multicolumn{4}{c}{Bias of $\\hat p$ (RMSE)} & \\multicolumn{4}{c}{Median time per fit (s)} \\\\",
+         "\\cmidrule(lr){2-5}\\cmidrule(lr){6-9}",
+         "$p$ & Series & Fourier & Saddle & GPBoost & Series & Fourier & Saddle & GPBoost \\\\", "\\midrule"]
+for p, g in est.groupby("p"):
+    g = g.set_index("method")
+    b = [f"{g.bias[c]:+.3f} ({g.rmse[c]:.3f})".replace("-0.000 ", "+0.000 ") for c in cols]
+    t = [f"{g.seconds[c]:.2f}" if g.seconds[c] < 10 else f"{g.seconds[c]:.0f}" for c in cols]
+    lines.append(f"{p:.2f} & " + " & ".join(b + t) + " \\\\")
+lines += ["\\bottomrule", "\\end{tabular}"]
+write("density_power.tex", "\n".join(lines) + "\n")
+print("density done")
