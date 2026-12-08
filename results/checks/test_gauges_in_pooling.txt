@@ -1,0 +1,10 @@
+meteoswiss_daily min positive 0.1 share of wet <0.3: 0.098
+  test station-dates whose station trains on another date: 173 / 15108 1.1%
+noaa_florida min positive 0.2 share of wet <0.3: 0.002
+  test station-dates whose station trains on another date: 1777 / 7092 25.1%
+noaa_pacific_nw min positive 0.2 share of wet <0.3: 0.002
+  test station-dates whose station trains on another date: 811 / 7572 10.7%
+dwd_germany min positive 0.1 share of wet <0.3: 0.105
+  test station-dates whose station trains on another date: 131 / 15120 0.9%
+noaa_arizona min positive 0.3 share of wet <0.3: 0.0
+  test station-dates whose station trains on another date: 3397 / 10848 31.3%

@@ -1,0 +1,221 @@
+== meteoswiss_daily scattered_standard
+original Sqrt Gaussian GP CRPS 1.2591 Brier0 0.1857 ECE 0.258
+original Tweedie GP CRPS 1.3155 Brier0 0.0722 ECE 0.020
+original Tweedie GPBoost CRPS 1.4727 Brier0 0.0738 ECE 0.032
+exclude test IDs Sqrt Gaussian GP CRPS 1.2591 Brier0 0.1857 ECE 0.258
+exclude test IDs Tweedie GP CRPS 1.3146 Brier0 0.0722 ECE 0.020
+exclude test IDs Tweedie GPBoost CRPS 1.4381 Brier0 0.0739 ECE 0.032
+recorded-zero Sqrt Gaussian GP ECE P(Y=0) 0.258 ECE P(Y<0.050) 0.082 Brier 0.1857 -> 0.0868
+recorded-zero Tweedie GP ECE P(Y=0) 0.020 ECE P(Y<0.050) 0.018 Brier 0.0721 -> 0.0713
+recorded-zero Tweedie GPBoost ECE P(Y=0) 0.032 ECE P(Y<0.050) 0.027 Brier 0.0738 -> 0.0722
+seconds 157
+== meteoswiss_daily scattered_sparse
+original Sqrt Gaussian GP CRPS 1.4123 Brier0 0.1563 ECE 0.189
+original Tweedie GP CRPS 1.4754 Brier0 0.0792 ECE 0.017
+original Tweedie GPBoost CRPS 1.6284 Brier0 0.0820 ECE 0.036
+exclude test IDs Sqrt Gaussian GP CRPS 1.4123 Brier0 0.1563 ECE 0.189
+exclude test IDs Tweedie GP CRPS 1.4756 Brier0 0.0792 ECE 0.017
+exclude test IDs Tweedie GPBoost CRPS 1.6436 Brier0 0.0820 ECE 0.036
+recorded-zero Sqrt Gaussian GP ECE P(Y=0) 0.189 ECE P(Y<0.050) 0.088 Brier 0.1563 -> 0.0975
+recorded-zero Tweedie GP ECE P(Y=0) 0.017 ECE P(Y<0.050) 0.014 Brier 0.0791 -> 0.0779
+recorded-zero Tweedie GPBoost ECE P(Y=0) 0.036 ECE P(Y<0.050) 0.034 Brier 0.0820 -> 0.0793
+seconds 34
+== meteoswiss_daily spatial_gap_standard
+original Sqrt Gaussian GP CRPS 2.1910 Brier0 0.2088 ECE 0.256
+original Tweedie GP CRPS 2.2488 Brier0 0.1052 ECE 0.044
+original Tweedie GPBoost CRPS 2.3341 Brier0 0.1040 ECE 0.044
+exclude test IDs Sqrt Gaussian GP CRPS 2.1907 Brier0 0.2087 ECE 0.256
+exclude test IDs Tweedie GP CRPS 2.2493 Brier0 0.1052 ECE 0.044
+exclude test IDs Tweedie GPBoost CRPS 2.3332 Brier0 0.1040 ECE 0.045
+recorded-zero Sqrt Gaussian GP ECE P(Y=0) 0.256 ECE P(Y<0.050) 0.100 Brier 0.2088 -> 0.1206
+recorded-zero Tweedie GP ECE P(Y=0) 0.044 ECE P(Y<0.050) 0.044 Brier 0.1052 -> 0.1032
+recorded-zero Tweedie GPBoost ECE P(Y=0) 0.045 ECE P(Y<0.050) 0.038 Brier 0.1040 -> 0.0996
+seconds 157
+== meteoswiss_daily spatial_gap_sparse
+original Sqrt Gaussian GP CRPS 2.2270 Brier0 0.1936 ECE 0.224
+original Tweedie GP CRPS 2.4336 Brier0 0.1054 ECE 0.044
+original Tweedie GPBoost CRPS 2.6006 Brier0 0.1023 ECE 0.043
+exclude test IDs Sqrt Gaussian GP CRPS 2.2270 Brier0 0.1936 ECE 0.224
+exclude test IDs Tweedie GP CRPS 2.4336 Brier0 0.1054 ECE 0.044
+exclude test IDs Tweedie GPBoost CRPS 2.6006 Brier0 0.1023 ECE 0.043
+recorded-zero Sqrt Gaussian GP ECE P(Y=0) 0.224 ECE P(Y<0.050) 0.110 Brier 0.1936 -> 0.1251
+recorded-zero Tweedie GP ECE P(Y=0) 0.044 ECE P(Y<0.050) 0.044 Brier 0.1054 -> 0.1040
+recorded-zero Tweedie GPBoost ECE P(Y=0) 0.043 ECE P(Y<0.050) 0.030 Brier 0.1023 -> 0.0988
+seconds 35
+== noaa_florida scattered_standard
+original Sqrt Gaussian GP CRPS 3.8171 Brier0 0.3159 ECE 0.327
+original Tweedie GP CRPS 3.6920 Brier0 0.2024 ECE 0.054
+original Tweedie GPBoost CRPS 3.7039 Brier0 0.1957 ECE 0.054
+exclude test IDs Sqrt Gaussian GP CRPS 3.8132 Brier0 0.3161 ECE 0.326
+exclude test IDs Tweedie GP CRPS 3.6943 Brier0 0.2024 ECE 0.054
+exclude test IDs Tweedie GPBoost CRPS 3.6975 Brier0 0.1960 ECE 0.053
+recorded-zero Sqrt Gaussian GP ECE P(Y=0) 0.327 ECE P(Y<0.127) 0.220 Brier 0.3157 -> 0.2523
+recorded-zero Tweedie GP ECE P(Y=0) 0.054 ECE P(Y<0.127) 0.057 Brier 0.2020 -> 0.2014
+recorded-zero Tweedie GPBoost ECE P(Y=0) 0.054 ECE P(Y<0.127) 0.048 Brier 0.1952 -> 0.1941
+seconds 34
+== noaa_florida scattered_sparse
+original Sqrt Gaussian GP CRPS 3.9670 Brier0 0.3217 ECE 0.316
+original Tweedie GP CRPS 3.9267 Brier0 0.2310 ECE 0.096
+original Tweedie GPBoost CRPS 3.6828 Brier0 0.2160 ECE 0.079
+exclude test IDs Sqrt Gaussian GP CRPS 3.9789 Brier0 0.3227 ECE 0.316
+exclude test IDs Tweedie GP CRPS 3.9275 Brier0 0.2309 ECE 0.096
+exclude test IDs Tweedie GPBoost CRPS 3.6869 Brier0 0.2161 ECE 0.080
+recorded-zero Sqrt Gaussian GP ECE P(Y=0) 0.316 ECE P(Y<0.127) 0.220 Brier 0.3214 -> 0.2672
+recorded-zero Tweedie GP ECE P(Y=0) 0.096 ECE P(Y<0.127) 0.089 Brier 0.2305 -> 0.2294
+recorded-zero Tweedie GPBoost ECE P(Y=0) 0.079 ECE P(Y<0.127) 0.072 Brier 0.2158 -> 0.2141
+seconds 13
+== noaa_florida spatial_gap_standard
+original Sqrt Gaussian GP CRPS 3.9639 Brier0 0.3196 ECE 0.323
+original Tweedie GP CRPS 3.8576 Brier0 0.2018 ECE 0.053
+original Tweedie GPBoost CRPS 3.9254 Brier0 0.2024 ECE 0.078
+exclude test IDs Sqrt Gaussian GP CRPS 3.9522 Brier0 0.3181 ECE 0.322
+exclude test IDs Tweedie GP CRPS 3.8904 Brier0 0.2019 ECE 0.051
+exclude test IDs Tweedie GPBoost CRPS 3.9296 Brier0 0.2026 ECE 0.075
+recorded-zero Sqrt Gaussian GP ECE P(Y=0) 0.323 ECE P(Y<0.127) 0.239 Brier 0.3189 -> 0.2648
+recorded-zero Tweedie GP ECE P(Y=0) 0.054 ECE P(Y<0.127) 0.057 Brier 0.2019 -> 0.2014
+recorded-zero Tweedie GPBoost ECE P(Y=0) 0.078 ECE P(Y<0.127) 0.056 Brier 0.2023 -> 0.2009
+seconds 32
+== noaa_florida spatial_gap_sparse
+original Sqrt Gaussian GP CRPS 4.0225 Brier0 0.3222 ECE 0.321
+original Tweedie GP CRPS 3.8998 Brier0 0.2127 ECE 0.065
+original Tweedie GPBoost CRPS 3.8816 Brier0 0.2139 ECE 0.092
+exclude test IDs Sqrt Gaussian GP CRPS 4.0226 Brier0 0.3222 ECE 0.321
+exclude test IDs Tweedie GP CRPS 3.9028 Brier0 0.2128 ECE 0.068
+exclude test IDs Tweedie GPBoost CRPS 3.8768 Brier0 0.2138 ECE 0.092
+recorded-zero Sqrt Gaussian GP ECE P(Y=0) 0.321 ECE P(Y<0.127) 0.235 Brier 0.3210 -> 0.2689
+recorded-zero Tweedie GP ECE P(Y=0) 0.065 ECE P(Y<0.127) 0.070 Brier 0.2127 -> 0.2117
+recorded-zero Tweedie GPBoost ECE P(Y=0) 0.092 ECE P(Y<0.127) 0.079 Brier 0.2139 -> 0.2123
+seconds 13
+== noaa_pacific_nw scattered_standard
+original Sqrt Gaussian GP CRPS 0.9533 Brier0 0.2658 ECE 0.366
+original Tweedie GP CRPS 0.9871 Brier0 0.0863 ECE 0.051
+original Tweedie GPBoost CRPS 0.8961 Brier0 0.0850 ECE 0.049
+exclude test IDs Sqrt Gaussian GP CRPS 0.9533 Brier0 0.2661 ECE 0.366
+exclude test IDs Tweedie GP CRPS 0.9872 Brier0 0.0863 ECE 0.051
+exclude test IDs Tweedie GPBoost CRPS 0.8941 Brier0 0.0850 ECE 0.049
+recorded-zero Sqrt Gaussian GP ECE P(Y=0) 0.366 ECE P(Y<0.127) 0.075 Brier 0.2645 -> 0.0939
+recorded-zero Tweedie GP ECE P(Y=0) 0.051 ECE P(Y<0.127) 0.049 Brier 0.0856 -> 0.0854
+recorded-zero Tweedie GPBoost ECE P(Y=0) 0.049 ECE P(Y<0.127) 0.045 Brier 0.0842 -> 0.0833
+seconds 24
+== noaa_pacific_nw scattered_sparse
+original Sqrt Gaussian GP CRPS 0.9541 Brier0 0.2273 ECE 0.293
+original Tweedie GP CRPS 1.0164 Brier0 0.0957 ECE 0.067
+original Tweedie GPBoost CRPS 0.9372 Brier0 0.0882 ECE 0.044
+exclude test IDs Sqrt Gaussian GP CRPS 0.9541 Brier0 0.2277 ECE 0.294
+exclude test IDs Tweedie GP CRPS 1.0140 Brier0 0.0954 ECE 0.068
+exclude test IDs Tweedie GPBoost CRPS 0.9378 Brier0 0.0882 ECE 0.045
+recorded-zero Sqrt Gaussian GP ECE P(Y=0) 0.293 ECE P(Y<0.127) 0.086 Brier 0.2253 -> 0.1006
+recorded-zero Tweedie GP ECE P(Y=0) 0.067 ECE P(Y<0.127) 0.067 Brier 0.0946 -> 0.0946
+recorded-zero Tweedie GPBoost ECE P(Y=0) 0.044 ECE P(Y<0.127) 0.039 Brier 0.0875 -> 0.0865
+seconds 10
+== noaa_pacific_nw spatial_gap_standard
+original Sqrt Gaussian GP CRPS 0.8865 Brier0 0.2648 ECE 0.364
+original Tweedie GP CRPS 0.9248 Brier0 0.0864 ECE 0.039
+original Tweedie GPBoost CRPS 0.9098 Brier0 0.0883 ECE 0.064
+exclude test IDs Sqrt Gaussian GP CRPS 0.8865 Brier0 0.2648 ECE 0.364
+exclude test IDs Tweedie GP CRPS 0.9267 Brier0 0.0863 ECE 0.041
+exclude test IDs Tweedie GPBoost CRPS 0.9108 Brier0 0.0880 ECE 0.061
+recorded-zero Sqrt Gaussian GP ECE P(Y=0) 0.364 ECE P(Y<0.127) 0.091 Brier 0.2642 -> 0.1027
+recorded-zero Tweedie GP ECE P(Y=0) 0.039 ECE P(Y<0.127) 0.036 Brier 0.0867 -> 0.0865
+recorded-zero Tweedie GPBoost ECE P(Y=0) 0.064 ECE P(Y<0.127) 0.060 Brier 0.0885 -> 0.0872
+seconds 26
+== noaa_pacific_nw spatial_gap_sparse
+original Sqrt Gaussian GP CRPS 0.9312 Brier0 0.2399 ECE 0.306
+original Tweedie GP CRPS 0.9448 Brier0 0.0889 ECE 0.041
+original Tweedie GPBoost CRPS 0.8985 Brier0 0.0886 ECE 0.060
+exclude test IDs Sqrt Gaussian GP CRPS 0.9316 Brier0 0.2399 ECE 0.306
+exclude test IDs Tweedie GP CRPS 0.9467 Brier0 0.0888 ECE 0.037
+exclude test IDs Tweedie GPBoost CRPS 0.9024 Brier0 0.0885 ECE 0.060
+recorded-zero Sqrt Gaussian GP ECE P(Y=0) 0.306 ECE P(Y<0.127) 0.105 Brier 0.2391 -> 0.1098
+recorded-zero Tweedie GP ECE P(Y=0) 0.041 ECE P(Y<0.127) 0.037 Brier 0.0889 -> 0.0887
+recorded-zero Tweedie GPBoost ECE P(Y=0) 0.060 ECE P(Y<0.127) 0.055 Brier 0.0888 -> 0.0876
+seconds 9
+== noaa_arizona scattered_standard
+original Sqrt Gaussian GP CRPS 1.2602 Brier0 0.2576 ECE 0.327
+original Tweedie GP CRPS 1.2064 Brier0 0.1102 ECE 0.021
+original Tweedie GPBoost CRPS 1.2480 Brier0 0.1148 ECE 0.028
+exclude test IDs Sqrt Gaussian GP CRPS 1.2596 Brier0 0.2575 ECE 0.327
+exclude test IDs Tweedie GP CRPS 1.2055 Brier0 0.1102 ECE 0.025
+exclude test IDs Tweedie GPBoost CRPS 1.2493 Brier0 0.1150 ECE 0.029
+recorded-zero Sqrt Gaussian GP ECE P(Y=0) 0.327 ECE P(Y<0.127) 0.149 Brier 0.2572 -> 0.1449
+recorded-zero Tweedie GP ECE P(Y=0) 0.025 ECE P(Y<0.127) 0.030 Brier 0.1104 -> 0.1101
+recorded-zero Tweedie GPBoost ECE P(Y=0) 0.028 ECE P(Y<0.127) 0.024 Brier 0.1151 -> 0.1145
+seconds 53
+== noaa_arizona scattered_sparse
+original Sqrt Gaussian GP CRPS 1.2894 Brier0 0.2465 ECE 0.291
+original Tweedie GP CRPS 1.3678 Brier0 0.1248 ECE 0.031
+original Tweedie GPBoost CRPS 1.2679 Brier0 0.1232 ECE 0.043
+exclude test IDs Sqrt Gaussian GP CRPS 1.2894 Brier0 0.2465 ECE 0.291
+exclude test IDs Tweedie GP CRPS 1.3678 Brier0 0.1248 ECE 0.031
+exclude test IDs Tweedie GPBoost CRPS 1.2681 Brier0 0.1232 ECE 0.043
+recorded-zero Sqrt Gaussian GP ECE P(Y=0) 0.291 ECE P(Y<0.127) 0.145 Brier 0.2460 -> 0.1544
+recorded-zero Tweedie GP ECE P(Y=0) 0.038 ECE P(Y<0.127) 0.040 Brier 0.1256 -> 0.1255
+recorded-zero Tweedie GPBoost ECE P(Y=0) 0.043 ECE P(Y<0.127) 0.036 Brier 0.1234 -> 0.1232
+seconds 19
+== noaa_arizona spatial_gap_standard
+original Sqrt Gaussian GP CRPS 1.3432 Brier0 0.2677 ECE 0.308
+original Tweedie GP CRPS 1.3627 Brier0 0.1396 ECE 0.065
+original Tweedie GPBoost CRPS 1.3149 Brier0 0.1361 ECE 0.055
+exclude test IDs Sqrt Gaussian GP CRPS 1.3525 Brier0 0.2679 ECE 0.307
+exclude test IDs Tweedie GP CRPS 1.3632 Brier0 0.1397 ECE 0.066
+exclude test IDs Tweedie GPBoost CRPS 1.3119 Brier0 0.1364 ECE 0.058
+recorded-zero Sqrt Gaussian GP ECE P(Y=0) 0.308 ECE P(Y<0.127) 0.119 Brier 0.2677 -> 0.1512
+recorded-zero Tweedie GP ECE P(Y=0) 0.067 ECE P(Y<0.127) 0.067 Brier 0.1407 -> 0.1407
+recorded-zero Tweedie GPBoost ECE P(Y=0) 0.055 ECE P(Y<0.127) 0.062 Brier 0.1357 -> 0.1367
+seconds 56
+== noaa_arizona spatial_gap_sparse
+original Sqrt Gaussian GP CRPS 1.3975 Brier0 0.2538 ECE 0.274
+original Tweedie GP CRPS 1.4101 Brier0 0.1462 ECE 0.072
+original Tweedie GPBoost CRPS 1.3614 Brier0 0.1425 ECE 0.063
+exclude test IDs Sqrt Gaussian GP CRPS 1.3975 Brier0 0.2538 ECE 0.274
+exclude test IDs Tweedie GP CRPS 1.4417 Brier0 0.1466 ECE 0.073
+exclude test IDs Tweedie GPBoost CRPS 1.3581 Brier0 0.1429 ECE 0.064
+recorded-zero Sqrt Gaussian GP ECE P(Y=0) 0.274 ECE P(Y<0.127) 0.112 Brier 0.2538 -> 0.1548
+recorded-zero Tweedie GP ECE P(Y=0) 0.080 ECE P(Y<0.127) 0.079 Brier 0.1510 -> 0.1469
+recorded-zero Tweedie GPBoost ECE P(Y=0) 0.063 ECE P(Y<0.127) 0.070 Brier 0.1423 -> 0.1431
+seconds 18
+== dwd_germany scattered_standard
+original Sqrt Gaussian GP CRPS 1.1810 Brier0 0.2136 ECE 0.294
+original Tweedie GP CRPS 1.2589 Brier0 0.0851 ECE 0.024
+original Tweedie GPBoost CRPS 1.3238 Brier0 0.0830 ECE 0.034
+exclude test IDs Sqrt Gaussian GP CRPS 1.1810 Brier0 0.2136 ECE 0.294
+exclude test IDs Tweedie GP CRPS 1.2589 Brier0 0.0851 ECE 0.024
+exclude test IDs Tweedie GPBoost CRPS 1.3238 Brier0 0.0830 ECE 0.034
+recorded-zero Sqrt Gaussian GP ECE P(Y=0) 0.294 ECE P(Y<0.050) 0.117 Brier 0.2136 -> 0.1102
+recorded-zero Tweedie GP ECE P(Y=0) 0.024 ECE P(Y<0.050) 0.020 Brier 0.0851 -> 0.0846
+recorded-zero Tweedie GPBoost ECE P(Y=0) 0.034 ECE P(Y<0.050) 0.032 Brier 0.0830 -> 0.0816
+seconds 130
+== dwd_germany scattered_sparse
+original Sqrt Gaussian GP CRPS 1.4220 Brier0 0.2113 ECE 0.264
+original Tweedie GP CRPS 1.3674 Brier0 0.0965 ECE 0.025
+original Tweedie GPBoost CRPS 1.4344 Brier0 0.0957 ECE 0.034
+exclude test IDs Sqrt Gaussian GP CRPS 1.4220 Brier0 0.2113 ECE 0.264
+exclude test IDs Tweedie GP CRPS 1.3674 Brier0 0.0965 ECE 0.025
+exclude test IDs Tweedie GPBoost CRPS 1.4344 Brier0 0.0957 ECE 0.034
+recorded-zero Sqrt Gaussian GP ECE P(Y=0) 0.264 ECE P(Y<0.050) 0.111 Brier 0.2113 -> 0.1260
+recorded-zero Tweedie GP ECE P(Y=0) 0.025 ECE P(Y<0.050) 0.021 Brier 0.0965 -> 0.0960
+recorded-zero Tweedie GPBoost ECE P(Y=0) 0.035 ECE P(Y<0.050) 0.030 Brier 0.0957 -> 0.0945
+seconds 49
+== dwd_germany spatial_gap_standard
+original Sqrt Gaussian GP CRPS 1.2491 Brier0 0.2269 ECE 0.313
+original Tweedie GP CRPS 1.3170 Brier0 0.0892 ECE 0.051
+original Tweedie GPBoost CRPS 1.4590 Brier0 0.0916 ECE 0.060
+exclude test IDs Sqrt Gaussian GP CRPS 1.2491 Brier0 0.2269 ECE 0.313
+exclude test IDs Tweedie GP CRPS 1.3170 Brier0 0.0892 ECE 0.051
+exclude test IDs Tweedie GPBoost CRPS 1.4593 Brier0 0.0916 ECE 0.060
+recorded-zero Sqrt Gaussian GP ECE P(Y=0) 0.313 ECE P(Y<0.050) 0.141 Brier 0.2269 -> 0.1246
+recorded-zero Tweedie GP ECE P(Y=0) 0.051 ECE P(Y<0.050) 0.048 Brier 0.0892 -> 0.0882
+recorded-zero Tweedie GPBoost ECE P(Y=0) 0.060 ECE P(Y<0.050) 0.054 Brier 0.0916 -> 0.0894
+seconds 131
+== dwd_germany spatial_gap_sparse
+original Sqrt Gaussian GP CRPS 1.3799 Brier0 0.2168 ECE 0.293
+original Tweedie GP CRPS 1.3470 Brier0 0.0990 ECE 0.058
+original Tweedie GPBoost CRPS 1.3698 Brier0 0.0988 ECE 0.064
+exclude test IDs Sqrt Gaussian GP CRPS 1.3799 Brier0 0.2168 ECE 0.293
+exclude test IDs Tweedie GP CRPS 1.3470 Brier0 0.0990 ECE 0.058
+exclude test IDs Tweedie GPBoost CRPS 1.3698 Brier0 0.0988 ECE 0.064
+recorded-zero Sqrt Gaussian GP ECE P(Y=0) 0.293 ECE P(Y<0.050) 0.135 Brier 0.2168 -> 0.1241
+recorded-zero Tweedie GP ECE P(Y=0) 0.058 ECE P(Y<0.050) 0.051 Brier 0.0990 -> 0.0974
+recorded-zero Tweedie GPBoost ECE P(Y=0) 0.064 ECE P(Y<0.050) 0.055 Brier 0.0988 -> 0.0964
+seconds 48
+ALLDONE
