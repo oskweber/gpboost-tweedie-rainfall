@@ -17,6 +17,7 @@ Everything the paper reports is computed from the files in this repository.
 | --- | --- |
 | `benchmark.py` | All nine models, the holdout scenarios, scores and bootstrap intervals for the gauge panels. |
 | `simulation/simulate.py` | Simulation study (108 settings); reuses the models of `benchmark.py`. |
+| `density/` | Speed and accuracy of the Tweedie density (GPBoost's series, Fourier inversion, saddlepoint) and of the power estimated with each, for $p$ close to 1 and 2 (paper appendix). |
 | `compare_pooled.py`, `compare_power.py`, `compare_covariates.py`, `compare_radar.py` | Small scripts that combine benchmark runs into comparison tables. |
 | `paper/make_figures.py` | Builds every figure (`paper/figures`) and table (`paper/tables`) of the paper from `results/`. |
 | `data/` | Committed gauge, covariate and radar snapshots with SHA-256 checksums ([provenance](data/README.md)). |
@@ -68,7 +69,13 @@ python benchmark.py --workers 4          $R --only dwd_germany --covariates rada
 python simulation/simulate.py --workers 4 --replicates 40
 ```
 
-**4. Comparison tables, then the paper's figures and tables:**
+**4. Tweedie density methods** (about 10 minutes on 4 cores; results in `results/density`):
+
+```bash
+python density/experiment.py --output results/density --replicates 20 --workers 4
+```
+
+**5. Comparison tables, then the paper's figures and tables:**
 
 ```bash
 python compare_pooled.py        # results/pooled/comparison_*.csv (fit status table)

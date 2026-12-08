@@ -93,6 +93,112 @@ including zero), and the published kriging-with-external-drift product
 way as \cref{sec:res-radar}: with a strong rainfall covariate, the boosted
 GP adds little.
 
+\chapter{Evaluating the Tweedie Density near the Edges of the Power Range}
+\label{app:density}
+
+GPBoost estimates the power $p$ by maximising a likelihood that contains
+the Tweedie density. This density has no closed form, and how it is
+evaluated decides whether $p$ can be estimated accurately and quickly when
+it is close to 1 or 2. This appendix compares three ways of evaluating it in
+a small experiment.
+
+\paragraph{Methods.}
+\emph{Series.} GPBoost~1.8.0 sums the series of \citet{dunn2005series},
+$f(y)=y^{-1}\sum_{j\ge1}W_j\exp\{(y\mu^{1-p}/(1-p)-\mu^{2-p}/(2-p))/\phi\}$,
+over all terms $W_j$ within $\varepsilon^2$ of the largest one, which lies near
+$j_0=y^{2-p}/\{(2-p)\phi\}$. It gives up beyond $10^6$ terms and keeps $p$
+in $[1.01,1.99]$. The number of terms grows like $\{(2-p)\phi\}^{-1/2}$ as
+$p\to2$. \emph{Fourier inversion} \citep{dunn2008fourier} integrates the
+characteristic function $\exp[\lambda\{(1-\mathrm{i}\gamma t)^{-\alpha}-1\}]$ of the
+compound Poisson--Gamma law (with $\lambda=\mu^{2-p}/\{\phi(2-p)\}$,
+$\alpha=(2-p)/(p-1)$, $\gamma=\phi(p-1)\mu^{p-1}$), minus the point mass at
+zero, numerically over $[0,\infty)$; we use QUADPACK's routine for Fourier
+integrals through SciPy with a relative tolerance of $10^{-10}$. The
+\emph{saddlepoint approximation} \citep{nelder1987eql},
+$\tilde f(y)=(2\pi\phi y^p)^{-1/2}\exp\{-d(y,\mu)/(2\phi)\}$ with the unit
+deviance $d$, has a closed form but is not normalised. All three use the
+exact $P(Y=0)=\exp(-\lambda)$. Series and saddlepoint are compiled (Numba),
+and the Fourier integrand is a compiled callback, so the timings compare
+the methods rather than interpreter overhead. The reference is the series
+summed in 40-digit arithmetic.
+
+\paragraph{Design.}
+\emph{Density:} $\mu=1$, $\phi\in\{0.1,1\}$, eleven powers from 1.01 to
+1.99, and the log density at 100 positive draws of each distribution, with
+the time per evaluation on one core. \emph{Estimation:} 500 observations in
+50 groups of 10 with $\log\mu_i=b_{g(i)}$, $b_g\sim N(0,0.5^2)$, $\phi=1$,
+true $p\in\{1.02,1.05,1.5,1.95,1.98\}$ and 20 replicates. $(p,\phi)$ are
+estimated by maximum likelihood with each density and the true means
+(Nelder--Mead from three starting values, $p\in[1.005,1.995]$), so that
+only the density differs. GPBoost, with its \texttt{tweedie} likelihood, a
+grouped random effect and an intercept, estimates $p$ from the responses alone, with
+the means unknown.
+
+\paragraph{Density.}
+Series and Fourier inversion agree with the reference to $10^{-11}$ or better
+in the log density over the whole range, including $p=1.01$ and $1.99$
+(\cref{fig:density-methods}); the same holds on an even grid of 60 values
+of $y$ between the 0.1\,\% and 99.9\,\% quantiles. The series is also the
+faster of the two exact methods everywhere: 0.2 to 12\,$\mu$s per value at
+$\phi=1$ and 0.6 to 43\,$\mu$s at $\phi=0.1$, against 60 to 350\,$\mu$s for
+Fourier inversion. Its cost rises towards $p=2$, from about 3 to 230 terms
+at $\phi=1$ and from 8 to 750 at $\phi=0.1$, while Fourier inversion is
+slowest near $p=1$. Fourier inversion can also fail where the density is
+small, because the quadrature controls an absolute error: at $y=0.3$ with
+$p=1.01$ and $\phi=1$ ($\log f=-47.6$) it returns no positive value. The
+saddlepoint approximation is 5 to 900 times faster than the series but is
+off by about $\phi/12$ in the log density near $p=2$, and by up to 3.4 at
+the draws (6.7 on the grid) near $p=1$, where the density is a set of
+separate peaks at multiples of the mean jump size.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\textwidth]{figures/density_methods.pdf}
+\caption{Largest absolute error of the log density over 100 positive
+draws (top) and time per evaluation (bottom) of the three methods, for
+$\mu=1$. Errors below $10^{-16}$ are shown at $10^{-16}$.}
+\label{fig:density-methods}
+\end{figure}
+
+\begin{table}[ht]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\caption{Estimated Tweedie power, 20 replicates of 500 observations. Series,
+Fourier and saddlepoint use the true means; GPBoost estimates them with a
+grouped random effect. Times of the first three include three
+Nelder--Mead starts in Python; GPBoost is a single C++ fit.}
+\label{tab:density-power}
+\tablebox{density_power}
+\end{table}
+
+\paragraph{Estimating $p$.}
+Series and Fourier inversion give the same estimates (to $10^{-5}$) in 99
+of 100 replicates, with an RMSE of 0.002 at $p=1.02$ and 0.03 near $p=2$ (\cref{tab:density-power}).
+In the remaining one ($p=1.05$), Fourier inversion returned an
+infinite value for an observation in the upper tail ($y=9.9$, $\log f=-13.3$)
+at the optimum, which moved its estimate from 1.044 to 1.065. Fourier
+inversion takes 11 to 19\,s per fit against 0.1 to 1.8\,s for the
+series. The saddlepoint approximation biases $\hat p$ in every setting: it
+sits at the lower bound 1.005 in all replicates with $p=1.02$ and $1.05$,
+averages 1.16 for $p=1.5$, and is about 0.09 too low near $p=2$. It should
+not be used to estimate $p$. GPBoost, which also estimates the means, is as
+accurate as the oracle fits for $p\le1.5$. Near $p=2$ its estimate reaches
+the upper bound 1.99 in 9 (true $p=1.95$) and 11 (true $p=1.98$) of 20
+replicates; the oracle series fits reach their bound of 1.995 in 3 and 8.
+Close to 2 the likelihood is flat in $p$ even with known means, so the bound
+and the sample size, not the accuracy of the density, limit the estimate.
+
+\paragraph{Conclusion.}
+For $\phi$ between 0.1 and 1, the series that GPBoost already uses is
+accurate to near machine precision over the whole range $1.01\le p\le1.99$
+and is 2 to 900 times faster than Fourier inversion, which brings no gain in
+accuracy here and occasionally fails in the tails. The saddlepoint approximation is cheap but too inaccurate
+for estimating $p$. The series becomes expensive only for $p$ very close to
+2 combined with a small dispersion, where the number of terms grows like
+$\{(2-p)\phi\}^{-1/2}$; there Fourier inversion, whose cost hardly
+changes with $p$ near 2, could serve as a fallback.
+
 \chapter{Reproducibility}
 \label{app:repro}
 
@@ -116,6 +222,7 @@ python benchmark.py --workers 4 --pooled --data data/radar_panels \
 python benchmark.py --workers 4 --pooled --data data/radar_panels \
     --only dwd_germany --covariates radar --output results/radar_panels/germany/radar
 python simulation/simulate.py --workers 4 --replicates 40
+python density/experiment.py --output results/density   # Tweedie density
 python compare_power.py <checkout of d5b9b78>             # fixed vs estimated p
 \end{lstlisting}
 The full list of commands, including the unguarded, power and covariate
