@@ -43,7 +43,7 @@ DATASETS = {"meteoswiss_daily": "MeteoSwiss", "noaa_florida": "Florida",
             "dwd_germany": "S. Germany", "swiss_sic97": "SIC97"}
 MULTI = [d for d in DATASETS if d != "swiss_sic97"]
 # The Arizona and southern Germany panels live in data/radar_panels and have their own result folders;
-# their base runs use the same protocol (pooled kernels, estimated power, coordinates and elevation).
+# their base runs use the same setup (pooled kernels, estimated power, coordinates and elevation).
 RADAR_DATA = {"noaa_arizona", "dwd_germany"}
 BASE_RUNS = ["results/pooled/main", "results/radar_panels/base", "results/radar_panels/germany/base"]
 RADAR_RUNS = ["results/radar_panels/radar", "results/radar_panels/germany/radar"]
