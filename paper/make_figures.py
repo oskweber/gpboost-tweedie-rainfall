@@ -334,12 +334,19 @@ fig, axes = plt.subplots(2, 3, figsize=(6.2, 4.4), sharey=True, sharex=True)
 panels = [(d, rel, DATASETS[d]) for d in MULTI] + [("dwd_germany", rrel, "S. Germany, with radar")]
 for ax, (d, src, title) in zip(axes.flat, panels):
     ax.plot([0, 1], [0, 1], color=TEXT2, lw=0.8, ls=(0, (3, 2)))
-    for m, col in MODEL_COLOR.items():
+    binned = {}
+    for m in MODEL_COLOR:
         r = src[(src.dataset == d) & (src.model == m)].copy()
         r["fw"], r["ow"] = r.forecast * r.n, r.observed * r.n
         b = r.groupby("bin")[["fw", "ow", "n"]].sum()
-        b = b[b.n >= 20]
-        ax.plot(b.fw / b.n, b.ow / b.n, color=col, marker="o", ms=3, lw=1.4, label=m)
+        binned[m] = b[b.n >= 20]
+    largest = max(b.n.max() for b in binned.values())
+    for m, col in MODEL_COLOR.items():
+        b = binned[m]
+        ax.plot(b.fw / b.n, b.ow / b.n, color=col, lw=1.2, label=m)
+        # Marker area proportional to the number of forecasts in the bin (largest bin of the panel = 40).
+        ax.scatter(b.fw / b.n, b.ow / b.n, s=40 * b.n / largest + 2, color=col, edgecolors="white",
+                   linewidths=0.4, zorder=3)
     ax.set_title(title)
     ax.set_xlim(0, 1); ax.set_ylim(0, 1)
     ax.set_aspect("equal")
@@ -428,16 +435,20 @@ for _, r in cb.iterrows():
 lines += ["\\bottomrule", "\\end{tabular}"]
 write("cov_best.tex", "\n".join(lines) + "\n")
 
-# Fit status: first three panels per day and pooled, the two radar panels pooled, and the simulation
+# Fit status: original panels per day and pooled, each radar panel without and with radar, and the simulation
 fs = pd.read_csv(REPO / "results/pooled/comparison_fit_status.csv")
 sf = pd.read_csv(REPO / "results/simulation/fit_status.csv")
-rfs = read_runs(BASE_RUNS[1:] + RADAR_RUNS, "fit_status.csv")
+radar_fs = {(d, cov): pd.read_csv(REPO / run / "fit_status.csv")
+            for d, cov, run in [("noaa_arizona", False, "results/radar_panels/base"),
+                                ("noaa_arizona", True, "results/radar_panels/radar"),
+                                ("dwd_germany", False, "results/radar_panels/germany/base"),
+                                ("dwd_germany", True, "results/radar_panels/germany/radar")]}
+rfs = pd.concat(radar_fs.values(), ignore_index=True)
 nr = rfs[rfs.model == "IDW"].fits.sum()
-lines = ["\\begin{tabular}{lrrrrrr}", "\\toprule",
-         " & \\multicolumn{2}{c}{First four panels} & \\multicolumn{2}{c}{First four panels} & Arizona, S. Germany & Simulation \\\\",
-         " & \\multicolumn{2}{c}{per-day kernels} & \\multicolumn{2}{c}{pooled kernels} & pooled, $\\pm$ radar & pooled \\\\",
-         "\\cmidrule(lr){2-3}\\cmidrule(lr){4-5}\\cmidrule(lr){6-6}\\cmidrule(lr){7-7}",
-         "Model & fixed kernel & IDW & fixed kernel & IDW & fixed / IDW & fixed / IDW \\\\", "\\midrule"]
+lines = ["\\begin{tabular}{lccccccc}", "\\toprule",
+         " & \\multicolumn{2}{c}{Original panels} & \\multicolumn{2}{c}{Arizona} & \\multicolumn{2}{c}{S. Germany} & Simulation \\\\",
+         "\\cmidrule(lr){2-3}\\cmidrule(lr){4-5}\\cmidrule(lr){6-7}\\cmidrule(lr){8-8}",
+         "Model & per-day & pooled & no radar & radar & no radar & radar & pooled \\\\", "\\midrule"]
 for m in ["Tweedie GP", "Tweedie GPBoost", "Hurdle spatial GP", "Gaussian GPBoost"]:
     def get(col, st):
         q = fs[(fs.model == m) & (fs.status == st)][col]
@@ -445,12 +456,71 @@ for m in ["Tweedie GP", "Tweedie GPBoost", "Hurdle spatial GP", "Gaussian GPBoos
     def gs(df, st, col="fits"):
         q = df[(df.model == m) & (df.status == st)][col]
         return int(q.sum()) if len(q) else 0
-    lines.append(f"{m} & {get('per_day','fixed_kernel')} & {get('per_day','IDW_fallback')} & "
-                 f"{get('pooled','fixed_kernel')} & {get('pooled','IDW_fallback')} & "
-                 f"{gs(rfs, 'fixed_kernel')} / {gs(rfs, 'IDW_fallback')} & {gs(sf, 'fixed_kernel')} / {gs(sf, 'IDW_fallback')} \\\\")
+    cells = [f"{get('per_day', 'fixed_kernel')} / {get('per_day', 'IDW_fallback')}",
+             f"{get('pooled', 'fixed_kernel')} / {get('pooled', 'IDW_fallback')}"]
+    cells += [f"{gs(radar_fs[k], 'fixed_kernel')} / {gs(radar_fs[k], 'IDW_fallback')}"
+              for k in [("noaa_arizona", False), ("noaa_arizona", True), ("dwd_germany", False), ("dwd_germany", True)]]
+    cells.append(f"{gs(sf, 'fixed_kernel')} / {gs(sf, 'IDW_fallback')}")
+    lines.append(f"{m} & " + " & ".join(cells) + " \\\\")
 lines += ["\\bottomrule", "\\end{tabular}"]
 write("fit_status.tex", "\n".join(lines) + "\n")
+fits = {k: int(v[v.model == "IDW"].fits.sum()) for k, v in radar_fs.items()}
+print("fits per model and radar run:", fits)
 print("radar-panel fits per model:", nr)
+
+# Calibration intervals (checks/calibration_intervals.py): first repeat, date-level bootstrap of the
+# calibration-error difference, square-root Gaussian GP minus each Tweedie model, ranges over the holdouts.
+ci = pd.read_csv(REPO / "results/checks/calibration_intervals.csv")
+ccols = [(d, "none") for d in MULTI] + [(d, "radar") for d in ["noaa_arizona", "dwd_germany"]]
+def cpart(d, cov, m=None):
+    q = ci[(ci.panel == d) & (ci.covariates == cov)]
+    return q if m is None else q[q.model == m]
+lines = ["\\begin{tabular}{l" + "c" * len(ccols) + "}", "\\toprule",
+         " & \\multicolumn{5}{c}{Coordinates and elevation} & \\multicolumn{2}{c}{With radar} \\\\",
+         "\\cmidrule(lr){2-6}\\cmidrule(lr){7-8}",
+         " & " + " & ".join([DATASETS[d] for d in MULTI] + ["Arizona", "S. Germany"]) + " \\\\", "\\midrule"]
+vals = []
+for d, cov in ccols:
+    q = cpart(d, cov, "Tweedie GP").ece_sqrt_gaussian_gp
+    vals.append(f"{q.min():.2f}--{q.max():.2f}")
+lines.append("ECE, Sqrt Gaussian GP & " + " & ".join(vals) + " \\\\")
+lines += ["\\addlinespace", f"\\multicolumn{{{len(ccols) + 1}}}{{l}}{{Difference in ECE, Sqrt Gaussian GP minus}} \\\\"]
+for m in ["Tweedie GP", "Tweedie GPBoost"]:
+    diff = [cpart(d, cov, m).difference for d, cov in ccols]
+    low = [cpart(d, cov, m).lower_95.min() for d, cov in ccols]
+    lines.append(f"\\quad {m} & " + " & ".join(f"{q.min():.2f}--{q.max():.2f}" for q in diff) + " \\\\")
+    lines.append("\\qquad lowest 95\\,\\% limit & " + " & ".join(f"{v:.2f}" for v in low) + " \\\\")
+lines += ["\\bottomrule", "\\end{tabular}"]
+write("calibration_intervals.tex", "\n".join(lines) + "\n")
+print("calibration intervals: settings", ci.groupby(["panel", "covariates", "scenario"]).ngroups,
+      "| all exclude zero:", bool((ci.lower_95 > 0).all()),
+      "| difference", round(ci.difference.min(), 3), "to", round(ci.difference.max(), 3),
+      "| lowest limit", round(ci.lower_95.min(), 3))
+
+# More boosting rounds with radar (checks/radar_rounds.py): mean CRPS over the dates of the first repeat
+rr = pd.read_csv(REPO / "results/checks/radar_rounds.csv")
+rm = rr.groupby(["panel", "scenario", "model", "rounds"]).crps.mean()
+lines = ["\\begin{tabular}{lrrrrr}", "\\toprule",
+         " & \\multicolumn{2}{c}{Tweedie trees} & \\multicolumn{2}{c}{Tweedie GPBoost} & \\\\",
+         "\\cmidrule(lr){2-3}\\cmidrule(lr){4-5}",
+         "Setting & 40 rounds & 200 rounds & 40 rounds & 200 rounds & $\\sqrt{}$GGP \\\\", "\\midrule"]
+for d in ["noaa_arizona", "dwd_germany"]:
+    for s in [s for s in SCEN_ORDER if (d, s) in rm.index.droplevel([2, 3])]:
+        v = [rm[(d, s, m, r)] for m, r in [("Tweedie trees", 40), ("Tweedie trees", 200),
+                                           ("Tweedie GPBoost", 40), ("Tweedie GPBoost", 200),
+                                           ("Sqrt Gaussian GP", 0)]]
+        lines.append(f"{setting_label(d, s)} & " + " & ".join(f"{x:.3f}" for x in v) + " \\\\")
+    if d == "noaa_arizona":
+        lines.append("\\addlinespace")
+lines += ["\\bottomrule", "\\end{tabular}"]
+write("radar_rounds.tex", "\n".join(lines) + "\n")
+wide = rm.unstack(["model", "rounds"])
+change = {m: 100 * (wide[(m, 200)] / wide[(m, 40)] - 1) for m in ["Tweedie trees", "Tweedie GPBoost"]}
+print("radar rounds, CRPS change 40 -> 200 (%):",
+      {m: (round(float(c.min()), 1), round(float(c.max()), 1)) for m, c in change.items()},
+      "| TwGPB-200 behind TwT-200:", int((wide[("Tweedie GPBoost", 200)] > wide[("Tweedie trees", 200)]).sum()),
+      "| TwGPB-200 behind sqrt GGP:", int((wide[("Tweedie GPBoost", 200)] > wide[("Sqrt Gaussian GP", 0)]).sum()),
+      "of", len(wide))
 print("done")
 
 # ---------------------------------------------------------------- Tweedie density evaluation near the edges of p
