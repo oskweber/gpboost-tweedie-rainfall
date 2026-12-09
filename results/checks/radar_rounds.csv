@@ -1,0 +1,2341 @@
+panel,scenario,model,rounds,date,crps,brier,evaluations
+dwd_germany,scattered_sparse,Sqrt Gaussian GP,0,2022-05-01,0.1133844,0.2815482,21
+dwd_germany,scattered_sparse,Sqrt Gaussian GP,0,2022-05-09,0.1321666,0.3232946,21
+dwd_germany,scattered_sparse,Sqrt Gaussian GP,0,2022-05-17,0.04993426,0.3488117,21
+dwd_germany,scattered_sparse,Sqrt Gaussian GP,0,2022-05-25,0.2413811,0.2201532,21
+dwd_germany,scattered_sparse,Sqrt Gaussian GP,0,2022-06-02,0.1064047,0.306963,21
+dwd_germany,scattered_sparse,Sqrt Gaussian GP,0,2022-06-10,0.04507844,0.2926314,21
+dwd_germany,scattered_sparse,Sqrt Gaussian GP,0,2022-06-18,0,0,21
+dwd_germany,scattered_sparse,Sqrt Gaussian GP,0,2022-06-26,0.549667,0.1823223,21
+dwd_germany,scattered_sparse,Sqrt Gaussian GP,0,2022-07-04,1.191071,0.1349462,21
+dwd_germany,scattered_sparse,Sqrt Gaussian GP,0,2022-07-12,0,0,21
+dwd_germany,scattered_sparse,Sqrt Gaussian GP,0,2022-07-20,1.260525,0.07534581,21
+dwd_germany,scattered_sparse,Sqrt Gaussian GP,0,2022-07-28,0.849236,0.0975913,21
+dwd_germany,scattered_sparse,Sqrt Gaussian GP,0,2022-08-05,0.9941555,0.03229469,21
+dwd_germany,scattered_sparse,Sqrt Gaussian GP,0,2022-08-13,0,0,21
+dwd_germany,scattered_sparse,Sqrt Gaussian GP,0,2022-08-21,0.06396941,0.2963422,21
+dwd_germany,scattered_sparse,Sqrt Gaussian GP,0,2022-08-29,0,0,21
+dwd_germany,scattered_sparse,Sqrt Gaussian GP,0,2022-09-06,0.3935469,0.1340375,21
+dwd_germany,scattered_sparse,Sqrt Gaussian GP,0,2022-09-14,2.799651,0.0007712035,21
+dwd_germany,scattered_sparse,Sqrt Gaussian GP,0,2022-09-22,0.000456162,0.3322389,21
+dwd_germany,scattered_sparse,Sqrt Gaussian GP,0,2022-09-30,0.1965832,0.2461846,21
+dwd_germany,scattered_sparse,Sqrt Gaussian GP,0,2023-05-01,0.9215647,0.09541514,21
+dwd_germany,scattered_sparse,Sqrt Gaussian GP,0,2023-05-09,1.434172,0.04206547,21
+dwd_germany,scattered_sparse,Sqrt Gaussian GP,0,2023-05-17,0.1111873,0.2556298,21
+dwd_germany,scattered_sparse,Sqrt Gaussian GP,0,2023-05-25,0,0,21
+dwd_germany,scattered_sparse,Sqrt Gaussian GP,0,2023-06-02,7.84216e-36,0.25,21
+dwd_germany,scattered_sparse,Sqrt Gaussian GP,0,2023-06-10,0.3559815,0.3019646,21
+dwd_germany,scattered_sparse,Sqrt Gaussian GP,0,2023-06-18,0.09532938,0.4507622,21
+dwd_germany,scattered_sparse,Sqrt Gaussian GP,0,2023-06-26,0.1127794,0.2811919,21
+dwd_germany,scattered_sparse,Sqrt Gaussian GP,0,2023-07-04,0.6069719,0.06233297,21
+dwd_germany,scattered_sparse,Sqrt Gaussian GP,0,2023-07-12,0.667371,0.1578187,21
+dwd_germany,scattered_sparse,Sqrt Gaussian GP,0,2023-07-20,0.3443306,0.2337549,21
+dwd_germany,scattered_sparse,Sqrt Gaussian GP,0,2023-07-28,1.632784,0.04659503,21
+dwd_germany,scattered_sparse,Sqrt Gaussian GP,0,2023-08-05,1.461567,4.75168e-07,21
+dwd_germany,scattered_sparse,Sqrt Gaussian GP,0,2023-08-13,0.7526622,0.1971444,21
+dwd_germany,scattered_sparse,Sqrt Gaussian GP,0,2023-08-21,0.0002518917,0.2857143,21
+dwd_germany,scattered_sparse,Sqrt Gaussian GP,0,2023-08-29,1.539705,0.04103008,21
+dwd_germany,scattered_sparse,Sqrt Gaussian GP,0,2023-09-06,0.0004944724,0.3369461,21
+dwd_germany,scattered_sparse,Sqrt Gaussian GP,0,2023-09-14,0.4660886,0.2700017,21
+dwd_germany,scattered_sparse,Sqrt Gaussian GP,0,2023-09-22,0.6576307,0.01650558,21
+dwd_germany,scattered_sparse,Sqrt Gaussian GP,0,2023-09-30,0.04042349,0.3178567,21
+dwd_germany,scattered_sparse,Sqrt Gaussian GP,0,2024-05-01,0,0,21
+dwd_germany,scattered_sparse,Sqrt Gaussian GP,0,2024-05-09,0.07619048,0.1428571,21
+dwd_germany,scattered_sparse,Sqrt Gaussian GP,0,2024-05-17,1.593129,0.04349913,21
+dwd_germany,scattered_sparse,Sqrt Gaussian GP,0,2024-05-25,2.581448,0.2090521,21
+dwd_germany,scattered_sparse,Sqrt Gaussian GP,0,2024-06-02,2.884161,0.01776978,21
+dwd_germany,scattered_sparse,Sqrt Gaussian GP,0,2024-06-10,0.5080112,0.1806883,21
+dwd_germany,scattered_sparse,Sqrt Gaussian GP,0,2024-06-18,0.4567729,0.09321616,21
+dwd_germany,scattered_sparse,Sqrt Gaussian GP,0,2024-06-26,1.583963,0.03468404,21
+dwd_germany,scattered_sparse,Sqrt Gaussian GP,0,2024-07-04,0.5423615,0.04710352,21
+dwd_germany,scattered_sparse,Sqrt Gaussian GP,0,2024-07-12,3.816969,0.009970745,21
+dwd_germany,scattered_sparse,Sqrt Gaussian GP,0,2024-07-20,0.2787244,0.2923324,21
+dwd_germany,scattered_sparse,Sqrt Gaussian GP,0,2024-07-28,0.391997,0.19862,21
+dwd_germany,scattered_sparse,Sqrt Gaussian GP,0,2024-08-05,0.01092505,0.2648958,21
+dwd_germany,scattered_sparse,Sqrt Gaussian GP,0,2024-08-13,1.486111,0.07429555,21
+dwd_germany,scattered_sparse,Sqrt Gaussian GP,0,2024-08-21,0.1629344,0.3101898,21
+dwd_germany,scattered_sparse,Sqrt Gaussian GP,0,2024-08-29,0.01110406,0.2324983,21
+dwd_germany,scattered_sparse,Sqrt Gaussian GP,0,2024-09-06,0.1429793,0.3771779,21
+dwd_germany,scattered_sparse,Sqrt Gaussian GP,0,2024-09-14,6.102439,0.1869624,21
+dwd_germany,scattered_sparse,Sqrt Gaussian GP,0,2024-09-22,0.003720473,0.2872461,21
+dwd_germany,scattered_sparse,Sqrt Gaussian GP,0,2024-09-30,0.7690355,0.02791768,21
+dwd_germany,scattered_sparse,Tweedie GPBoost,40,2022-05-01,0.2987011,0.182497,21
+dwd_germany,scattered_sparse,Tweedie GPBoost,40,2022-05-09,0.2785558,0.04257699,21
+dwd_germany,scattered_sparse,Tweedie GPBoost,40,2022-05-17,0.08576448,0.09278594,21
+dwd_germany,scattered_sparse,Tweedie GPBoost,40,2022-05-25,0.4014813,0.07796527,21
+dwd_germany,scattered_sparse,Tweedie GPBoost,40,2022-06-02,0.1641187,0.1061054,21
+dwd_germany,scattered_sparse,Tweedie GPBoost,40,2022-06-10,0.04596433,0.1031285,21
+dwd_germany,scattered_sparse,Tweedie GPBoost,40,2022-06-18,0,0,21
+dwd_germany,scattered_sparse,Tweedie GPBoost,40,2022-06-26,0.4982925,0.1171387,21
+dwd_germany,scattered_sparse,Tweedie GPBoost,40,2022-07-04,1.839264,0.05194101,21
+dwd_germany,scattered_sparse,Tweedie GPBoost,40,2022-07-12,0,0,21
+dwd_germany,scattered_sparse,Tweedie GPBoost,40,2022-07-20,1.160903,0.153032,21
+dwd_germany,scattered_sparse,Tweedie GPBoost,40,2022-07-28,1.044978,0.1034417,21
+dwd_germany,scattered_sparse,Tweedie GPBoost,40,2022-08-05,1.646143,0.09104329,21
+dwd_germany,scattered_sparse,Tweedie GPBoost,40,2022-08-13,0,0,21
+dwd_germany,scattered_sparse,Tweedie GPBoost,40,2022-08-21,0.1066701,0.08143625,21
+dwd_germany,scattered_sparse,Tweedie GPBoost,40,2022-08-29,0,0,21
+dwd_germany,scattered_sparse,Tweedie GPBoost,40,2022-09-06,0.3929335,0.1740046,21
+dwd_germany,scattered_sparse,Tweedie GPBoost,40,2022-09-14,13.66962,4.715024e-35,21
+dwd_germany,scattered_sparse,Tweedie GPBoost,40,2022-09-22,0.0001203336,0.001301542,21
+dwd_germany,scattered_sparse,Tweedie GPBoost,40,2022-09-30,0.1678548,0.2283188,21
+dwd_germany,scattered_sparse,Tweedie GPBoost,40,2023-05-01,0.6786857,0.1293366,21
+dwd_germany,scattered_sparse,Tweedie GPBoost,40,2023-05-09,1.981223,0.04611285,21
+dwd_germany,scattered_sparse,Tweedie GPBoost,40,2023-05-17,0.4011514,0.08373596,21
+dwd_germany,scattered_sparse,Tweedie GPBoost,40,2023-05-25,0,0,21
+dwd_germany,scattered_sparse,Tweedie GPBoost,40,2023-06-02,0.0003705362,0.001426583,21
+dwd_germany,scattered_sparse,Tweedie GPBoost,40,2023-06-10,0.6349161,0.07856201,21
+dwd_germany,scattered_sparse,Tweedie GPBoost,40,2023-06-18,0.05463018,0.1273268,21
+dwd_germany,scattered_sparse,Tweedie GPBoost,40,2023-06-26,0.1919367,0.1356132,21
+dwd_germany,scattered_sparse,Tweedie GPBoost,40,2023-07-04,0.743933,0.07437385,21
+dwd_germany,scattered_sparse,Tweedie GPBoost,40,2023-07-12,2.283801,0.1310416,21
+dwd_germany,scattered_sparse,Tweedie GPBoost,40,2023-07-20,0.3754566,0.1537866,21
+dwd_germany,scattered_sparse,Tweedie GPBoost,40,2023-07-28,2.134645,0.04645958,21
+dwd_germany,scattered_sparse,Tweedie GPBoost,40,2023-08-05,2.019754,0,21
+dwd_germany,scattered_sparse,Tweedie GPBoost,40,2023-08-13,0.97661,0.1958563,21
+dwd_germany,scattered_sparse,Tweedie GPBoost,40,2023-08-21,0.00266302,0.001516396,21
+dwd_germany,scattered_sparse,Tweedie GPBoost,40,2023-08-29,2.331138,0.03799103,21
+dwd_germany,scattered_sparse,Tweedie GPBoost,40,2023-09-06,0.0001033332,0.001315481,21
+dwd_germany,scattered_sparse,Tweedie GPBoost,40,2023-09-14,0.2012022,0.1413248,21
+dwd_germany,scattered_sparse,Tweedie GPBoost,40,2023-09-22,1.526312,0.04401241,21
+dwd_germany,scattered_sparse,Tweedie GPBoost,40,2023-09-30,0.06820514,0.1120145,21
+dwd_germany,scattered_sparse,Tweedie GPBoost,40,2024-05-01,0,0,21
+dwd_germany,scattered_sparse,Tweedie GPBoost,40,2024-05-09,0.07619048,0.1428571,21
+dwd_germany,scattered_sparse,Tweedie GPBoost,40,2024-05-17,2.335597,0.0476361,21
+dwd_germany,scattered_sparse,Tweedie GPBoost,40,2024-05-25,3.679666,0.09481695,21
+dwd_germany,scattered_sparse,Tweedie GPBoost,40,2024-06-02,3.804261,0.05677677,21
+dwd_germany,scattered_sparse,Tweedie GPBoost,40,2024-06-10,0.4666609,0.1238194,21
+dwd_germany,scattered_sparse,Tweedie GPBoost,40,2024-06-18,1.284728,0.06598572,21
+dwd_germany,scattered_sparse,Tweedie GPBoost,40,2024-06-26,1.871204,0.0835483,21
+dwd_germany,scattered_sparse,Tweedie GPBoost,40,2024-07-04,1.373012,0.04369486,21
+dwd_germany,scattered_sparse,Tweedie GPBoost,40,2024-07-12,7.03062,0.01542906,21
+dwd_germany,scattered_sparse,Tweedie GPBoost,40,2024-07-20,0.4992404,0.1849485,21
+dwd_germany,scattered_sparse,Tweedie GPBoost,40,2024-07-28,0.9750142,0.04442806,21
+dwd_germany,scattered_sparse,Tweedie GPBoost,40,2024-08-05,0.01861431,0.07058392,21
+dwd_germany,scattered_sparse,Tweedie GPBoost,40,2024-08-13,3.391616,0.1085218,21
+dwd_germany,scattered_sparse,Tweedie GPBoost,40,2024-08-21,0.3205502,0.1306662,21
+dwd_germany,scattered_sparse,Tweedie GPBoost,40,2024-08-29,0.03482769,0.01036407,21
+dwd_germany,scattered_sparse,Tweedie GPBoost,40,2024-09-06,0.1392173,0.1214855,21
+dwd_germany,scattered_sparse,Tweedie GPBoost,40,2024-09-14,5.023458,0.07817426,21
+dwd_germany,scattered_sparse,Tweedie GPBoost,40,2024-09-22,0.004705616,0.04973742,21
+dwd_germany,scattered_sparse,Tweedie GPBoost,40,2024-09-30,0.9937881,0.02954189,21
+dwd_germany,scattered_sparse,Tweedie GPBoost,200,2022-05-01,0.4168601,0.1617585,21
+dwd_germany,scattered_sparse,Tweedie GPBoost,200,2022-05-09,0.3062733,0.05043963,21
+dwd_germany,scattered_sparse,Tweedie GPBoost,200,2022-05-17,0.1366973,0.1151772,21
+dwd_germany,scattered_sparse,Tweedie GPBoost,200,2022-05-25,0.6479464,0.05603926,21
+dwd_germany,scattered_sparse,Tweedie GPBoost,200,2022-06-02,0.1541022,0.0735459,21
+dwd_germany,scattered_sparse,Tweedie GPBoost,200,2022-06-10,0.04429714,0.09397931,21
+dwd_germany,scattered_sparse,Tweedie GPBoost,200,2022-06-18,0,0,21
+dwd_germany,scattered_sparse,Tweedie GPBoost,200,2022-06-26,0.586481,0.1478876,21
+dwd_germany,scattered_sparse,Tweedie GPBoost,200,2022-07-04,2.342074,0.03083372,21
+dwd_germany,scattered_sparse,Tweedie GPBoost,200,2022-07-12,0,0,21
+dwd_germany,scattered_sparse,Tweedie GPBoost,200,2022-07-20,1.581603,0.1794969,21
+dwd_germany,scattered_sparse,Tweedie GPBoost,200,2022-07-28,1.221227,0.07565065,21
+dwd_germany,scattered_sparse,Tweedie GPBoost,200,2022-08-05,1.802419,0.04515556,21
+dwd_germany,scattered_sparse,Tweedie GPBoost,200,2022-08-13,0,0,21
+dwd_germany,scattered_sparse,Tweedie GPBoost,200,2022-08-21,0.1542183,0.1044637,21
+dwd_germany,scattered_sparse,Tweedie GPBoost,200,2022-08-29,0,0,21
+dwd_germany,scattered_sparse,Tweedie GPBoost,200,2022-09-06,0.4708918,0.05360588,21
+dwd_germany,scattered_sparse,Tweedie GPBoost,200,2022-09-14,9.144447,4.262632e-07,21
+dwd_germany,scattered_sparse,Tweedie GPBoost,200,2022-09-22,0.0001250161,0.001476171,21
+dwd_germany,scattered_sparse,Tweedie GPBoost,200,2022-09-30,0.1499235,0.2113399,21
+dwd_germany,scattered_sparse,Tweedie GPBoost,200,2023-05-01,1.140542,0.1695073,21
+dwd_germany,scattered_sparse,Tweedie GPBoost,200,2023-05-09,2.790007,0.04527307,21
+dwd_germany,scattered_sparse,Tweedie GPBoost,200,2023-05-17,0.3742121,0.03956569,21
+dwd_germany,scattered_sparse,Tweedie GPBoost,200,2023-05-25,0,0,21
+dwd_germany,scattered_sparse,Tweedie GPBoost,200,2023-06-02,0.0005033462,0.001952492,21
+dwd_germany,scattered_sparse,Tweedie GPBoost,200,2023-06-10,0.6813552,0.03681255,21
+dwd_germany,scattered_sparse,Tweedie GPBoost,200,2023-06-18,0.04616688,0.1160742,21
+dwd_germany,scattered_sparse,Tweedie GPBoost,200,2023-06-26,0.1971647,0.1144757,21
+dwd_germany,scattered_sparse,Tweedie GPBoost,200,2023-07-04,1.348895,0.07753393,21
+dwd_germany,scattered_sparse,Tweedie GPBoost,200,2023-07-12,3.207433,0.06941177,21
+dwd_germany,scattered_sparse,Tweedie GPBoost,200,2023-07-20,0.3115408,0.06139591,21
+dwd_germany,scattered_sparse,Tweedie GPBoost,200,2023-07-28,2.73817,0.04761004,21
+dwd_germany,scattered_sparse,Tweedie GPBoost,200,2023-08-05,2.117967,3.068198e-10,21
+dwd_germany,scattered_sparse,Tweedie GPBoost,200,2023-08-13,1.458664,0.1869433,21
+dwd_germany,scattered_sparse,Tweedie GPBoost,200,2023-08-21,0.003142744,0.001983397,21
+dwd_germany,scattered_sparse,Tweedie GPBoost,200,2023-08-29,2.7841,0.04557254,21
+dwd_germany,scattered_sparse,Tweedie GPBoost,200,2023-09-06,0.0001583015,0.001815627,21
+dwd_germany,scattered_sparse,Tweedie GPBoost,200,2023-09-14,0.1955744,0.1175142,21
+dwd_germany,scattered_sparse,Tweedie GPBoost,200,2023-09-22,2.008724,0.04713057,21
+dwd_germany,scattered_sparse,Tweedie GPBoost,200,2023-09-30,0.1995299,0.180831,21
+dwd_germany,scattered_sparse,Tweedie GPBoost,200,2024-05-01,0,0,21
+dwd_germany,scattered_sparse,Tweedie GPBoost,200,2024-05-09,0.07619048,0.1428571,21
+dwd_germany,scattered_sparse,Tweedie GPBoost,200,2024-05-17,3.185362,0.04761765,21
+dwd_germany,scattered_sparse,Tweedie GPBoost,200,2024-05-25,3.936003,0.09011452,21
+dwd_germany,scattered_sparse,Tweedie GPBoost,200,2024-06-02,4.656242,0.04560213,21
+dwd_germany,scattered_sparse,Tweedie GPBoost,200,2024-06-10,0.5896746,0.09732946,21
+dwd_germany,scattered_sparse,Tweedie GPBoost,200,2024-06-18,2.187935,0.01583059,21
+dwd_germany,scattered_sparse,Tweedie GPBoost,200,2024-06-26,0.9734739,0.06334362,21
+dwd_germany,scattered_sparse,Tweedie GPBoost,200,2024-07-04,1.241591,0.04762135,21
+dwd_germany,scattered_sparse,Tweedie GPBoost,200,2024-07-12,5.054311,0.02236467,21
+dwd_germany,scattered_sparse,Tweedie GPBoost,200,2024-07-20,0.4564085,0.1439368,21
+dwd_germany,scattered_sparse,Tweedie GPBoost,200,2024-07-28,0.7108423,0.03662227,21
+dwd_germany,scattered_sparse,Tweedie GPBoost,200,2024-08-05,0.01834191,0.06622039,21
+dwd_germany,scattered_sparse,Tweedie GPBoost,200,2024-08-13,4.126463,0.02102418,21
+dwd_germany,scattered_sparse,Tweedie GPBoost,200,2024-08-21,0.2899265,0.1154152,21
+dwd_germany,scattered_sparse,Tweedie GPBoost,200,2024-08-29,0.01809665,0.01089423,21
+dwd_germany,scattered_sparse,Tweedie GPBoost,200,2024-09-06,0.1407678,0.1273115,21
+dwd_germany,scattered_sparse,Tweedie GPBoost,200,2024-09-14,6.296209,0.1239905,21
+dwd_germany,scattered_sparse,Tweedie GPBoost,200,2024-09-22,0.001613459,0.02050477,21
+dwd_germany,scattered_sparse,Tweedie GPBoost,200,2024-09-30,1.555665,0.0462327,21
+dwd_germany,scattered_sparse,Tweedie trees,40,2022-05-01,0.1798715,0.2001013,21
+dwd_germany,scattered_sparse,Tweedie trees,40,2022-05-09,0.202352,0.02349537,21
+dwd_germany,scattered_sparse,Tweedie trees,40,2022-05-17,0.02475676,0.09491393,21
+dwd_germany,scattered_sparse,Tweedie trees,40,2022-05-25,0.3395241,0.08971549,21
+dwd_germany,scattered_sparse,Tweedie trees,40,2022-06-02,0.1578093,0.07311602,21
+dwd_germany,scattered_sparse,Tweedie trees,40,2022-06-10,0.0567864,0.1418959,21
+dwd_germany,scattered_sparse,Tweedie trees,40,2022-06-18,0,0,21
+dwd_germany,scattered_sparse,Tweedie trees,40,2022-06-26,0.8335671,0.1287617,21
+dwd_germany,scattered_sparse,Tweedie trees,40,2022-07-04,1.302546,0.08683553,21
+dwd_germany,scattered_sparse,Tweedie trees,40,2022-07-12,0,0,21
+dwd_germany,scattered_sparse,Tweedie trees,40,2022-07-20,1.146811,0.1495716,21
+dwd_germany,scattered_sparse,Tweedie trees,40,2022-07-28,1.189825,0.1046627,21
+dwd_germany,scattered_sparse,Tweedie trees,40,2022-08-05,1.043335,0.1123508,21
+dwd_germany,scattered_sparse,Tweedie trees,40,2022-08-13,0,0,21
+dwd_germany,scattered_sparse,Tweedie trees,40,2022-08-21,0.1256416,0.1326132,21
+dwd_germany,scattered_sparse,Tweedie trees,40,2022-08-29,0,0,21
+dwd_germany,scattered_sparse,Tweedie trees,40,2022-09-06,0.4991876,0.113037,21
+dwd_germany,scattered_sparse,Tweedie trees,40,2022-09-14,3.121939,0.000237621,21
+dwd_germany,scattered_sparse,Tweedie trees,40,2022-09-22,0.0004719048,0.003260278,21
+dwd_germany,scattered_sparse,Tweedie trees,40,2022-09-30,0.2220682,0.2333049,21
+dwd_germany,scattered_sparse,Tweedie trees,40,2023-05-01,0.9433189,0.1311842,21
+dwd_germany,scattered_sparse,Tweedie trees,40,2023-05-09,1.511656,0.04329417,21
+dwd_germany,scattered_sparse,Tweedie trees,40,2023-05-17,0.3897139,0.120033,21
+dwd_germany,scattered_sparse,Tweedie trees,40,2023-05-25,0,0,21
+dwd_germany,scattered_sparse,Tweedie trees,40,2023-06-02,6.292318e-07,3.392151e-05,21
+dwd_germany,scattered_sparse,Tweedie trees,40,2023-06-10,0.4686564,0.0671166,21
+dwd_germany,scattered_sparse,Tweedie trees,40,2023-06-18,0.04071499,0.08717554,21
+dwd_germany,scattered_sparse,Tweedie trees,40,2023-06-26,0.196978,0.1648054,21
+dwd_germany,scattered_sparse,Tweedie trees,40,2023-07-04,0.729612,0.07377361,21
+dwd_germany,scattered_sparse,Tweedie trees,40,2023-07-12,1.118899,0.0589159,21
+dwd_germany,scattered_sparse,Tweedie trees,40,2023-07-20,0.273859,0.1272214,21
+dwd_germany,scattered_sparse,Tweedie trees,40,2023-07-28,1.997118,0.04321384,21
+dwd_germany,scattered_sparse,Tweedie trees,40,2023-08-05,1.90254,2.42304e-06,21
+dwd_germany,scattered_sparse,Tweedie trees,40,2023-08-13,0.961157,0.1810695,21
+dwd_germany,scattered_sparse,Tweedie trees,40,2023-08-21,0.00480998,0.00158541,21
+dwd_germany,scattered_sparse,Tweedie trees,40,2023-08-29,2.205546,0.06201372,21
+dwd_germany,scattered_sparse,Tweedie trees,40,2023-09-06,1.387701e-07,2.876583e-05,21
+dwd_germany,scattered_sparse,Tweedie trees,40,2023-09-14,0.1654693,0.1290245,21
+dwd_germany,scattered_sparse,Tweedie trees,40,2023-09-22,1.118975,0.04509584,21
+dwd_germany,scattered_sparse,Tweedie trees,40,2023-09-30,0.03372982,0.06124531,21
+dwd_germany,scattered_sparse,Tweedie trees,40,2024-05-01,0,0,21
+dwd_germany,scattered_sparse,Tweedie trees,40,2024-05-09,0.07619048,0.1428571,21
+dwd_germany,scattered_sparse,Tweedie trees,40,2024-05-17,1.829229,0.04729149,21
+dwd_germany,scattered_sparse,Tweedie trees,40,2024-05-25,3.539908,0.05766323,21
+dwd_germany,scattered_sparse,Tweedie trees,40,2024-06-02,3.964528,0.06532185,21
+dwd_germany,scattered_sparse,Tweedie trees,40,2024-06-10,0.9385024,0.2201757,21
+dwd_germany,scattered_sparse,Tweedie trees,40,2024-06-18,0.9318009,0.05693743,21
+dwd_germany,scattered_sparse,Tweedie trees,40,2024-06-26,1.755054,0.1216111,21
+dwd_germany,scattered_sparse,Tweedie trees,40,2024-07-04,1.235523,0.03745668,21
+dwd_germany,scattered_sparse,Tweedie trees,40,2024-07-12,5.660714,0.0390099,21
+dwd_germany,scattered_sparse,Tweedie trees,40,2024-07-20,0.2338096,0.06463605,21
+dwd_germany,scattered_sparse,Tweedie trees,40,2024-07-28,0.6983704,0.08575033,21
+dwd_germany,scattered_sparse,Tweedie trees,40,2024-08-05,0.0237452,0.09486957,21
+dwd_germany,scattered_sparse,Tweedie trees,40,2024-08-13,1.693437,0.06838595,21
+dwd_germany,scattered_sparse,Tweedie trees,40,2024-08-21,0.3276846,0.09448207,21
+dwd_germany,scattered_sparse,Tweedie trees,40,2024-08-29,2.762886e-05,0.0001873026,21
+dwd_germany,scattered_sparse,Tweedie trees,40,2024-09-06,0.1425196,0.1372393,21
+dwd_germany,scattered_sparse,Tweedie trees,40,2024-09-14,6.88802,0.09151247,21
+dwd_germany,scattered_sparse,Tweedie trees,40,2024-09-22,0.003033902,0.02796276,21
+dwd_germany,scattered_sparse,Tweedie trees,40,2024-09-30,1.059186,0.04384512,21
+dwd_germany,scattered_sparse,Tweedie trees,200,2022-05-01,0.1893638,0.2368475,21
+dwd_germany,scattered_sparse,Tweedie trees,200,2022-05-09,0.2842001,0.03689356,21
+dwd_germany,scattered_sparse,Tweedie trees,200,2022-05-17,0.02552375,0.09600234,21
+dwd_germany,scattered_sparse,Tweedie trees,200,2022-05-25,0.4050885,0.09380217,21
+dwd_germany,scattered_sparse,Tweedie trees,200,2022-06-02,0.1670801,0.07373134,21
+dwd_germany,scattered_sparse,Tweedie trees,200,2022-06-10,0.05712446,0.1425371,21
+dwd_germany,scattered_sparse,Tweedie trees,200,2022-06-18,0,0,21
+dwd_germany,scattered_sparse,Tweedie trees,200,2022-06-26,0.7991417,0.1180051,21
+dwd_germany,scattered_sparse,Tweedie trees,200,2022-07-04,1.717742,0.1233564,21
+dwd_germany,scattered_sparse,Tweedie trees,200,2022-07-12,0,0,21
+dwd_germany,scattered_sparse,Tweedie trees,200,2022-07-20,1.194845,0.1413482,21
+dwd_germany,scattered_sparse,Tweedie trees,200,2022-07-28,1.51233,0.1276701,21
+dwd_germany,scattered_sparse,Tweedie trees,200,2022-08-05,1.038013,0.0856149,21
+dwd_germany,scattered_sparse,Tweedie trees,200,2022-08-13,0,0,21
+dwd_germany,scattered_sparse,Tweedie trees,200,2022-08-21,0.1286112,0.1387415,21
+dwd_germany,scattered_sparse,Tweedie trees,200,2022-08-29,0,0,21
+dwd_germany,scattered_sparse,Tweedie trees,200,2022-09-06,0.4188796,0.1350498,21
+dwd_germany,scattered_sparse,Tweedie trees,200,2022-09-14,4.920938,0.002097794,21
+dwd_germany,scattered_sparse,Tweedie trees,200,2022-09-22,0.0004719048,0.003260278,21
+dwd_germany,scattered_sparse,Tweedie trees,200,2022-09-30,0.2438265,0.2668714,21
+dwd_germany,scattered_sparse,Tweedie trees,200,2023-05-01,0.9838215,0.1382291,21
+dwd_germany,scattered_sparse,Tweedie trees,200,2023-05-09,1.683643,0.03968855,21
+dwd_germany,scattered_sparse,Tweedie trees,200,2023-05-17,0.2609247,0.09247779,21
+dwd_germany,scattered_sparse,Tweedie trees,200,2023-05-25,0,0,21
+dwd_germany,scattered_sparse,Tweedie trees,200,2023-06-02,6.292318e-07,3.392151e-05,21
+dwd_germany,scattered_sparse,Tweedie trees,200,2023-06-10,0.5015445,0.09094262,21
+dwd_germany,scattered_sparse,Tweedie trees,200,2023-06-18,0.04404423,0.1137053,21
+dwd_germany,scattered_sparse,Tweedie trees,200,2023-06-26,0.2009418,0.1811357,21
+dwd_germany,scattered_sparse,Tweedie trees,200,2023-07-04,0.9977522,0.09059763,21
+dwd_germany,scattered_sparse,Tweedie trees,200,2023-07-12,0.9230619,0.04154067,21
+dwd_germany,scattered_sparse,Tweedie trees,200,2023-07-20,0.3403381,0.1549312,21
+dwd_germany,scattered_sparse,Tweedie trees,200,2023-07-28,2.211537,0.04338949,21
+dwd_germany,scattered_sparse,Tweedie trees,200,2023-08-05,1.568614,1.783825e-05,21
+dwd_germany,scattered_sparse,Tweedie trees,200,2023-08-13,0.994965,0.1487002,21
+dwd_germany,scattered_sparse,Tweedie trees,200,2023-08-21,0.00480998,0.00158541,21
+dwd_germany,scattered_sparse,Tweedie trees,200,2023-08-29,2.165393,0.0488133,21
+dwd_germany,scattered_sparse,Tweedie trees,200,2023-09-06,1.387701e-07,2.876583e-05,21
+dwd_germany,scattered_sparse,Tweedie trees,200,2023-09-14,0.1511021,0.1296125,21
+dwd_germany,scattered_sparse,Tweedie trees,200,2023-09-22,1.237374,0.04368734,21
+dwd_germany,scattered_sparse,Tweedie trees,200,2023-09-30,0.04056154,0.07303882,21
+dwd_germany,scattered_sparse,Tweedie trees,200,2024-05-01,0,0,21
+dwd_germany,scattered_sparse,Tweedie trees,200,2024-05-09,0.07619048,0.1428571,21
+dwd_germany,scattered_sparse,Tweedie trees,200,2024-05-17,1.89059,0.04749428,21
+dwd_germany,scattered_sparse,Tweedie trees,200,2024-05-25,3.622428,0.08424563,21
+dwd_germany,scattered_sparse,Tweedie trees,200,2024-06-02,4.201943,0.06657066,21
+dwd_germany,scattered_sparse,Tweedie trees,200,2024-06-10,0.751248,0.162469,21
+dwd_germany,scattered_sparse,Tweedie trees,200,2024-06-18,1.475314,0.09267357,21
+dwd_germany,scattered_sparse,Tweedie trees,200,2024-06-26,1.8099,0.1327669,21
+dwd_germany,scattered_sparse,Tweedie trees,200,2024-07-04,1.236286,0.03282325,21
+dwd_germany,scattered_sparse,Tweedie trees,200,2024-07-12,6.952743,0.04110251,21
+dwd_germany,scattered_sparse,Tweedie trees,200,2024-07-20,0.2396387,0.07918527,21
+dwd_germany,scattered_sparse,Tweedie trees,200,2024-07-28,0.5130652,0.08997661,21
+dwd_germany,scattered_sparse,Tweedie trees,200,2024-08-05,0.02380156,0.09511275,21
+dwd_germany,scattered_sparse,Tweedie trees,200,2024-08-13,1.399672,0.06897719,21
+dwd_germany,scattered_sparse,Tweedie trees,200,2024-08-21,0.4412597,0.1037726,21
+dwd_germany,scattered_sparse,Tweedie trees,200,2024-08-29,6.254098e-07,9.196057e-06,21
+dwd_germany,scattered_sparse,Tweedie trees,200,2024-09-06,0.1427524,0.141535,21
+dwd_germany,scattered_sparse,Tweedie trees,200,2024-09-14,6.313845,0.111952,21
+dwd_germany,scattered_sparse,Tweedie trees,200,2024-09-22,0.00426035,0.04167119,21
+dwd_germany,scattered_sparse,Tweedie trees,200,2024-09-30,0.8746299,0.0500125,21
+dwd_germany,scattered_standard,Sqrt Gaussian GP,0,2022-05-01,0.06523708,0.2932569,21
+dwd_germany,scattered_standard,Sqrt Gaussian GP,0,2022-05-09,0.08288463,0.3013647,21
+dwd_germany,scattered_standard,Sqrt Gaussian GP,0,2022-05-17,0.01191837,0.2816211,21
+dwd_germany,scattered_standard,Sqrt Gaussian GP,0,2022-05-25,0.3194751,0.191975,21
+dwd_germany,scattered_standard,Sqrt Gaussian GP,0,2022-06-02,0.08372821,0.2976519,21
+dwd_germany,scattered_standard,Sqrt Gaussian GP,0,2022-06-10,0.04720524,0.2650255,21
+dwd_germany,scattered_standard,Sqrt Gaussian GP,0,2022-06-18,0,0,21
+dwd_germany,scattered_standard,Sqrt Gaussian GP,0,2022-06-26,0.5063326,0.2074847,21
+dwd_germany,scattered_standard,Sqrt Gaussian GP,0,2022-07-04,1.338928,0.1338022,21
+dwd_germany,scattered_standard,Sqrt Gaussian GP,0,2022-07-12,0.0001820878,0.2983131,21
+dwd_germany,scattered_standard,Sqrt Gaussian GP,0,2022-07-20,1.244141,0.07481821,21
+dwd_germany,scattered_standard,Sqrt Gaussian GP,0,2022-07-28,0.8304589,0.08639268,21
+dwd_germany,scattered_standard,Sqrt Gaussian GP,0,2022-08-05,1.005779,0.04065602,21
+dwd_germany,scattered_standard,Sqrt Gaussian GP,0,2022-08-13,1.351767e-37,0.25,21
+dwd_germany,scattered_standard,Sqrt Gaussian GP,0,2022-08-21,0.07465039,0.2745738,21
+dwd_germany,scattered_standard,Sqrt Gaussian GP,0,2022-08-29,0.0006233781,0.3204695,21
+dwd_germany,scattered_standard,Sqrt Gaussian GP,0,2022-09-06,0.3652557,0.1677266,21
+dwd_germany,scattered_standard,Sqrt Gaussian GP,0,2022-09-14,2.444724,0.00131459,21
+dwd_germany,scattered_standard,Sqrt Gaussian GP,0,2022-09-22,0.001281646,0.3592655,21
+dwd_germany,scattered_standard,Sqrt Gaussian GP,0,2022-09-30,0.2274237,0.258198,21
+dwd_germany,scattered_standard,Sqrt Gaussian GP,0,2023-05-01,0.6317644,0.09893686,21
+dwd_germany,scattered_standard,Sqrt Gaussian GP,0,2023-05-09,1.090508,0.02937248,21
+dwd_germany,scattered_standard,Sqrt Gaussian GP,0,2023-05-17,0.1111339,0.2289658,21
+dwd_germany,scattered_standard,Sqrt Gaussian GP,0,2023-05-25,0,0,21
+dwd_germany,scattered_standard,Sqrt Gaussian GP,0,2023-06-02,7.99684e-37,0.25,21
+dwd_germany,scattered_standard,Sqrt Gaussian GP,0,2023-06-10,0.3819682,0.2617075,21
+dwd_germany,scattered_standard,Sqrt Gaussian GP,0,2023-06-18,0.08594627,0.3649401,21
+dwd_germany,scattered_standard,Sqrt Gaussian GP,0,2023-06-26,0.08935389,0.2674537,21
+dwd_germany,scattered_standard,Sqrt Gaussian GP,0,2023-07-04,0.4986371,0.05575466,21
+dwd_germany,scattered_standard,Sqrt Gaussian GP,0,2023-07-12,0.6470801,0.1372956,21
+dwd_germany,scattered_standard,Sqrt Gaussian GP,0,2023-07-20,0.3102347,0.1848219,21
+dwd_germany,scattered_standard,Sqrt Gaussian GP,0,2023-07-28,1.770621,0.0446626,21
+dwd_germany,scattered_standard,Sqrt Gaussian GP,0,2023-08-05,1.488443,1.27476e-06,21
+dwd_germany,scattered_standard,Sqrt Gaussian GP,0,2023-08-13,0.7547061,0.1694241,21
+dwd_germany,scattered_standard,Sqrt Gaussian GP,0,2023-08-21,0.001732782,0.2640929,21
+dwd_germany,scattered_standard,Sqrt Gaussian GP,0,2023-08-29,1.498628,0.0583661,21
+dwd_germany,scattered_standard,Sqrt Gaussian GP,0,2023-09-06,0.00043568,0.3221399,21
+dwd_germany,scattered_standard,Sqrt Gaussian GP,0,2023-09-14,0.9334674,0.2733913,21
+dwd_germany,scattered_standard,Sqrt Gaussian GP,0,2023-09-22,0.5824397,0.01951843,21
+dwd_germany,scattered_standard,Sqrt Gaussian GP,0,2023-09-30,0.04904546,0.368627,21
+dwd_germany,scattered_standard,Sqrt Gaussian GP,0,2024-05-01,0,0,21
+dwd_germany,scattered_standard,Sqrt Gaussian GP,0,2024-05-09,0.07595851,0.2926773,21
+dwd_germany,scattered_standard,Sqrt Gaussian GP,0,2024-05-17,1.407519,0.03931894,21
+dwd_germany,scattered_standard,Sqrt Gaussian GP,0,2024-05-25,2.53236,0.1694381,21
+dwd_germany,scattered_standard,Sqrt Gaussian GP,0,2024-06-02,2.673319,0.03033671,21
+dwd_germany,scattered_standard,Sqrt Gaussian GP,0,2024-06-10,0.4492973,0.1706931,21
+dwd_germany,scattered_standard,Sqrt Gaussian GP,0,2024-06-18,0.4296535,0.08707955,21
+dwd_germany,scattered_standard,Sqrt Gaussian GP,0,2024-06-26,1.685536,0.03556096,21
+dwd_germany,scattered_standard,Sqrt Gaussian GP,0,2024-07-04,0.5430482,0.04599889,21
+dwd_germany,scattered_standard,Sqrt Gaussian GP,0,2024-07-12,2.576455,0.006520971,21
+dwd_germany,scattered_standard,Sqrt Gaussian GP,0,2024-07-20,0.7888563,0.2146017,21
+dwd_germany,scattered_standard,Sqrt Gaussian GP,0,2024-07-28,0.3514646,0.1946371,21
+dwd_germany,scattered_standard,Sqrt Gaussian GP,0,2024-08-05,0.01232569,0.3323237,21
+dwd_germany,scattered_standard,Sqrt Gaussian GP,0,2024-08-13,1.244925,0.07260216,21
+dwd_germany,scattered_standard,Sqrt Gaussian GP,0,2024-08-21,0.1680675,0.3086191,21
+dwd_germany,scattered_standard,Sqrt Gaussian GP,0,2024-08-29,0.006195602,0.2401384,21
+dwd_germany,scattered_standard,Sqrt Gaussian GP,0,2024-09-06,0.1430047,0.3608137,21
+dwd_germany,scattered_standard,Sqrt Gaussian GP,0,2024-09-14,5.455461,0.1870842,21
+dwd_germany,scattered_standard,Sqrt Gaussian GP,0,2024-09-22,0.007054007,0.3285481,21
+dwd_germany,scattered_standard,Sqrt Gaussian GP,0,2024-09-30,0.6917074,0.02783124,21
+dwd_germany,scattered_standard,Tweedie GPBoost,40,2022-05-01,0.1206208,0.1022004,21
+dwd_germany,scattered_standard,Tweedie GPBoost,40,2022-05-09,0.2151873,0.02980399,21
+dwd_germany,scattered_standard,Tweedie GPBoost,40,2022-05-17,0.03858366,0.0705442,21
+dwd_germany,scattered_standard,Tweedie GPBoost,40,2022-05-25,0.3042523,0.08655251,21
+dwd_germany,scattered_standard,Tweedie GPBoost,40,2022-06-02,0.1456671,0.09576492,21
+dwd_germany,scattered_standard,Tweedie GPBoost,40,2022-06-10,0.04581802,0.1020839,21
+dwd_germany,scattered_standard,Tweedie GPBoost,40,2022-06-18,0,0,21
+dwd_germany,scattered_standard,Tweedie GPBoost,40,2022-06-26,0.4167949,0.1008433,21
+dwd_germany,scattered_standard,Tweedie GPBoost,40,2022-07-04,1.185211,0.05794923,21
+dwd_germany,scattered_standard,Tweedie GPBoost,40,2022-07-12,3.218941e-05,0.0003806212,21
+dwd_germany,scattered_standard,Tweedie GPBoost,40,2022-07-20,1.383277,0.1108294,21
+dwd_germany,scattered_standard,Tweedie GPBoost,40,2022-07-28,0.926463,0.06899685,21
+dwd_germany,scattered_standard,Tweedie GPBoost,40,2022-08-05,0.9034827,0.08398225,21
+dwd_germany,scattered_standard,Tweedie GPBoost,40,2022-08-13,0.0003023251,0.0005479208,21
+dwd_germany,scattered_standard,Tweedie GPBoost,40,2022-08-21,0.1097299,0.08874333,21
+dwd_germany,scattered_standard,Tweedie GPBoost,40,2022-08-29,0.0002239501,0.002059944,21
+dwd_germany,scattered_standard,Tweedie GPBoost,40,2022-09-06,0.353247,0.1408058,21
+dwd_germany,scattered_standard,Tweedie GPBoost,40,2022-09-14,2.536812,5.941527e-06,21
+dwd_germany,scattered_standard,Tweedie GPBoost,40,2022-09-22,0.0005851923,0.005564419,21
+dwd_germany,scattered_standard,Tweedie GPBoost,40,2022-09-30,0.173843,0.1970947,21
+dwd_germany,scattered_standard,Tweedie GPBoost,40,2023-05-01,0.7816686,0.1012402,21
+dwd_germany,scattered_standard,Tweedie GPBoost,40,2023-05-09,1.5105,0.02548006,21
+dwd_germany,scattered_standard,Tweedie GPBoost,40,2023-05-17,0.284707,0.03359444,21
+dwd_germany,scattered_standard,Tweedie GPBoost,40,2023-05-25,0,0,21
+dwd_germany,scattered_standard,Tweedie GPBoost,40,2023-06-02,0.0001213137,0.000423527,21
+dwd_germany,scattered_standard,Tweedie GPBoost,40,2023-06-10,0.7287765,0.1025022,21
+dwd_germany,scattered_standard,Tweedie GPBoost,40,2023-06-18,0.06293619,0.1322336,21
+dwd_germany,scattered_standard,Tweedie GPBoost,40,2023-06-26,0.1083089,0.08918384,21
+dwd_germany,scattered_standard,Tweedie GPBoost,40,2023-07-04,0.590327,0.07061155,21
+dwd_germany,scattered_standard,Tweedie GPBoost,40,2023-07-12,1.398293,0.08499375,21
+dwd_germany,scattered_standard,Tweedie GPBoost,40,2023-07-20,0.2872817,0.1004742,21
+dwd_germany,scattered_standard,Tweedie GPBoost,40,2023-07-28,2.781696,0.04718201,21
+dwd_germany,scattered_standard,Tweedie GPBoost,40,2023-08-05,2.364825,4.107427e-34,21
+dwd_germany,scattered_standard,Tweedie GPBoost,40,2023-08-13,0.9451566,0.1384366,21
+dwd_germany,scattered_standard,Tweedie GPBoost,40,2023-08-21,0.0007105014,0.0003707721,21
+dwd_germany,scattered_standard,Tweedie GPBoost,40,2023-08-29,1.568291,0.03965188,21
+dwd_germany,scattered_standard,Tweedie GPBoost,40,2023-09-06,0.0001612721,0.001707603,21
+dwd_germany,scattered_standard,Tweedie GPBoost,40,2023-09-14,0.1845421,0.1191271,21
+dwd_germany,scattered_standard,Tweedie GPBoost,40,2023-09-22,1.501263,0.04732496,21
+dwd_germany,scattered_standard,Tweedie GPBoost,40,2023-09-30,0.0297796,0.06475919,21
+dwd_germany,scattered_standard,Tweedie GPBoost,40,2024-05-01,0,0,21
+dwd_germany,scattered_standard,Tweedie GPBoost,40,2024-05-09,0.07310079,0.1226357,21
+dwd_germany,scattered_standard,Tweedie GPBoost,40,2024-05-17,1.861558,0.04761223,21
+dwd_germany,scattered_standard,Tweedie GPBoost,40,2024-05-25,3.639905,0.0703721,21
+dwd_germany,scattered_standard,Tweedie GPBoost,40,2024-06-02,4.507667,0.08585314,21
+dwd_germany,scattered_standard,Tweedie GPBoost,40,2024-06-10,0.5629763,0.07881999,21
+dwd_germany,scattered_standard,Tweedie GPBoost,40,2024-06-18,1.026942,0.04744506,21
+dwd_germany,scattered_standard,Tweedie GPBoost,40,2024-06-26,1.1705,0.06726029,21
+dwd_germany,scattered_standard,Tweedie GPBoost,40,2024-07-04,1.478463,0.04756673,21
+dwd_germany,scattered_standard,Tweedie GPBoost,40,2024-07-12,5.043772,0.01079096,21
+dwd_germany,scattered_standard,Tweedie GPBoost,40,2024-07-20,0.5656335,0.09763966,21
+dwd_germany,scattered_standard,Tweedie GPBoost,40,2024-07-28,0.3828157,0.05529045,21
+dwd_germany,scattered_standard,Tweedie GPBoost,40,2024-08-05,0.01850699,0.06834287,21
+dwd_germany,scattered_standard,Tweedie GPBoost,40,2024-08-13,2.025022,0.1108209,21
+dwd_germany,scattered_standard,Tweedie GPBoost,40,2024-08-21,0.3544066,0.1359305,21
+dwd_germany,scattered_standard,Tweedie GPBoost,40,2024-08-29,0.01175792,0.005090353,21
+dwd_germany,scattered_standard,Tweedie GPBoost,40,2024-09-06,0.1399746,0.1223671,21
+dwd_germany,scattered_standard,Tweedie GPBoost,40,2024-09-14,4.848398,0.08343584,21
+dwd_germany,scattered_standard,Tweedie GPBoost,40,2024-09-22,0.009409345,0.06101541,21
+dwd_germany,scattered_standard,Tweedie GPBoost,40,2024-09-30,1.178163,0.04319953,21
+dwd_germany,scattered_standard,Tweedie GPBoost,200,2022-05-01,0.1456561,0.1170363,21
+dwd_germany,scattered_standard,Tweedie GPBoost,200,2022-05-09,0.1918129,0.03266741,21
+dwd_germany,scattered_standard,Tweedie GPBoost,200,2022-05-17,0.02442073,0.06593667,21
+dwd_germany,scattered_standard,Tweedie GPBoost,200,2022-05-25,0.3683069,0.1106173,21
+dwd_germany,scattered_standard,Tweedie GPBoost,200,2022-06-02,0.1192249,0.05130583,21
+dwd_germany,scattered_standard,Tweedie GPBoost,200,2022-06-10,0.04304371,0.08915339,21
+dwd_germany,scattered_standard,Tweedie GPBoost,200,2022-06-18,0,0,21
+dwd_germany,scattered_standard,Tweedie GPBoost,200,2022-06-26,0.5609721,0.1264329,21
+dwd_germany,scattered_standard,Tweedie GPBoost,200,2022-07-04,1.071634,0.04849572,21
+dwd_germany,scattered_standard,Tweedie GPBoost,200,2022-07-12,4.712305e-05,0.0005293048,21
+dwd_germany,scattered_standard,Tweedie GPBoost,200,2022-07-20,1.575673,0.09113977,21
+dwd_germany,scattered_standard,Tweedie GPBoost,200,2022-07-28,1.558827,0.04825345,21
+dwd_germany,scattered_standard,Tweedie GPBoost,200,2022-08-05,1.026899,0.09117444,21
+dwd_germany,scattered_standard,Tweedie GPBoost,200,2022-08-13,0.0003041456,0.0005716425,21
+dwd_germany,scattered_standard,Tweedie GPBoost,200,2022-08-21,0.0719399,0.02928864,21
+dwd_germany,scattered_standard,Tweedie GPBoost,200,2022-08-29,0.0002493504,0.002290862,21
+dwd_germany,scattered_standard,Tweedie GPBoost,200,2022-09-06,0.4733973,0.07152783,21
+dwd_germany,scattered_standard,Tweedie GPBoost,200,2022-09-14,6.964647,2.435998e-05,21
+dwd_germany,scattered_standard,Tweedie GPBoost,200,2022-09-22,0.0007716015,0.008235053,21
+dwd_germany,scattered_standard,Tweedie GPBoost,200,2022-09-30,0.1479856,0.2398543,21
+dwd_germany,scattered_standard,Tweedie GPBoost,200,2023-05-01,1.395755,0.1282391,21
+dwd_germany,scattered_standard,Tweedie GPBoost,200,2023-05-09,1.936455,0.0309138,21
+dwd_germany,scattered_standard,Tweedie GPBoost,200,2023-05-17,0.2046425,0.01918931,21
+dwd_germany,scattered_standard,Tweedie GPBoost,200,2023-05-25,0,0,21
+dwd_germany,scattered_standard,Tweedie GPBoost,200,2023-06-02,0.0001391526,0.0005580731,21
+dwd_germany,scattered_standard,Tweedie GPBoost,200,2023-06-10,0.7170801,0.09391911,21
+dwd_germany,scattered_standard,Tweedie GPBoost,200,2023-06-18,0.03914286,0.08051724,21
+dwd_germany,scattered_standard,Tweedie GPBoost,200,2023-06-26,0.2248145,0.08674096,21
+dwd_germany,scattered_standard,Tweedie GPBoost,200,2023-07-04,0.8445111,0.02185666,21
+dwd_germany,scattered_standard,Tweedie GPBoost,200,2023-07-12,1.069404,0.0603015,21
+dwd_germany,scattered_standard,Tweedie GPBoost,200,2023-07-20,0.2460072,0.02948506,21
+dwd_germany,scattered_standard,Tweedie GPBoost,200,2023-07-28,3.643964,0.04870485,21
+dwd_germany,scattered_standard,Tweedie GPBoost,200,2023-08-05,2.024333,1.529881e-13,21
+dwd_germany,scattered_standard,Tweedie GPBoost,200,2023-08-13,1.390947,0.124636,21
+dwd_germany,scattered_standard,Tweedie GPBoost,200,2023-08-21,0.0006528151,0.0004136149,21
+dwd_germany,scattered_standard,Tweedie GPBoost,200,2023-08-29,2.458042,0.0296481,21
+dwd_germany,scattered_standard,Tweedie GPBoost,200,2023-09-06,0.0002865171,0.003398478,21
+dwd_germany,scattered_standard,Tweedie GPBoost,200,2023-09-14,0.1502727,0.06456946,21
+dwd_germany,scattered_standard,Tweedie GPBoost,200,2023-09-22,1.388777,0.04675195,21
+dwd_germany,scattered_standard,Tweedie GPBoost,200,2023-09-30,0.02414954,0.04756502,21
+dwd_germany,scattered_standard,Tweedie GPBoost,200,2024-05-01,0,0,21
+dwd_germany,scattered_standard,Tweedie GPBoost,200,2024-05-09,0.07314908,0.1208124,21
+dwd_germany,scattered_standard,Tweedie GPBoost,200,2024-05-17,2.1654,0.0476869,21
+dwd_germany,scattered_standard,Tweedie GPBoost,200,2024-05-25,3.545804,0.05914376,21
+dwd_germany,scattered_standard,Tweedie GPBoost,200,2024-06-02,4.355718,0.06008898,21
+dwd_germany,scattered_standard,Tweedie GPBoost,200,2024-06-10,0.7653947,0.06269173,21
+dwd_germany,scattered_standard,Tweedie GPBoost,200,2024-06-18,2.040738,0.009117828,21
+dwd_germany,scattered_standard,Tweedie GPBoost,200,2024-06-26,2.528175,0.03871719,21
+dwd_germany,scattered_standard,Tweedie GPBoost,200,2024-07-04,1.076786,0.04762618,21
+dwd_germany,scattered_standard,Tweedie GPBoost,200,2024-07-12,4.985042,0.01868527,21
+dwd_germany,scattered_standard,Tweedie GPBoost,200,2024-07-20,0.9465033,0.06345218,21
+dwd_germany,scattered_standard,Tweedie GPBoost,200,2024-07-28,0.2736151,0.01589855,21
+dwd_germany,scattered_standard,Tweedie GPBoost,200,2024-08-05,0.01816302,0.06410564,21
+dwd_germany,scattered_standard,Tweedie GPBoost,200,2024-08-13,3.094456,0.02231404,21
+dwd_germany,scattered_standard,Tweedie GPBoost,200,2024-08-21,0.1719817,0.1426528,21
+dwd_germany,scattered_standard,Tweedie GPBoost,200,2024-08-29,0.003206535,0.003218018,21
+dwd_germany,scattered_standard,Tweedie GPBoost,200,2024-09-06,0.1417443,0.1297901,21
+dwd_germany,scattered_standard,Tweedie GPBoost,200,2024-09-14,6.211046,0.08676838,21
+dwd_germany,scattered_standard,Tweedie GPBoost,200,2024-09-22,0.003502028,0.04075821,21
+dwd_germany,scattered_standard,Tweedie GPBoost,200,2024-09-30,1.501727,0.04673897,21
+dwd_germany,scattered_standard,Tweedie trees,40,2022-05-01,0.1234266,0.1661498,21
+dwd_germany,scattered_standard,Tweedie trees,40,2022-05-09,0.1155651,0.006233674,21
+dwd_germany,scattered_standard,Tweedie trees,40,2022-05-17,0.01881495,0.09154873,21
+dwd_germany,scattered_standard,Tweedie trees,40,2022-05-25,0.384439,0.08323386,21
+dwd_germany,scattered_standard,Tweedie trees,40,2022-06-02,0.1158949,0.06759357,21
+dwd_germany,scattered_standard,Tweedie trees,40,2022-06-10,0.05677573,0.1409916,21
+dwd_germany,scattered_standard,Tweedie trees,40,2022-06-18,0,0,21
+dwd_germany,scattered_standard,Tweedie trees,40,2022-06-26,0.5503483,0.1194643,21
+dwd_germany,scattered_standard,Tweedie trees,40,2022-07-04,0.902449,0.03795741,21
+dwd_germany,scattered_standard,Tweedie trees,40,2022-07-12,1.616609e-08,3.966655e-06,21
+dwd_germany,scattered_standard,Tweedie trees,40,2022-07-20,1.194279,0.09278148,21
+dwd_germany,scattered_standard,Tweedie trees,40,2022-07-28,0.764272,0.05963126,21
+dwd_germany,scattered_standard,Tweedie trees,40,2022-08-05,1.087755,0.05401112,21
+dwd_germany,scattered_standard,Tweedie trees,40,2022-08-13,4.782092e-08,2.500877e-06,21
+dwd_germany,scattered_standard,Tweedie trees,40,2022-08-21,0.1249034,0.1035565,21
+dwd_germany,scattered_standard,Tweedie trees,40,2022-08-29,1.899328e-05,1.099934e-05,21
+dwd_germany,scattered_standard,Tweedie trees,40,2022-09-06,0.4491271,0.03931002,21
+dwd_germany,scattered_standard,Tweedie trees,40,2022-09-14,2.272346,6.923455e-06,21
+dwd_germany,scattered_standard,Tweedie trees,40,2022-09-22,1.222792e-05,9.747004e-06,21
+dwd_germany,scattered_standard,Tweedie trees,40,2022-09-30,0.214405,0.1933339,21
+dwd_germany,scattered_standard,Tweedie trees,40,2023-05-01,0.8962366,0.1245791,21
+dwd_germany,scattered_standard,Tweedie trees,40,2023-05-09,1.545919,0.0344925,21
+dwd_germany,scattered_standard,Tweedie trees,40,2023-05-17,0.4206709,0.1741714,21
+dwd_germany,scattered_standard,Tweedie trees,40,2023-05-25,0,0,21
+dwd_germany,scattered_standard,Tweedie trees,40,2023-06-02,3.673337e-08,2.508901e-06,21
+dwd_germany,scattered_standard,Tweedie trees,40,2023-06-10,0.5650805,0.0725988,21
+dwd_germany,scattered_standard,Tweedie trees,40,2023-06-18,0.03660887,0.08794693,21
+dwd_germany,scattered_standard,Tweedie trees,40,2023-06-26,0.1205034,0.1100471,21
+dwd_germany,scattered_standard,Tweedie trees,40,2023-07-04,0.5281595,0.0379263,21
+dwd_germany,scattered_standard,Tweedie trees,40,2023-07-12,0.8813103,0.04881129,21
+dwd_germany,scattered_standard,Tweedie trees,40,2023-07-20,0.2733279,0.05158044,21
+dwd_germany,scattered_standard,Tweedie trees,40,2023-07-28,1.991565,0.03651061,21
+dwd_germany,scattered_standard,Tweedie trees,40,2023-08-05,2.074171,3.723393e-06,21
+dwd_germany,scattered_standard,Tweedie trees,40,2023-08-13,0.7502774,0.07169504,21
+dwd_germany,scattered_standard,Tweedie trees,40,2023-08-21,0.0005310069,0.000255733,21
+dwd_germany,scattered_standard,Tweedie trees,40,2023-08-29,1.850966,0.03077847,21
+dwd_germany,scattered_standard,Tweedie trees,40,2023-09-06,6.989471e-06,0.000249016,21
+dwd_germany,scattered_standard,Tweedie trees,40,2023-09-14,0.2005204,0.1702718,21
+dwd_germany,scattered_standard,Tweedie trees,40,2023-09-22,0.8208474,0.04627748,21
+dwd_germany,scattered_standard,Tweedie trees,40,2023-09-30,0.03072703,0.06265548,21
+dwd_germany,scattered_standard,Tweedie trees,40,2024-05-01,0,0,21
+dwd_germany,scattered_standard,Tweedie trees,40,2024-05-09,0.07558054,0.140972,21
+dwd_germany,scattered_standard,Tweedie trees,40,2024-05-17,2.184091,0.04663119,21
+dwd_germany,scattered_standard,Tweedie trees,40,2024-05-25,3.161694,0.05002291,21
+dwd_germany,scattered_standard,Tweedie trees,40,2024-06-02,2.666623,0.05345318,21
+dwd_germany,scattered_standard,Tweedie trees,40,2024-06-10,0.6716994,0.04407011,21
+dwd_germany,scattered_standard,Tweedie trees,40,2024-06-18,0.7025995,0.03100943,21
+dwd_germany,scattered_standard,Tweedie trees,40,2024-06-26,1.520438,0.05625598,21
+dwd_germany,scattered_standard,Tweedie trees,40,2024-07-04,0.8398609,0.04830516,21
+dwd_germany,scattered_standard,Tweedie trees,40,2024-07-12,3.115647,0.01943957,21
+dwd_germany,scattered_standard,Tweedie trees,40,2024-07-20,0.424727,0.06091168,21
+dwd_germany,scattered_standard,Tweedie trees,40,2024-07-28,0.5629803,0.02842815,21
+dwd_germany,scattered_standard,Tweedie trees,40,2024-08-05,0.02347128,0.09265704,21
+dwd_germany,scattered_standard,Tweedie trees,40,2024-08-13,1.168456,0.07796898,21
+dwd_germany,scattered_standard,Tweedie trees,40,2024-08-21,0.2252342,0.1008364,21
+dwd_germany,scattered_standard,Tweedie trees,40,2024-08-29,4.943469e-06,1.600687e-05,21
+dwd_germany,scattered_standard,Tweedie trees,40,2024-09-06,0.142682,0.140959,21
+dwd_germany,scattered_standard,Tweedie trees,40,2024-09-14,5.902743,0.08077888,21
+dwd_germany,scattered_standard,Tweedie trees,40,2024-09-22,0.003556002,0.0331791,21
+dwd_germany,scattered_standard,Tweedie trees,40,2024-09-30,0.9700551,0.03666311,21
+dwd_germany,scattered_standard,Tweedie trees,200,2022-05-01,0.1506867,0.2181714,21
+dwd_germany,scattered_standard,Tweedie trees,200,2022-05-09,0.2103548,0.02263277,21
+dwd_germany,scattered_standard,Tweedie trees,200,2022-05-17,0.01896336,0.09385638,21
+dwd_germany,scattered_standard,Tweedie trees,200,2022-05-25,0.3393953,0.09621415,21
+dwd_germany,scattered_standard,Tweedie trees,200,2022-06-02,0.1281372,0.125903,21
+dwd_germany,scattered_standard,Tweedie trees,200,2022-06-10,0.05713039,0.1427432,21
+dwd_germany,scattered_standard,Tweedie trees,200,2022-06-18,0,0,21
+dwd_germany,scattered_standard,Tweedie trees,200,2022-06-26,0.6722109,0.09378792,21
+dwd_germany,scattered_standard,Tweedie trees,200,2022-07-04,0.8450149,0.07807128,21
+dwd_germany,scattered_standard,Tweedie trees,200,2022-07-12,2.095888e-09,9.543409e-07,21
+dwd_germany,scattered_standard,Tweedie trees,200,2022-07-20,1.543536,0.1306433,21
+dwd_germany,scattered_standard,Tweedie trees,200,2022-07-28,0.7527426,0.1062318,21
+dwd_germany,scattered_standard,Tweedie trees,200,2022-08-05,1.157359,0.04865551,21
+dwd_germany,scattered_standard,Tweedie trees,200,2022-08-13,1.615934e-08,8.31004e-07,21
+dwd_germany,scattered_standard,Tweedie trees,200,2022-08-21,0.1311987,0.1315356,21
+dwd_germany,scattered_standard,Tweedie trees,200,2022-08-29,2.539009e-07,7.478521e-07,21
+dwd_germany,scattered_standard,Tweedie trees,200,2022-09-06,0.644691,0.0517188,21
+dwd_germany,scattered_standard,Tweedie trees,200,2022-09-14,2.680432,6.763262e-05,21
+dwd_germany,scattered_standard,Tweedie trees,200,2022-09-22,6.911912e-06,1.759075e-06,21
+dwd_germany,scattered_standard,Tweedie trees,200,2022-09-30,0.2636368,0.2313119,21
+dwd_germany,scattered_standard,Tweedie trees,200,2023-05-01,0.9181685,0.1635295,21
+dwd_germany,scattered_standard,Tweedie trees,200,2023-05-09,1.454813,0.02499923,21
+dwd_germany,scattered_standard,Tweedie trees,200,2023-05-17,0.4635965,0.1880735,21
+dwd_germany,scattered_standard,Tweedie trees,200,2023-05-25,0,0,21
+dwd_germany,scattered_standard,Tweedie trees,200,2023-06-02,1.688128e-08,8.319012e-07,21
+dwd_germany,scattered_standard,Tweedie trees,200,2023-06-10,0.6898928,0.14155,21
+dwd_germany,scattered_standard,Tweedie trees,200,2023-06-18,0.03799738,0.1064904,21
+dwd_germany,scattered_standard,Tweedie trees,200,2023-06-26,0.14146,0.1484836,21
+dwd_germany,scattered_standard,Tweedie trees,200,2023-07-04,0.5427447,0.03250871,21
+dwd_germany,scattered_standard,Tweedie trees,200,2023-07-12,0.9909329,0.03676831,21
+dwd_germany,scattered_standard,Tweedie trees,200,2023-07-20,0.2724926,0.1275544,21
+dwd_germany,scattered_standard,Tweedie trees,200,2023-07-28,1.915187,0.03288718,21
+dwd_germany,scattered_standard,Tweedie trees,200,2023-08-05,1.994216,2.801667e-05,21
+dwd_germany,scattered_standard,Tweedie trees,200,2023-08-13,0.7945164,0.06853149,21
+dwd_germany,scattered_standard,Tweedie trees,200,2023-08-21,5.188059e-07,5.637387e-06,21
+dwd_germany,scattered_standard,Tweedie trees,200,2023-08-29,1.914545,0.03745751,21
+dwd_germany,scattered_standard,Tweedie trees,200,2023-09-06,3.355228e-06,9.904222e-05,21
+dwd_germany,scattered_standard,Tweedie trees,200,2023-09-14,0.216306,0.1889606,21
+dwd_germany,scattered_standard,Tweedie trees,200,2023-09-22,0.8190886,0.04454577,21
+dwd_germany,scattered_standard,Tweedie trees,200,2023-09-30,0.04828341,0.08967465,21
+dwd_germany,scattered_standard,Tweedie trees,200,2024-05-01,0,0,21
+dwd_germany,scattered_standard,Tweedie trees,200,2024-05-09,0.0759752,0.1423436,21
+dwd_germany,scattered_standard,Tweedie trees,200,2024-05-17,2.224601,0.0463877,21
+dwd_germany,scattered_standard,Tweedie trees,200,2024-05-25,3.275064,0.1088613,21
+dwd_germany,scattered_standard,Tweedie trees,200,2024-06-02,2.670173,0.04896799,21
+dwd_germany,scattered_standard,Tweedie trees,200,2024-06-10,0.7029576,0.0246344,21
+dwd_germany,scattered_standard,Tweedie trees,200,2024-06-18,1.102011,0.06926616,21
+dwd_germany,scattered_standard,Tweedie trees,200,2024-06-26,1.381142,0.08784933,21
+dwd_germany,scattered_standard,Tweedie trees,200,2024-07-04,1.05146,0.04983725,21
+dwd_germany,scattered_standard,Tweedie trees,200,2024-07-12,3.446107,0.02105416,21
+dwd_germany,scattered_standard,Tweedie trees,200,2024-07-20,0.6331885,0.09077849,21
+dwd_germany,scattered_standard,Tweedie trees,200,2024-07-28,0.501563,0.05256424,21
+dwd_germany,scattered_standard,Tweedie trees,200,2024-08-05,0.02382074,0.09510184,21
+dwd_germany,scattered_standard,Tweedie trees,200,2024-08-13,1.599297,0.2036274,21
+dwd_germany,scattered_standard,Tweedie trees,200,2024-08-21,0.259171,0.08837916,21
+dwd_germany,scattered_standard,Tweedie trees,200,2024-08-29,1.008608e-08,5.974769e-09,21
+dwd_germany,scattered_standard,Tweedie trees,200,2024-09-06,0.1428474,0.1427673,21
+dwd_germany,scattered_standard,Tweedie trees,200,2024-09-14,4.726647,0.06969291,21
+dwd_germany,scattered_standard,Tweedie trees,200,2024-09-22,0.004302036,0.04326772,21
+dwd_germany,scattered_standard,Tweedie trees,200,2024-09-30,1.059595,0.03446163,21
+dwd_germany,spatial_gap_sparse,Sqrt Gaussian GP,0,2022-05-01,0.0491091,0.3469015,21
+dwd_germany,spatial_gap_sparse,Sqrt Gaussian GP,0,2022-05-09,0.002936076,0.222186,21
+dwd_germany,spatial_gap_sparse,Sqrt Gaussian GP,0,2022-05-17,0.00124164,0.2684922,21
+dwd_germany,spatial_gap_sparse,Sqrt Gaussian GP,0,2022-05-25,0.01782902,0.2448097,21
+dwd_germany,spatial_gap_sparse,Sqrt Gaussian GP,0,2022-06-02,0.01226395,0.3571327,21
+dwd_germany,spatial_gap_sparse,Sqrt Gaussian GP,0,2022-06-10,0.02838994,0.1792969,21
+dwd_germany,spatial_gap_sparse,Sqrt Gaussian GP,0,2022-06-18,0,0,21
+dwd_germany,spatial_gap_sparse,Sqrt Gaussian GP,0,2022-06-26,3.219929,3.645738e-24,21
+dwd_germany,spatial_gap_sparse,Sqrt Gaussian GP,0,2022-07-04,0.03245997,0.2231169,21
+dwd_germany,spatial_gap_sparse,Sqrt Gaussian GP,0,2022-07-12,0.00037552,0.2973146,21
+dwd_germany,spatial_gap_sparse,Sqrt Gaussian GP,0,2022-07-20,2.37992,1.701835e-10,21
+dwd_germany,spatial_gap_sparse,Sqrt Gaussian GP,0,2022-07-28,0.7346337,0.1088866,21
+dwd_germany,spatial_gap_sparse,Sqrt Gaussian GP,0,2022-08-05,0.8342451,0.1593197,21
+dwd_germany,spatial_gap_sparse,Sqrt Gaussian GP,0,2022-08-13,0,0,21
+dwd_germany,spatial_gap_sparse,Sqrt Gaussian GP,0,2022-08-21,0.005024485,0.3671383,21
+dwd_germany,spatial_gap_sparse,Sqrt Gaussian GP,0,2022-08-29,0.001369965,0.3422408,21
+dwd_germany,spatial_gap_sparse,Sqrt Gaussian GP,0,2022-09-06,0.519624,0.08121082,21
+dwd_germany,spatial_gap_sparse,Sqrt Gaussian GP,0,2022-09-14,3.718319,4.074922e-08,21
+dwd_germany,spatial_gap_sparse,Sqrt Gaussian GP,0,2022-09-22,0.002202863,0.38424,21
+dwd_germany,spatial_gap_sparse,Sqrt Gaussian GP,0,2022-09-30,0.5125752,0.2105914,21
+dwd_germany,spatial_gap_sparse,Sqrt Gaussian GP,0,2023-05-01,0.620319,0.1317219,21
+dwd_germany,spatial_gap_sparse,Sqrt Gaussian GP,0,2023-05-09,1.830264,2.997226e-12,21
+dwd_germany,spatial_gap_sparse,Sqrt Gaussian GP,0,2023-05-17,0.004891486,0.1632127,21
+dwd_germany,spatial_gap_sparse,Sqrt Gaussian GP,0,2023-05-25,0,0,21
+dwd_germany,spatial_gap_sparse,Sqrt Gaussian GP,0,2023-06-02,0,0,21
+dwd_germany,spatial_gap_sparse,Sqrt Gaussian GP,0,2023-06-10,0.01311636,0.2516606,21
+dwd_germany,spatial_gap_sparse,Sqrt Gaussian GP,0,2023-06-18,0.248632,0.2311257,21
+dwd_germany,spatial_gap_sparse,Sqrt Gaussian GP,0,2023-06-26,0.02361472,0.1740211,21
+dwd_germany,spatial_gap_sparse,Sqrt Gaussian GP,0,2023-07-04,1.155283,0.0006331289,21
+dwd_germany,spatial_gap_sparse,Sqrt Gaussian GP,0,2023-07-12,0.07660754,0.2168237,21
+dwd_germany,spatial_gap_sparse,Sqrt Gaussian GP,0,2023-07-20,0.07382448,0.1726606,21
+dwd_germany,spatial_gap_sparse,Sqrt Gaussian GP,0,2023-07-28,1.675927,0.07212099,21
+dwd_germany,spatial_gap_sparse,Sqrt Gaussian GP,0,2023-08-05,1.175825,1.03434e-05,21
+dwd_germany,spatial_gap_sparse,Sqrt Gaussian GP,0,2023-08-13,0.572811,0.1214734,21
+dwd_germany,spatial_gap_sparse,Sqrt Gaussian GP,0,2023-08-21,0.004294214,0.3010898,21
+dwd_germany,spatial_gap_sparse,Sqrt Gaussian GP,0,2023-08-29,1.115949,0.1610519,21
+dwd_germany,spatial_gap_sparse,Sqrt Gaussian GP,0,2023-09-06,0.000446854,0.3322871,21
+dwd_germany,spatial_gap_sparse,Sqrt Gaussian GP,0,2023-09-14,0.002663347,0.2661552,21
+dwd_germany,spatial_gap_sparse,Sqrt Gaussian GP,0,2023-09-22,0.4494829,0.04588788,21
+dwd_germany,spatial_gap_sparse,Sqrt Gaussian GP,0,2023-09-30,0.007912193,0.3940197,21
+dwd_germany,spatial_gap_sparse,Sqrt Gaussian GP,0,2024-05-01,0,0,21
+dwd_germany,spatial_gap_sparse,Sqrt Gaussian GP,0,2024-05-09,0.004625466,0.2801522,21
+dwd_germany,spatial_gap_sparse,Sqrt Gaussian GP,0,2024-05-17,9.041105,0.000250941,21
+dwd_germany,spatial_gap_sparse,Sqrt Gaussian GP,0,2024-05-25,0.7323906,0.1745914,21
+dwd_germany,spatial_gap_sparse,Sqrt Gaussian GP,0,2024-06-02,1.134567,0.1622318,21
+dwd_germany,spatial_gap_sparse,Sqrt Gaussian GP,0,2024-06-10,0.1566823,0.1415944,21
+dwd_germany,spatial_gap_sparse,Sqrt Gaussian GP,0,2024-06-18,0.783655,0.0965876,21
+dwd_germany,spatial_gap_sparse,Sqrt Gaussian GP,0,2024-06-26,4.893122,0.01535879,21
+dwd_germany,spatial_gap_sparse,Sqrt Gaussian GP,0,2024-07-04,1.000451,0.006155472,21
+dwd_germany,spatial_gap_sparse,Sqrt Gaussian GP,0,2024-07-12,1.221602,0.05999493,21
+dwd_germany,spatial_gap_sparse,Sqrt Gaussian GP,0,2024-07-20,0.1189686,0.2084659,21
+dwd_germany,spatial_gap_sparse,Sqrt Gaussian GP,0,2024-07-28,0.01023327,0.2973093,21
+dwd_germany,spatial_gap_sparse,Sqrt Gaussian GP,0,2024-08-05,0.005649571,0.3244513,21
+dwd_germany,spatial_gap_sparse,Sqrt Gaussian GP,0,2024-08-13,2.405001,0.1388107,21
+dwd_germany,spatial_gap_sparse,Sqrt Gaussian GP,0,2024-08-21,0.07910946,0.2578181,21
+dwd_germany,spatial_gap_sparse,Sqrt Gaussian GP,0,2024-08-29,0.8048226,0.2077449,21
+dwd_germany,spatial_gap_sparse,Sqrt Gaussian GP,0,2024-09-06,0.1475127,0.3263374,21
+dwd_germany,spatial_gap_sparse,Sqrt Gaussian GP,0,2024-09-14,0.115815,0.249917,21
+dwd_germany,spatial_gap_sparse,Sqrt Gaussian GP,0,2024-09-22,0.1676781,0.2536148,21
+dwd_germany,spatial_gap_sparse,Sqrt Gaussian GP,0,2024-09-30,1.207197,0.002388305,21
+dwd_germany,spatial_gap_sparse,Tweedie GPBoost,40,2022-05-01,0.08981824,0.1422054,21
+dwd_germany,spatial_gap_sparse,Tweedie GPBoost,40,2022-05-09,0.01594351,0.00727204,21
+dwd_germany,spatial_gap_sparse,Tweedie GPBoost,40,2022-05-17,0.00200453,0.008453759,21
+dwd_germany,spatial_gap_sparse,Tweedie GPBoost,40,2022-05-25,0.01398738,0.0846711,21
+dwd_germany,spatial_gap_sparse,Tweedie GPBoost,40,2022-06-02,0.00540186,0.0342303,21
+dwd_germany,spatial_gap_sparse,Tweedie GPBoost,40,2022-06-10,0.001556008,0.01109286,21
+dwd_germany,spatial_gap_sparse,Tweedie GPBoost,40,2022-06-18,0,0,21
+dwd_germany,spatial_gap_sparse,Tweedie GPBoost,40,2022-06-26,5.688796,0.04234496,21
+dwd_germany,spatial_gap_sparse,Tweedie GPBoost,40,2022-07-04,0.07256663,0.123686,21
+dwd_germany,spatial_gap_sparse,Tweedie GPBoost,40,2022-07-12,7.409463e-05,0.0009693393,21
+dwd_germany,spatial_gap_sparse,Tweedie GPBoost,40,2022-07-20,4.586131,3.389815e-09,21
+dwd_germany,spatial_gap_sparse,Tweedie GPBoost,40,2022-07-28,0.8860438,0.139212,21
+dwd_germany,spatial_gap_sparse,Tweedie GPBoost,40,2022-08-05,0.9480063,0.2403529,21
+dwd_germany,spatial_gap_sparse,Tweedie GPBoost,40,2022-08-13,0,0,21
+dwd_germany,spatial_gap_sparse,Tweedie GPBoost,40,2022-08-21,0.002702744,0.008259186,21
+dwd_germany,spatial_gap_sparse,Tweedie GPBoost,40,2022-08-29,0.0003233117,0.003028174,21
+dwd_germany,spatial_gap_sparse,Tweedie GPBoost,40,2022-09-06,0.5978963,0.07100145,21
+dwd_germany,spatial_gap_sparse,Tweedie GPBoost,40,2022-09-14,7.377138,1.099592e-15,21
+dwd_germany,spatial_gap_sparse,Tweedie GPBoost,40,2022-09-22,0.0005133392,0.00593529,21
+dwd_germany,spatial_gap_sparse,Tweedie GPBoost,40,2022-09-30,0.7162731,0.1642778,21
+dwd_germany,spatial_gap_sparse,Tweedie GPBoost,40,2023-05-01,0.5528513,0.296895,21
+dwd_germany,spatial_gap_sparse,Tweedie GPBoost,40,2023-05-09,2.977722,1.840218e-12,21
+dwd_germany,spatial_gap_sparse,Tweedie GPBoost,40,2023-05-17,0.007832693,0.04710814,21
+dwd_germany,spatial_gap_sparse,Tweedie GPBoost,40,2023-05-25,0,0,21
+dwd_germany,spatial_gap_sparse,Tweedie GPBoost,40,2023-06-02,0,0,21
+dwd_germany,spatial_gap_sparse,Tweedie GPBoost,40,2023-06-10,0.03868542,0.03243187,21
+dwd_germany,spatial_gap_sparse,Tweedie GPBoost,40,2023-06-18,0.1867591,0.148391,21
+dwd_germany,spatial_gap_sparse,Tweedie GPBoost,40,2023-06-26,0.02143981,0.03755009,21
+dwd_germany,spatial_gap_sparse,Tweedie GPBoost,40,2023-07-04,0.9775411,0.008648237,21
+dwd_germany,spatial_gap_sparse,Tweedie GPBoost,40,2023-07-12,0.1972567,0.2043879,21
+dwd_germany,spatial_gap_sparse,Tweedie GPBoost,40,2023-07-20,0.07737183,0.1035123,21
+dwd_germany,spatial_gap_sparse,Tweedie GPBoost,40,2023-07-28,2.884053,0.09518885,21
+dwd_germany,spatial_gap_sparse,Tweedie GPBoost,40,2023-08-05,1.483321,8.567885e-09,21
+dwd_germany,spatial_gap_sparse,Tweedie GPBoost,40,2023-08-13,1.207555,0.156514,21
+dwd_germany,spatial_gap_sparse,Tweedie GPBoost,40,2023-08-21,0.002789194,0.001563364,21
+dwd_germany,spatial_gap_sparse,Tweedie GPBoost,40,2023-08-29,1.11291,0.3025637,21
+dwd_germany,spatial_gap_sparse,Tweedie GPBoost,40,2023-09-06,8.065809e-05,0.0009603533,21
+dwd_germany,spatial_gap_sparse,Tweedie GPBoost,40,2023-09-14,0.000931117,0.003119758,21
+dwd_germany,spatial_gap_sparse,Tweedie GPBoost,40,2023-09-22,0.9137813,0.04761905,21
+dwd_germany,spatial_gap_sparse,Tweedie GPBoost,40,2023-09-30,0.009997777,0.06082329,21
+dwd_germany,spatial_gap_sparse,Tweedie GPBoost,40,2024-05-01,0,0,21
+dwd_germany,spatial_gap_sparse,Tweedie GPBoost,40,2024-05-09,0.00102975,0.009188298,21
+dwd_germany,spatial_gap_sparse,Tweedie GPBoost,40,2024-05-17,11.5883,1.203052e-05,21
+dwd_germany,spatial_gap_sparse,Tweedie GPBoost,40,2024-05-25,1.195415,0.1422404,21
+dwd_germany,spatial_gap_sparse,Tweedie GPBoost,40,2024-06-02,3.237752,0.259843,21
+dwd_germany,spatial_gap_sparse,Tweedie GPBoost,40,2024-06-10,0.1507336,0.1815501,21
+dwd_germany,spatial_gap_sparse,Tweedie GPBoost,40,2024-06-18,1.396024,0.1088816,21
+dwd_germany,spatial_gap_sparse,Tweedie GPBoost,40,2024-06-26,6.71245,0.07218976,21
+dwd_germany,spatial_gap_sparse,Tweedie GPBoost,40,2024-07-04,1.526172,0.01430161,21
+dwd_germany,spatial_gap_sparse,Tweedie GPBoost,40,2024-07-12,3.235737,0.4211314,21
+dwd_germany,spatial_gap_sparse,Tweedie GPBoost,40,2024-07-20,0.1059799,0.1657743,21
+dwd_germany,spatial_gap_sparse,Tweedie GPBoost,40,2024-07-28,0.03096083,0.1120637,21
+dwd_germany,spatial_gap_sparse,Tweedie GPBoost,40,2024-08-05,0.004627962,0.04585494,21
+dwd_germany,spatial_gap_sparse,Tweedie GPBoost,40,2024-08-13,4.717739,0.09540095,21
+dwd_germany,spatial_gap_sparse,Tweedie GPBoost,40,2024-08-21,0.1758517,0.1446107,21
+dwd_germany,spatial_gap_sparse,Tweedie GPBoost,40,2024-08-29,0.8034378,0.0900827,21
+dwd_germany,spatial_gap_sparse,Tweedie GPBoost,40,2024-09-06,0.1462854,0.1290661,21
+dwd_germany,spatial_gap_sparse,Tweedie GPBoost,40,2024-09-14,0.1097763,0.2243308,21
+dwd_germany,spatial_gap_sparse,Tweedie GPBoost,40,2024-09-22,0.2600221,0.1928007,21
+dwd_germany,spatial_gap_sparse,Tweedie GPBoost,40,2024-09-30,1.818046,4.873925e-05,21
+dwd_germany,spatial_gap_sparse,Tweedie GPBoost,200,2022-05-01,0.09008698,0.1405476,21
+dwd_germany,spatial_gap_sparse,Tweedie GPBoost,200,2022-05-09,0.003077483,0.002673279,21
+dwd_germany,spatial_gap_sparse,Tweedie GPBoost,200,2022-05-17,0.0005217883,0.003804849,21
+dwd_germany,spatial_gap_sparse,Tweedie GPBoost,200,2022-05-25,0.009529378,0.07442438,21
+dwd_germany,spatial_gap_sparse,Tweedie GPBoost,200,2022-06-02,0.00127479,0.01232417,21
+dwd_germany,spatial_gap_sparse,Tweedie GPBoost,200,2022-06-10,0.0001664324,0.002410372,21
+dwd_germany,spatial_gap_sparse,Tweedie GPBoost,200,2022-06-18,0,0,21
+dwd_germany,spatial_gap_sparse,Tweedie GPBoost,200,2022-06-26,6.762742,0.01302533,21
+dwd_germany,spatial_gap_sparse,Tweedie GPBoost,200,2022-07-04,0.003441392,0.0580047,21
+dwd_germany,spatial_gap_sparse,Tweedie GPBoost,200,2022-07-12,6.480094e-05,0.0008452425,21
+dwd_germany,spatial_gap_sparse,Tweedie GPBoost,200,2022-07-20,6.978913,4.392607e-26,21
+dwd_germany,spatial_gap_sparse,Tweedie GPBoost,200,2022-07-28,0.9258163,0.04723895,21
+dwd_germany,spatial_gap_sparse,Tweedie GPBoost,200,2022-08-05,1.427873,0.1933846,21
+dwd_germany,spatial_gap_sparse,Tweedie GPBoost,200,2022-08-13,0,0,21
+dwd_germany,spatial_gap_sparse,Tweedie GPBoost,200,2022-08-21,0.0008228046,0.004891761,21
+dwd_germany,spatial_gap_sparse,Tweedie GPBoost,200,2022-08-29,0.0001945319,0.001934996,21
+dwd_germany,spatial_gap_sparse,Tweedie GPBoost,200,2022-09-06,0.5836877,0.03741306,21
+dwd_germany,spatial_gap_sparse,Tweedie GPBoost,200,2022-09-14,7.724481,2.415695e-07,21
+dwd_germany,spatial_gap_sparse,Tweedie GPBoost,200,2022-09-22,0.0002726502,0.003558733,21
+dwd_germany,spatial_gap_sparse,Tweedie GPBoost,200,2022-09-30,0.67764,0.2279072,21
+dwd_germany,spatial_gap_sparse,Tweedie GPBoost,200,2023-05-01,0.5447723,0.3713674,21
+dwd_germany,spatial_gap_sparse,Tweedie GPBoost,200,2023-05-09,3.897834,1.738476e-20,21
+dwd_germany,spatial_gap_sparse,Tweedie GPBoost,200,2023-05-17,0.004975022,0.04581243,21
+dwd_germany,spatial_gap_sparse,Tweedie GPBoost,200,2023-05-25,0,0,21
+dwd_germany,spatial_gap_sparse,Tweedie GPBoost,200,2023-06-02,0,0,21
+dwd_germany,spatial_gap_sparse,Tweedie GPBoost,200,2023-06-10,0.00444414,0.007959075,21
+dwd_germany,spatial_gap_sparse,Tweedie GPBoost,200,2023-06-18,0.7198229,0.2130577,21
+dwd_germany,spatial_gap_sparse,Tweedie GPBoost,200,2023-06-26,0.00815955,0.01529113,21
+dwd_germany,spatial_gap_sparse,Tweedie GPBoost,200,2023-07-04,1.810957,0.005579524,21
+dwd_germany,spatial_gap_sparse,Tweedie GPBoost,200,2023-07-12,0.1294194,0.1127834,21
+dwd_germany,spatial_gap_sparse,Tweedie GPBoost,200,2023-07-20,0.08140588,0.07005328,21
+dwd_germany,spatial_gap_sparse,Tweedie GPBoost,200,2023-07-28,3.086395,0.0951487,21
+dwd_germany,spatial_gap_sparse,Tweedie GPBoost,200,2023-08-05,1.412329,3.485478e-10,21
+dwd_germany,spatial_gap_sparse,Tweedie GPBoost,200,2023-08-13,1.181722,0.06202588,21
+dwd_germany,spatial_gap_sparse,Tweedie GPBoost,200,2023-08-21,0.004583111,0.002693678,21
+dwd_germany,spatial_gap_sparse,Tweedie GPBoost,200,2023-08-29,1.489726,0.3083911,21
+dwd_germany,spatial_gap_sparse,Tweedie GPBoost,200,2023-09-06,6.62459e-05,0.0008159731,21
+dwd_germany,spatial_gap_sparse,Tweedie GPBoost,200,2023-09-14,0.0004044219,0.001837645,21
+dwd_germany,spatial_gap_sparse,Tweedie GPBoost,200,2023-09-22,1.004607,0.04761905,21
+dwd_germany,spatial_gap_sparse,Tweedie GPBoost,200,2023-09-30,0.01632256,0.1001219,21
+dwd_germany,spatial_gap_sparse,Tweedie GPBoost,200,2024-05-01,0,0,21
+dwd_germany,spatial_gap_sparse,Tweedie GPBoost,200,2024-05-09,0.0002466782,0.003075794,21
+dwd_germany,spatial_gap_sparse,Tweedie GPBoost,200,2024-05-17,11.53987,1.650173e-08,21
+dwd_germany,spatial_gap_sparse,Tweedie GPBoost,200,2024-05-25,1.162929,0.08836473,21
+dwd_germany,spatial_gap_sparse,Tweedie GPBoost,200,2024-06-02,3.685515,0.2932907,21
+dwd_germany,spatial_gap_sparse,Tweedie GPBoost,200,2024-06-10,0.1334344,0.1366655,21
+dwd_germany,spatial_gap_sparse,Tweedie GPBoost,200,2024-06-18,1.33949,0.07269894,21
+dwd_germany,spatial_gap_sparse,Tweedie GPBoost,200,2024-06-26,5.294204,0.01888722,21
+dwd_germany,spatial_gap_sparse,Tweedie GPBoost,200,2024-07-04,1.421552,0.002871856,21
+dwd_germany,spatial_gap_sparse,Tweedie GPBoost,200,2024-07-12,3.652844,0.4264127,21
+dwd_germany,spatial_gap_sparse,Tweedie GPBoost,200,2024-07-20,0.2069474,0.1295855,21
+dwd_germany,spatial_gap_sparse,Tweedie GPBoost,200,2024-07-28,0.002886266,0.04463695,21
+dwd_germany,spatial_gap_sparse,Tweedie GPBoost,200,2024-08-05,0.004559609,0.04552321,21
+dwd_germany,spatial_gap_sparse,Tweedie GPBoost,200,2024-08-13,4.363303,0.08234702,21
+dwd_germany,spatial_gap_sparse,Tweedie GPBoost,200,2024-08-21,0.20066,0.1230394,21
+dwd_germany,spatial_gap_sparse,Tweedie GPBoost,200,2024-08-29,0.804044,0.09055845,21
+dwd_germany,spatial_gap_sparse,Tweedie GPBoost,200,2024-09-06,0.1467193,0.1331532,21
+dwd_germany,spatial_gap_sparse,Tweedie GPBoost,200,2024-09-14,0.05684579,0.09987941,21
+dwd_germany,spatial_gap_sparse,Tweedie GPBoost,200,2024-09-22,0.2811833,0.2095182,21
+dwd_germany,spatial_gap_sparse,Tweedie GPBoost,200,2024-09-30,1.750401,6.304665e-06,21
+dwd_germany,spatial_gap_sparse,Tweedie trees,40,2022-05-01,0.05105261,0.1067653,21
+dwd_germany,spatial_gap_sparse,Tweedie trees,40,2022-05-09,1.241689e-05,5.67231e-05,21
+dwd_germany,spatial_gap_sparse,Tweedie trees,40,2022-05-17,2.342166e-06,5.635377e-05,21
+dwd_germany,spatial_gap_sparse,Tweedie trees,40,2022-05-25,0.01002767,0.06514455,21
+dwd_germany,spatial_gap_sparse,Tweedie trees,40,2022-06-02,0.0008085445,0.01108444,21
+dwd_germany,spatial_gap_sparse,Tweedie trees,40,2022-06-10,3.977527e-06,0.0002238425,21
+dwd_germany,spatial_gap_sparse,Tweedie trees,40,2022-06-18,0,0,21
+dwd_germany,spatial_gap_sparse,Tweedie trees,40,2022-06-26,4.244305,0.01624772,21
+dwd_germany,spatial_gap_sparse,Tweedie trees,40,2022-07-04,0.00685508,0.0264336,21
+dwd_germany,spatial_gap_sparse,Tweedie trees,40,2022-07-12,4.43773e-07,7.344195e-05,21
+dwd_germany,spatial_gap_sparse,Tweedie trees,40,2022-07-20,2.745637,0.00337798,21
+dwd_germany,spatial_gap_sparse,Tweedie trees,40,2022-07-28,0.9214803,0.06165361,21
+dwd_germany,spatial_gap_sparse,Tweedie trees,40,2022-08-05,0.6156442,0.2377816,21
+dwd_germany,spatial_gap_sparse,Tweedie trees,40,2022-08-13,0,0,21
+dwd_germany,spatial_gap_sparse,Tweedie trees,40,2022-08-21,1.2376e-05,0.0001368607,21
+dwd_germany,spatial_gap_sparse,Tweedie trees,40,2022-08-29,6.948071e-07,9.901256e-06,21
+dwd_germany,spatial_gap_sparse,Tweedie trees,40,2022-09-06,0.6377905,0.09486031,21
+dwd_germany,spatial_gap_sparse,Tweedie trees,40,2022-09-14,4.272517,4.987029e-05,21
+dwd_germany,spatial_gap_sparse,Tweedie trees,40,2022-09-22,2.329383e-06,3.755231e-05,21
+dwd_germany,spatial_gap_sparse,Tweedie trees,40,2022-09-30,0.5981191,0.1208196,21
+dwd_germany,spatial_gap_sparse,Tweedie trees,40,2023-05-01,0.6093613,0.2641836,21
+dwd_germany,spatial_gap_sparse,Tweedie trees,40,2023-05-09,3.001195,7.872771e-05,21
+dwd_germany,spatial_gap_sparse,Tweedie trees,40,2023-05-17,0.004688378,0.04649328,21
+dwd_germany,spatial_gap_sparse,Tweedie trees,40,2023-05-25,0,0,21
+dwd_germany,spatial_gap_sparse,Tweedie trees,40,2023-06-02,0,0,21
+dwd_germany,spatial_gap_sparse,Tweedie trees,40,2023-06-10,0.0001614652,0.001677059,21
+dwd_germany,spatial_gap_sparse,Tweedie trees,40,2023-06-18,0.2973621,0.1644702,21
+dwd_germany,spatial_gap_sparse,Tweedie trees,40,2023-06-26,0.009393928,0.01873901,21
+dwd_germany,spatial_gap_sparse,Tweedie trees,40,2023-07-04,1.0929,0.01589256,21
+dwd_germany,spatial_gap_sparse,Tweedie trees,40,2023-07-12,0.07456596,0.141238,21
+dwd_germany,spatial_gap_sparse,Tweedie trees,40,2023-07-20,0.07239553,0.07699559,21
+dwd_germany,spatial_gap_sparse,Tweedie trees,40,2023-07-28,1.830444,0.09308041,21
+dwd_germany,spatial_gap_sparse,Tweedie trees,40,2023-08-05,1.062321,2.162732e-05,21
+dwd_germany,spatial_gap_sparse,Tweedie trees,40,2023-08-13,0.5770409,0.1160292,21
+dwd_germany,spatial_gap_sparse,Tweedie trees,40,2023-08-21,1.982702e-05,9.222597e-05,21
+dwd_germany,spatial_gap_sparse,Tweedie trees,40,2023-08-29,1.418777,0.3770329,21
+dwd_germany,spatial_gap_sparse,Tweedie trees,40,2023-09-06,1.036743e-06,6.994182e-05,21
+dwd_germany,spatial_gap_sparse,Tweedie trees,40,2023-09-14,5.904104e-07,3.363606e-05,21
+dwd_germany,spatial_gap_sparse,Tweedie trees,40,2023-09-22,0.8869373,0.04733118,21
+dwd_germany,spatial_gap_sparse,Tweedie trees,40,2023-09-30,0.006089844,0.04963417,21
+dwd_germany,spatial_gap_sparse,Tweedie trees,40,2024-05-01,0,0,21
+dwd_germany,spatial_gap_sparse,Tweedie trees,40,2024-05-09,1.817336e-06,0.0001669576,21
+dwd_germany,spatial_gap_sparse,Tweedie trees,40,2024-05-17,11.73062,0.000456073,21
+dwd_germany,spatial_gap_sparse,Tweedie trees,40,2024-05-25,0.8213759,0.1477662,21
+dwd_germany,spatial_gap_sparse,Tweedie trees,40,2024-06-02,1.819949,0.2062036,21
+dwd_germany,spatial_gap_sparse,Tweedie trees,40,2024-06-10,0.1375435,0.1927589,21
+dwd_germany,spatial_gap_sparse,Tweedie trees,40,2024-06-18,1.009112,0.3572625,21
+dwd_germany,spatial_gap_sparse,Tweedie trees,40,2024-06-26,5.577144,0.12296,21
+dwd_germany,spatial_gap_sparse,Tweedie trees,40,2024-07-04,1.240408,0.003907821,21
+dwd_germany,spatial_gap_sparse,Tweedie trees,40,2024-07-12,4.141156,0.4108353,21
+dwd_germany,spatial_gap_sparse,Tweedie trees,40,2024-07-20,0.09834324,0.1471807,21
+dwd_germany,spatial_gap_sparse,Tweedie trees,40,2024-07-28,0.007947055,0.079577,21
+dwd_germany,spatial_gap_sparse,Tweedie trees,40,2024-08-05,0.004750281,0.04633046,21
+dwd_germany,spatial_gap_sparse,Tweedie trees,40,2024-08-13,3.560351,0.1629219,21
+dwd_germany,spatial_gap_sparse,Tweedie trees,40,2024-08-21,0.09756878,0.1093762,21
+dwd_germany,spatial_gap_sparse,Tweedie trees,40,2024-08-29,0.8047428,0.09410026,21
+dwd_germany,spatial_gap_sparse,Tweedie trees,40,2024-09-06,0.1474965,0.1411881,21
+dwd_germany,spatial_gap_sparse,Tweedie trees,40,2024-09-14,0.11191,0.1491941,21
+dwd_germany,spatial_gap_sparse,Tweedie trees,40,2024-09-22,0.2654321,0.2115054,21
+dwd_germany,spatial_gap_sparse,Tweedie trees,40,2024-09-30,1.671307,0.001558541,21
+dwd_germany,spatial_gap_sparse,Tweedie trees,200,2022-05-01,0.05332147,0.1065564,21
+dwd_germany,spatial_gap_sparse,Tweedie trees,200,2022-05-09,5.841369e-07,3.483662e-06,21
+dwd_germany,spatial_gap_sparse,Tweedie trees,200,2022-05-17,4.14739e-08,4.514056e-06,21
+dwd_germany,spatial_gap_sparse,Tweedie trees,200,2022-05-25,0.009204919,0.04523269,21
+dwd_germany,spatial_gap_sparse,Tweedie trees,200,2022-06-02,9.004595e-05,0.001616932,21
+dwd_germany,spatial_gap_sparse,Tweedie trees,200,2022-06-10,9.837791e-07,4.871932e-05,21
+dwd_germany,spatial_gap_sparse,Tweedie trees,200,2022-06-18,0,0,21
+dwd_germany,spatial_gap_sparse,Tweedie trees,200,2022-06-26,5.168494,0.114857,21
+dwd_germany,spatial_gap_sparse,Tweedie trees,200,2022-07-04,0.0006481154,0.003650668,21
+dwd_germany,spatial_gap_sparse,Tweedie trees,200,2022-07-12,4.43773e-07,7.344195e-05,21
+dwd_germany,spatial_gap_sparse,Tweedie trees,200,2022-07-20,2.936577,0.004381088,21
+dwd_germany,spatial_gap_sparse,Tweedie trees,200,2022-07-28,0.913003,0.06327746,21
+dwd_germany,spatial_gap_sparse,Tweedie trees,200,2022-08-05,0.4694283,0.1993879,21
+dwd_germany,spatial_gap_sparse,Tweedie trees,200,2022-08-13,0,0,21
+dwd_germany,spatial_gap_sparse,Tweedie trees,200,2022-08-21,1.346683e-06,2.089388e-05,21
+dwd_germany,spatial_gap_sparse,Tweedie trees,200,2022-08-29,2.038225e-07,4.007697e-06,21
+dwd_germany,spatial_gap_sparse,Tweedie trees,200,2022-09-06,0.7489226,0.157946,21
+dwd_germany,spatial_gap_sparse,Tweedie trees,200,2022-09-14,4.744029,0.0005207106,21
+dwd_germany,spatial_gap_sparse,Tweedie trees,200,2022-09-22,9.809923e-08,5.021114e-07,21
+dwd_germany,spatial_gap_sparse,Tweedie trees,200,2022-09-30,0.7856636,0.1475348,21
+dwd_germany,spatial_gap_sparse,Tweedie trees,200,2023-05-01,0.631297,0.2606117,21
+dwd_germany,spatial_gap_sparse,Tweedie trees,200,2023-05-09,3.005783,0.0002035979,21
+dwd_germany,spatial_gap_sparse,Tweedie trees,200,2023-05-17,0.004761919,0.04752616,21
+dwd_germany,spatial_gap_sparse,Tweedie trees,200,2023-05-25,0,0,21
+dwd_germany,spatial_gap_sparse,Tweedie trees,200,2023-06-02,0,0,21
+dwd_germany,spatial_gap_sparse,Tweedie trees,200,2023-06-10,1.270459e-06,5.088969e-05,21
+dwd_germany,spatial_gap_sparse,Tweedie trees,200,2023-06-18,0.2798713,0.2138382,21
+dwd_germany,spatial_gap_sparse,Tweedie trees,200,2023-06-26,0.008540574,0.02684992,21
+dwd_germany,spatial_gap_sparse,Tweedie trees,200,2023-07-04,1.077581,0.02434608,21
+dwd_germany,spatial_gap_sparse,Tweedie trees,200,2023-07-12,0.09405827,0.1038643,21
+dwd_germany,spatial_gap_sparse,Tweedie trees,200,2023-07-20,0.0673806,0.1039919,21
+dwd_germany,spatial_gap_sparse,Tweedie trees,200,2023-07-28,1.852555,0.08941147,21
+dwd_germany,spatial_gap_sparse,Tweedie trees,200,2023-08-05,1.223261,1.987242e-05,21
+dwd_germany,spatial_gap_sparse,Tweedie trees,200,2023-08-13,0.8227852,0.1058413,21
+dwd_germany,spatial_gap_sparse,Tweedie trees,200,2023-08-21,1.982702e-05,9.222597e-05,21
+dwd_germany,spatial_gap_sparse,Tweedie trees,200,2023-08-29,1.100409,0.2644805,21
+dwd_germany,spatial_gap_sparse,Tweedie trees,200,2023-09-06,1.036743e-06,6.994182e-05,21
+dwd_germany,spatial_gap_sparse,Tweedie trees,200,2023-09-14,2.549838e-08,4.697454e-06,21
+dwd_germany,spatial_gap_sparse,Tweedie trees,200,2023-09-22,0.8341806,0.04697064,21
+dwd_germany,spatial_gap_sparse,Tweedie trees,200,2023-09-30,0.00518835,0.04774695,21
+dwd_germany,spatial_gap_sparse,Tweedie trees,200,2024-05-01,0,0,21
+dwd_germany,spatial_gap_sparse,Tweedie trees,200,2024-05-09,1.61346e-08,1.62026e-06,21
+dwd_germany,spatial_gap_sparse,Tweedie trees,200,2024-05-17,9.921552,0.0007063933,21
+dwd_germany,spatial_gap_sparse,Tweedie trees,200,2024-05-25,0.8700926,0.1737577,21
+dwd_germany,spatial_gap_sparse,Tweedie trees,200,2024-06-02,2.794872,0.1784275,21
+dwd_germany,spatial_gap_sparse,Tweedie trees,200,2024-06-10,0.1435491,0.1813532,21
+dwd_germany,spatial_gap_sparse,Tweedie trees,200,2024-06-18,1.325544,0.4123496,21
+dwd_germany,spatial_gap_sparse,Tweedie trees,200,2024-06-26,4.532605,0.1742171,21
+dwd_germany,spatial_gap_sparse,Tweedie trees,200,2024-07-04,1.275649,0.0143593,21
+dwd_germany,spatial_gap_sparse,Tweedie trees,200,2024-07-12,4.010885,0.3935298,21
+dwd_germany,spatial_gap_sparse,Tweedie trees,200,2024-07-20,0.1084776,0.1941299,21
+dwd_germany,spatial_gap_sparse,Tweedie trees,200,2024-07-28,0.0018871,0.02836601,21
+dwd_germany,spatial_gap_sparse,Tweedie trees,200,2024-08-05,0.004757507,0.04724422,21
+dwd_germany,spatial_gap_sparse,Tweedie trees,200,2024-08-13,3.190166,0.164471,21
+dwd_germany,spatial_gap_sparse,Tweedie trees,200,2024-08-21,0.1073623,0.1108876,21
+dwd_germany,spatial_gap_sparse,Tweedie trees,200,2024-08-29,0.8047428,0.09410026,21
+dwd_germany,spatial_gap_sparse,Tweedie trees,200,2024-09-06,0.1475558,0.1415666,21
+dwd_germany,spatial_gap_sparse,Tweedie trees,200,2024-09-14,0.026838,0.06524472,21
+dwd_germany,spatial_gap_sparse,Tweedie trees,200,2024-09-22,0.2961377,0.2905114,21
+dwd_germany,spatial_gap_sparse,Tweedie trees,200,2024-09-30,1.914823,0.005308601,21
+dwd_germany,spatial_gap_standard,Sqrt Gaussian GP,0,2022-05-01,0.04518065,0.3233629,21
+dwd_germany,spatial_gap_standard,Sqrt Gaussian GP,0,2022-05-09,0.007618474,0.4513457,21
+dwd_germany,spatial_gap_standard,Sqrt Gaussian GP,0,2022-05-17,0.0130244,0.3140513,21
+dwd_germany,spatial_gap_standard,Sqrt Gaussian GP,0,2022-05-25,0.0157848,0.2196035,21
+dwd_germany,spatial_gap_standard,Sqrt Gaussian GP,0,2022-06-02,0.01074486,0.3017058,21
+dwd_germany,spatial_gap_standard,Sqrt Gaussian GP,0,2022-06-10,0.01586375,0.1526299,21
+dwd_germany,spatial_gap_standard,Sqrt Gaussian GP,0,2022-06-18,0,0,21
+dwd_germany,spatial_gap_standard,Sqrt Gaussian GP,0,2022-06-26,2.729886,9.042004e-10,21
+dwd_germany,spatial_gap_standard,Sqrt Gaussian GP,0,2022-07-04,0.01771767,0.1376435,21
+dwd_germany,spatial_gap_standard,Sqrt Gaussian GP,0,2022-07-12,0.0001541103,0.2638445,21
+dwd_germany,spatial_gap_standard,Sqrt Gaussian GP,0,2022-07-20,2.386951,7.652714e-10,21
+dwd_germany,spatial_gap_standard,Sqrt Gaussian GP,0,2022-07-28,0.5532113,0.1163851,21
+dwd_germany,spatial_gap_standard,Sqrt Gaussian GP,0,2022-08-05,0.7805006,0.162921,21
+dwd_germany,spatial_gap_standard,Sqrt Gaussian GP,0,2022-08-13,5.464896e-37,0.25,21
+dwd_germany,spatial_gap_standard,Sqrt Gaussian GP,0,2022-08-21,0.01467363,0.4678442,21
+dwd_germany,spatial_gap_standard,Sqrt Gaussian GP,0,2022-08-29,0.0005807317,0.2984693,21
+dwd_germany,spatial_gap_standard,Sqrt Gaussian GP,0,2022-09-06,0.5701399,0.07354246,21
+dwd_germany,spatial_gap_standard,Sqrt Gaussian GP,0,2022-09-14,3.809946,2.642127e-05,21
+dwd_germany,spatial_gap_standard,Sqrt Gaussian GP,0,2022-09-22,0.001234728,0.3597237,21
+dwd_germany,spatial_gap_standard,Sqrt Gaussian GP,0,2022-09-30,0.4517467,0.1930885,21
+dwd_germany,spatial_gap_standard,Sqrt Gaussian GP,0,2023-05-01,0.5329128,0.109733,21
+dwd_germany,spatial_gap_standard,Sqrt Gaussian GP,0,2023-05-09,1.709787,4.98358e-13,21
+dwd_germany,spatial_gap_standard,Sqrt Gaussian GP,0,2023-05-17,0.006295157,0.1747499,21
+dwd_germany,spatial_gap_standard,Sqrt Gaussian GP,0,2023-05-25,0,0,21
+dwd_germany,spatial_gap_standard,Sqrt Gaussian GP,0,2023-06-02,3.518949e-37,0.25,21
+dwd_germany,spatial_gap_standard,Sqrt Gaussian GP,0,2023-06-10,0.0146203,0.2763026,21
+dwd_germany,spatial_gap_standard,Sqrt Gaussian GP,0,2023-06-18,0.1340083,0.2304513,21
+dwd_germany,spatial_gap_standard,Sqrt Gaussian GP,0,2023-06-26,0.02681827,0.164136,21
+dwd_germany,spatial_gap_standard,Sqrt Gaussian GP,0,2023-07-04,0.8992843,0.0002398929,21
+dwd_germany,spatial_gap_standard,Sqrt Gaussian GP,0,2023-07-12,0.05539905,0.207935,21
+dwd_germany,spatial_gap_standard,Sqrt Gaussian GP,0,2023-07-20,0.07669736,0.3225464,21
+dwd_germany,spatial_gap_standard,Sqrt Gaussian GP,0,2023-07-28,1.592559,0.06270048,21
+dwd_germany,spatial_gap_standard,Sqrt Gaussian GP,0,2023-08-05,1.003258,4.526267e-06,21
+dwd_germany,spatial_gap_standard,Sqrt Gaussian GP,0,2023-08-13,0.5196665,0.1073676,21
+dwd_germany,spatial_gap_standard,Sqrt Gaussian GP,0,2023-08-21,0.001852477,0.2706892,21
+dwd_germany,spatial_gap_standard,Sqrt Gaussian GP,0,2023-08-29,1.020846,0.2172653,21
+dwd_germany,spatial_gap_standard,Sqrt Gaussian GP,0,2023-09-06,0.0003881879,0.3025193,21
+dwd_germany,spatial_gap_standard,Sqrt Gaussian GP,0,2023-09-14,0.002112317,0.1639987,21
+dwd_germany,spatial_gap_standard,Sqrt Gaussian GP,0,2023-09-22,0.4530602,0.04637035,21
+dwd_germany,spatial_gap_standard,Sqrt Gaussian GP,0,2023-09-30,0.01425368,0.4190122,21
+dwd_germany,spatial_gap_standard,Sqrt Gaussian GP,0,2024-05-01,0,0,21
+dwd_germany,spatial_gap_standard,Sqrt Gaussian GP,0,2024-05-09,0.002560311,0.2822023,21
+dwd_germany,spatial_gap_standard,Sqrt Gaussian GP,0,2024-05-17,8.077272,0.0001738735,21
+dwd_germany,spatial_gap_standard,Sqrt Gaussian GP,0,2024-05-25,0.5559416,0.1699358,21
+dwd_germany,spatial_gap_standard,Sqrt Gaussian GP,0,2024-06-02,1.02806,0.1260195,21
+dwd_germany,spatial_gap_standard,Sqrt Gaussian GP,0,2024-06-10,0.1570156,0.1712434,21
+dwd_germany,spatial_gap_standard,Sqrt Gaussian GP,0,2024-06-18,0.7554119,0.09319462,21
+dwd_germany,spatial_gap_standard,Sqrt Gaussian GP,0,2024-06-26,4.673725,0.01289541,21
+dwd_germany,spatial_gap_standard,Sqrt Gaussian GP,0,2024-07-04,1.01891,0.01136498,21
+dwd_germany,spatial_gap_standard,Sqrt Gaussian GP,0,2024-07-12,1.383464,0.08757292,21
+dwd_germany,spatial_gap_standard,Sqrt Gaussian GP,0,2024-07-20,0.1757876,0.1835414,21
+dwd_germany,spatial_gap_standard,Sqrt Gaussian GP,0,2024-07-28,0.01114787,0.2762631,21
+dwd_germany,spatial_gap_standard,Sqrt Gaussian GP,0,2024-08-05,0.00585198,0.3359966,21
+dwd_germany,spatial_gap_standard,Sqrt Gaussian GP,0,2024-08-13,2.738912,0.1335229,21
+dwd_germany,spatial_gap_standard,Sqrt Gaussian GP,0,2024-08-21,0.0727084,0.2811888,21
+dwd_germany,spatial_gap_standard,Sqrt Gaussian GP,0,2024-08-29,0.7973177,0.1803411,21
+dwd_germany,spatial_gap_standard,Sqrt Gaussian GP,0,2024-09-06,0.1478903,0.3917486,21
+dwd_germany,spatial_gap_standard,Sqrt Gaussian GP,0,2024-09-14,0.07793408,0.2431885,21
+dwd_germany,spatial_gap_standard,Sqrt Gaussian GP,0,2024-09-22,0.1651021,0.1929685,21
+dwd_germany,spatial_gap_standard,Sqrt Gaussian GP,0,2024-09-30,1.236294,0.001255142,21
+dwd_germany,spatial_gap_standard,Tweedie GPBoost,40,2022-05-01,0.06809285,0.1428922,21
+dwd_germany,spatial_gap_standard,Tweedie GPBoost,40,2022-05-09,0.002674152,0.002014778,21
+dwd_germany,spatial_gap_standard,Tweedie GPBoost,40,2022-05-17,0.0008051281,0.003634566,21
+dwd_germany,spatial_gap_standard,Tweedie GPBoost,40,2022-05-25,0.009120889,0.04974565,21
+dwd_germany,spatial_gap_standard,Tweedie GPBoost,40,2022-06-02,0.01017204,0.04587098,21
+dwd_germany,spatial_gap_standard,Tweedie GPBoost,40,2022-06-10,0.0002435022,0.001816948,21
+dwd_germany,spatial_gap_standard,Tweedie GPBoost,40,2022-06-18,0,0,21
+dwd_germany,spatial_gap_standard,Tweedie GPBoost,40,2022-06-26,5.764369,0.0009684817,21
+dwd_germany,spatial_gap_standard,Tweedie GPBoost,40,2022-07-04,0.0071833,0.0481626,21
+dwd_germany,spatial_gap_standard,Tweedie GPBoost,40,2022-07-12,3.215663e-05,0.0003204863,21
+dwd_germany,spatial_gap_standard,Tweedie GPBoost,40,2022-07-20,2.697656,5.649647e-07,21
+dwd_germany,spatial_gap_standard,Tweedie GPBoost,40,2022-07-28,0.3852536,0.1192892,21
+dwd_germany,spatial_gap_standard,Tweedie GPBoost,40,2022-08-05,0.7788724,0.2032364,21
+dwd_germany,spatial_gap_standard,Tweedie GPBoost,40,2022-08-13,0.0001625361,0.0003412856,21
+dwd_germany,spatial_gap_standard,Tweedie GPBoost,40,2022-08-21,0.001027961,0.00468557,21
+dwd_germany,spatial_gap_standard,Tweedie GPBoost,40,2022-08-29,9.600634e-05,0.0007656546,21
+dwd_germany,spatial_gap_standard,Tweedie GPBoost,40,2022-09-06,0.5048171,0.08167941,21
+dwd_germany,spatial_gap_standard,Tweedie GPBoost,40,2022-09-14,4.392963,4.794202e-07,21
+dwd_germany,spatial_gap_standard,Tweedie GPBoost,40,2022-09-22,0.0003815558,0.004088215,21
+dwd_germany,spatial_gap_standard,Tweedie GPBoost,40,2022-09-30,0.5577849,0.09353993,21
+dwd_germany,spatial_gap_standard,Tweedie GPBoost,40,2023-05-01,0.6166011,0.1551705,21
+dwd_germany,spatial_gap_standard,Tweedie GPBoost,40,2023-05-09,3.693883,6.417898e-24,21
+dwd_germany,spatial_gap_standard,Tweedie GPBoost,40,2023-05-17,0.004751865,0.04556048,21
+dwd_germany,spatial_gap_standard,Tweedie GPBoost,40,2023-05-25,0,0,21
+dwd_germany,spatial_gap_standard,Tweedie GPBoost,40,2023-06-02,0.0001026235,0.000376284,21
+dwd_germany,spatial_gap_standard,Tweedie GPBoost,40,2023-06-10,0.0145723,0.03662012,21
+dwd_germany,spatial_gap_standard,Tweedie GPBoost,40,2023-06-18,0.1653253,0.1367718,21
+dwd_germany,spatial_gap_standard,Tweedie GPBoost,40,2023-06-26,0.01083995,0.02258362,21
+dwd_germany,spatial_gap_standard,Tweedie GPBoost,40,2023-07-04,0.9644545,1.918796e-05,21
+dwd_germany,spatial_gap_standard,Tweedie GPBoost,40,2023-07-12,0.13431,0.1357363,21
+dwd_germany,spatial_gap_standard,Tweedie GPBoost,40,2023-07-20,0.07006309,0.1177209,21
+dwd_germany,spatial_gap_standard,Tweedie GPBoost,40,2023-07-28,1.9209,0.07911196,21
+dwd_germany,spatial_gap_standard,Tweedie GPBoost,40,2023-08-05,1.694625,4.930534e-10,21
+dwd_germany,spatial_gap_standard,Tweedie GPBoost,40,2023-08-13,0.8193013,0.1707777,21
+dwd_germany,spatial_gap_standard,Tweedie GPBoost,40,2023-08-21,0.001346278,0.0007120481,21
+dwd_germany,spatial_gap_standard,Tweedie GPBoost,40,2023-08-29,0.9290648,0.4116281,21
+dwd_germany,spatial_gap_standard,Tweedie GPBoost,40,2023-09-06,8.031809e-05,0.0008395597,21
+dwd_germany,spatial_gap_standard,Tweedie GPBoost,40,2023-09-14,0.000950266,0.004184036,21
+dwd_germany,spatial_gap_standard,Tweedie GPBoost,40,2023-09-22,0.8701366,0.04761893,21
+dwd_germany,spatial_gap_standard,Tweedie GPBoost,40,2023-09-30,0.01639404,0.1055586,21
+dwd_germany,spatial_gap_standard,Tweedie GPBoost,40,2024-05-01,0,0,21
+dwd_germany,spatial_gap_standard,Tweedie GPBoost,40,2024-05-09,0.0001207002,0.001432674,21
+dwd_germany,spatial_gap_standard,Tweedie GPBoost,40,2024-05-17,6.65525,4.165506e-11,21
+dwd_germany,spatial_gap_standard,Tweedie GPBoost,40,2024-05-25,1.199812,0.1324479,21
+dwd_germany,spatial_gap_standard,Tweedie GPBoost,40,2024-06-02,2.611356,0.2752699,21
+dwd_germany,spatial_gap_standard,Tweedie GPBoost,40,2024-06-10,0.1793982,0.1915916,21
+dwd_germany,spatial_gap_standard,Tweedie GPBoost,40,2024-06-18,1.69368,0.1252604,21
+dwd_germany,spatial_gap_standard,Tweedie GPBoost,40,2024-06-26,5.350023,0.03636722,21
+dwd_germany,spatial_gap_standard,Tweedie GPBoost,40,2024-07-04,1.144017,0.002135917,21
+dwd_germany,spatial_gap_standard,Tweedie GPBoost,40,2024-07-12,3.248328,0.417904,21
+dwd_germany,spatial_gap_standard,Tweedie GPBoost,40,2024-07-20,0.3640513,0.189736,21
+dwd_germany,spatial_gap_standard,Tweedie GPBoost,40,2024-07-28,0.009484793,0.04450835,21
+dwd_germany,spatial_gap_standard,Tweedie GPBoost,40,2024-08-05,0.004653651,0.04586861,21
+dwd_germany,spatial_gap_standard,Tweedie GPBoost,40,2024-08-13,4.901682,0.09728853,21
+dwd_germany,spatial_gap_standard,Tweedie GPBoost,40,2024-08-21,0.1177401,0.120932,21
+dwd_germany,spatial_gap_standard,Tweedie GPBoost,40,2024-08-29,0.8021446,0.09065182,21
+dwd_germany,spatial_gap_standard,Tweedie GPBoost,40,2024-09-06,0.1453265,0.1255499,21
+dwd_germany,spatial_gap_standard,Tweedie GPBoost,40,2024-09-14,0.02535298,0.1272376,21
+dwd_germany,spatial_gap_standard,Tweedie GPBoost,40,2024-09-22,0.156954,0.1416485,21
+dwd_germany,spatial_gap_standard,Tweedie GPBoost,40,2024-09-30,1.986389,4.277396e-05,21
+dwd_germany,spatial_gap_standard,Tweedie GPBoost,200,2022-05-01,0.08239495,0.1850628,21
+dwd_germany,spatial_gap_standard,Tweedie GPBoost,200,2022-05-09,0.001061934,0.001757043,21
+dwd_germany,spatial_gap_standard,Tweedie GPBoost,200,2022-05-17,0.00036175,0.003829234,21
+dwd_germany,spatial_gap_standard,Tweedie GPBoost,200,2022-05-25,0.009477088,0.0498946,21
+dwd_germany,spatial_gap_standard,Tweedie GPBoost,200,2022-06-02,0.0005304386,0.009223967,21
+dwd_germany,spatial_gap_standard,Tweedie GPBoost,200,2022-06-10,0.0001354866,0.001388217,21
+dwd_germany,spatial_gap_standard,Tweedie GPBoost,200,2022-06-18,0,0,21
+dwd_germany,spatial_gap_standard,Tweedie GPBoost,200,2022-06-26,6.478976,4.421643e-08,21
+dwd_germany,spatial_gap_standard,Tweedie GPBoost,200,2022-07-04,0.001078997,0.02064084,21
+dwd_germany,spatial_gap_standard,Tweedie GPBoost,200,2022-07-12,2.168097e-05,0.0002734372,21
+dwd_germany,spatial_gap_standard,Tweedie GPBoost,200,2022-07-20,3.052476,1.194828e-23,21
+dwd_germany,spatial_gap_standard,Tweedie GPBoost,200,2022-07-28,0.6355056,0.05209941,21
+dwd_germany,spatial_gap_standard,Tweedie GPBoost,200,2022-08-05,0.5105444,0.2406263,21
+dwd_germany,spatial_gap_standard,Tweedie GPBoost,200,2022-08-13,0.0001077939,0.0002953081,21
+dwd_germany,spatial_gap_standard,Tweedie GPBoost,200,2022-08-21,0.0005162131,0.005456393,21
+dwd_germany,spatial_gap_standard,Tweedie GPBoost,200,2022-08-29,6.899468e-05,0.0006493906,21
+dwd_germany,spatial_gap_standard,Tweedie GPBoost,200,2022-09-06,1.000135,0.01180265,21
+dwd_germany,spatial_gap_standard,Tweedie GPBoost,200,2022-09-14,6.194321,3.529609e-10,21
+dwd_germany,spatial_gap_standard,Tweedie GPBoost,200,2022-09-22,0.0003683628,0.004587382,21
+dwd_germany,spatial_gap_standard,Tweedie GPBoost,200,2022-09-30,0.8602728,0.09693385,21
+dwd_germany,spatial_gap_standard,Tweedie GPBoost,200,2023-05-01,0.601925,0.1689265,21
+dwd_germany,spatial_gap_standard,Tweedie GPBoost,200,2023-05-09,5.620968,1.246085e-13,21
+dwd_germany,spatial_gap_standard,Tweedie GPBoost,200,2023-05-17,0.00463071,0.04561857,21
+dwd_germany,spatial_gap_standard,Tweedie GPBoost,200,2023-05-25,0,0,21
+dwd_germany,spatial_gap_standard,Tweedie GPBoost,200,2023-06-02,7.028245e-05,0.0003096692,21
+dwd_germany,spatial_gap_standard,Tweedie GPBoost,200,2023-06-10,0.0008193254,0.008186374,21
+dwd_germany,spatial_gap_standard,Tweedie GPBoost,200,2023-06-18,0.3251245,0.1450659,21
+dwd_germany,spatial_gap_standard,Tweedie GPBoost,200,2023-06-26,0.08053961,0.004701403,21
+dwd_germany,spatial_gap_standard,Tweedie GPBoost,200,2023-07-04,1.281813,6.030222e-09,21
+dwd_germany,spatial_gap_standard,Tweedie GPBoost,200,2023-07-12,0.06723826,0.130554,21
+dwd_germany,spatial_gap_standard,Tweedie GPBoost,200,2023-07-20,0.03672098,0.09942787,21
+dwd_germany,spatial_gap_standard,Tweedie GPBoost,200,2023-07-28,2.170176,0.09443679,21
+dwd_germany,spatial_gap_standard,Tweedie GPBoost,200,2023-08-05,4.487288,4.494609e-10,21
+dwd_germany,spatial_gap_standard,Tweedie GPBoost,200,2023-08-13,0.7181216,0.1733593,21
+dwd_germany,spatial_gap_standard,Tweedie GPBoost,200,2023-08-21,0.00144654,0.0008882141,21
+dwd_germany,spatial_gap_standard,Tweedie GPBoost,200,2023-08-29,0.902073,0.3322221,21
+dwd_germany,spatial_gap_standard,Tweedie GPBoost,200,2023-09-06,5.144005e-05,0.0006764979,21
+dwd_germany,spatial_gap_standard,Tweedie GPBoost,200,2023-09-14,0.0003680133,0.002808282,21
+dwd_germany,spatial_gap_standard,Tweedie GPBoost,200,2023-09-22,0.5430972,0.04760917,21
+dwd_germany,spatial_gap_standard,Tweedie GPBoost,200,2023-09-30,0.1048045,0.3246218,21
+dwd_germany,spatial_gap_standard,Tweedie GPBoost,200,2024-05-01,0,0,21
+dwd_germany,spatial_gap_standard,Tweedie GPBoost,200,2024-05-09,9.483651e-05,0.00122093,21
+dwd_germany,spatial_gap_standard,Tweedie GPBoost,200,2024-05-17,11.12363,3.510554e-14,21
+dwd_germany,spatial_gap_standard,Tweedie GPBoost,200,2024-05-25,1.056102,0.1268482,21
+dwd_germany,spatial_gap_standard,Tweedie GPBoost,200,2024-06-02,0.9450386,0.1925902,21
+dwd_germany,spatial_gap_standard,Tweedie GPBoost,200,2024-06-10,0.1586712,0.1584666,21
+dwd_germany,spatial_gap_standard,Tweedie GPBoost,200,2024-06-18,1.397771,0.1329029,21
+dwd_germany,spatial_gap_standard,Tweedie GPBoost,200,2024-06-26,5.958561,0.001869233,21
+dwd_germany,spatial_gap_standard,Tweedie GPBoost,200,2024-07-04,1.452372,0.001432936,21
+dwd_germany,spatial_gap_standard,Tweedie GPBoost,200,2024-07-12,2.852245,0.3533244,21
+dwd_germany,spatial_gap_standard,Tweedie GPBoost,200,2024-07-20,0.1875452,0.1125829,21
+dwd_germany,spatial_gap_standard,Tweedie GPBoost,200,2024-07-28,0.0007236634,0.02307079,21
+dwd_germany,spatial_gap_standard,Tweedie GPBoost,200,2024-08-05,0.00465863,0.04571683,21
+dwd_germany,spatial_gap_standard,Tweedie GPBoost,200,2024-08-13,5.115044,0.1207264,21
+dwd_germany,spatial_gap_standard,Tweedie GPBoost,200,2024-08-21,0.1918598,0.1182676,21
+dwd_germany,spatial_gap_standard,Tweedie GPBoost,200,2024-08-29,0.8025383,0.09005874,21
+dwd_germany,spatial_gap_standard,Tweedie GPBoost,200,2024-09-06,0.1462495,0.1295046,21
+dwd_germany,spatial_gap_standard,Tweedie GPBoost,200,2024-09-14,0.02617626,0.147435,21
+dwd_germany,spatial_gap_standard,Tweedie GPBoost,200,2024-09-22,0.1765744,0.09605349,21
+dwd_germany,spatial_gap_standard,Tweedie GPBoost,200,2024-09-30,2.213841,6.528955e-07,21
+dwd_germany,spatial_gap_standard,Tweedie trees,40,2022-05-01,0.06033259,0.1115734,21
+dwd_germany,spatial_gap_standard,Tweedie trees,40,2022-05-09,3.374437e-05,0.001412279,21
+dwd_germany,spatial_gap_standard,Tweedie trees,40,2022-05-17,2.921521e-05,0.000792548,21
+dwd_germany,spatial_gap_standard,Tweedie trees,40,2022-05-25,0.009345121,0.05365806,21
+dwd_germany,spatial_gap_standard,Tweedie trees,40,2022-06-02,0.0006480077,0.005027042,21
+dwd_germany,spatial_gap_standard,Tweedie trees,40,2022-06-10,5.463054e-07,2.143352e-05,21
+dwd_germany,spatial_gap_standard,Tweedie trees,40,2022-06-18,0,0,21
+dwd_germany,spatial_gap_standard,Tweedie trees,40,2022-06-26,4.19067,0.01390783,21
+dwd_germany,spatial_gap_standard,Tweedie trees,40,2022-07-04,0.003138215,0.03219464,21
+dwd_germany,spatial_gap_standard,Tweedie trees,40,2022-07-12,3.028617e-08,6.176868e-06,21
+dwd_germany,spatial_gap_standard,Tweedie trees,40,2022-07-20,2.596799,0.0002750508,21
+dwd_germany,spatial_gap_standard,Tweedie trees,40,2022-07-28,0.3619332,0.0595089,21
+dwd_germany,spatial_gap_standard,Tweedie trees,40,2022-08-05,0.3987765,0.2012646,21
+dwd_germany,spatial_gap_standard,Tweedie trees,40,2022-08-13,5.351354e-08,2.440648e-06,21
+dwd_germany,spatial_gap_standard,Tweedie trees,40,2022-08-21,3.505322e-05,0.001085597,21
+dwd_germany,spatial_gap_standard,Tweedie trees,40,2022-08-29,2.468881e-08,4.5139e-08,21
+dwd_germany,spatial_gap_standard,Tweedie trees,40,2022-09-06,0.6386231,0.0397019,21
+dwd_germany,spatial_gap_standard,Tweedie trees,40,2022-09-14,3.247085,8.810048e-06,21
+dwd_germany,spatial_gap_standard,Tweedie trees,40,2022-09-22,1.098595e-06,5.500675e-06,21
+dwd_germany,spatial_gap_standard,Tweedie trees,40,2022-09-30,0.604463,0.1006705,21
+dwd_germany,spatial_gap_standard,Tweedie trees,40,2023-05-01,0.5577804,0.178709,21
+dwd_germany,spatial_gap_standard,Tweedie trees,40,2023-05-09,2.528438,2.739814e-05,21
+dwd_germany,spatial_gap_standard,Tweedie trees,40,2023-05-17,0.004706539,0.04664559,21
+dwd_germany,spatial_gap_standard,Tweedie trees,40,2023-05-25,0,0,21
+dwd_germany,spatial_gap_standard,Tweedie trees,40,2023-06-02,1.999046e-08,2.508901e-06,21
+dwd_germany,spatial_gap_standard,Tweedie trees,40,2023-06-10,0.0004715031,0.003832962,21
+dwd_germany,spatial_gap_standard,Tweedie trees,40,2023-06-18,0.1417259,0.1300591,21
+dwd_germany,spatial_gap_standard,Tweedie trees,40,2023-06-26,0.01111359,0.01073623,21
+dwd_germany,spatial_gap_standard,Tweedie trees,40,2023-07-04,1.04247,0.003870413,21
+dwd_germany,spatial_gap_standard,Tweedie trees,40,2023-07-12,0.05372745,0.1323342,21
+dwd_germany,spatial_gap_standard,Tweedie trees,40,2023-07-20,0.05719453,0.07279838,21
+dwd_germany,spatial_gap_standard,Tweedie trees,40,2023-07-28,1.572282,0.07525415,21
+dwd_germany,spatial_gap_standard,Tweedie trees,40,2023-08-05,0.9766366,3.70115e-06,21
+dwd_germany,spatial_gap_standard,Tweedie trees,40,2023-08-13,0.6472259,0.09472738,21
+dwd_germany,spatial_gap_standard,Tweedie trees,40,2023-08-21,1.177343e-06,7.472782e-06,21
+dwd_germany,spatial_gap_standard,Tweedie trees,40,2023-08-29,1.341118,0.3216395,21
+dwd_germany,spatial_gap_standard,Tweedie trees,40,2023-09-06,3.106146e-08,9.234537e-06,21
+dwd_germany,spatial_gap_standard,Tweedie trees,40,2023-09-14,3.307127e-06,7.66621e-05,21
+dwd_germany,spatial_gap_standard,Tweedie trees,40,2023-09-22,0.5947342,0.04733911,21
+dwd_germany,spatial_gap_standard,Tweedie trees,40,2023-09-30,0.00702664,0.05202434,21
+dwd_germany,spatial_gap_standard,Tweedie trees,40,2024-05-01,0,0,21
+dwd_germany,spatial_gap_standard,Tweedie trees,40,2024-05-09,4.324854e-07,4.554062e-05,21
+dwd_germany,spatial_gap_standard,Tweedie trees,40,2024-05-17,11.16858,0.0003787758,21
+dwd_germany,spatial_gap_standard,Tweedie trees,40,2024-05-25,0.3199346,0.1194905,21
+dwd_germany,spatial_gap_standard,Tweedie trees,40,2024-06-02,1.28959,0.2387316,21
+dwd_germany,spatial_gap_standard,Tweedie trees,40,2024-06-10,0.126945,0.1060286,21
+dwd_germany,spatial_gap_standard,Tweedie trees,40,2024-06-18,0.754078,0.1733804,21
+dwd_germany,spatial_gap_standard,Tweedie trees,40,2024-06-26,5.153026,0.03232036,21
+dwd_germany,spatial_gap_standard,Tweedie trees,40,2024-07-04,1.026595,0.01818264,21
+dwd_germany,spatial_gap_standard,Tweedie trees,40,2024-07-12,2.296755,0.3938477,21
+dwd_germany,spatial_gap_standard,Tweedie trees,40,2024-07-20,0.1023396,0.148452,21
+dwd_germany,spatial_gap_standard,Tweedie trees,40,2024-07-28,0.0004880141,0.02324146,21
+dwd_germany,spatial_gap_standard,Tweedie trees,40,2024-08-05,0.00475708,0.04729618,21
+dwd_germany,spatial_gap_standard,Tweedie trees,40,2024-08-13,3.219683,0.1443063,21
+dwd_germany,spatial_gap_standard,Tweedie trees,40,2024-08-21,0.1279699,0.1140951,21
+dwd_germany,spatial_gap_standard,Tweedie trees,40,2024-08-29,0.8034132,0.08865348,21
+dwd_germany,spatial_gap_standard,Tweedie trees,40,2024-09-06,0.1470823,0.1393468,21
+dwd_germany,spatial_gap_standard,Tweedie trees,40,2024-09-14,0.03510053,0.07297087,21
+dwd_germany,spatial_gap_standard,Tweedie trees,40,2024-09-22,0.221247,0.1789013,21
+dwd_germany,spatial_gap_standard,Tweedie trees,40,2024-09-30,1.591314,0.002836191,21
+dwd_germany,spatial_gap_standard,Tweedie trees,200,2022-05-01,0.06402875,0.1156711,21
+dwd_germany,spatial_gap_standard,Tweedie trees,200,2022-05-09,1.685933e-09,2.430377e-06,21
+dwd_germany,spatial_gap_standard,Tweedie trees,200,2022-05-17,6.413058e-09,5.998171e-08,21
+dwd_germany,spatial_gap_standard,Tweedie trees,200,2022-05-25,0.00951506,0.0461362,21
+dwd_germany,spatial_gap_standard,Tweedie trees,200,2022-06-02,0.0001004439,0.0005736424,21
+dwd_germany,spatial_gap_standard,Tweedie trees,200,2022-06-10,1.330496e-09,1.942455e-08,21
+dwd_germany,spatial_gap_standard,Tweedie trees,200,2022-06-18,0,0,21
+dwd_germany,spatial_gap_standard,Tweedie trees,200,2022-06-26,4.227449,0.09428584,21
+dwd_germany,spatial_gap_standard,Tweedie trees,200,2022-07-04,2.35396e-06,0.0002400673,21
+dwd_germany,spatial_gap_standard,Tweedie trees,200,2022-07-12,8.793774e-09,2.291046e-06,21
+dwd_germany,spatial_gap_standard,Tweedie trees,200,2022-07-20,3.043022,0.002060868,21
+dwd_germany,spatial_gap_standard,Tweedie trees,200,2022-07-28,0.5244956,0.08352216,21
+dwd_germany,spatial_gap_standard,Tweedie trees,200,2022-08-05,0.3346231,0.1537998,21
+dwd_germany,spatial_gap_standard,Tweedie trees,200,2022-08-13,1.762071e-08,8.104934e-07,21
+dwd_germany,spatial_gap_standard,Tweedie trees,200,2022-08-21,3.540232e-07,1.018912e-05,21
+dwd_germany,spatial_gap_standard,Tweedie trees,200,2022-08-29,0,1.79098e-09,21
+dwd_germany,spatial_gap_standard,Tweedie trees,200,2022-09-06,0.7233093,0.1409113,21
+dwd_germany,spatial_gap_standard,Tweedie trees,200,2022-09-14,3.539526,0.0002625368,21
+dwd_germany,spatial_gap_standard,Tweedie trees,200,2022-09-22,5.209631e-08,8.302742e-08,21
+dwd_germany,spatial_gap_standard,Tweedie trees,200,2022-09-30,0.6625517,0.1319894,21
+dwd_germany,spatial_gap_standard,Tweedie trees,200,2023-05-01,0.6278999,0.1812,21
+dwd_germany,spatial_gap_standard,Tweedie trees,200,2023-05-09,2.580858,6.424155e-05,21
+dwd_germany,spatial_gap_standard,Tweedie trees,200,2023-05-17,0.004761906,0.04760574,21
+dwd_germany,spatial_gap_standard,Tweedie trees,200,2023-05-25,0,0,21
+dwd_germany,spatial_gap_standard,Tweedie trees,200,2023-06-02,8.663979e-09,8.319012e-07,21
+dwd_germany,spatial_gap_standard,Tweedie trees,200,2023-06-10,5.022902e-07,4.573253e-06,21
+dwd_germany,spatial_gap_standard,Tweedie trees,200,2023-06-18,0.2200593,0.2358768,21
+dwd_germany,spatial_gap_standard,Tweedie trees,200,2023-06-26,0.008115664,0.03008685,21
+dwd_germany,spatial_gap_standard,Tweedie trees,200,2023-07-04,1.219117,0.008091909,21
+dwd_germany,spatial_gap_standard,Tweedie trees,200,2023-07-12,0.06033246,0.1081381,21
+dwd_germany,spatial_gap_standard,Tweedie trees,200,2023-07-20,0.06648955,0.1027674,21
+dwd_germany,spatial_gap_standard,Tweedie trees,200,2023-07-28,1.594073,0.05506678,21
+dwd_germany,spatial_gap_standard,Tweedie trees,200,2023-08-05,1.248582,7.053953e-05,21
+dwd_germany,spatial_gap_standard,Tweedie trees,200,2023-08-13,0.7062691,0.06056006,21
+dwd_germany,spatial_gap_standard,Tweedie trees,200,2023-08-21,9.539573e-08,1.754355e-06,21
+dwd_germany,spatial_gap_standard,Tweedie trees,200,2023-08-29,1.157588,0.1558958,21
+dwd_germany,spatial_gap_standard,Tweedie trees,200,2023-09-06,1.347568e-09,4.776323e-07,21
+dwd_germany,spatial_gap_standard,Tweedie trees,200,2023-09-14,1.161791e-09,1.105683e-08,21
+dwd_germany,spatial_gap_standard,Tweedie trees,200,2023-09-22,0.6644589,0.04731795,21
+dwd_germany,spatial_gap_standard,Tweedie trees,200,2023-09-30,0.004790417,0.04694646,21
+dwd_germany,spatial_gap_standard,Tweedie trees,200,2024-05-01,0,0,21
+dwd_germany,spatial_gap_standard,Tweedie trees,200,2024-05-09,6.179245e-11,5.538008e-09,21
+dwd_germany,spatial_gap_standard,Tweedie trees,200,2024-05-17,9.667266,0.0007250345,21
+dwd_germany,spatial_gap_standard,Tweedie trees,200,2024-05-25,0.4571543,0.1381431,21
+dwd_germany,spatial_gap_standard,Tweedie trees,200,2024-06-02,1.121801,0.1928866,21
+dwd_germany,spatial_gap_standard,Tweedie trees,200,2024-06-10,0.1166677,0.1172484,21
+dwd_germany,spatial_gap_standard,Tweedie trees,200,2024-06-18,0.8451271,0.3153381,21
+dwd_germany,spatial_gap_standard,Tweedie trees,200,2024-06-26,5.235232,0.07176353,21
+dwd_germany,spatial_gap_standard,Tweedie trees,200,2024-07-04,1.080428,0.03848248,21
+dwd_germany,spatial_gap_standard,Tweedie trees,200,2024-07-12,2.368217,0.3103189,21
+dwd_germany,spatial_gap_standard,Tweedie trees,200,2024-07-20,0.1083415,0.2100626,21
+dwd_germany,spatial_gap_standard,Tweedie trees,200,2024-07-28,1.601584e-06,0.0003579072,21
+dwd_germany,spatial_gap_standard,Tweedie trees,200,2024-08-05,0.004761919,0.04761579,21
+dwd_germany,spatial_gap_standard,Tweedie trees,200,2024-08-13,4.195776,0.3414934,21
+dwd_germany,spatial_gap_standard,Tweedie trees,200,2024-08-21,0.1714998,0.121229,21
+dwd_germany,spatial_gap_standard,Tweedie trees,200,2024-08-29,0.8045922,0.09362339,21
+dwd_germany,spatial_gap_standard,Tweedie trees,200,2024-09-06,0.1476181,0.1427405,21
+dwd_germany,spatial_gap_standard,Tweedie trees,200,2024-09-14,0.004761212,0.01551072,21
+dwd_germany,spatial_gap_standard,Tweedie trees,200,2024-09-22,0.2836337,0.2934827,21
+dwd_germany,spatial_gap_standard,Tweedie trees,200,2024-09-30,1.543502,0.007031007,21
+noaa_arizona,scattered_sparse,Sqrt Gaussian GP,0,2022-07-01,0.5373011,0.42343,16
+noaa_arizona,scattered_sparse,Sqrt Gaussian GP,0,2022-07-06,0.03877289,0.3034734,16
+noaa_arizona,scattered_sparse,Sqrt Gaussian GP,0,2022-07-11,0.9637621,0.3913028,16
+noaa_arizona,scattered_sparse,Sqrt Gaussian GP,0,2022-07-16,0.2100192,0.3636989,15
+noaa_arizona,scattered_sparse,Sqrt Gaussian GP,0,2022-07-21,0.532334,0.2617802,16
+noaa_arizona,scattered_sparse,Sqrt Gaussian GP,0,2022-07-26,4.303291,0.1672777,17
+noaa_arizona,scattered_sparse,Sqrt Gaussian GP,0,2022-07-31,1.60033,0.1474266,15
+noaa_arizona,scattered_sparse,Sqrt Gaussian GP,0,2022-08-05,0.7333118,0.3668573,16
+noaa_arizona,scattered_sparse,Sqrt Gaussian GP,0,2022-08-10,1.875433,0.2560066,16
+noaa_arizona,scattered_sparse,Sqrt Gaussian GP,0,2022-08-15,4.578568,0.1804625,16
+noaa_arizona,scattered_sparse,Sqrt Gaussian GP,0,2022-08-20,7.366823,0.1241756,17
+noaa_arizona,scattered_sparse,Sqrt Gaussian GP,0,2022-08-25,1.368765,0.3045853,17
+noaa_arizona,scattered_sparse,Sqrt Gaussian GP,0,2022-08-30,0,0,16
+noaa_arizona,scattered_sparse,Sqrt Gaussian GP,0,2022-09-04,0.1006049,0.2980425,15
+noaa_arizona,scattered_sparse,Sqrt Gaussian GP,0,2022-09-09,0.2832505,0.349889,16
+noaa_arizona,scattered_sparse,Sqrt Gaussian GP,0,2022-09-14,1.524002,0.2177843,16
+noaa_arizona,scattered_sparse,Sqrt Gaussian GP,0,2022-09-19,0.03125,0.0625,16
+noaa_arizona,scattered_sparse,Sqrt Gaussian GP,0,2022-09-24,1.912946,0.4469149,16
+noaa_arizona,scattered_sparse,Sqrt Gaussian GP,0,2022-09-29,0.1275561,0.3518445,16
+noaa_arizona,scattered_sparse,Sqrt Gaussian GP,0,2023-07-01,0,0,16
+noaa_arizona,scattered_sparse,Sqrt Gaussian GP,0,2023-07-06,0,0,15
+noaa_arizona,scattered_sparse,Sqrt Gaussian GP,0,2023-07-11,1.633609,0.4194655,15
+noaa_arizona,scattered_sparse,Sqrt Gaussian GP,0,2023-07-16,1.054988,0.2195381,15
+noaa_arizona,scattered_sparse,Sqrt Gaussian GP,0,2023-07-21,0.05712013,0.2736419,15
+noaa_arizona,scattered_sparse,Sqrt Gaussian GP,0,2023-07-26,0.03512031,0.3772231,16
+noaa_arizona,scattered_sparse,Sqrt Gaussian GP,0,2023-07-31,2.395722,0.4447237,15
+noaa_arizona,scattered_sparse,Sqrt Gaussian GP,0,2023-08-05,0,0,15
+noaa_arizona,scattered_sparse,Sqrt Gaussian GP,0,2023-08-10,4.120634,0.2513222,16
+noaa_arizona,scattered_sparse,Sqrt Gaussian GP,0,2023-08-15,2.299727,0.1793806,16
+noaa_arizona,scattered_sparse,Sqrt Gaussian GP,0,2023-08-20,0.7999255,0.1816182,16
+noaa_arizona,scattered_sparse,Sqrt Gaussian GP,0,2023-08-25,0.2522926,0.3505375,16
+noaa_arizona,scattered_sparse,Sqrt Gaussian GP,0,2023-08-30,0.525,0.0625,16
+noaa_arizona,scattered_sparse,Sqrt Gaussian GP,0,2023-09-04,0.2710009,0.4128694,16
+noaa_arizona,scattered_sparse,Sqrt Gaussian GP,0,2023-09-09,0,0,16
+noaa_arizona,scattered_sparse,Sqrt Gaussian GP,0,2023-09-14,0.8349086,0.2137569,17
+noaa_arizona,scattered_sparse,Sqrt Gaussian GP,0,2023-09-19,0,0,16
+noaa_arizona,scattered_sparse,Sqrt Gaussian GP,0,2023-09-24,0.0225297,0.3277015,17
+noaa_arizona,scattered_sparse,Sqrt Gaussian GP,0,2023-09-29,0,0,17
+noaa_arizona,scattered_sparse,Sqrt Gaussian GP,0,2024-07-01,3.291365,0.09769982,16
+noaa_arizona,scattered_sparse,Sqrt Gaussian GP,0,2024-07-06,0.3081138,0.2681227,15
+noaa_arizona,scattered_sparse,Sqrt Gaussian GP,0,2024-07-11,0.1909141,0.1912443,16
+noaa_arizona,scattered_sparse,Sqrt Gaussian GP,0,2024-07-16,0.8111886,0.196668,16
+noaa_arizona,scattered_sparse,Sqrt Gaussian GP,0,2024-07-21,2.042364,0.2099297,15
+noaa_arizona,scattered_sparse,Sqrt Gaussian GP,0,2024-07-26,2.194815,0.0488856,16
+noaa_arizona,scattered_sparse,Sqrt Gaussian GP,0,2024-07-31,0.01928836,0.28796,16
+noaa_arizona,scattered_sparse,Sqrt Gaussian GP,0,2024-08-05,0.2997003,0.3286651,15
+noaa_arizona,scattered_sparse,Sqrt Gaussian GP,0,2024-08-10,0.1370406,0.2705306,15
+noaa_arizona,scattered_sparse,Sqrt Gaussian GP,0,2024-08-15,0.01875,0.0625,16
+noaa_arizona,scattered_sparse,Sqrt Gaussian GP,0,2024-08-20,3.109554,0.1570269,16
+noaa_arizona,scattered_sparse,Sqrt Gaussian GP,0,2024-08-25,0.6694472,0.5467975,16
+noaa_arizona,scattered_sparse,Sqrt Gaussian GP,0,2024-08-30,1.333263,0.3430293,16
+noaa_arizona,scattered_sparse,Sqrt Gaussian GP,0,2024-09-04,0,0,16
+noaa_arizona,scattered_sparse,Sqrt Gaussian GP,0,2024-09-09,0,0,15
+noaa_arizona,scattered_sparse,Sqrt Gaussian GP,0,2024-09-14,0,0,16
+noaa_arizona,scattered_sparse,Sqrt Gaussian GP,0,2024-09-19,0,0,16
+noaa_arizona,scattered_sparse,Sqrt Gaussian GP,0,2024-09-24,0,0,16
+noaa_arizona,scattered_sparse,Sqrt Gaussian GP,0,2024-09-29,0,0,16
+noaa_arizona,scattered_sparse,Tweedie GPBoost,40,2022-07-01,0.4460937,0.1915697,16
+noaa_arizona,scattered_sparse,Tweedie GPBoost,40,2022-07-06,0.04467009,0.03237118,16
+noaa_arizona,scattered_sparse,Tweedie GPBoost,40,2022-07-11,0.6554488,0.1051233,16
+noaa_arizona,scattered_sparse,Tweedie GPBoost,40,2022-07-16,0.2536502,0.1080478,15
+noaa_arizona,scattered_sparse,Tweedie GPBoost,40,2022-07-21,0.5265971,0.1471955,16
+noaa_arizona,scattered_sparse,Tweedie GPBoost,40,2022-07-26,4.407461,0.1723927,17
+noaa_arizona,scattered_sparse,Tweedie GPBoost,40,2022-07-31,1.703443,0.1543075,15
+noaa_arizona,scattered_sparse,Tweedie GPBoost,40,2022-08-05,0.6682879,0.2280045,16
+noaa_arizona,scattered_sparse,Tweedie GPBoost,40,2022-08-10,3.099618,0.1787624,16
+noaa_arizona,scattered_sparse,Tweedie GPBoost,40,2022-08-15,4.957841,0.2711937,16
+noaa_arizona,scattered_sparse,Tweedie GPBoost,40,2022-08-20,6.939888,0.1114953,17
+noaa_arizona,scattered_sparse,Tweedie GPBoost,40,2022-08-25,1.60999,0.1839503,17
+noaa_arizona,scattered_sparse,Tweedie GPBoost,40,2022-08-30,0,0,16
+noaa_arizona,scattered_sparse,Tweedie GPBoost,40,2022-09-04,0.09811912,0.06313301,15
+noaa_arizona,scattered_sparse,Tweedie GPBoost,40,2022-09-09,0.2261537,0.07965141,16
+noaa_arizona,scattered_sparse,Tweedie GPBoost,40,2022-09-14,1.888634,0.1896268,16
+noaa_arizona,scattered_sparse,Tweedie GPBoost,40,2022-09-19,0.03125,0.0625,16
+noaa_arizona,scattered_sparse,Tweedie GPBoost,40,2022-09-24,1.932997,0.202094,16
+noaa_arizona,scattered_sparse,Tweedie GPBoost,40,2022-09-29,0.3809173,0.1046571,16
+noaa_arizona,scattered_sparse,Tweedie GPBoost,40,2023-07-01,0,0,16
+noaa_arizona,scattered_sparse,Tweedie GPBoost,40,2023-07-06,0,0,15
+noaa_arizona,scattered_sparse,Tweedie GPBoost,40,2023-07-11,0.7669494,0.1050028,15
+noaa_arizona,scattered_sparse,Tweedie GPBoost,40,2023-07-16,0.9051417,0.1622242,15
+noaa_arizona,scattered_sparse,Tweedie GPBoost,40,2023-07-21,0.05666344,0.08094697,15
+noaa_arizona,scattered_sparse,Tweedie GPBoost,40,2023-07-26,0.0190103,0.05919435,16
+noaa_arizona,scattered_sparse,Tweedie GPBoost,40,2023-07-31,1.943051,0.2410734,15
+noaa_arizona,scattered_sparse,Tweedie GPBoost,40,2023-08-05,0,0,15
+noaa_arizona,scattered_sparse,Tweedie GPBoost,40,2023-08-10,4.800207,0.1268686,16
+noaa_arizona,scattered_sparse,Tweedie GPBoost,40,2023-08-15,2.606573,0.2442997,16
+noaa_arizona,scattered_sparse,Tweedie GPBoost,40,2023-08-20,0.9828889,0.1500029,16
+noaa_arizona,scattered_sparse,Tweedie GPBoost,40,2023-08-25,0.4769845,0.1112258,16
+noaa_arizona,scattered_sparse,Tweedie GPBoost,40,2023-08-30,0.525,0.0625,16
+noaa_arizona,scattered_sparse,Tweedie GPBoost,40,2023-09-04,0.2676617,0.05927611,16
+noaa_arizona,scattered_sparse,Tweedie GPBoost,40,2023-09-09,0,0,16
+noaa_arizona,scattered_sparse,Tweedie GPBoost,40,2023-09-14,1.739446,0.218261,17
+noaa_arizona,scattered_sparse,Tweedie GPBoost,40,2023-09-19,0,0,16
+noaa_arizona,scattered_sparse,Tweedie GPBoost,40,2023-09-24,0.02836653,0.05506614,17
+noaa_arizona,scattered_sparse,Tweedie GPBoost,40,2023-09-29,0,0,17
+noaa_arizona,scattered_sparse,Tweedie GPBoost,40,2024-07-01,6.519611,0.104087,16
+noaa_arizona,scattered_sparse,Tweedie GPBoost,40,2024-07-06,0.3954877,0.06229948,15
+noaa_arizona,scattered_sparse,Tweedie GPBoost,40,2024-07-11,0.1999139,0.2281666,16
+noaa_arizona,scattered_sparse,Tweedie GPBoost,40,2024-07-16,0.810583,0.1300854,16
+noaa_arizona,scattered_sparse,Tweedie GPBoost,40,2024-07-21,3.418815,0.2057922,15
+noaa_arizona,scattered_sparse,Tweedie GPBoost,40,2024-07-26,3.458395,0.1477769,16
+noaa_arizona,scattered_sparse,Tweedie GPBoost,40,2024-07-31,0.01967534,0.05724558,16
+noaa_arizona,scattered_sparse,Tweedie GPBoost,40,2024-08-05,0.2995911,0.1914315,15
+noaa_arizona,scattered_sparse,Tweedie GPBoost,40,2024-08-10,0.1380608,0.1623679,15
+noaa_arizona,scattered_sparse,Tweedie GPBoost,40,2024-08-15,0.01875,0.0625,16
+noaa_arizona,scattered_sparse,Tweedie GPBoost,40,2024-08-20,1.149498,0.3129087,16
+noaa_arizona,scattered_sparse,Tweedie GPBoost,40,2024-08-25,0.5029696,0.2427076,16
+noaa_arizona,scattered_sparse,Tweedie GPBoost,40,2024-08-30,1.323642,0.1095952,16
+noaa_arizona,scattered_sparse,Tweedie GPBoost,40,2024-09-04,0,0,16
+noaa_arizona,scattered_sparse,Tweedie GPBoost,40,2024-09-09,0,0,15
+noaa_arizona,scattered_sparse,Tweedie GPBoost,40,2024-09-14,0,0,16
+noaa_arizona,scattered_sparse,Tweedie GPBoost,40,2024-09-19,0,0,16
+noaa_arizona,scattered_sparse,Tweedie GPBoost,40,2024-09-24,0,0,16
+noaa_arizona,scattered_sparse,Tweedie GPBoost,40,2024-09-29,0,0,16
+noaa_arizona,scattered_sparse,Tweedie GPBoost,200,2022-07-01,0.5290011,0.2059632,16
+noaa_arizona,scattered_sparse,Tweedie GPBoost,200,2022-07-06,0.06642257,0.04267881,16
+noaa_arizona,scattered_sparse,Tweedie GPBoost,200,2022-07-11,0.7272977,0.09578921,16
+noaa_arizona,scattered_sparse,Tweedie GPBoost,200,2022-07-16,0.2331431,0.1008423,15
+noaa_arizona,scattered_sparse,Tweedie GPBoost,200,2022-07-21,0.7858909,0.1275343,16
+noaa_arizona,scattered_sparse,Tweedie GPBoost,200,2022-07-26,4.152789,0.14834,17
+noaa_arizona,scattered_sparse,Tweedie GPBoost,200,2022-07-31,2.420554,0.1334124,15
+noaa_arizona,scattered_sparse,Tweedie GPBoost,200,2022-08-05,0.6736537,0.2455495,16
+noaa_arizona,scattered_sparse,Tweedie GPBoost,200,2022-08-10,3.974118,0.2016327,16
+noaa_arizona,scattered_sparse,Tweedie GPBoost,200,2022-08-15,4.625165,0.2359025,16
+noaa_arizona,scattered_sparse,Tweedie GPBoost,200,2022-08-20,8.248642,0.08544775,17
+noaa_arizona,scattered_sparse,Tweedie GPBoost,200,2022-08-25,1.462836,0.1587249,17
+noaa_arizona,scattered_sparse,Tweedie GPBoost,200,2022-08-30,0,0,16
+noaa_arizona,scattered_sparse,Tweedie GPBoost,200,2022-09-04,0.09920758,0.06335593,15
+noaa_arizona,scattered_sparse,Tweedie GPBoost,200,2022-09-09,0.1854256,0.09940742,16
+noaa_arizona,scattered_sparse,Tweedie GPBoost,200,2022-09-14,3.429204,0.1451597,16
+noaa_arizona,scattered_sparse,Tweedie GPBoost,200,2022-09-19,0.03125,0.0625,16
+noaa_arizona,scattered_sparse,Tweedie GPBoost,200,2022-09-24,2.522536,0.3119588,16
+noaa_arizona,scattered_sparse,Tweedie GPBoost,200,2022-09-29,0.3857736,0.1047267,16
+noaa_arizona,scattered_sparse,Tweedie GPBoost,200,2023-07-01,0,0,16
+noaa_arizona,scattered_sparse,Tweedie GPBoost,200,2023-07-06,0,0,15
+noaa_arizona,scattered_sparse,Tweedie GPBoost,200,2023-07-11,0.7080998,0.08565346,15
+noaa_arizona,scattered_sparse,Tweedie GPBoost,200,2023-07-16,0.8262991,0.1348885,15
+noaa_arizona,scattered_sparse,Tweedie GPBoost,200,2023-07-21,0.07856759,0.09793327,15
+noaa_arizona,scattered_sparse,Tweedie GPBoost,200,2023-07-26,0.02041214,0.0601707,16
+noaa_arizona,scattered_sparse,Tweedie GPBoost,200,2023-07-31,1.622826,0.2716596,15
+noaa_arizona,scattered_sparse,Tweedie GPBoost,200,2023-08-05,0,0,15
+noaa_arizona,scattered_sparse,Tweedie GPBoost,200,2023-08-10,4.750742,0.09486385,16
+noaa_arizona,scattered_sparse,Tweedie GPBoost,200,2023-08-15,2.630053,0.2203177,16
+noaa_arizona,scattered_sparse,Tweedie GPBoost,200,2023-08-20,0.706424,0.1153026,16
+noaa_arizona,scattered_sparse,Tweedie GPBoost,200,2023-08-25,0.5066599,0.1302514,16
+noaa_arizona,scattered_sparse,Tweedie GPBoost,200,2023-08-30,0.525,0.0625,16
+noaa_arizona,scattered_sparse,Tweedie GPBoost,200,2023-09-04,0.2675555,0.05957806,16
+noaa_arizona,scattered_sparse,Tweedie GPBoost,200,2023-09-09,0,0,16
+noaa_arizona,scattered_sparse,Tweedie GPBoost,200,2023-09-14,1.736278,0.1821153,17
+noaa_arizona,scattered_sparse,Tweedie GPBoost,200,2023-09-19,0,0,16
+noaa_arizona,scattered_sparse,Tweedie GPBoost,200,2023-09-24,0.02683984,0.05313841,17
+noaa_arizona,scattered_sparse,Tweedie GPBoost,200,2023-09-29,0,0,17
+noaa_arizona,scattered_sparse,Tweedie GPBoost,200,2024-07-01,7.331706,0.08695674,16
+noaa_arizona,scattered_sparse,Tweedie GPBoost,200,2024-07-06,0.383822,0.06088295,15
+noaa_arizona,scattered_sparse,Tweedie GPBoost,200,2024-07-11,0.1919884,0.2182252,16
+noaa_arizona,scattered_sparse,Tweedie GPBoost,200,2024-07-16,0.920007,0.07674187,16
+noaa_arizona,scattered_sparse,Tweedie GPBoost,200,2024-07-21,3.574221,0.1969682,15
+noaa_arizona,scattered_sparse,Tweedie GPBoost,200,2024-07-26,3.426094,0.1023463,16
+noaa_arizona,scattered_sparse,Tweedie GPBoost,200,2024-07-31,0.02074516,0.054439,16
+noaa_arizona,scattered_sparse,Tweedie GPBoost,200,2024-08-05,0.3645463,0.1876286,15
+noaa_arizona,scattered_sparse,Tweedie GPBoost,200,2024-08-10,0.1050779,0.1286065,15
+noaa_arizona,scattered_sparse,Tweedie GPBoost,200,2024-08-15,0.01875,0.0625,16
+noaa_arizona,scattered_sparse,Tweedie GPBoost,200,2024-08-20,1.110345,0.3102875,16
+noaa_arizona,scattered_sparse,Tweedie GPBoost,200,2024-08-25,0.5311622,0.2335968,16
+noaa_arizona,scattered_sparse,Tweedie GPBoost,200,2024-08-30,1.354688,0.1318139,16
+noaa_arizona,scattered_sparse,Tweedie GPBoost,200,2024-09-04,0,0,16
+noaa_arizona,scattered_sparse,Tweedie GPBoost,200,2024-09-09,0,0,15
+noaa_arizona,scattered_sparse,Tweedie GPBoost,200,2024-09-14,0,0,16
+noaa_arizona,scattered_sparse,Tweedie GPBoost,200,2024-09-19,0,0,16
+noaa_arizona,scattered_sparse,Tweedie GPBoost,200,2024-09-24,0,0,16
+noaa_arizona,scattered_sparse,Tweedie GPBoost,200,2024-09-29,0,0,16
+noaa_arizona,scattered_sparse,Tweedie trees,40,2022-07-01,0.272354,0.1029796,16
+noaa_arizona,scattered_sparse,Tweedie trees,40,2022-07-06,0.01787233,0.009821459,16
+noaa_arizona,scattered_sparse,Tweedie trees,40,2022-07-11,0.653593,0.1218194,16
+noaa_arizona,scattered_sparse,Tweedie trees,40,2022-07-16,0.08038658,0.06085591,15
+noaa_arizona,scattered_sparse,Tweedie trees,40,2022-07-21,0.4369465,0.1230232,16
+noaa_arizona,scattered_sparse,Tweedie trees,40,2022-07-26,3.876901,0.1717742,17
+noaa_arizona,scattered_sparse,Tweedie trees,40,2022-07-31,1.640161,0.1569121,15
+noaa_arizona,scattered_sparse,Tweedie trees,40,2022-08-05,0.6325987,0.2213074,16
+noaa_arizona,scattered_sparse,Tweedie trees,40,2022-08-10,2.241125,0.2525865,16
+noaa_arizona,scattered_sparse,Tweedie trees,40,2022-08-15,4.69638,0.3732724,16
+noaa_arizona,scattered_sparse,Tweedie trees,40,2022-08-20,7.003251,0.1076295,17
+noaa_arizona,scattered_sparse,Tweedie trees,40,2022-08-25,1.492715,0.2154786,17
+noaa_arizona,scattered_sparse,Tweedie trees,40,2022-08-30,0,0,16
+noaa_arizona,scattered_sparse,Tweedie trees,40,2022-09-04,0.09893942,0.06345795,15
+noaa_arizona,scattered_sparse,Tweedie trees,40,2022-09-09,0.0364138,0.06192051,16
+noaa_arizona,scattered_sparse,Tweedie trees,40,2022-09-14,1.590369,0.2077697,16
+noaa_arizona,scattered_sparse,Tweedie trees,40,2022-09-19,0.03125,0.0625,16
+noaa_arizona,scattered_sparse,Tweedie trees,40,2022-09-24,1.663246,0.1249032,16
+noaa_arizona,scattered_sparse,Tweedie trees,40,2022-09-29,0.3035324,0.07472904,16
+noaa_arizona,scattered_sparse,Tweedie trees,40,2023-07-01,0,0,16
+noaa_arizona,scattered_sparse,Tweedie trees,40,2023-07-06,0,0,15
+noaa_arizona,scattered_sparse,Tweedie trees,40,2023-07-11,0.7431029,0.1100121,15
+noaa_arizona,scattered_sparse,Tweedie trees,40,2023-07-16,0.9752574,0.1871237,15
+noaa_arizona,scattered_sparse,Tweedie trees,40,2023-07-21,0.0195134,0.06291051,15
+noaa_arizona,scattered_sparse,Tweedie trees,40,2023-07-26,0.01906113,0.06225488,16
+noaa_arizona,scattered_sparse,Tweedie trees,40,2023-07-31,1.583255,0.2549139,15
+noaa_arizona,scattered_sparse,Tweedie trees,40,2023-08-05,0,0,15
+noaa_arizona,scattered_sparse,Tweedie trees,40,2023-08-10,4.658722,0.06253847,16
+noaa_arizona,scattered_sparse,Tweedie trees,40,2023-08-15,2.64071,0.2695867,16
+noaa_arizona,scattered_sparse,Tweedie trees,40,2023-08-20,0.6435935,0.1464244,16
+noaa_arizona,scattered_sparse,Tweedie trees,40,2023-08-25,0.4554348,0.1023967,16
+noaa_arizona,scattered_sparse,Tweedie trees,40,2023-08-30,0.525,0.0625,16
+noaa_arizona,scattered_sparse,Tweedie trees,40,2023-09-04,0.2692278,0.06232722,16
+noaa_arizona,scattered_sparse,Tweedie trees,40,2023-09-09,0,0,16
+noaa_arizona,scattered_sparse,Tweedie trees,40,2023-09-14,1.804701,0.2718848,17
+noaa_arizona,scattered_sparse,Tweedie trees,40,2023-09-19,0,0,16
+noaa_arizona,scattered_sparse,Tweedie trees,40,2023-09-24,0.03045049,0.05919936,17
+noaa_arizona,scattered_sparse,Tweedie trees,40,2023-09-29,0,0,17
+noaa_arizona,scattered_sparse,Tweedie trees,40,2024-07-01,5.768832,0.1016221,16
+noaa_arizona,scattered_sparse,Tweedie trees,40,2024-07-06,0.4057431,0.06535835,15
+noaa_arizona,scattered_sparse,Tweedie trees,40,2024-07-11,0.212076,0.2449498,16
+noaa_arizona,scattered_sparse,Tweedie trees,40,2024-07-16,0.4394676,0.1004561,16
+noaa_arizona,scattered_sparse,Tweedie trees,40,2024-07-21,3.167609,0.2082656,15
+noaa_arizona,scattered_sparse,Tweedie trees,40,2024-07-26,3.370398,0.161026,16
+noaa_arizona,scattered_sparse,Tweedie trees,40,2024-07-31,0.01855092,0.05567912,16
+noaa_arizona,scattered_sparse,Tweedie trees,40,2024-08-05,0.2977372,0.2142104,15
+noaa_arizona,scattered_sparse,Tweedie trees,40,2024-08-10,0.1239806,0.1627847,15
+noaa_arizona,scattered_sparse,Tweedie trees,40,2024-08-15,0.01875,0.0625,16
+noaa_arizona,scattered_sparse,Tweedie trees,40,2024-08-20,1.10341,0.3216984,16
+noaa_arizona,scattered_sparse,Tweedie trees,40,2024-08-25,0.5518125,0.302775,16
+noaa_arizona,scattered_sparse,Tweedie trees,40,2024-08-30,1.313217,0.09739909,16
+noaa_arizona,scattered_sparse,Tweedie trees,40,2024-09-04,0,0,16
+noaa_arizona,scattered_sparse,Tweedie trees,40,2024-09-09,0,0,15
+noaa_arizona,scattered_sparse,Tweedie trees,40,2024-09-14,0,0,16
+noaa_arizona,scattered_sparse,Tweedie trees,40,2024-09-19,0,0,16
+noaa_arizona,scattered_sparse,Tweedie trees,40,2024-09-24,0,0,16
+noaa_arizona,scattered_sparse,Tweedie trees,40,2024-09-29,0,0,16
+noaa_arizona,scattered_sparse,Tweedie trees,200,2022-07-01,0.2487031,0.07389866,16
+noaa_arizona,scattered_sparse,Tweedie trees,200,2022-07-06,0.02744694,0.008585966,16
+noaa_arizona,scattered_sparse,Tweedie trees,200,2022-07-11,0.6880008,0.1199345,16
+noaa_arizona,scattered_sparse,Tweedie trees,200,2022-07-16,0.08294124,0.06079014,15
+noaa_arizona,scattered_sparse,Tweedie trees,200,2022-07-21,0.4331,0.1622033,16
+noaa_arizona,scattered_sparse,Tweedie trees,200,2022-07-26,4.257297,0.1910172,17
+noaa_arizona,scattered_sparse,Tweedie trees,200,2022-07-31,2.830964,0.1611833,15
+noaa_arizona,scattered_sparse,Tweedie trees,200,2022-08-05,0.6134004,0.2061368,16
+noaa_arizona,scattered_sparse,Tweedie trees,200,2022-08-10,2.541711,0.2785503,16
+noaa_arizona,scattered_sparse,Tweedie trees,200,2022-08-15,4.861715,0.4424073,16
+noaa_arizona,scattered_sparse,Tweedie trees,200,2022-08-20,6.945154,0.09469656,17
+noaa_arizona,scattered_sparse,Tweedie trees,200,2022-08-25,1.664839,0.2247266,17
+noaa_arizona,scattered_sparse,Tweedie trees,200,2022-08-30,0,0,16
+noaa_arizona,scattered_sparse,Tweedie trees,200,2022-09-04,0.09893942,0.06345795,15
+noaa_arizona,scattered_sparse,Tweedie trees,200,2022-09-09,0.03509818,0.06194041,16
+noaa_arizona,scattered_sparse,Tweedie trees,200,2022-09-14,1.257431,0.2296235,16
+noaa_arizona,scattered_sparse,Tweedie trees,200,2022-09-19,0.03125,0.0625,16
+noaa_arizona,scattered_sparse,Tweedie trees,200,2022-09-24,1.633437,0.1193996,16
+noaa_arizona,scattered_sparse,Tweedie trees,200,2022-09-29,0.2713512,0.06663094,16
+noaa_arizona,scattered_sparse,Tweedie trees,200,2023-07-01,0,0,16
+noaa_arizona,scattered_sparse,Tweedie trees,200,2023-07-06,0,0,15
+noaa_arizona,scattered_sparse,Tweedie trees,200,2023-07-11,0.8430819,0.1170728,15
+noaa_arizona,scattered_sparse,Tweedie trees,200,2023-07-16,0.971807,0.1908858,15
+noaa_arizona,scattered_sparse,Tweedie trees,200,2023-07-21,0.01943149,0.06378172,15
+noaa_arizona,scattered_sparse,Tweedie trees,200,2023-07-26,0.01906113,0.06225488,16
+noaa_arizona,scattered_sparse,Tweedie trees,200,2023-07-31,1.46227,0.2769898,15
+noaa_arizona,scattered_sparse,Tweedie trees,200,2023-08-05,0,0,15
+noaa_arizona,scattered_sparse,Tweedie trees,200,2023-08-10,4.96988,0.06856279,16
+noaa_arizona,scattered_sparse,Tweedie trees,200,2023-08-15,2.686246,0.2967691,16
+noaa_arizona,scattered_sparse,Tweedie trees,200,2023-08-20,0.4488656,0.1405349,16
+noaa_arizona,scattered_sparse,Tweedie trees,200,2023-08-25,0.456428,0.1130635,16
+noaa_arizona,scattered_sparse,Tweedie trees,200,2023-08-30,0.525,0.0625,16
+noaa_arizona,scattered_sparse,Tweedie trees,200,2023-09-04,0.2692278,0.06232722,16
+noaa_arizona,scattered_sparse,Tweedie trees,200,2023-09-09,0,0,16
+noaa_arizona,scattered_sparse,Tweedie trees,200,2023-09-14,1.880519,0.2818534,17
+noaa_arizona,scattered_sparse,Tweedie trees,200,2023-09-19,0,0,16
+noaa_arizona,scattered_sparse,Tweedie trees,200,2023-09-24,0.03045049,0.05919936,17
+noaa_arizona,scattered_sparse,Tweedie trees,200,2023-09-29,0,0,17
+noaa_arizona,scattered_sparse,Tweedie trees,200,2024-07-01,5.932567,0.1389928,16
+noaa_arizona,scattered_sparse,Tweedie trees,200,2024-07-06,0.4057431,0.06535835,15
+noaa_arizona,scattered_sparse,Tweedie trees,200,2024-07-11,0.212076,0.2449498,16
+noaa_arizona,scattered_sparse,Tweedie trees,200,2024-07-16,0.3871247,0.1291326,16
+noaa_arizona,scattered_sparse,Tweedie trees,200,2024-07-21,3.476942,0.2661926,15
+noaa_arizona,scattered_sparse,Tweedie trees,200,2024-07-26,3.524484,0.1733848,16
+noaa_arizona,scattered_sparse,Tweedie trees,200,2024-07-31,0.01853448,0.0549635,16
+noaa_arizona,scattered_sparse,Tweedie trees,200,2024-08-05,0.3467749,0.2469048,15
+noaa_arizona,scattered_sparse,Tweedie trees,200,2024-08-10,0.1587972,0.1758476,15
+noaa_arizona,scattered_sparse,Tweedie trees,200,2024-08-15,0.01875,0.0625,16
+noaa_arizona,scattered_sparse,Tweedie trees,200,2024-08-20,1.104455,0.3214776,16
+noaa_arizona,scattered_sparse,Tweedie trees,200,2024-08-25,0.5509702,0.3025996,16
+noaa_arizona,scattered_sparse,Tweedie trees,200,2024-08-30,1.30795,0.1079971,16
+noaa_arizona,scattered_sparse,Tweedie trees,200,2024-09-04,0,0,16
+noaa_arizona,scattered_sparse,Tweedie trees,200,2024-09-09,0,0,15
+noaa_arizona,scattered_sparse,Tweedie trees,200,2024-09-14,0,0,16
+noaa_arizona,scattered_sparse,Tweedie trees,200,2024-09-19,0,0,16
+noaa_arizona,scattered_sparse,Tweedie trees,200,2024-09-24,0,0,16
+noaa_arizona,scattered_sparse,Tweedie trees,200,2024-09-29,0,0,16
+noaa_arizona,scattered_standard,Sqrt Gaussian GP,0,2022-07-01,0.9715547,0.3750826,16
+noaa_arizona,scattered_standard,Sqrt Gaussian GP,0,2022-07-06,0.01679143,0.2720538,16
+noaa_arizona,scattered_standard,Sqrt Gaussian GP,0,2022-07-11,0.6907127,0.3360862,16
+noaa_arizona,scattered_standard,Sqrt Gaussian GP,0,2022-07-16,0.1648022,0.3316409,15
+noaa_arizona,scattered_standard,Sqrt Gaussian GP,0,2022-07-21,0.3855057,0.2555228,16
+noaa_arizona,scattered_standard,Sqrt Gaussian GP,0,2022-07-26,3.072817,0.1360789,17
+noaa_arizona,scattered_standard,Sqrt Gaussian GP,0,2022-07-31,1.558556,0.1261273,15
+noaa_arizona,scattered_standard,Sqrt Gaussian GP,0,2022-08-05,0.6692538,0.3850994,16
+noaa_arizona,scattered_standard,Sqrt Gaussian GP,0,2022-08-10,1.965049,0.2610485,16
+noaa_arizona,scattered_standard,Sqrt Gaussian GP,0,2022-08-15,4.287342,0.18641,16
+noaa_arizona,scattered_standard,Sqrt Gaussian GP,0,2022-08-20,7.414083,0.1288722,17
+noaa_arizona,scattered_standard,Sqrt Gaussian GP,0,2022-08-25,1.10797,0.2589995,17
+noaa_arizona,scattered_standard,Sqrt Gaussian GP,0,2022-08-30,0,0,16
+noaa_arizona,scattered_standard,Sqrt Gaussian GP,0,2022-09-04,0.09900183,0.2655703,15
+noaa_arizona,scattered_standard,Sqrt Gaussian GP,0,2022-09-09,0.2666161,0.3643188,16
+noaa_arizona,scattered_standard,Sqrt Gaussian GP,0,2022-09-14,1.214399,0.202319,16
+noaa_arizona,scattered_standard,Sqrt Gaussian GP,0,2022-09-19,0.1526391,0.2960699,16
+noaa_arizona,scattered_standard,Sqrt Gaussian GP,0,2022-09-24,1.953314,0.4922126,16
+noaa_arizona,scattered_standard,Sqrt Gaussian GP,0,2022-09-29,0.4145758,0.3273482,16
+noaa_arizona,scattered_standard,Sqrt Gaussian GP,0,2023-07-01,0,0,16
+noaa_arizona,scattered_standard,Sqrt Gaussian GP,0,2023-07-06,0,0,15
+noaa_arizona,scattered_standard,Sqrt Gaussian GP,0,2023-07-11,1.765,0.4250567,15
+noaa_arizona,scattered_standard,Sqrt Gaussian GP,0,2023-07-16,0.08103807,0.2082865,15
+noaa_arizona,scattered_standard,Sqrt Gaussian GP,0,2023-07-21,0.05930363,0.3087642,15
+noaa_arizona,scattered_standard,Sqrt Gaussian GP,0,2023-07-26,0.02808085,0.3184647,16
+noaa_arizona,scattered_standard,Sqrt Gaussian GP,0,2023-07-31,2.17283,0.4387644,15
+noaa_arizona,scattered_standard,Sqrt Gaussian GP,0,2023-08-05,0,0,15
+noaa_arizona,scattered_standard,Sqrt Gaussian GP,0,2023-08-10,4.29106,0.2252307,16
+noaa_arizona,scattered_standard,Sqrt Gaussian GP,0,2023-08-15,2.362018,0.1890857,16
+noaa_arizona,scattered_standard,Sqrt Gaussian GP,0,2023-08-20,0.9970603,0.3119918,16
+noaa_arizona,scattered_standard,Sqrt Gaussian GP,0,2023-08-25,0.2288134,0.3606432,16
+noaa_arizona,scattered_standard,Sqrt Gaussian GP,0,2023-08-30,0.4441679,0.227207,16
+noaa_arizona,scattered_standard,Sqrt Gaussian GP,0,2023-09-04,0.2771887,0.3994432,16
+noaa_arizona,scattered_standard,Sqrt Gaussian GP,0,2023-09-09,0.004094772,0.2717763,16
+noaa_arizona,scattered_standard,Sqrt Gaussian GP,0,2023-09-14,0.8586719,0.2128642,17
+noaa_arizona,scattered_standard,Sqrt Gaussian GP,0,2023-09-19,0,0,16
+noaa_arizona,scattered_standard,Sqrt Gaussian GP,0,2023-09-24,0.0250099,0.3579236,17
+noaa_arizona,scattered_standard,Sqrt Gaussian GP,0,2023-09-29,0,0,17
+noaa_arizona,scattered_standard,Sqrt Gaussian GP,0,2024-07-01,4.468933,0.1094072,16
+noaa_arizona,scattered_standard,Sqrt Gaussian GP,0,2024-07-06,0.3106239,0.2547968,15
+noaa_arizona,scattered_standard,Sqrt Gaussian GP,0,2024-07-11,0.1533941,0.1591924,16
+noaa_arizona,scattered_standard,Sqrt Gaussian GP,0,2024-07-16,1.115493,0.1752979,16
+noaa_arizona,scattered_standard,Sqrt Gaussian GP,0,2024-07-21,1.787551,0.1978927,15
+noaa_arizona,scattered_standard,Sqrt Gaussian GP,0,2024-07-26,2.42587,0.06530596,16
+noaa_arizona,scattered_standard,Sqrt Gaussian GP,0,2024-07-31,0.02283189,0.3441886,16
+noaa_arizona,scattered_standard,Sqrt Gaussian GP,0,2024-08-05,0.2978242,0.3001049,15
+noaa_arizona,scattered_standard,Sqrt Gaussian GP,0,2024-08-10,0.1960157,0.2243211,15
+noaa_arizona,scattered_standard,Sqrt Gaussian GP,0,2024-08-15,0.01875,0.0625,16
+noaa_arizona,scattered_standard,Sqrt Gaussian GP,0,2024-08-20,0.5881496,0.1879889,16
+noaa_arizona,scattered_standard,Sqrt Gaussian GP,0,2024-08-25,0.3784035,0.3126757,16
+noaa_arizona,scattered_standard,Sqrt Gaussian GP,0,2024-08-30,1.274966,0.3844646,16
+noaa_arizona,scattered_standard,Sqrt Gaussian GP,0,2024-09-04,0,0,16
+noaa_arizona,scattered_standard,Sqrt Gaussian GP,0,2024-09-09,0,0,15
+noaa_arizona,scattered_standard,Sqrt Gaussian GP,0,2024-09-14,0,0,16
+noaa_arizona,scattered_standard,Sqrt Gaussian GP,0,2024-09-19,0.005211577,0.317304,16
+noaa_arizona,scattered_standard,Sqrt Gaussian GP,0,2024-09-24,0,0,16
+noaa_arizona,scattered_standard,Sqrt Gaussian GP,0,2024-09-29,0,0,16
+noaa_arizona,scattered_standard,Tweedie GPBoost,40,2022-07-01,0.3266061,0.1520281,16
+noaa_arizona,scattered_standard,Tweedie GPBoost,40,2022-07-06,0.03308437,0.0197394,16
+noaa_arizona,scattered_standard,Tweedie GPBoost,40,2022-07-11,0.592098,0.09764544,16
+noaa_arizona,scattered_standard,Tweedie GPBoost,40,2022-07-16,0.2096145,0.1059286,15
+noaa_arizona,scattered_standard,Tweedie GPBoost,40,2022-07-21,0.3936827,0.1108764,16
+noaa_arizona,scattered_standard,Tweedie GPBoost,40,2022-07-26,4.333022,0.1509952,17
+noaa_arizona,scattered_standard,Tweedie GPBoost,40,2022-07-31,2.080269,0.1339645,15
+noaa_arizona,scattered_standard,Tweedie GPBoost,40,2022-08-05,0.6542514,0.2295257,16
+noaa_arizona,scattered_standard,Tweedie GPBoost,40,2022-08-10,3.518103,0.1757377,16
+noaa_arizona,scattered_standard,Tweedie GPBoost,40,2022-08-15,4.854236,0.1996537,16
+noaa_arizona,scattered_standard,Tweedie GPBoost,40,2022-08-20,7.191429,0.08632473,17
+noaa_arizona,scattered_standard,Tweedie GPBoost,40,2022-08-25,1.006606,0.1985683,17
+noaa_arizona,scattered_standard,Tweedie GPBoost,40,2022-08-30,0,0,16
+noaa_arizona,scattered_standard,Tweedie GPBoost,40,2022-09-04,0.08281735,0.05312954,15
+noaa_arizona,scattered_standard,Tweedie GPBoost,40,2022-09-09,0.1358813,0.07615867,16
+noaa_arizona,scattered_standard,Tweedie GPBoost,40,2022-09-14,1.102405,0.188054,16
+noaa_arizona,scattered_standard,Tweedie GPBoost,40,2022-09-19,0.03046614,0.06044567,16
+noaa_arizona,scattered_standard,Tweedie GPBoost,40,2022-09-24,1.71939,0.1580362,16
+noaa_arizona,scattered_standard,Tweedie GPBoost,40,2022-09-29,0.2924431,0.08223656,16
+noaa_arizona,scattered_standard,Tweedie GPBoost,40,2023-07-01,0,0,16
+noaa_arizona,scattered_standard,Tweedie GPBoost,40,2023-07-06,0,0,15
+noaa_arizona,scattered_standard,Tweedie GPBoost,40,2023-07-11,0.7709314,0.1121163,15
+noaa_arizona,scattered_standard,Tweedie GPBoost,40,2023-07-16,0.9262648,0.1507978,15
+noaa_arizona,scattered_standard,Tweedie GPBoost,40,2023-07-21,0.03150496,0.06734939,15
+noaa_arizona,scattered_standard,Tweedie GPBoost,40,2023-07-26,0.02191796,0.05662393,16
+noaa_arizona,scattered_standard,Tweedie GPBoost,40,2023-07-31,1.673414,0.2642439,15
+noaa_arizona,scattered_standard,Tweedie GPBoost,40,2023-08-05,0,0,15
+noaa_arizona,scattered_standard,Tweedie GPBoost,40,2023-08-10,4.626928,0.08550125,16
+noaa_arizona,scattered_standard,Tweedie GPBoost,40,2023-08-15,2.576723,0.2685237,16
+noaa_arizona,scattered_standard,Tweedie GPBoost,40,2023-08-20,0.9799163,0.1524308,16
+noaa_arizona,scattered_standard,Tweedie GPBoost,40,2023-08-25,0.4724787,0.1100758,16
+noaa_arizona,scattered_standard,Tweedie GPBoost,40,2023-08-30,0.5223221,0.06039021,16
+noaa_arizona,scattered_standard,Tweedie GPBoost,40,2023-09-04,0.2625527,0.05958022,16
+noaa_arizona,scattered_standard,Tweedie GPBoost,40,2023-09-09,0.001544071,0.001960763,16
+noaa_arizona,scattered_standard,Tweedie GPBoost,40,2023-09-14,1.63782,0.2014178,17
+noaa_arizona,scattered_standard,Tweedie GPBoost,40,2023-09-19,0,0,16
+noaa_arizona,scattered_standard,Tweedie GPBoost,40,2023-09-24,0.02793375,0.05480128,17
+noaa_arizona,scattered_standard,Tweedie GPBoost,40,2023-09-29,0,0,17
+noaa_arizona,scattered_standard,Tweedie GPBoost,40,2024-07-01,6.731693,0.1418261,16
+noaa_arizona,scattered_standard,Tweedie GPBoost,40,2024-07-06,0.3942512,0.06128607,15
+noaa_arizona,scattered_standard,Tweedie GPBoost,40,2024-07-11,0.1897488,0.2142651,16
+noaa_arizona,scattered_standard,Tweedie GPBoost,40,2024-07-16,1.057628,0.1300204,16
+noaa_arizona,scattered_standard,Tweedie GPBoost,40,2024-07-21,2.48293,0.1609309,15
+noaa_arizona,scattered_standard,Tweedie GPBoost,40,2024-07-26,3.425187,0.1152666,16
+noaa_arizona,scattered_standard,Tweedie GPBoost,40,2024-07-31,0.02093554,0.05135484,16
+noaa_arizona,scattered_standard,Tweedie GPBoost,40,2024-08-05,0.2999442,0.1940759,15
+noaa_arizona,scattered_standard,Tweedie GPBoost,40,2024-08-10,0.1654377,0.1716348,15
+noaa_arizona,scattered_standard,Tweedie GPBoost,40,2024-08-15,0.01875,0.0625,16
+noaa_arizona,scattered_standard,Tweedie GPBoost,40,2024-08-20,0.82752,0.2046943,16
+noaa_arizona,scattered_standard,Tweedie GPBoost,40,2024-08-25,0.5151811,0.2472617,16
+noaa_arizona,scattered_standard,Tweedie GPBoost,40,2024-08-30,1.092363,0.09932632,16
+noaa_arizona,scattered_standard,Tweedie GPBoost,40,2024-09-04,0,0,16
+noaa_arizona,scattered_standard,Tweedie GPBoost,40,2024-09-09,0,0,15
+noaa_arizona,scattered_standard,Tweedie GPBoost,40,2024-09-14,0,0,16
+noaa_arizona,scattered_standard,Tweedie GPBoost,40,2024-09-19,0.0005899257,0.0004285191,16
+noaa_arizona,scattered_standard,Tweedie GPBoost,40,2024-09-24,0,0,16
+noaa_arizona,scattered_standard,Tweedie GPBoost,40,2024-09-29,0,0,16
+noaa_arizona,scattered_standard,Tweedie GPBoost,200,2022-07-01,0.2727338,0.1979714,16
+noaa_arizona,scattered_standard,Tweedie GPBoost,200,2022-07-06,0.08884385,0.04602925,16
+noaa_arizona,scattered_standard,Tweedie GPBoost,200,2022-07-11,0.5786224,0.08379151,16
+noaa_arizona,scattered_standard,Tweedie GPBoost,200,2022-07-16,0.1440746,0.12103,15
+noaa_arizona,scattered_standard,Tweedie GPBoost,200,2022-07-21,0.5145702,0.08538012,16
+noaa_arizona,scattered_standard,Tweedie GPBoost,200,2022-07-26,4.647685,0.1239385,17
+noaa_arizona,scattered_standard,Tweedie GPBoost,200,2022-07-31,3.527049,0.1321318,15
+noaa_arizona,scattered_standard,Tweedie GPBoost,200,2022-08-05,0.675216,0.232784,16
+noaa_arizona,scattered_standard,Tweedie GPBoost,200,2022-08-10,3.370708,0.2113616,16
+noaa_arizona,scattered_standard,Tweedie GPBoost,200,2022-08-15,4.805467,0.1262657,16
+noaa_arizona,scattered_standard,Tweedie GPBoost,200,2022-08-20,9.81796,0.07945388,17
+noaa_arizona,scattered_standard,Tweedie GPBoost,200,2022-08-25,0.8591832,0.1826432,17
+noaa_arizona,scattered_standard,Tweedie GPBoost,200,2022-08-30,0,0,16
+noaa_arizona,scattered_standard,Tweedie GPBoost,200,2022-09-04,0.05805999,0.03460287,15
+noaa_arizona,scattered_standard,Tweedie GPBoost,200,2022-09-09,0.1466807,0.1133927,16
+noaa_arizona,scattered_standard,Tweedie GPBoost,200,2022-09-14,0.7985596,0.1243851,16
+noaa_arizona,scattered_standard,Tweedie GPBoost,200,2022-09-19,0.03054079,0.06064544,16
+noaa_arizona,scattered_standard,Tweedie GPBoost,200,2022-09-24,1.851845,0.2033908,16
+noaa_arizona,scattered_standard,Tweedie GPBoost,200,2022-09-29,0.2256333,0.06276374,16
+noaa_arizona,scattered_standard,Tweedie GPBoost,200,2023-07-01,0,0,16
+noaa_arizona,scattered_standard,Tweedie GPBoost,200,2023-07-06,0,0,15
+noaa_arizona,scattered_standard,Tweedie GPBoost,200,2023-07-11,0.8463373,0.1267739,15
+noaa_arizona,scattered_standard,Tweedie GPBoost,200,2023-07-16,0.9626643,0.1454983,15
+noaa_arizona,scattered_standard,Tweedie GPBoost,200,2023-07-21,0.03694692,0.07292424,15
+noaa_arizona,scattered_standard,Tweedie GPBoost,200,2023-07-26,0.02893567,0.0621285,16
+noaa_arizona,scattered_standard,Tweedie GPBoost,200,2023-07-31,1.850273,0.2752872,15
+noaa_arizona,scattered_standard,Tweedie GPBoost,200,2023-08-05,0,0,15
+noaa_arizona,scattered_standard,Tweedie GPBoost,200,2023-08-10,4.256253,0.02746251,16
+noaa_arizona,scattered_standard,Tweedie GPBoost,200,2023-08-15,2.498643,0.2252229,16
+noaa_arizona,scattered_standard,Tweedie GPBoost,200,2023-08-20,1.157781,0.1665169,16
+noaa_arizona,scattered_standard,Tweedie GPBoost,200,2023-08-25,0.4857113,0.11575,16
+noaa_arizona,scattered_standard,Tweedie GPBoost,200,2023-08-30,0.5236111,0.06049634,16
+noaa_arizona,scattered_standard,Tweedie GPBoost,200,2023-09-04,0.2655958,0.06049381,16
+noaa_arizona,scattered_standard,Tweedie GPBoost,200,2023-09-09,0.002853007,0.003090882,16
+noaa_arizona,scattered_standard,Tweedie GPBoost,200,2023-09-14,1.39998,0.1892705,17
+noaa_arizona,scattered_standard,Tweedie GPBoost,200,2023-09-19,0,0,16
+noaa_arizona,scattered_standard,Tweedie GPBoost,200,2023-09-24,0.02885794,0.05569757,17
+noaa_arizona,scattered_standard,Tweedie GPBoost,200,2023-09-29,0,0,17
+noaa_arizona,scattered_standard,Tweedie GPBoost,200,2024-07-01,6.852555,0.1045702,16
+noaa_arizona,scattered_standard,Tweedie GPBoost,200,2024-07-06,0.3882023,0.0589845,15
+noaa_arizona,scattered_standard,Tweedie GPBoost,200,2024-07-11,0.1705505,0.1959975,16
+noaa_arizona,scattered_standard,Tweedie GPBoost,200,2024-07-16,2.189616,0.09135301,16
+noaa_arizona,scattered_standard,Tweedie GPBoost,200,2024-07-21,2.528543,0.1484321,15
+noaa_arizona,scattered_standard,Tweedie GPBoost,200,2024-07-26,2.993897,0.07007863,16
+noaa_arizona,scattered_standard,Tweedie GPBoost,200,2024-07-31,0.0253827,0.03647818,16
+noaa_arizona,scattered_standard,Tweedie GPBoost,200,2024-08-05,0.4081281,0.2054981,15
+noaa_arizona,scattered_standard,Tweedie GPBoost,200,2024-08-10,0.1757586,0.1222815,15
+noaa_arizona,scattered_standard,Tweedie GPBoost,200,2024-08-15,0.01875,0.0625,16
+noaa_arizona,scattered_standard,Tweedie GPBoost,200,2024-08-20,0.8014725,0.1364561,16
+noaa_arizona,scattered_standard,Tweedie GPBoost,200,2024-08-25,0.625134,0.2668642,16
+noaa_arizona,scattered_standard,Tweedie GPBoost,200,2024-08-30,0.890696,0.1232299,16
+noaa_arizona,scattered_standard,Tweedie GPBoost,200,2024-09-04,0,0,16
+noaa_arizona,scattered_standard,Tweedie GPBoost,200,2024-09-09,0,0,15
+noaa_arizona,scattered_standard,Tweedie GPBoost,200,2024-09-14,0,0,16
+noaa_arizona,scattered_standard,Tweedie GPBoost,200,2024-09-19,0.0009188802,0.0006942947,16
+noaa_arizona,scattered_standard,Tweedie GPBoost,200,2024-09-24,0,0,16
+noaa_arizona,scattered_standard,Tweedie GPBoost,200,2024-09-29,0,0,16
+noaa_arizona,scattered_standard,Tweedie trees,40,2022-07-01,0.2372071,0.08729,16
+noaa_arizona,scattered_standard,Tweedie trees,40,2022-07-06,0.0009834241,0.0003468652,16
+noaa_arizona,scattered_standard,Tweedie trees,40,2022-07-11,0.6501276,0.1235734,16
+noaa_arizona,scattered_standard,Tweedie trees,40,2022-07-16,0.08259951,0.06033868,15
+noaa_arizona,scattered_standard,Tweedie trees,40,2022-07-21,0.4420931,0.1071167,16
+noaa_arizona,scattered_standard,Tweedie trees,40,2022-07-26,4.697998,0.2244372,17
+noaa_arizona,scattered_standard,Tweedie trees,40,2022-07-31,1.757712,0.129102,15
+noaa_arizona,scattered_standard,Tweedie trees,40,2022-08-05,0.6586858,0.2514475,16
+noaa_arizona,scattered_standard,Tweedie trees,40,2022-08-10,3.245263,0.2552624,16
+noaa_arizona,scattered_standard,Tweedie trees,40,2022-08-15,4.349718,0.3470281,16
+noaa_arizona,scattered_standard,Tweedie trees,40,2022-08-20,7.509483,0.08196577,17
+noaa_arizona,scattered_standard,Tweedie trees,40,2022-08-25,1.436193,0.2280376,17
+noaa_arizona,scattered_standard,Tweedie trees,40,2022-08-30,0,0,16
+noaa_arizona,scattered_standard,Tweedie trees,40,2022-09-04,0.09852204,0.06523989,15
+noaa_arizona,scattered_standard,Tweedie trees,40,2022-09-09,0.03150096,0.06231561,16
+noaa_arizona,scattered_standard,Tweedie trees,40,2022-09-14,1.404164,0.3089074,16
+noaa_arizona,scattered_standard,Tweedie trees,40,2022-09-19,0.03126619,0.06233518,16
+noaa_arizona,scattered_standard,Tweedie trees,40,2022-09-24,1.695729,0.1680316,16
+noaa_arizona,scattered_standard,Tweedie trees,40,2022-09-29,0.2178283,0.04752453,16
+noaa_arizona,scattered_standard,Tweedie trees,40,2023-07-01,0,0,16
+noaa_arizona,scattered_standard,Tweedie trees,40,2023-07-06,0,0,15
+noaa_arizona,scattered_standard,Tweedie trees,40,2023-07-11,0.7226389,0.1105382,15
+noaa_arizona,scattered_standard,Tweedie trees,40,2023-07-16,0.5870914,0.1274382,15
+noaa_arizona,scattered_standard,Tweedie trees,40,2023-07-21,0.02078839,0.06649941,15
+noaa_arizona,scattered_standard,Tweedie trees,40,2023-07-26,0.01762064,0.05853008,16
+noaa_arizona,scattered_standard,Tweedie trees,40,2023-07-31,1.496077,0.2368663,15
+noaa_arizona,scattered_standard,Tweedie trees,40,2023-08-05,0,0,15
+noaa_arizona,scattered_standard,Tweedie trees,40,2023-08-10,4.395714,0.05945198,16
+noaa_arizona,scattered_standard,Tweedie trees,40,2023-08-15,2.675773,0.3010561,16
+noaa_arizona,scattered_standard,Tweedie trees,40,2023-08-20,1.196955,0.1666625,16
+noaa_arizona,scattered_standard,Tweedie trees,40,2023-08-25,0.4499526,0.11529,16
+noaa_arizona,scattered_standard,Tweedie trees,40,2023-08-30,0.4704002,0.04282742,16
+noaa_arizona,scattered_standard,Tweedie trees,40,2023-09-04,0.2686734,0.06239748,16
+noaa_arizona,scattered_standard,Tweedie trees,40,2023-09-09,3.557844e-07,4.574982e-07,16
+noaa_arizona,scattered_standard,Tweedie trees,40,2023-09-14,1.33659,0.2079259,17
+noaa_arizona,scattered_standard,Tweedie trees,40,2023-09-19,0,0,16
+noaa_arizona,scattered_standard,Tweedie trees,40,2023-09-24,0.02929103,0.05840109,17
+noaa_arizona,scattered_standard,Tweedie trees,40,2023-09-29,0,0,17
+noaa_arizona,scattered_standard,Tweedie trees,40,2024-07-01,5.728894,0.1119086,16
+noaa_arizona,scattered_standard,Tweedie trees,40,2024-07-06,0.4008393,0.05357909,15
+noaa_arizona,scattered_standard,Tweedie trees,40,2024-07-11,0.2119815,0.2483378,16
+noaa_arizona,scattered_standard,Tweedie trees,40,2024-07-16,0.4279259,0.065374,16
+noaa_arizona,scattered_standard,Tweedie trees,40,2024-07-21,2.719352,0.1657299,15
+noaa_arizona,scattered_standard,Tweedie trees,40,2024-07-26,2.916921,0.1128203,16
+noaa_arizona,scattered_standard,Tweedie trees,40,2024-07-31,0.02064682,0.05711055,16
+noaa_arizona,scattered_standard,Tweedie trees,40,2024-08-05,0.3098798,0.2468407,15
+noaa_arizona,scattered_standard,Tweedie trees,40,2024-08-10,0.1729272,0.1469607,15
+noaa_arizona,scattered_standard,Tweedie trees,40,2024-08-15,0.01875,0.0625,16
+noaa_arizona,scattered_standard,Tweedie trees,40,2024-08-20,0.7072481,0.2183728,16
+noaa_arizona,scattered_standard,Tweedie trees,40,2024-08-25,0.487017,0.237821,16
+noaa_arizona,scattered_standard,Tweedie trees,40,2024-08-30,1.055334,0.08550566,16
+noaa_arizona,scattered_standard,Tweedie trees,40,2024-09-04,0,0,16
+noaa_arizona,scattered_standard,Tweedie trees,40,2024-09-09,0,0,15
+noaa_arizona,scattered_standard,Tweedie trees,40,2024-09-14,0,0,16
+noaa_arizona,scattered_standard,Tweedie trees,40,2024-09-19,0.0007100561,0.0003573398,16
+noaa_arizona,scattered_standard,Tweedie trees,40,2024-09-24,0,0,16
+noaa_arizona,scattered_standard,Tweedie trees,40,2024-09-29,0,0,16
+noaa_arizona,scattered_standard,Tweedie trees,200,2022-07-01,0.24677,0.1159657,16
+noaa_arizona,scattered_standard,Tweedie trees,200,2022-07-06,3.752743e-05,9.875194e-06,16
+noaa_arizona,scattered_standard,Tweedie trees,200,2022-07-11,0.6538229,0.1245409,16
+noaa_arizona,scattered_standard,Tweedie trees,200,2022-07-16,0.08612641,0.06532617,15
+noaa_arizona,scattered_standard,Tweedie trees,200,2022-07-21,0.4308806,0.1445356,16
+noaa_arizona,scattered_standard,Tweedie trees,200,2022-07-26,5.714699,0.43739,17
+noaa_arizona,scattered_standard,Tweedie trees,200,2022-07-31,2.261953,0.1547252,15
+noaa_arizona,scattered_standard,Tweedie trees,200,2022-08-05,0.7087465,0.3026524,16
+noaa_arizona,scattered_standard,Tweedie trees,200,2022-08-10,3.44157,0.3101219,16
+noaa_arizona,scattered_standard,Tweedie trees,200,2022-08-15,4.571204,0.4189903,16
+noaa_arizona,scattered_standard,Tweedie trees,200,2022-08-20,8.920751,0.08212505,17
+noaa_arizona,scattered_standard,Tweedie trees,200,2022-08-25,1.842328,0.331274,17
+noaa_arizona,scattered_standard,Tweedie trees,200,2022-08-30,0,0,16
+noaa_arizona,scattered_standard,Tweedie trees,200,2022-09-04,0.09992278,0.06637611,15
+noaa_arizona,scattered_standard,Tweedie trees,200,2022-09-09,0.0312884,0.06249298,16
+noaa_arizona,scattered_standard,Tweedie trees,200,2022-09-14,1.657364,0.418996,16
+noaa_arizona,scattered_standard,Tweedie trees,200,2022-09-19,0.03126619,0.06233518,16
+noaa_arizona,scattered_standard,Tweedie trees,200,2022-09-24,1.639723,0.1418842,16
+noaa_arizona,scattered_standard,Tweedie trees,200,2022-09-29,0.3534157,0.09715959,16
+noaa_arizona,scattered_standard,Tweedie trees,200,2023-07-01,0,0,16
+noaa_arizona,scattered_standard,Tweedie trees,200,2023-07-06,0,0,15
+noaa_arizona,scattered_standard,Tweedie trees,200,2023-07-11,0.8825442,0.1221519,15
+noaa_arizona,scattered_standard,Tweedie trees,200,2023-07-16,0.6677762,0.1490694,15
+noaa_arizona,scattered_standard,Tweedie trees,200,2023-07-21,0.02000475,0.06660385,15
+noaa_arizona,scattered_standard,Tweedie trees,200,2023-07-26,0.01791262,0.05819938,16
+noaa_arizona,scattered_standard,Tweedie trees,200,2023-07-31,1.508022,0.213819,15
+noaa_arizona,scattered_standard,Tweedie trees,200,2023-08-05,0,0,15
+noaa_arizona,scattered_standard,Tweedie trees,200,2023-08-10,4.180644,0.1015021,16
+noaa_arizona,scattered_standard,Tweedie trees,200,2023-08-15,2.846639,0.4117766,16
+noaa_arizona,scattered_standard,Tweedie trees,200,2023-08-20,1.245533,0.2051146,16
+noaa_arizona,scattered_standard,Tweedie trees,200,2023-08-25,0.4787678,0.1238121,16
+noaa_arizona,scattered_standard,Tweedie trees,200,2023-08-30,0.471606,0.04261156,16
+noaa_arizona,scattered_standard,Tweedie trees,200,2023-09-04,0.2687538,0.06243167,16
+noaa_arizona,scattered_standard,Tweedie trees,200,2023-09-09,7.435557e-08,1.671036e-07,16
+noaa_arizona,scattered_standard,Tweedie trees,200,2023-09-14,1.530543,0.2819201,17
+noaa_arizona,scattered_standard,Tweedie trees,200,2023-09-19,0,0,16
+noaa_arizona,scattered_standard,Tweedie trees,200,2023-09-24,0.02925059,0.05833448,17
+noaa_arizona,scattered_standard,Tweedie trees,200,2023-09-29,0,0,17
+noaa_arizona,scattered_standard,Tweedie trees,200,2024-07-01,5.436256,0.1592815,16
+noaa_arizona,scattered_standard,Tweedie trees,200,2024-07-06,0.3934606,0.0461227,15
+noaa_arizona,scattered_standard,Tweedie trees,200,2024-07-11,0.2124867,0.2498594,16
+noaa_arizona,scattered_standard,Tweedie trees,200,2024-07-16,0.3419667,0.106414,16
+noaa_arizona,scattered_standard,Tweedie trees,200,2024-07-21,3.107922,0.2346673,15
+noaa_arizona,scattered_standard,Tweedie trees,200,2024-07-26,3.158479,0.1369788,16
+noaa_arizona,scattered_standard,Tweedie trees,200,2024-07-31,0.0244101,0.05518572,16
+noaa_arizona,scattered_standard,Tweedie trees,200,2024-08-05,0.3429698,0.2951179,15
+noaa_arizona,scattered_standard,Tweedie trees,200,2024-08-10,0.2370644,0.1782633,15
+noaa_arizona,scattered_standard,Tweedie trees,200,2024-08-15,0.01875,0.0625,16
+noaa_arizona,scattered_standard,Tweedie trees,200,2024-08-20,0.7999578,0.2645082,16
+noaa_arizona,scattered_standard,Tweedie trees,200,2024-08-25,0.5140592,0.2840685,16
+noaa_arizona,scattered_standard,Tweedie trees,200,2024-08-30,0.7462907,0.08198519,16
+noaa_arizona,scattered_standard,Tweedie trees,200,2024-09-04,0,0,16
+noaa_arizona,scattered_standard,Tweedie trees,200,2024-09-09,0,0,15
+noaa_arizona,scattered_standard,Tweedie trees,200,2024-09-14,0,0,16
+noaa_arizona,scattered_standard,Tweedie trees,200,2024-09-19,0.0006841737,0.0003730897,16
+noaa_arizona,scattered_standard,Tweedie trees,200,2024-09-24,0,0,16
+noaa_arizona,scattered_standard,Tweedie trees,200,2024-09-29,0,0,16
+noaa_arizona,spatial_gap_sparse,Sqrt Gaussian GP,0,2022-07-01,0.7735878,0.3049544,16
+noaa_arizona,spatial_gap_sparse,Sqrt Gaussian GP,0,2022-07-06,0.03819152,0.3508917,16
+noaa_arizona,spatial_gap_sparse,Sqrt Gaussian GP,0,2022-07-11,0.825926,0.4373483,16
+noaa_arizona,spatial_gap_sparse,Sqrt Gaussian GP,0,2022-07-16,0.2513723,0.3849597,15
+noaa_arizona,spatial_gap_sparse,Sqrt Gaussian GP,0,2022-07-21,1.754879,0.2211071,16
+noaa_arizona,spatial_gap_sparse,Sqrt Gaussian GP,0,2022-07-26,2.027261,0.2013295,17
+noaa_arizona,spatial_gap_sparse,Sqrt Gaussian GP,0,2022-07-31,2.142916,0.0713622,15
+noaa_arizona,spatial_gap_sparse,Sqrt Gaussian GP,0,2022-08-05,0.4867371,0.368001,16
+noaa_arizona,spatial_gap_sparse,Sqrt Gaussian GP,0,2022-08-10,3.413886,0.04841817,16
+noaa_arizona,spatial_gap_sparse,Sqrt Gaussian GP,0,2022-08-15,1.051797,0.2735602,16
+noaa_arizona,spatial_gap_sparse,Sqrt Gaussian GP,0,2022-08-20,7.144123,0.006246491,17
+noaa_arizona,spatial_gap_sparse,Sqrt Gaussian GP,0,2022-08-25,0.9579733,0.2544345,17
+noaa_arizona,spatial_gap_sparse,Sqrt Gaussian GP,0,2022-08-30,0,0,16
+noaa_arizona,spatial_gap_sparse,Sqrt Gaussian GP,0,2022-09-04,0.0296178,0.4278201,15
+noaa_arizona,spatial_gap_sparse,Sqrt Gaussian GP,0,2022-09-09,0.236311,0.33679,16
+noaa_arizona,spatial_gap_sparse,Sqrt Gaussian GP,0,2022-09-14,3.321093,0.2498912,16
+noaa_arizona,spatial_gap_sparse,Sqrt Gaussian GP,0,2022-09-19,0.05,0.0625,16
+noaa_arizona,spatial_gap_sparse,Sqrt Gaussian GP,0,2022-09-24,0.696792,0.3110353,16
+noaa_arizona,spatial_gap_sparse,Sqrt Gaussian GP,0,2022-09-29,0.458082,0.3203141,16
+noaa_arizona,spatial_gap_sparse,Sqrt Gaussian GP,0,2023-07-01,0,0,16
+noaa_arizona,spatial_gap_sparse,Sqrt Gaussian GP,0,2023-07-06,0,0,15
+noaa_arizona,spatial_gap_sparse,Sqrt Gaussian GP,0,2023-07-11,1.675604,0.3256463,15
+noaa_arizona,spatial_gap_sparse,Sqrt Gaussian GP,0,2023-07-16,5.495261,0.35,15
+noaa_arizona,spatial_gap_sparse,Sqrt Gaussian GP,0,2023-07-21,0.3865202,0.3975644,15
+noaa_arizona,spatial_gap_sparse,Sqrt Gaussian GP,0,2023-07-26,0.009532037,0.3277618,16
+noaa_arizona,spatial_gap_sparse,Sqrt Gaussian GP,0,2023-07-31,2.301823,0.3459172,15
+noaa_arizona,spatial_gap_sparse,Sqrt Gaussian GP,0,2023-08-05,0,0,15
+noaa_arizona,spatial_gap_sparse,Sqrt Gaussian GP,0,2023-08-10,0.2691114,0.2746663,16
+noaa_arizona,spatial_gap_sparse,Sqrt Gaussian GP,0,2023-08-15,1.675295,0.227298,16
+noaa_arizona,spatial_gap_sparse,Sqrt Gaussian GP,0,2023-08-20,0.3168948,0.2398959,16
+noaa_arizona,spatial_gap_sparse,Sqrt Gaussian GP,0,2023-08-25,0.2795241,0.3609197,16
+noaa_arizona,spatial_gap_sparse,Sqrt Gaussian GP,0,2023-08-30,0.525,0.0625,16
+noaa_arizona,spatial_gap_sparse,Sqrt Gaussian GP,0,2023-09-04,0.26936,0.3596556,16
+noaa_arizona,spatial_gap_sparse,Sqrt Gaussian GP,0,2023-09-09,0.02105005,0.1323545,16
+noaa_arizona,spatial_gap_sparse,Sqrt Gaussian GP,0,2023-09-14,1.665823,0.1957393,17
+noaa_arizona,spatial_gap_sparse,Sqrt Gaussian GP,0,2023-09-19,0,0,16
+noaa_arizona,spatial_gap_sparse,Sqrt Gaussian GP,0,2023-09-24,0.000309639,0.1210333,17
+noaa_arizona,spatial_gap_sparse,Sqrt Gaussian GP,0,2023-09-29,0,0,17
+noaa_arizona,spatial_gap_sparse,Sqrt Gaussian GP,0,2024-07-01,7.233977,0.2242691,16
+noaa_arizona,spatial_gap_sparse,Sqrt Gaussian GP,0,2024-07-06,0.06666667,0.06666667,15
+noaa_arizona,spatial_gap_sparse,Sqrt Gaussian GP,0,2024-07-11,0.2081111,0.4284758,16
+noaa_arizona,spatial_gap_sparse,Sqrt Gaussian GP,0,2024-07-16,2.963172,0.1927289,16
+noaa_arizona,spatial_gap_sparse,Sqrt Gaussian GP,0,2024-07-21,3.225886,0.1116336,15
+noaa_arizona,spatial_gap_sparse,Sqrt Gaussian GP,0,2024-07-26,2.408713,0.1526885,16
+noaa_arizona,spatial_gap_sparse,Sqrt Gaussian GP,0,2024-07-31,0.08386972,0.6965628,16
+noaa_arizona,spatial_gap_sparse,Sqrt Gaussian GP,0,2024-08-05,0.8597228,0.3965951,15
+noaa_arizona,spatial_gap_sparse,Sqrt Gaussian GP,0,2024-08-10,0.4834343,0.3244267,15
+noaa_arizona,spatial_gap_sparse,Sqrt Gaussian GP,0,2024-08-15,0.004407316,0.5516454,16
+noaa_arizona,spatial_gap_sparse,Sqrt Gaussian GP,0,2024-08-20,0.2948451,0.4058167,16
+noaa_arizona,spatial_gap_sparse,Sqrt Gaussian GP,0,2024-08-25,1.484578,0.3977524,16
+noaa_arizona,spatial_gap_sparse,Sqrt Gaussian GP,0,2024-08-30,1.905978,0.3026729,16
+noaa_arizona,spatial_gap_sparse,Sqrt Gaussian GP,0,2024-09-04,0,0,16
+noaa_arizona,spatial_gap_sparse,Sqrt Gaussian GP,0,2024-09-09,0,0,15
+noaa_arizona,spatial_gap_sparse,Sqrt Gaussian GP,0,2024-09-14,0,0,16
+noaa_arizona,spatial_gap_sparse,Sqrt Gaussian GP,0,2024-09-19,0,0,16
+noaa_arizona,spatial_gap_sparse,Sqrt Gaussian GP,0,2024-09-24,0,0,16
+noaa_arizona,spatial_gap_sparse,Sqrt Gaussian GP,0,2024-09-29,0,0,16
+noaa_arizona,spatial_gap_sparse,Tweedie GPBoost,40,2022-07-01,0.8161596,0.2477325,16
+noaa_arizona,spatial_gap_sparse,Tweedie GPBoost,40,2022-07-06,0.04115899,0.04532499,16
+noaa_arizona,spatial_gap_sparse,Tweedie GPBoost,40,2022-07-11,0.8184842,0.2287388,16
+noaa_arizona,spatial_gap_sparse,Tweedie GPBoost,40,2022-07-16,0.3137109,0.1713781,15
+noaa_arizona,spatial_gap_sparse,Tweedie GPBoost,40,2022-07-21,1.847624,0.2613007,16
+noaa_arizona,spatial_gap_sparse,Tweedie GPBoost,40,2022-07-26,3.026223,0.2044449,17
+noaa_arizona,spatial_gap_sparse,Tweedie GPBoost,40,2022-07-31,2.33897,0.1357997,15
+noaa_arizona,spatial_gap_sparse,Tweedie GPBoost,40,2022-08-05,0.5205462,0.1451207,16
+noaa_arizona,spatial_gap_sparse,Tweedie GPBoost,40,2022-08-10,6.173392,0.1768227,16
+noaa_arizona,spatial_gap_sparse,Tweedie GPBoost,40,2022-08-15,1.225367,0.232676,16
+noaa_arizona,spatial_gap_sparse,Tweedie GPBoost,40,2022-08-20,6.103965,0.02737269,17
+noaa_arizona,spatial_gap_sparse,Tweedie GPBoost,40,2022-08-25,1.080749,0.2526463,17
+noaa_arizona,spatial_gap_sparse,Tweedie GPBoost,40,2022-08-30,0,0,16
+noaa_arizona,spatial_gap_sparse,Tweedie GPBoost,40,2022-09-04,0.03214949,0.06300856,15
+noaa_arizona,spatial_gap_sparse,Tweedie GPBoost,40,2022-09-09,0.2207354,0.02790905,16
+noaa_arizona,spatial_gap_sparse,Tweedie GPBoost,40,2022-09-14,5.251563,0.2888991,16
+noaa_arizona,spatial_gap_sparse,Tweedie GPBoost,40,2022-09-19,0.05,0.0625,16
+noaa_arizona,spatial_gap_sparse,Tweedie GPBoost,40,2022-09-24,1.119553,0.1775126,16
+noaa_arizona,spatial_gap_sparse,Tweedie GPBoost,40,2022-09-29,0.8596178,0.1959723,16
+noaa_arizona,spatial_gap_sparse,Tweedie GPBoost,40,2023-07-01,0,0,16
+noaa_arizona,spatial_gap_sparse,Tweedie GPBoost,40,2023-07-06,0,0,15
+noaa_arizona,spatial_gap_sparse,Tweedie GPBoost,40,2023-07-11,1.493727,0.2459022,15
+noaa_arizona,spatial_gap_sparse,Tweedie GPBoost,40,2023-07-16,1.577319,0.3622177,15
+noaa_arizona,spatial_gap_sparse,Tweedie GPBoost,40,2023-07-21,0.4610667,0.2464055,15
+noaa_arizona,spatial_gap_sparse,Tweedie GPBoost,40,2023-07-26,0.00572102,0.008742265,16
+noaa_arizona,spatial_gap_sparse,Tweedie GPBoost,40,2023-07-31,1.280838,0.2598133,15
+noaa_arizona,spatial_gap_sparse,Tweedie GPBoost,40,2023-08-05,0,0,15
+noaa_arizona,spatial_gap_sparse,Tweedie GPBoost,40,2023-08-10,1.020997,0.2140685,16
+noaa_arizona,spatial_gap_sparse,Tweedie GPBoost,40,2023-08-15,1.561874,0.1433995,16
+noaa_arizona,spatial_gap_sparse,Tweedie GPBoost,40,2023-08-20,0.3760634,0.2289562,16
+noaa_arizona,spatial_gap_sparse,Tweedie GPBoost,40,2023-08-25,0.2484963,0.1149542,16
+noaa_arizona,spatial_gap_sparse,Tweedie GPBoost,40,2023-08-30,0.525,0.0625,16
+noaa_arizona,spatial_gap_sparse,Tweedie GPBoost,40,2023-09-04,0.2670438,0.05873351,16
+noaa_arizona,spatial_gap_sparse,Tweedie GPBoost,40,2023-09-09,0.00205741,0.001690525,16
+noaa_arizona,spatial_gap_sparse,Tweedie GPBoost,40,2023-09-14,2.713993,0.3865629,17
+noaa_arizona,spatial_gap_sparse,Tweedie GPBoost,40,2023-09-19,0,0,16
+noaa_arizona,spatial_gap_sparse,Tweedie GPBoost,40,2023-09-24,0.001613694,0.005994702,17
+noaa_arizona,spatial_gap_sparse,Tweedie GPBoost,40,2023-09-29,0,0,17
+noaa_arizona,spatial_gap_sparse,Tweedie GPBoost,40,2024-07-01,8.540183,0.1574668,16
+noaa_arizona,spatial_gap_sparse,Tweedie GPBoost,40,2024-07-06,0.06666667,0.06666667,15
+noaa_arizona,spatial_gap_sparse,Tweedie GPBoost,40,2024-07-11,0.1863488,0.1970742,16
+noaa_arizona,spatial_gap_sparse,Tweedie GPBoost,40,2024-07-16,4.496055,0.2430537,16
+noaa_arizona,spatial_gap_sparse,Tweedie GPBoost,40,2024-07-21,4.151692,0.1703983,15
+noaa_arizona,spatial_gap_sparse,Tweedie GPBoost,40,2024-07-26,3.289114,0.1083177,16
+noaa_arizona,spatial_gap_sparse,Tweedie GPBoost,40,2024-07-31,0.004437853,0.009352899,16
+noaa_arizona,spatial_gap_sparse,Tweedie GPBoost,40,2024-08-05,0.4180197,0.2210662,15
+noaa_arizona,spatial_gap_sparse,Tweedie GPBoost,40,2024-08-10,0.5960027,0.1262072,15
+noaa_arizona,spatial_gap_sparse,Tweedie GPBoost,40,2024-08-15,0.0002643898,0.001712127,16
+noaa_arizona,spatial_gap_sparse,Tweedie GPBoost,40,2024-08-20,0.2074619,0.1526194,16
+noaa_arizona,spatial_gap_sparse,Tweedie GPBoost,40,2024-08-25,1.574261,0.2284988,16
+noaa_arizona,spatial_gap_sparse,Tweedie GPBoost,40,2024-08-30,1.884995,0.3219608,16
+noaa_arizona,spatial_gap_sparse,Tweedie GPBoost,40,2024-09-04,0,0,16
+noaa_arizona,spatial_gap_sparse,Tweedie GPBoost,40,2024-09-09,0,0,15
+noaa_arizona,spatial_gap_sparse,Tweedie GPBoost,40,2024-09-14,0,0,16
+noaa_arizona,spatial_gap_sparse,Tweedie GPBoost,40,2024-09-19,0,0,16
+noaa_arizona,spatial_gap_sparse,Tweedie GPBoost,40,2024-09-24,0,0,16
+noaa_arizona,spatial_gap_sparse,Tweedie GPBoost,40,2024-09-29,0,0,16
+noaa_arizona,spatial_gap_sparse,Tweedie GPBoost,200,2022-07-01,1.229001,0.2734058,16
+noaa_arizona,spatial_gap_sparse,Tweedie GPBoost,200,2022-07-06,0.03765009,0.05101671,16
+noaa_arizona,spatial_gap_sparse,Tweedie GPBoost,200,2022-07-11,0.8157664,0.2208643,16
+noaa_arizona,spatial_gap_sparse,Tweedie GPBoost,200,2022-07-16,0.262504,0.1622238,15
+noaa_arizona,spatial_gap_sparse,Tweedie GPBoost,200,2022-07-21,1.399095,0.1541147,16
+noaa_arizona,spatial_gap_sparse,Tweedie GPBoost,200,2022-07-26,3.153234,0.2141108,17
+noaa_arizona,spatial_gap_sparse,Tweedie GPBoost,200,2022-07-31,2.147195,0.1082089,15
+noaa_arizona,spatial_gap_sparse,Tweedie GPBoost,200,2022-08-05,0.4970431,0.1309906,16
+noaa_arizona,spatial_gap_sparse,Tweedie GPBoost,200,2022-08-10,8.286522,0.05758428,16
+noaa_arizona,spatial_gap_sparse,Tweedie GPBoost,200,2022-08-15,0.9001259,0.2233209,16
+noaa_arizona,spatial_gap_sparse,Tweedie GPBoost,200,2022-08-20,6.403106,0.01088555,17
+noaa_arizona,spatial_gap_sparse,Tweedie GPBoost,200,2022-08-25,0.9479236,0.2395912,17
+noaa_arizona,spatial_gap_sparse,Tweedie GPBoost,200,2022-08-30,0,0,16
+noaa_arizona,spatial_gap_sparse,Tweedie GPBoost,200,2022-09-04,0.03270965,0.06430698,15
+noaa_arizona,spatial_gap_sparse,Tweedie GPBoost,200,2022-09-09,0.8477624,0.1002387,16
+noaa_arizona,spatial_gap_sparse,Tweedie GPBoost,200,2022-09-14,5.103195,0.2324157,16
+noaa_arizona,spatial_gap_sparse,Tweedie GPBoost,200,2022-09-19,0.05,0.0625,16
+noaa_arizona,spatial_gap_sparse,Tweedie GPBoost,200,2022-09-24,1.309516,0.1690251,16
+noaa_arizona,spatial_gap_sparse,Tweedie GPBoost,200,2022-09-29,0.9602239,0.1885976,16
+noaa_arizona,spatial_gap_sparse,Tweedie GPBoost,200,2023-07-01,0,0,16
+noaa_arizona,spatial_gap_sparse,Tweedie GPBoost,200,2023-07-06,0,0,15
+noaa_arizona,spatial_gap_sparse,Tweedie GPBoost,200,2023-07-11,1.479022,0.2463383,15
+noaa_arizona,spatial_gap_sparse,Tweedie GPBoost,200,2023-07-16,1.517228,0.3425347,15
+noaa_arizona,spatial_gap_sparse,Tweedie GPBoost,200,2023-07-21,0.460027,0.2479392,15
+noaa_arizona,spatial_gap_sparse,Tweedie GPBoost,200,2023-07-26,0.006576495,0.01053535,16
+noaa_arizona,spatial_gap_sparse,Tweedie GPBoost,200,2023-07-31,1.258065,0.2443114,15
+noaa_arizona,spatial_gap_sparse,Tweedie GPBoost,200,2023-08-05,0,0,15
+noaa_arizona,spatial_gap_sparse,Tweedie GPBoost,200,2023-08-10,1.057462,0.2543836,16
+noaa_arizona,spatial_gap_sparse,Tweedie GPBoost,200,2023-08-15,1.620115,0.07795159,16
+noaa_arizona,spatial_gap_sparse,Tweedie GPBoost,200,2023-08-20,0.3812384,0.2259134,16
+noaa_arizona,spatial_gap_sparse,Tweedie GPBoost,200,2023-08-25,0.2466718,0.11055,16
+noaa_arizona,spatial_gap_sparse,Tweedie GPBoost,200,2023-08-30,0.525,0.0625,16
+noaa_arizona,spatial_gap_sparse,Tweedie GPBoost,200,2023-09-04,0.2664083,0.05804051,16
+noaa_arizona,spatial_gap_sparse,Tweedie GPBoost,200,2023-09-09,0.002007299,0.001583016,16
+noaa_arizona,spatial_gap_sparse,Tweedie GPBoost,200,2023-09-14,2.66782,0.2223064,17
+noaa_arizona,spatial_gap_sparse,Tweedie GPBoost,200,2023-09-19,0,0,16
+noaa_arizona,spatial_gap_sparse,Tweedie GPBoost,200,2023-09-24,0.001104983,0.004724859,17
+noaa_arizona,spatial_gap_sparse,Tweedie GPBoost,200,2023-09-29,0,0,17
+noaa_arizona,spatial_gap_sparse,Tweedie GPBoost,200,2024-07-01,7.150981,0.1733753,16
+noaa_arizona,spatial_gap_sparse,Tweedie GPBoost,200,2024-07-06,0.06666667,0.06666667,15
+noaa_arizona,spatial_gap_sparse,Tweedie GPBoost,200,2024-07-11,0.1856477,0.1921221,16
+noaa_arizona,spatial_gap_sparse,Tweedie GPBoost,200,2024-07-16,5.043824,0.2057601,16
+noaa_arizona,spatial_gap_sparse,Tweedie GPBoost,200,2024-07-21,3.928164,0.1352159,15
+noaa_arizona,spatial_gap_sparse,Tweedie GPBoost,200,2024-07-26,3.310399,0.0574124,16
+noaa_arizona,spatial_gap_sparse,Tweedie GPBoost,200,2024-07-31,0.009962065,0.01946459,16
+noaa_arizona,spatial_gap_sparse,Tweedie GPBoost,200,2024-08-05,0.4331696,0.21362,15
+noaa_arizona,spatial_gap_sparse,Tweedie GPBoost,200,2024-08-10,0.6615777,0.09240546,15
+noaa_arizona,spatial_gap_sparse,Tweedie GPBoost,200,2024-08-15,0.0004646979,0.002644291,16
+noaa_arizona,spatial_gap_sparse,Tweedie GPBoost,200,2024-08-20,0.1960554,0.1601426,16
+noaa_arizona,spatial_gap_sparse,Tweedie GPBoost,200,2024-08-25,1.590232,0.2215794,16
+noaa_arizona,spatial_gap_sparse,Tweedie GPBoost,200,2024-08-30,1.762341,0.2308342,16
+noaa_arizona,spatial_gap_sparse,Tweedie GPBoost,200,2024-09-04,0,0,16
+noaa_arizona,spatial_gap_sparse,Tweedie GPBoost,200,2024-09-09,0,0,15
+noaa_arizona,spatial_gap_sparse,Tweedie GPBoost,200,2024-09-14,0,0,16
+noaa_arizona,spatial_gap_sparse,Tweedie GPBoost,200,2024-09-19,0,0,16
+noaa_arizona,spatial_gap_sparse,Tweedie GPBoost,200,2024-09-24,0,0,16
+noaa_arizona,spatial_gap_sparse,Tweedie GPBoost,200,2024-09-29,0,0,16
+noaa_arizona,spatial_gap_sparse,Tweedie trees,40,2022-07-01,0.8930311,0.3414224,16
+noaa_arizona,spatial_gap_sparse,Tweedie trees,40,2022-07-06,0.0006916426,0.002104816,16
+noaa_arizona,spatial_gap_sparse,Tweedie trees,40,2022-07-11,0.8246089,0.244302,16
+noaa_arizona,spatial_gap_sparse,Tweedie trees,40,2022-07-16,0.1582737,0.118045,15
+noaa_arizona,spatial_gap_sparse,Tweedie trees,40,2022-07-21,1.583147,0.264386,16
+noaa_arizona,spatial_gap_sparse,Tweedie trees,40,2022-07-26,2.282153,0.2219724,17
+noaa_arizona,spatial_gap_sparse,Tweedie trees,40,2022-07-31,3.099727,0.3378494,15
+noaa_arizona,spatial_gap_sparse,Tweedie trees,40,2022-08-05,0.5472327,0.1585513,16
+noaa_arizona,spatial_gap_sparse,Tweedie trees,40,2022-08-10,8.417612,0.3610049,16
+noaa_arizona,spatial_gap_sparse,Tweedie trees,40,2022-08-15,0.7690258,0.2513972,16
+noaa_arizona,spatial_gap_sparse,Tweedie trees,40,2022-08-20,6.696324,0.04403429,17
+noaa_arizona,spatial_gap_sparse,Tweedie trees,40,2022-08-25,0.9966911,0.3340508,17
+noaa_arizona,spatial_gap_sparse,Tweedie trees,40,2022-08-30,0,0,16
+noaa_arizona,spatial_gap_sparse,Tweedie trees,40,2022-09-04,0.03892803,0.06796949,15
+noaa_arizona,spatial_gap_sparse,Tweedie trees,40,2022-09-09,0.06220717,0.0009711192,16
+noaa_arizona,spatial_gap_sparse,Tweedie trees,40,2022-09-14,4.743007,0.343461,16
+noaa_arizona,spatial_gap_sparse,Tweedie trees,40,2022-09-19,0.05,0.0625,16
+noaa_arizona,spatial_gap_sparse,Tweedie trees,40,2022-09-24,0.7607253,0.1516312,16
+noaa_arizona,spatial_gap_sparse,Tweedie trees,40,2022-09-29,0.8160745,0.1712684,16
+noaa_arizona,spatial_gap_sparse,Tweedie trees,40,2023-07-01,0,0,16
+noaa_arizona,spatial_gap_sparse,Tweedie trees,40,2023-07-06,0,0,15
+noaa_arizona,spatial_gap_sparse,Tweedie trees,40,2023-07-11,1.490214,0.248124,15
+noaa_arizona,spatial_gap_sparse,Tweedie trees,40,2023-07-16,1.486048,0.3060934,15
+noaa_arizona,spatial_gap_sparse,Tweedie trees,40,2023-07-21,0.4207705,0.2212532,15
+noaa_arizona,spatial_gap_sparse,Tweedie trees,40,2023-07-26,0.0001475892,0.0001314379,16
+noaa_arizona,spatial_gap_sparse,Tweedie trees,40,2023-07-31,1.36564,0.3317806,15
+noaa_arizona,spatial_gap_sparse,Tweedie trees,40,2023-08-05,0,0,15
+noaa_arizona,spatial_gap_sparse,Tweedie trees,40,2023-08-10,0.2933367,0.2054506,16
+noaa_arizona,spatial_gap_sparse,Tweedie trees,40,2023-08-15,1.392769,0.1500115,16
+noaa_arizona,spatial_gap_sparse,Tweedie trees,40,2023-08-20,0.3260447,0.3190372,16
+noaa_arizona,spatial_gap_sparse,Tweedie trees,40,2023-08-25,0.26111,0.1115934,16
+noaa_arizona,spatial_gap_sparse,Tweedie trees,40,2023-08-30,0.525,0.0625,16
+noaa_arizona,spatial_gap_sparse,Tweedie trees,40,2023-09-04,0.2686736,0.06124302,16
+noaa_arizona,spatial_gap_sparse,Tweedie trees,40,2023-09-09,2.824674e-05,0.0001246757,16
+noaa_arizona,spatial_gap_sparse,Tweedie trees,40,2023-09-14,2.89748,0.512559,17
+noaa_arizona,spatial_gap_sparse,Tweedie trees,40,2023-09-19,0,0,16
+noaa_arizona,spatial_gap_sparse,Tweedie trees,40,2023-09-24,5.982034e-06,0.000269425,17
+noaa_arizona,spatial_gap_sparse,Tweedie trees,40,2023-09-29,0,0,17
+noaa_arizona,spatial_gap_sparse,Tweedie trees,40,2024-07-01,7.008968,0.1167284,16
+noaa_arizona,spatial_gap_sparse,Tweedie trees,40,2024-07-06,0.06666667,0.06666667,15
+noaa_arizona,spatial_gap_sparse,Tweedie trees,40,2024-07-11,0.2109778,0.2335943,16
+noaa_arizona,spatial_gap_sparse,Tweedie trees,40,2024-07-16,2.961531,0.2700402,16
+noaa_arizona,spatial_gap_sparse,Tweedie trees,40,2024-07-21,3.586621,0.2085146,15
+noaa_arizona,spatial_gap_sparse,Tweedie trees,40,2024-07-26,3.113209,0.1758468,16
+noaa_arizona,spatial_gap_sparse,Tweedie trees,40,2024-07-31,0.002367725,0.004050519,16
+noaa_arizona,spatial_gap_sparse,Tweedie trees,40,2024-08-05,0.3783745,0.1540092,15
+noaa_arizona,spatial_gap_sparse,Tweedie trees,40,2024-08-10,0.6301027,0.1209634,15
+noaa_arizona,spatial_gap_sparse,Tweedie trees,40,2024-08-15,3.066781e-06,8.864061e-05,16
+noaa_arizona,spatial_gap_sparse,Tweedie trees,40,2024-08-20,0.1992785,0.1444337,16
+noaa_arizona,spatial_gap_sparse,Tweedie trees,40,2024-08-25,1.551488,0.2274601,16
+noaa_arizona,spatial_gap_sparse,Tweedie trees,40,2024-08-30,1.895708,0.3615339,16
+noaa_arizona,spatial_gap_sparse,Tweedie trees,40,2024-09-04,0,0,16
+noaa_arizona,spatial_gap_sparse,Tweedie trees,40,2024-09-09,0,0,15
+noaa_arizona,spatial_gap_sparse,Tweedie trees,40,2024-09-14,0,0,16
+noaa_arizona,spatial_gap_sparse,Tweedie trees,40,2024-09-19,0,0,16
+noaa_arizona,spatial_gap_sparse,Tweedie trees,40,2024-09-24,0,0,16
+noaa_arizona,spatial_gap_sparse,Tweedie trees,40,2024-09-29,0,0,16
+noaa_arizona,spatial_gap_sparse,Tweedie trees,200,2022-07-01,0.9123274,0.3532637,16
+noaa_arizona,spatial_gap_sparse,Tweedie trees,200,2022-07-06,1.640853e-05,0.0001578146,16
+noaa_arizona,spatial_gap_sparse,Tweedie trees,200,2022-07-11,0.8246089,0.244302,16
+noaa_arizona,spatial_gap_sparse,Tweedie trees,200,2022-07-16,0.1020916,0.1095481,15
+noaa_arizona,spatial_gap_sparse,Tweedie trees,200,2022-07-21,1.532771,0.2264441,16
+noaa_arizona,spatial_gap_sparse,Tweedie trees,200,2022-07-26,2.277541,0.2625231,17
+noaa_arizona,spatial_gap_sparse,Tweedie trees,200,2022-07-31,3.175686,0.373648,15
+noaa_arizona,spatial_gap_sparse,Tweedie trees,200,2022-08-05,0.5672681,0.1739717,16
+noaa_arizona,spatial_gap_sparse,Tweedie trees,200,2022-08-10,9.984183,0.3352338,16
+noaa_arizona,spatial_gap_sparse,Tweedie trees,200,2022-08-15,0.7661208,0.270095,16
+noaa_arizona,spatial_gap_sparse,Tweedie trees,200,2022-08-20,6.149072,0.04585717,17
+noaa_arizona,spatial_gap_sparse,Tweedie trees,200,2022-08-25,1.152823,0.3895679,17
+noaa_arizona,spatial_gap_sparse,Tweedie trees,200,2022-08-30,0,0,16
+noaa_arizona,spatial_gap_sparse,Tweedie trees,200,2022-09-04,0.05833299,0.07079649,15
+noaa_arizona,spatial_gap_sparse,Tweedie trees,200,2022-09-09,0.05505209,0.0006796631,16
+noaa_arizona,spatial_gap_sparse,Tweedie trees,200,2022-09-14,4.640198,0.3581514,16
+noaa_arizona,spatial_gap_sparse,Tweedie trees,200,2022-09-19,0.05,0.0625,16
+noaa_arizona,spatial_gap_sparse,Tweedie trees,200,2022-09-24,0.8069163,0.1634483,16
+noaa_arizona,spatial_gap_sparse,Tweedie trees,200,2022-09-29,0.8626537,0.163336,16
+noaa_arizona,spatial_gap_sparse,Tweedie trees,200,2023-07-01,0,0,16
+noaa_arizona,spatial_gap_sparse,Tweedie trees,200,2023-07-06,0,0,15
+noaa_arizona,spatial_gap_sparse,Tweedie trees,200,2023-07-11,1.490214,0.248124,15
+noaa_arizona,spatial_gap_sparse,Tweedie trees,200,2023-07-16,1.486048,0.3060934,15
+noaa_arizona,spatial_gap_sparse,Tweedie trees,200,2023-07-21,0.4207705,0.2212532,15
+noaa_arizona,spatial_gap_sparse,Tweedie trees,200,2023-07-26,3.988722e-05,4.430172e-05,16
+noaa_arizona,spatial_gap_sparse,Tweedie trees,200,2023-07-31,1.328431,0.3485547,15
+noaa_arizona,spatial_gap_sparse,Tweedie trees,200,2023-08-05,0,0,15
+noaa_arizona,spatial_gap_sparse,Tweedie trees,200,2023-08-10,0.3005907,0.2265499,16
+noaa_arizona,spatial_gap_sparse,Tweedie trees,200,2023-08-15,1.539767,0.1364173,16
+noaa_arizona,spatial_gap_sparse,Tweedie trees,200,2023-08-20,0.3387479,0.3392102,16
+noaa_arizona,spatial_gap_sparse,Tweedie trees,200,2023-08-25,0.2669915,0.1179897,16
+noaa_arizona,spatial_gap_sparse,Tweedie trees,200,2023-08-30,0.525,0.0625,16
+noaa_arizona,spatial_gap_sparse,Tweedie trees,200,2023-09-04,0.2686736,0.06124302,16
+noaa_arizona,spatial_gap_sparse,Tweedie trees,200,2023-09-09,2.824674e-05,0.0001246757,16
+noaa_arizona,spatial_gap_sparse,Tweedie trees,200,2023-09-14,3.920103,0.5190525,17
+noaa_arizona,spatial_gap_sparse,Tweedie trees,200,2023-09-19,0,0,16
+noaa_arizona,spatial_gap_sparse,Tweedie trees,200,2023-09-24,2.502071e-07,3.066212e-05,17
+noaa_arizona,spatial_gap_sparse,Tweedie trees,200,2023-09-29,0,0,17
+noaa_arizona,spatial_gap_sparse,Tweedie trees,200,2024-07-01,7.599518,0.1185456,16
+noaa_arizona,spatial_gap_sparse,Tweedie trees,200,2024-07-06,0.06666667,0.06666667,15
+noaa_arizona,spatial_gap_sparse,Tweedie trees,200,2024-07-11,0.2099045,0.2362981,16
+noaa_arizona,spatial_gap_sparse,Tweedie trees,200,2024-07-16,2.872722,0.270992,16
+noaa_arizona,spatial_gap_sparse,Tweedie trees,200,2024-07-21,6.735528,0.1888573,15
+noaa_arizona,spatial_gap_sparse,Tweedie trees,200,2024-07-26,3.404689,0.1942429,16
+noaa_arizona,spatial_gap_sparse,Tweedie trees,200,2024-07-31,0.0005512685,0.001795467,16
+noaa_arizona,spatial_gap_sparse,Tweedie trees,200,2024-08-05,0.3951695,0.1468101,15
+noaa_arizona,spatial_gap_sparse,Tweedie trees,200,2024-08-10,0.696391,0.1404322,15
+noaa_arizona,spatial_gap_sparse,Tweedie trees,200,2024-08-15,3.066781e-06,8.864061e-05,16
+noaa_arizona,spatial_gap_sparse,Tweedie trees,200,2024-08-20,0.1997717,0.1646476,16
+noaa_arizona,spatial_gap_sparse,Tweedie trees,200,2024-08-25,1.63896,0.2780174,16
+noaa_arizona,spatial_gap_sparse,Tweedie trees,200,2024-08-30,1.934136,0.3871687,16
+noaa_arizona,spatial_gap_sparse,Tweedie trees,200,2024-09-04,0,0,16
+noaa_arizona,spatial_gap_sparse,Tweedie trees,200,2024-09-09,0,0,15
+noaa_arizona,spatial_gap_sparse,Tweedie trees,200,2024-09-14,0,0,16
+noaa_arizona,spatial_gap_sparse,Tweedie trees,200,2024-09-19,0,0,16
+noaa_arizona,spatial_gap_sparse,Tweedie trees,200,2024-09-24,0,0,16
+noaa_arizona,spatial_gap_sparse,Tweedie trees,200,2024-09-29,0,0,16
+noaa_arizona,spatial_gap_standard,Sqrt Gaussian GP,0,2022-07-01,0.7101936,0.3498102,16
+noaa_arizona,spatial_gap_standard,Sqrt Gaussian GP,0,2022-07-06,0.01450626,0.2630753,16
+noaa_arizona,spatial_gap_standard,Sqrt Gaussian GP,0,2022-07-11,0.8729317,0.3918147,16
+noaa_arizona,spatial_gap_standard,Sqrt Gaussian GP,0,2022-07-16,0.1686534,0.3017218,15
+noaa_arizona,spatial_gap_standard,Sqrt Gaussian GP,0,2022-07-21,1.1697,0.2232097,16
+noaa_arizona,spatial_gap_standard,Sqrt Gaussian GP,0,2022-07-26,1.695856,0.2006725,17
+noaa_arizona,spatial_gap_standard,Sqrt Gaussian GP,0,2022-07-31,1.897466,0.06425552,15
+noaa_arizona,spatial_gap_standard,Sqrt Gaussian GP,0,2022-08-05,0.4921333,0.2838171,16
+noaa_arizona,spatial_gap_standard,Sqrt Gaussian GP,0,2022-08-10,3.318555,0.05131813,16
+noaa_arizona,spatial_gap_standard,Sqrt Gaussian GP,0,2022-08-15,0.9401849,0.2553808,16
+noaa_arizona,spatial_gap_standard,Sqrt Gaussian GP,0,2022-08-20,6.552111,0.00299875,17
+noaa_arizona,spatial_gap_standard,Sqrt Gaussian GP,0,2022-08-25,1.289055,0.2360242,17
+noaa_arizona,spatial_gap_standard,Sqrt Gaussian GP,0,2022-08-30,0,0,16
+noaa_arizona,spatial_gap_standard,Sqrt Gaussian GP,0,2022-09-04,0.02520304,0.3251833,15
+noaa_arizona,spatial_gap_standard,Sqrt Gaussian GP,0,2022-09-09,0.1447815,0.2910359,16
+noaa_arizona,spatial_gap_standard,Sqrt Gaussian GP,0,2022-09-14,2.304965,0.2608408,16
+noaa_arizona,spatial_gap_standard,Sqrt Gaussian GP,0,2022-09-19,0.05075383,0.3085611,16
+noaa_arizona,spatial_gap_standard,Sqrt Gaussian GP,0,2022-09-24,0.508062,0.2787546,16
+noaa_arizona,spatial_gap_standard,Sqrt Gaussian GP,0,2022-09-29,0.5000585,0.3538433,16
+noaa_arizona,spatial_gap_standard,Sqrt Gaussian GP,0,2023-07-01,0,0,16
+noaa_arizona,spatial_gap_standard,Sqrt Gaussian GP,0,2023-07-06,0,0,15
+noaa_arizona,spatial_gap_standard,Sqrt Gaussian GP,0,2023-07-11,2.113769,0.3454344,15
+noaa_arizona,spatial_gap_standard,Sqrt Gaussian GP,0,2023-07-16,5.495261,0.35,15
+noaa_arizona,spatial_gap_standard,Sqrt Gaussian GP,0,2023-07-21,0.3585637,0.411637,15
+noaa_arizona,spatial_gap_standard,Sqrt Gaussian GP,0,2023-07-26,0.01996278,0.3776951,16
+noaa_arizona,spatial_gap_standard,Sqrt Gaussian GP,0,2023-07-31,2.13872,0.3091619,15
+noaa_arizona,spatial_gap_standard,Sqrt Gaussian GP,0,2023-08-05,0,0,15
+noaa_arizona,spatial_gap_standard,Sqrt Gaussian GP,0,2023-08-10,0.1905939,0.2318783,16
+noaa_arizona,spatial_gap_standard,Sqrt Gaussian GP,0,2023-08-15,1.57249,0.2360492,16
+noaa_arizona,spatial_gap_standard,Sqrt Gaussian GP,0,2023-08-20,0.2847602,0.247882,16
+noaa_arizona,spatial_gap_standard,Sqrt Gaussian GP,0,2023-08-25,0.2766441,0.3300484,16
+noaa_arizona,spatial_gap_standard,Sqrt Gaussian GP,0,2023-08-30,0.4445018,0.2319447,16
+noaa_arizona,spatial_gap_standard,Sqrt Gaussian GP,0,2023-09-04,0.2709129,0.3326448,16
+noaa_arizona,spatial_gap_standard,Sqrt Gaussian GP,0,2023-09-09,0.009293132,0.2391509,16
+noaa_arizona,spatial_gap_standard,Sqrt Gaussian GP,0,2023-09-14,1.492638,0.2112615,17
+noaa_arizona,spatial_gap_standard,Sqrt Gaussian GP,0,2023-09-19,0,0,16
+noaa_arizona,spatial_gap_standard,Sqrt Gaussian GP,0,2023-09-24,0.001595521,0.2668247,17
+noaa_arizona,spatial_gap_standard,Sqrt Gaussian GP,0,2023-09-29,0,0,17
+noaa_arizona,spatial_gap_standard,Sqrt Gaussian GP,0,2024-07-01,6.179393,0.2075707,16
+noaa_arizona,spatial_gap_standard,Sqrt Gaussian GP,0,2024-07-06,0.4308462,0.3426863,15
+noaa_arizona,spatial_gap_standard,Sqrt Gaussian GP,0,2024-07-11,0.2096447,0.4240924,16
+noaa_arizona,spatial_gap_standard,Sqrt Gaussian GP,0,2024-07-16,3.025589,0.1923569,16
+noaa_arizona,spatial_gap_standard,Sqrt Gaussian GP,0,2024-07-21,2.892934,0.1078992,15
+noaa_arizona,spatial_gap_standard,Sqrt Gaussian GP,0,2024-07-26,2.114216,0.08368398,16
+noaa_arizona,spatial_gap_standard,Sqrt Gaussian GP,0,2024-07-31,0.05297881,0.649203,16
+noaa_arizona,spatial_gap_standard,Sqrt Gaussian GP,0,2024-08-05,0.8846656,0.3017443,15
+noaa_arizona,spatial_gap_standard,Sqrt Gaussian GP,0,2024-08-10,0.3346667,0.2863863,15
+noaa_arizona,spatial_gap_standard,Sqrt Gaussian GP,0,2024-08-15,0.001519473,0.451459,16
+noaa_arizona,spatial_gap_standard,Sqrt Gaussian GP,0,2024-08-20,0.2225857,0.3055654,16
+noaa_arizona,spatial_gap_standard,Sqrt Gaussian GP,0,2024-08-25,1.343167,0.3867696,16
+noaa_arizona,spatial_gap_standard,Sqrt Gaussian GP,0,2024-08-30,1.841906,0.2703964,16
+noaa_arizona,spatial_gap_standard,Sqrt Gaussian GP,0,2024-09-04,0,0,16
+noaa_arizona,spatial_gap_standard,Sqrt Gaussian GP,0,2024-09-09,0,0,15
+noaa_arizona,spatial_gap_standard,Sqrt Gaussian GP,0,2024-09-14,0,0,16
+noaa_arizona,spatial_gap_standard,Sqrt Gaussian GP,0,2024-09-19,0.01396026,0.4560299,16
+noaa_arizona,spatial_gap_standard,Sqrt Gaussian GP,0,2024-09-24,0,0,16
+noaa_arizona,spatial_gap_standard,Sqrt Gaussian GP,0,2024-09-29,0,0,16
+noaa_arizona,spatial_gap_standard,Tweedie GPBoost,40,2022-07-01,1.101988,0.2444538,16
+noaa_arizona,spatial_gap_standard,Tweedie GPBoost,40,2022-07-06,0.01573669,0.01201068,16
+noaa_arizona,spatial_gap_standard,Tweedie GPBoost,40,2022-07-11,0.749144,0.2092395,16
+noaa_arizona,spatial_gap_standard,Tweedie GPBoost,40,2022-07-16,0.251425,0.1371944,15
+noaa_arizona,spatial_gap_standard,Tweedie GPBoost,40,2022-07-21,1.468093,0.2165598,16
+noaa_arizona,spatial_gap_standard,Tweedie GPBoost,40,2022-07-26,3.75056,0.2009261,17
+noaa_arizona,spatial_gap_standard,Tweedie GPBoost,40,2022-07-31,2.194316,0.0943867,15
+noaa_arizona,spatial_gap_standard,Tweedie GPBoost,40,2022-08-05,0.4980143,0.1352451,16
+noaa_arizona,spatial_gap_standard,Tweedie GPBoost,40,2022-08-10,6.550263,0.09938537,16
+noaa_arizona,spatial_gap_standard,Tweedie GPBoost,40,2022-08-15,0.836863,0.2125818,16
+noaa_arizona,spatial_gap_standard,Tweedie GPBoost,40,2022-08-20,6.794253,0.01287289,17
+noaa_arizona,spatial_gap_standard,Tweedie GPBoost,40,2022-08-25,1.821427,0.192466,17
+noaa_arizona,spatial_gap_standard,Tweedie GPBoost,40,2022-08-30,0,0,16
+noaa_arizona,spatial_gap_standard,Tweedie GPBoost,40,2022-09-04,0.03172294,0.06149568,15
+noaa_arizona,spatial_gap_standard,Tweedie GPBoost,40,2022-09-09,0.1769581,0.05318704,16
+noaa_arizona,spatial_gap_standard,Tweedie GPBoost,40,2022-09-14,4.141291,0.184128,16
+noaa_arizona,spatial_gap_standard,Tweedie GPBoost,40,2022-09-19,0.04912146,0.06023332,16
+noaa_arizona,spatial_gap_standard,Tweedie GPBoost,40,2022-09-24,0.9846118,0.1705258,16
+noaa_arizona,spatial_gap_standard,Tweedie GPBoost,40,2022-09-29,0.8325367,0.1792996,16
+noaa_arizona,spatial_gap_standard,Tweedie GPBoost,40,2023-07-01,0,0,16
+noaa_arizona,spatial_gap_standard,Tweedie GPBoost,40,2023-07-06,0,0,15
+noaa_arizona,spatial_gap_standard,Tweedie GPBoost,40,2023-07-11,1.40671,0.2349088,15
+noaa_arizona,spatial_gap_standard,Tweedie GPBoost,40,2023-07-16,1.59936,0.3760451,15
+noaa_arizona,spatial_gap_standard,Tweedie GPBoost,40,2023-07-21,0.4581827,0.2430941,15
+noaa_arizona,spatial_gap_standard,Tweedie GPBoost,40,2023-07-26,0.008658165,0.01006141,16
+noaa_arizona,spatial_gap_standard,Tweedie GPBoost,40,2023-07-31,1.448042,0.290294,15
+noaa_arizona,spatial_gap_standard,Tweedie GPBoost,40,2023-08-05,0,0,15
+noaa_arizona,spatial_gap_standard,Tweedie GPBoost,40,2023-08-10,0.3328347,0.1715533,16
+noaa_arizona,spatial_gap_standard,Tweedie GPBoost,40,2023-08-15,1.720301,0.250308,16
+noaa_arizona,spatial_gap_standard,Tweedie GPBoost,40,2023-08-20,0.2892408,0.227025,16
+noaa_arizona,spatial_gap_standard,Tweedie GPBoost,40,2023-08-25,0.246465,0.1091198,16
+noaa_arizona,spatial_gap_standard,Tweedie GPBoost,40,2023-08-30,0.5231513,0.06045431,16
+noaa_arizona,spatial_gap_standard,Tweedie GPBoost,40,2023-09-04,0.2641386,0.05888755,16
+noaa_arizona,spatial_gap_standard,Tweedie GPBoost,40,2023-09-09,0.001461491,0.001666687,16
+noaa_arizona,spatial_gap_standard,Tweedie GPBoost,40,2023-09-14,2.047264,0.2718952,17
+noaa_arizona,spatial_gap_standard,Tweedie GPBoost,40,2023-09-19,0,0,16
+noaa_arizona,spatial_gap_standard,Tweedie GPBoost,40,2023-09-24,0.0005493072,0.002782377,17
+noaa_arizona,spatial_gap_standard,Tweedie GPBoost,40,2023-09-29,0,0,17
+noaa_arizona,spatial_gap_standard,Tweedie GPBoost,40,2024-07-01,6.627523,0.1409027,16
+noaa_arizona,spatial_gap_standard,Tweedie GPBoost,40,2024-07-06,0.07283358,0.06226774,15
+noaa_arizona,spatial_gap_standard,Tweedie GPBoost,40,2024-07-11,0.1791005,0.1983517,16
+noaa_arizona,spatial_gap_standard,Tweedie GPBoost,40,2024-07-16,3.780235,0.1744803,16
+noaa_arizona,spatial_gap_standard,Tweedie GPBoost,40,2024-07-21,4.21444,0.163115,15
+noaa_arizona,spatial_gap_standard,Tweedie GPBoost,40,2024-07-26,2.776875,0.156265,16
+noaa_arizona,spatial_gap_standard,Tweedie GPBoost,40,2024-07-31,0.01544222,0.02030555,16
+noaa_arizona,spatial_gap_standard,Tweedie GPBoost,40,2024-08-05,0.4077455,0.1774805,15
+noaa_arizona,spatial_gap_standard,Tweedie GPBoost,40,2024-08-10,0.6224632,0.1578408,15
+noaa_arizona,spatial_gap_standard,Tweedie GPBoost,40,2024-08-15,8.9105e-05,0.0004084546,16
+noaa_arizona,spatial_gap_standard,Tweedie GPBoost,40,2024-08-20,0.1760166,0.1321513,16
+noaa_arizona,spatial_gap_standard,Tweedie GPBoost,40,2024-08-25,1.565581,0.219392,16
+noaa_arizona,spatial_gap_standard,Tweedie GPBoost,40,2024-08-30,1.849088,0.2733164,16
+noaa_arizona,spatial_gap_standard,Tweedie GPBoost,40,2024-09-04,0,0,16
+noaa_arizona,spatial_gap_standard,Tweedie GPBoost,40,2024-09-09,0,0,15
+noaa_arizona,spatial_gap_standard,Tweedie GPBoost,40,2024-09-14,0,0,16
+noaa_arizona,spatial_gap_standard,Tweedie GPBoost,40,2024-09-19,0.0007569265,0.000582306,16
+noaa_arizona,spatial_gap_standard,Tweedie GPBoost,40,2024-09-24,0,0,16
+noaa_arizona,spatial_gap_standard,Tweedie GPBoost,40,2024-09-29,0,0,16
+noaa_arizona,spatial_gap_standard,Tweedie GPBoost,200,2022-07-01,1.379649,0.3370638,16
+noaa_arizona,spatial_gap_standard,Tweedie GPBoost,200,2022-07-06,0.005422699,0.007219921,16
+noaa_arizona,spatial_gap_standard,Tweedie GPBoost,200,2022-07-11,0.6396933,0.1909125,16
+noaa_arizona,spatial_gap_standard,Tweedie GPBoost,200,2022-07-16,0.1338455,0.1297055,15
+noaa_arizona,spatial_gap_standard,Tweedie GPBoost,200,2022-07-21,1.414664,0.1156058,16
+noaa_arizona,spatial_gap_standard,Tweedie GPBoost,200,2022-07-26,4.164913,0.1799033,17
+noaa_arizona,spatial_gap_standard,Tweedie GPBoost,200,2022-07-31,1.954629,0.07633596,15
+noaa_arizona,spatial_gap_standard,Tweedie GPBoost,200,2022-08-05,0.4845107,0.1198015,16
+noaa_arizona,spatial_gap_standard,Tweedie GPBoost,200,2022-08-10,11.86557,0.05481719,16
+noaa_arizona,spatial_gap_standard,Tweedie GPBoost,200,2022-08-15,0.733004,0.2398372,16
+noaa_arizona,spatial_gap_standard,Tweedie GPBoost,200,2022-08-20,10.38438,0.002997203,17
+noaa_arizona,spatial_gap_standard,Tweedie GPBoost,200,2022-08-25,4.534025,0.2073236,17
+noaa_arizona,spatial_gap_standard,Tweedie GPBoost,200,2022-08-30,0,0,16
+noaa_arizona,spatial_gap_standard,Tweedie GPBoost,200,2022-09-04,0.02902457,0.05457536,15
+noaa_arizona,spatial_gap_standard,Tweedie GPBoost,200,2022-09-09,0.1374822,0.07812123,16
+noaa_arizona,spatial_gap_standard,Tweedie GPBoost,200,2022-09-14,3.322066,0.1430635,16
+noaa_arizona,spatial_gap_standard,Tweedie GPBoost,200,2022-09-19,0.04895464,0.0596619,16
+noaa_arizona,spatial_gap_standard,Tweedie GPBoost,200,2022-09-24,1.052104,0.1189789,16
+noaa_arizona,spatial_gap_standard,Tweedie GPBoost,200,2022-09-29,1.139932,0.2312705,16
+noaa_arizona,spatial_gap_standard,Tweedie GPBoost,200,2023-07-01,0,0,16
+noaa_arizona,spatial_gap_standard,Tweedie GPBoost,200,2023-07-06,0,0,15
+noaa_arizona,spatial_gap_standard,Tweedie GPBoost,200,2023-07-11,1.281579,0.2129195,15
+noaa_arizona,spatial_gap_standard,Tweedie GPBoost,200,2023-07-16,1.554169,0.3612306,15
+noaa_arizona,spatial_gap_standard,Tweedie GPBoost,200,2023-07-21,0.4522215,0.2346376,15
+noaa_arizona,spatial_gap_standard,Tweedie GPBoost,200,2023-07-26,0.01172109,0.01297279,16
+noaa_arizona,spatial_gap_standard,Tweedie GPBoost,200,2023-07-31,1.490216,0.3124894,15
+noaa_arizona,spatial_gap_standard,Tweedie GPBoost,200,2023-08-05,0,0,15
+noaa_arizona,spatial_gap_standard,Tweedie GPBoost,200,2023-08-10,0.3806016,0.1411477,16
+noaa_arizona,spatial_gap_standard,Tweedie GPBoost,200,2023-08-15,1.573601,0.1583988,16
+noaa_arizona,spatial_gap_standard,Tweedie GPBoost,200,2023-08-20,0.3242986,0.2164375,16
+noaa_arizona,spatial_gap_standard,Tweedie GPBoost,200,2023-08-25,0.2568855,0.1117069,16
+noaa_arizona,spatial_gap_standard,Tweedie GPBoost,200,2023-08-30,0.522759,0.06045021,16
+noaa_arizona,spatial_gap_standard,Tweedie GPBoost,200,2023-09-04,0.2644293,0.05900569,16
+noaa_arizona,spatial_gap_standard,Tweedie GPBoost,200,2023-09-09,0.001847093,0.002071246,16
+noaa_arizona,spatial_gap_standard,Tweedie GPBoost,200,2023-09-14,3.020846,0.1828984,17
+noaa_arizona,spatial_gap_standard,Tweedie GPBoost,200,2023-09-19,0,0,16
+noaa_arizona,spatial_gap_standard,Tweedie GPBoost,200,2023-09-24,0.000384157,0.002555695,17
+noaa_arizona,spatial_gap_standard,Tweedie GPBoost,200,2023-09-29,0,0,17
+noaa_arizona,spatial_gap_standard,Tweedie GPBoost,200,2024-07-01,4.866021,0.1672992,16
+noaa_arizona,spatial_gap_standard,Tweedie GPBoost,200,2024-07-06,0.1235163,0.06641469,15
+noaa_arizona,spatial_gap_standard,Tweedie GPBoost,200,2024-07-11,0.1775706,0.1606982,16
+noaa_arizona,spatial_gap_standard,Tweedie GPBoost,200,2024-07-16,5.470755,0.1126895,16
+noaa_arizona,spatial_gap_standard,Tweedie GPBoost,200,2024-07-21,3.263409,0.1082604,15
+noaa_arizona,spatial_gap_standard,Tweedie GPBoost,200,2024-07-26,2.262652,0.05831274,16
+noaa_arizona,spatial_gap_standard,Tweedie GPBoost,200,2024-07-31,0.01570332,0.02415297,16
+noaa_arizona,spatial_gap_standard,Tweedie GPBoost,200,2024-08-05,0.9838581,0.1587219,15
+noaa_arizona,spatial_gap_standard,Tweedie GPBoost,200,2024-08-10,0.5173394,0.06107859,15
+noaa_arizona,spatial_gap_standard,Tweedie GPBoost,200,2024-08-15,0.0001077652,0.0005428079,16
+noaa_arizona,spatial_gap_standard,Tweedie GPBoost,200,2024-08-20,0.3056047,0.09322583,16
+noaa_arizona,spatial_gap_standard,Tweedie GPBoost,200,2024-08-25,1.522519,0.1982882,16
+noaa_arizona,spatial_gap_standard,Tweedie GPBoost,200,2024-08-30,1.68797,0.1623832,16
+noaa_arizona,spatial_gap_standard,Tweedie GPBoost,200,2024-09-04,0,0,16
+noaa_arizona,spatial_gap_standard,Tweedie GPBoost,200,2024-09-09,0,0,15
+noaa_arizona,spatial_gap_standard,Tweedie GPBoost,200,2024-09-14,0,0,16
+noaa_arizona,spatial_gap_standard,Tweedie GPBoost,200,2024-09-19,0.002150439,0.001284475,16
+noaa_arizona,spatial_gap_standard,Tweedie GPBoost,200,2024-09-24,0,0,16
+noaa_arizona,spatial_gap_standard,Tweedie GPBoost,200,2024-09-29,0,0,16
+noaa_arizona,spatial_gap_standard,Tweedie trees,40,2022-07-01,1.626298,0.2556937,16
+noaa_arizona,spatial_gap_standard,Tweedie trees,40,2022-07-06,3.184407e-05,3.649057e-05,16
+noaa_arizona,spatial_gap_standard,Tweedie trees,40,2022-07-11,0.8165099,0.2473467,16
+noaa_arizona,spatial_gap_standard,Tweedie trees,40,2022-07-16,0.09248101,0.1163533,15
+noaa_arizona,spatial_gap_standard,Tweedie trees,40,2022-07-21,1.867294,0.276824,16
+noaa_arizona,spatial_gap_standard,Tweedie trees,40,2022-07-26,1.75333,0.2252757,17
+noaa_arizona,spatial_gap_standard,Tweedie trees,40,2022-07-31,2.053458,0.1084712,15
+noaa_arizona,spatial_gap_standard,Tweedie trees,40,2022-08-05,0.5306128,0.1406518,16
+noaa_arizona,spatial_gap_standard,Tweedie trees,40,2022-08-10,7.452914,0.1868775,16
+noaa_arizona,spatial_gap_standard,Tweedie trees,40,2022-08-15,0.7897373,0.2980644,16
+noaa_arizona,spatial_gap_standard,Tweedie trees,40,2022-08-20,6.789077,0.06573855,17
+noaa_arizona,spatial_gap_standard,Tweedie trees,40,2022-08-25,1.150687,0.1990197,17
+noaa_arizona,spatial_gap_standard,Tweedie trees,40,2022-08-30,0,0,16
+noaa_arizona,spatial_gap_standard,Tweedie trees,40,2022-09-04,0.03319698,0.06603871,15
+noaa_arizona,spatial_gap_standard,Tweedie trees,40,2022-09-09,0.0004313144,5.711776e-05,16
+noaa_arizona,spatial_gap_standard,Tweedie trees,40,2022-09-14,3.685293,0.2337915,16
+noaa_arizona,spatial_gap_standard,Tweedie trees,40,2022-09-19,0.04998025,0.06178526,16
+noaa_arizona,spatial_gap_standard,Tweedie trees,40,2022-09-24,0.9039516,0.159555,16
+noaa_arizona,spatial_gap_standard,Tweedie trees,40,2022-09-29,1.008743,0.1691714,16
+noaa_arizona,spatial_gap_standard,Tweedie trees,40,2023-07-01,0,0,16
+noaa_arizona,spatial_gap_standard,Tweedie trees,40,2023-07-06,0,0,15
+noaa_arizona,spatial_gap_standard,Tweedie trees,40,2023-07-11,1.489259,0.2526399,15
+noaa_arizona,spatial_gap_standard,Tweedie trees,40,2023-07-16,1.49322,0.2777172,15
+noaa_arizona,spatial_gap_standard,Tweedie trees,40,2023-07-21,0.4836043,0.2640107,15
+noaa_arizona,spatial_gap_standard,Tweedie trees,40,2023-07-26,0.0004431592,0.0004258694,16
+noaa_arizona,spatial_gap_standard,Tweedie trees,40,2023-07-31,1.864127,0.3325705,15
+noaa_arizona,spatial_gap_standard,Tweedie trees,40,2023-08-05,0,0,15
+noaa_arizona,spatial_gap_standard,Tweedie trees,40,2023-08-10,0.1836836,0.1615374,16
+noaa_arizona,spatial_gap_standard,Tweedie trees,40,2023-08-15,1.89577,0.3919703,16
+noaa_arizona,spatial_gap_standard,Tweedie trees,40,2023-08-20,0.3266841,0.2978695,16
+noaa_arizona,spatial_gap_standard,Tweedie trees,40,2023-08-25,0.2657125,0.1161648,16
+noaa_arizona,spatial_gap_standard,Tweedie trees,40,2023-08-30,0.4615693,0.04290866,16
+noaa_arizona,spatial_gap_standard,Tweedie trees,40,2023-09-04,0.2687508,0.06235744,16
+noaa_arizona,spatial_gap_standard,Tweedie trees,40,2023-09-09,1.200008e-06,2.612254e-07,16
+noaa_arizona,spatial_gap_standard,Tweedie trees,40,2023-09-14,2.406207,0.3735074,17
+noaa_arizona,spatial_gap_standard,Tweedie trees,40,2023-09-19,0,0,16
+noaa_arizona,spatial_gap_standard,Tweedie trees,40,2023-09-24,1.176145e-07,2.254137e-06,17
+noaa_arizona,spatial_gap_standard,Tweedie trees,40,2023-09-29,0,0,17
+noaa_arizona,spatial_gap_standard,Tweedie trees,40,2024-07-01,7.19746,0.134287,16
+noaa_arizona,spatial_gap_standard,Tweedie trees,40,2024-07-06,0.08279271,0.04622905,15
+noaa_arizona,spatial_gap_standard,Tweedie trees,40,2024-07-11,0.2084247,0.225177,16
+noaa_arizona,spatial_gap_standard,Tweedie trees,40,2024-07-16,3.307219,0.1571449,16
+noaa_arizona,spatial_gap_standard,Tweedie trees,40,2024-07-21,3.64417,0.2046692,15
+noaa_arizona,spatial_gap_standard,Tweedie trees,40,2024-07-26,2.488049,0.1641779,16
+noaa_arizona,spatial_gap_standard,Tweedie trees,40,2024-07-31,0.0007172051,0.001174885,16
+noaa_arizona,spatial_gap_standard,Tweedie trees,40,2024-08-05,0.6115595,0.1605902,15
+noaa_arizona,spatial_gap_standard,Tweedie trees,40,2024-08-10,0.5103679,0.0854696,15
+noaa_arizona,spatial_gap_standard,Tweedie trees,40,2024-08-15,8.983777e-07,2.546509e-05,16
+noaa_arizona,spatial_gap_standard,Tweedie trees,40,2024-08-20,0.1879299,0.1160535,16
+noaa_arizona,spatial_gap_standard,Tweedie trees,40,2024-08-25,1.55378,0.2480452,16
+noaa_arizona,spatial_gap_standard,Tweedie trees,40,2024-08-30,1.892301,0.3232563,16
+noaa_arizona,spatial_gap_standard,Tweedie trees,40,2024-09-04,0,0,16
+noaa_arizona,spatial_gap_standard,Tweedie trees,40,2024-09-09,0,0,15
+noaa_arizona,spatial_gap_standard,Tweedie trees,40,2024-09-14,0,0,16
+noaa_arizona,spatial_gap_standard,Tweedie trees,40,2024-09-19,0.002905116,0.001073449,16
+noaa_arizona,spatial_gap_standard,Tweedie trees,40,2024-09-24,0,0,16
+noaa_arizona,spatial_gap_standard,Tweedie trees,40,2024-09-29,0,0,16
+noaa_arizona,spatial_gap_standard,Tweedie trees,200,2022-07-01,1.4404,0.2891745,16
+noaa_arizona,spatial_gap_standard,Tweedie trees,200,2022-07-06,6.104946e-07,5.013632e-07,16
+noaa_arizona,spatial_gap_standard,Tweedie trees,200,2022-07-11,0.825,0.2498807,16
+noaa_arizona,spatial_gap_standard,Tweedie trees,200,2022-07-16,0.08678722,0.13181,15
+noaa_arizona,spatial_gap_standard,Tweedie trees,200,2022-07-21,2.183747,0.3661048,16
+noaa_arizona,spatial_gap_standard,Tweedie trees,200,2022-07-26,2.325448,0.2821862,17
+noaa_arizona,spatial_gap_standard,Tweedie trees,200,2022-07-31,2.316698,0.1326237,15
+noaa_arizona,spatial_gap_standard,Tweedie trees,200,2022-08-05,0.5400519,0.157922,16
+noaa_arizona,spatial_gap_standard,Tweedie trees,200,2022-08-10,10.58208,0.3080943,16
+noaa_arizona,spatial_gap_standard,Tweedie trees,200,2022-08-15,0.8218674,0.3484136,16
+noaa_arizona,spatial_gap_standard,Tweedie trees,200,2022-08-20,8.579467,0.1419392,17
+noaa_arizona,spatial_gap_standard,Tweedie trees,200,2022-08-25,1.319401,0.3251805,17
+noaa_arizona,spatial_gap_standard,Tweedie trees,200,2022-08-30,0,0,16
+noaa_arizona,spatial_gap_standard,Tweedie trees,200,2022-09-04,0.0333331,0.06659368,15
+noaa_arizona,spatial_gap_standard,Tweedie trees,200,2022-09-09,3.965125e-05,1.851795e-07,16
+noaa_arizona,spatial_gap_standard,Tweedie trees,200,2022-09-14,4.26827,0.3123139,16
+noaa_arizona,spatial_gap_standard,Tweedie trees,200,2022-09-19,0.05000471,0.06253462,16
+noaa_arizona,spatial_gap_standard,Tweedie trees,200,2022-09-24,0.979739,0.1972671,16
+noaa_arizona,spatial_gap_standard,Tweedie trees,200,2022-09-29,0.9675992,0.1529249,16
+noaa_arizona,spatial_gap_standard,Tweedie trees,200,2023-07-01,0,0,16
+noaa_arizona,spatial_gap_standard,Tweedie trees,200,2023-07-06,0,0,15
+noaa_arizona,spatial_gap_standard,Tweedie trees,200,2023-07-11,1.513243,0.2562265,15
+noaa_arizona,spatial_gap_standard,Tweedie trees,200,2023-07-16,1.49322,0.2777172,15
+noaa_arizona,spatial_gap_standard,Tweedie trees,200,2023-07-21,0.4822185,0.2637998,15
+noaa_arizona,spatial_gap_standard,Tweedie trees,200,2023-07-26,0.0001100301,0.0001145616,16
+noaa_arizona,spatial_gap_standard,Tweedie trees,200,2023-07-31,1.649276,0.4036012,15
+noaa_arizona,spatial_gap_standard,Tweedie trees,200,2023-08-05,0,0,15
+noaa_arizona,spatial_gap_standard,Tweedie trees,200,2023-08-10,0.3665017,0.1544607,16
+noaa_arizona,spatial_gap_standard,Tweedie trees,200,2023-08-15,2.059235,0.4183645,16
+noaa_arizona,spatial_gap_standard,Tweedie trees,200,2023-08-20,0.3438945,0.346444,16
+noaa_arizona,spatial_gap_standard,Tweedie trees,200,2023-08-25,0.2687112,0.1241687,16
+noaa_arizona,spatial_gap_standard,Tweedie trees,200,2023-08-30,0.4592755,0.04269347,16
+noaa_arizona,spatial_gap_standard,Tweedie trees,200,2023-09-04,0.2686014,0.06238757,16
+noaa_arizona,spatial_gap_standard,Tweedie trees,200,2023-09-09,1.940444e-07,2.236479e-08,16
+noaa_arizona,spatial_gap_standard,Tweedie trees,200,2023-09-14,2.713174,0.4187339,17
+noaa_arizona,spatial_gap_standard,Tweedie trees,200,2023-09-19,0,0,16
+noaa_arizona,spatial_gap_standard,Tweedie trees,200,2023-09-24,5.010429e-10,3.481754e-08,17
+noaa_arizona,spatial_gap_standard,Tweedie trees,200,2023-09-29,0,0,17
+noaa_arizona,spatial_gap_standard,Tweedie trees,200,2024-07-01,8.186363,0.1573419,16
+noaa_arizona,spatial_gap_standard,Tweedie trees,200,2024-07-06,0.3187591,0.0264653,15
+noaa_arizona,spatial_gap_standard,Tweedie trees,200,2024-07-11,0.2149623,0.2427473,16
+noaa_arizona,spatial_gap_standard,Tweedie trees,200,2024-07-16,2.663381,0.233718,16
+noaa_arizona,spatial_gap_standard,Tweedie trees,200,2024-07-21,4.106166,0.3424559,15
+noaa_arizona,spatial_gap_standard,Tweedie trees,200,2024-07-26,2.534331,0.2362758,16
+noaa_arizona,spatial_gap_standard,Tweedie trees,200,2024-07-31,5.011244e-05,3.485931e-05,16
+noaa_arizona,spatial_gap_standard,Tweedie trees,200,2024-08-05,0.5067027,0.240579,15
+noaa_arizona,spatial_gap_standard,Tweedie trees,200,2024-08-10,0.6755283,0.1320139,15
+noaa_arizona,spatial_gap_standard,Tweedie trees,200,2024-08-15,7.317012e-07,1.523887e-05,16
+noaa_arizona,spatial_gap_standard,Tweedie trees,200,2024-08-20,0.1980258,0.1717017,16
+noaa_arizona,spatial_gap_standard,Tweedie trees,200,2024-08-25,1.636428,0.2850349,16
+noaa_arizona,spatial_gap_standard,Tweedie trees,200,2024-08-30,1.929849,0.4287198,16
+noaa_arizona,spatial_gap_standard,Tweedie trees,200,2024-09-04,0,0,16
+noaa_arizona,spatial_gap_standard,Tweedie trees,200,2024-09-09,0,0,15
+noaa_arizona,spatial_gap_standard,Tweedie trees,200,2024-09-14,0,0,16
+noaa_arizona,spatial_gap_standard,Tweedie trees,200,2024-09-19,0.002952167,0.001097501,16
+noaa_arizona,spatial_gap_standard,Tweedie trees,200,2024-09-24,0,0,16
+noaa_arizona,spatial_gap_standard,Tweedie trees,200,2024-09-29,0,0,16

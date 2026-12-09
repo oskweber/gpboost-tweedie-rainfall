@@ -43,14 +43,16 @@ the ERA5 and terrain covariates (\cref{sec:res-radar}).
 \centering
 \footnotesize
 \setlength{\tabcolsep}{4pt}
-\caption{Fixed-kernel refits and IDW fallbacks triggered by the numerical
-guard. The first four panels have 1297 fits per model and run; the two radar
-panels 2808 over their runs with and without radar; the simulation 4316,
+\caption{Fixed-kernel refits / IDW fallbacks triggered by the numerical
+guard, per run. Each run has 1297 fits per model on the original panels,
+684 on Arizona and 720 on southern Germany; the simulation has 4316,
 because 4 of the $108\times40$ fields had only dry training gauges and were
-skipped (\cref{sec:sim-design}).
-A fixed-kernel refit is counted only if it passed the guard; an IDW
-fallback is a fit whose fixed-kernel refit also failed, and it is not
-counted as a refit. Models not listed needed none.}
+skipped (\cref{sec:sim-design}). A fixed-kernel refit is counted only if it
+passed the guard; an IDW fallback is a fit whose fixed-kernel refit also
+failed, and it is not counted as a refit. Models not listed needed none.
+In southern Germany with radar, 538 of the 720 pooled kernel fits of the
+Tweedie GP were repeated without empty slope columns
+(\cref{sec:pooled}).}
 \label{tab:fit-status}
 \tablebox{fit_status}
 \end{table}
@@ -59,7 +61,7 @@ counted as a refit. Models not listed needed none.}
 \centering
 \small
 \caption{Number of settings in which Tweedie GPBoost has the lowest mean
-CRPS on the first four panels, with $p$ fixed at 1.5 and
+CRPS on the original panels, with $p$ fixed at 1.5 and
 with $p$ estimated by GPBoost. Covariate runs omit SIC97.}
 \label{tab:power-leads}
 \tablebox{power_leads}
@@ -80,7 +82,7 @@ latent samples differently from the estimated-power run.}
 \centering
 \footnotesize
 \setlength{\tabcolsep}{3.5pt}
-\caption{ERA5 and terrain covariates on the first three panels: every model
+\caption{ERA5 and terrain covariates on the three multi-day original panels: every model
 at its best covariate set (base: coordinates and elevation). Gap is Tweedie
 GPBoost at its best set against the best other model at its best set.}
 \label{tab:cov}
@@ -110,10 +112,13 @@ kriging with external drift was best.
 \section{Sensitivity checks}
 \label{sec:app-checks}
 
-Two checks were run after the main experiments, for the square-root
-Gaussian GP, the Tweedie GP and Tweedie GPBoost, on the first repeat of
-every holdout setting of the five multi-day panels (without radar) and, for
-the second check, on the first 10 fields of every simulation cell.
+Four checks were run after the main experiments, each on the first repeat
+of every holdout setting. The first two concern the square-root Gaussian GP,
+the Tweedie GP and Tweedie GPBoost on the five multi-day panels without
+radar and, for the second, also on the first 10 fields of every simulation
+cell. The third gives the calibration errors of the same three models an
+uncertainty, with and without radar, and the fourth gives the boosted
+models more rounds on the radar panels.
 
 \paragraph{Test gauges in the pooled fits.}
 Holdouts are drawn per date, so a test gauge of the target date can be a
@@ -160,6 +165,61 @@ calibration error and Brier score against recorded zeros, range over the
 four holdouts of each panel (first repeat, no radar).}
 \label{tab:recorded-zero}
 \tablebox{recorded_zero}
+\end{table}
+
+\paragraph{Calibration intervals.}
+The calibration errors in \cref{tab:bench-zero} are point estimates. For an
+uncertainty, the first repeat of all 28 multi-day settings, with and without
+radar, was rerun as in the main runs, keeping each date's forecasts in the
+ten probability bins of \eqref{eq:ece}. Dates were resampled with
+replacement 4000 times, because the gauges of one date share its weather,
+and the calibration error was recomputed from the resampled bins. This gives
+a 95\,\% percentile interval for the difference in calibration error
+between the square-root Gaussian GP and each Tweedie model
+(\cref{tab:calibration-intervals}). In all 28 settings and for both models,
+the interval lies above zero: the differences are 0.15 to 0.32, and the
+lowest lower limit is 0.08, for Tweedie GPBoost on MeteoSwiss with the
+sparse scattered holdout. Each interval treats one setting on its own; the
+four holdouts of a panel share dates and gauges, so the 28 intervals are not
+independent.
+
+\begin{table}[ht]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\caption{Calibration error of the probability of no rain on the first
+repeat, and its difference between the square-root Gaussian GP and each
+Tweedie model: range over the four holdouts of each panel, and the lowest
+lower limit of the four 95\,\% date-level bootstrap intervals.}
+\label{tab:calibration-intervals}
+\tablebox{calibration_intervals}
+\end{table}
+
+\paragraph{More boosting rounds with radar.}
+Tweedie GPBoost trails Tweedie trees in all 8 radar settings
+(\cref{sec:res-radar}), and all tree models use 40 rounds. To see whether
+too few rounds explain this, the first repeat of the 8 radar settings was
+rerun with 200 rounds for both models, with the same learning rate and tree
+settings, and with the square-root Gaussian GP as the reference; the pooled
+kernel of Tweedie GPBoost was learned with the same number of rounds as the
+model. The 200 rounds were fixed before the check was run.
+\Cref{tab:radar-rounds} shows the result. With 200 rounds the mean CRPS of
+Tweedie GPBoost rose by 2 to 25\,\% and that of Tweedie trees by 0 to
+13\,\%, so neither model improved in any setting. Tweedie GPBoost stayed
+behind the square-root Gaussian GP in all 8 settings, and behind Tweedie
+trees in all 8 when each model is taken at its better number of rounds,
+which was 40 in every case. More rounds lowered
+the zero-rain Brier score of Tweedie GPBoost by 5 to 18\,\%, but raised
+that of Tweedie trees. Too few rounds therefore do not explain the gap; the
+learning rate and the tree depth were not varied.
+
+\begin{table}[ht]
+\centering
+\footnotesize
+\caption{Mean CRPS (mm) with radar on the first repeat, for the tree models
+with 40 (main) and 200 boosting rounds, and for the square-root Gaussian GP.}
+\label{tab:radar-rounds}
+\tablebox{radar_rounds}
 \end{table}
 
 \chapter{Evaluating the Tweedie Density near the Edges of the Power Range}
@@ -288,13 +348,16 @@ needs no other density: it would remove the bias of estimates clamped at
 All results come from the repository
 \begin{center}\url{https://github.com/oskweber/gpboost-tweedie-rainfall}\end{center}
 at commit
-\texttt{098823e} (8 December 2026), which contains the gauge snapshots with
+\texttt{0cd941f} (9 December 2026), which contains the gauge snapshots with
 checksums, the benchmark and simulation code, every result table used here,
 the density experiment of \cref{app:density} with its results, the
 sensitivity checks of \cref{sec:app-checks} (folder \texttt{checks}), and
 the figure script \texttt{paper/make\_figures.py}. The benchmark and
 simulation results were produced at commit \texttt{f0ad1ae} (4 December
-2026) and are unchanged since. The fixed-power results with $p=1.5$ in \cref{sec:res-power} are
+2026) and are unchanged since, except the run for southern Germany with
+radar, which was repeated at commit \texttt{62b1e5d} (8 December 2026) after
+the fix to the pooled fit described in \cref{sec:pooled}; only the Tweedie
+GP changed. The fixed-power results with $p=1.5$ in \cref{sec:res-power} are
 read from commit \texttt{d5b9b78} of the same repository. The benchmark uses Python 3.12 and \texttt{gpboost} 1.8.0. The main
 results are produced by
 \begin{lstlisting}
