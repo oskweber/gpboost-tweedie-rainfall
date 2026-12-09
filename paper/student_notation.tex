@@ -8,7 +8,7 @@ coordinates in kilometres) report daily totals $y_1,\dots,y_n\ge 0$ in
 millimetres. Each site has a covariate vector $x(s)\in\R^d$, which always
 contains the coordinates and the elevation and may contain terrain indices,
 reanalysis or radar rainfall. The task is to issue a \emph{predictive
-distribution} $F_0$ for the total $Y_0$ at a site $s_0$ that is not used for
+distribution} $G_0$ for the total $Y_0$ at a site $s_0$ that is not used for
 fitting. Each day is fitted separately, so dates act as replicate weather
 situations rather than as a time series.
 
@@ -26,7 +26,7 @@ $p$, $\phi$ & Tweedie power and dispersion \\
 $F(\cdot)$ & tree ensemble (on the log scale for Tweedie models) \\
 $b(\cdot)$ & latent zero-mean Gaussian process \\
 $\sigma^2$, $\rho$ & GP marginal variance and range \\
-$F_0$ & predictive cumulative distribution function at $s_0$ \\
+$G_0$ & predictive cumulative distribution function at $s_0$ \\
 $\pi_0$ & predicted probability of no rain, $\Prob{Y_0=0}$ \\
 \bottomrule
 \end{tabular}
@@ -75,8 +75,8 @@ Gaussian with covariance matrix $K_{ij}=k(s_i,s_j)$
 \citep{rasmussen2006gpml}. All GP models in this paper use the isotropic
 Matérn covariance with smoothness $3/2$,
 \begin{equation}
-  k(s,s')=\sigma^2\Paren*{1+\frac{\sqrt3\,r}{\rho}}\Exp*{-\frac{\sqrt3\,r}{\rho}},
-  \qquad r=\norm{s-s'},
+  k(s,s')=\sigma^2\Paren*{1+\frac{\sqrt3\,h}{\rho}}\Exp*{-\frac{\sqrt3\,h}{\rho}},
+  \qquad h=\norm{s-s'},
   \label{eq:matern}
 \end{equation}
 with marginal variance $\sigma^2$ and range $\rho$. For a Gaussian response,
@@ -90,7 +90,7 @@ values is approximated by a Gaussian centred at its mode.
 \section{Proper scoring rules}
 \label{sec:scores}
 
-A scoring rule $S(F,y)$ assigns a penalty to a predictive distribution $F$
+A scoring rule $S(G,y)$ assigns a penalty to a predictive distribution $G$
 when $y$ materialises. It is \emph{proper} if the expected penalty is
 minimised by issuing the true distribution \citep{gneiting2007scoring}.
 Proper scores reward calibration and sharpness together
@@ -99,11 +99,11 @@ Proper scores reward calibration and sharpness together
 \paragraph{Continuous ranked probability score.}
 The CRPS \citep{matheson1976scoring} is
 \begin{equation}
-  \mathrm{CRPS}(F,y)=\int_{-\infty}^{\infty}\Paren*{F(z)-\mathbf 1\{y\le z\}}^2\,dz
+  \mathrm{CRPS}(G,y)=\int_{-\infty}^{\infty}\Paren*{G(z)-\mathbf 1\{y\le z\}}^2\,dz
   =\E{\abs{X-y}}-\tfrac12\,\E{\abs{X-X'}},
   \label{eq:crps}
 \end{equation}
-where $X,X'$ are independent draws from $F$ \citep{gneiting2007scoring}. It is
+where $X,X'$ are independent draws from $G$ \citep{gneiting2007scoring}. It is
 in the unit of the data (mm), reduces to the absolute error for a point
 forecast, and handles a point mass at zero without special treatment. It is
 estimated here from $M=1024$ seeded draws per prediction by replacing both
@@ -145,6 +145,6 @@ reliability term if it separates dry and wet sites well. The ECE and the
 reliability diagram show calibration directly.
 
 \paragraph{Point scores.}
-The mean absolute error (MAE) and root mean squared error (RMSE) score the
-predictive mean. They are reported for completeness, but they do not
-evaluate the distribution and are not the primary criterion.
+The mean absolute error (MAE) of the predictive mean does not evaluate the
+distribution. It is used only for the two additional studies in
+\cref{sec:res-additional}, whose primary score it was.

@@ -94,7 +94,10 @@ zero, as it would under a censored likelihood. The same holds for the other
 two Gaussian models. The hurdle models separate occurrence and amount, as
 in classical two-part rainfall models \citep{stern1984rainfall}. They use the
 training wet fraction when either class has fewer than eight gauges, and a
-constant amount when fewer than sixteen gauges are wet.
+constant amount when fewer than sixteen gauges are wet. GPBoost also offers
+hurdle likelihoods, but in them the GP enters only the amount, with a
+constant or covariate-only probability of zero; two separate GPs give
+occurrence its own spatial field.
 
 \section{Out-of-sample dispersion for the tree baselines}
 \label{sec:dispersion}
@@ -123,8 +126,12 @@ a mean of 89.9\,mm at a dry test gauge.
 The main comparison therefore \emph{pools} kernel parameters across dates.
 For each target date, a single model is fitted to the \emph{training} gauges
 of all other dates of the same panel, with an independent Matérn field per
-date and shared kernel parameters. The target date does not enter this fit,
-so no test reading does. The holdout is a same-day holdout, however:
+date, shared kernel parameters, and an intercept and covariate slopes per
+date. A covariate that is constant on a date gets no slope there; when such
+an empty column made a pooled fit fail, the fit was repeated without it.
+This was needed only for the unboosted Tweedie GP with radar in southern
+Germany, in 538 of its 720 pooled fits. The target date does not enter
+this fit, so no test reading does. The holdout is a same-day holdout, however:
 test gauges are drawn per date from the gauges that report that day, so a
 gauge that is a test gauge on the target date can be a training gauge on
 another date, and its readings on that date can inform the shared kernel
