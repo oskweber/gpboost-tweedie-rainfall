@@ -6,3 +6,4 @@ results/predictions.csv.gz
 
 .venv-studies/
 studies/**/predictions.csv.gz
+density/cpp/*.so

@@ -500,3 +500,129 @@ for p, g in est.groupby("p"):
 lines += ["\\bottomrule", "\\end{tabular}"]
 write("density_power.tex", "\n".join(lines) + "\n")
 print("density done")
+
+# ---------------------------------------------------------------- Tweedie density for small dispersions
+# Three versions of GPBoost's series (1.8.0, PR #188, commit f5fccf9), saddlepoint and Fourier inversion
+SP = REPO / "results/density_small_phi"
+sp_pts = pd.read_csv(SP / "points.csv.gz").merge(pd.read_csv(SP / "reference.csv"), on=["p", "phi", "kind", "i"],
+                                                  suffixes=("", "_ref"))
+sp_time = pd.read_csv(SP / "timings.csv")
+for q in ("logf", "d_rho", "d_p"):
+    sp_pts[f"err_{q}"] = (sp_pts[q] - sp_pts[f"{q}_ref"]).abs()
+# A failure is an evaluation without a finite value or, for the exact methods, one that is off by more than 0.01
+# (Fourier inversion returns some values that are off by exactly log 2 without an error)
+sp_pts["failed"] = ~np.isfinite(sp_pts.logf) | ((sp_pts.method != "saddle") & (sp_pts.err_logf > 0.01))
+ok = sp_pts[~sp_pts.failed]
+sp_draws = (sp_pts[sp_pts.kind == "draws"].groupby(["phi", "p", "method"])
+            .agg(points=("failed", "size"), failed=("failed", "sum")).reset_index()
+            .merge(ok[ok.kind == "draws"].groupby(["phi", "p", "method"])
+                   .agg(err_logf=("err_logf", "max"), err_d_rho=("err_d_rho", "max"), err_d_p=("err_d_p", "max"))
+                   .reset_index(), how="left")
+            .merge(sp_time, on=["phi", "p", "method"]))
+SP_STYLE = {"old": ("Series, GPBoost 1.8.0", GRAY, "o", "-"), "pr188": ("Series, PR 188", TEXT2, "", "--"),
+            "new": ("Series, current", BLUE, "D", "-"), "fourier": ("Fourier inversion", AQUA, "s", "-"),
+            "saddle": ("Saddlepoint", ORANGE, "^", "-")}
+SP_PHIS = [1e-2, 1e-3, 1e-4, 1e-5]
+rows = [("err_logf", "max. abs. error\nof log density", True), ("err_d_p", "max. abs. error\nof $\\partial/\\partial p$", True),
+        ("failed", "failed\nevaluations (%)", False), ("us_derivs", "time per evaluation\nwith derivatives ($\\mu$s)", True)]
+fig, axes = plt.subplots(len(rows), len(SP_PHIS), figsize=(6.4, 7.0), sharex=True, sharey="row",
+                         gridspec_kw=dict(height_ratios=[1, 1, 0.55, 1]))
+for j, phi in enumerate(SP_PHIS):
+    for m, (lab_, col, mk, ls) in SP_STYLE.items():
+        d = sp_draws[(np.isclose(sp_draws.phi, phi)) & (sp_draws.method == m)].sort_values("p")
+        x = d.p - 1
+        for i, (c, _, logy) in enumerate(rows):
+            v = 100 * d.failed / d.points if c == "failed" else d[c]
+            if c == "us_derivs":
+                v = v.where(d.failed < d.points)  # an evaluation that fails at once has no meaningful cost
+            if logy and c != "us_derivs":
+                v = v.clip(lower=1e-16)
+            axes[i, j].plot(x, v, color=col, marker=mk, ms=3, lw=1.2, ls=ls, label=lab_)
+    axes[0, j].set_title(f"$\\varphi=10^{{{int(round(np.log10(phi)))}}}$")
+    axes[-1, j].set_xlabel("Tweedie power $p$")
+    for i, ax in enumerate(axes[:, j]):
+        if rows[i][2]:
+            ax.set_yscale("log")
+        ax.grid(axis="y", color=GRID, lw=0.6)
+        ax.set_xscale("logit")
+        ax.set_xticks([t - 1 for t in [1.001, 1.01, 1.1, 1.5, 1.9, 1.99, 1.999]],
+                      [f"{t:g}" for t in [1.001, 1.01, 1.1, 1.5, 1.9, 1.99, 1.999]])
+        ax.minorticks_off()
+        ax.tick_params(axis="x", labelrotation=60)
+for i, (_, lab_, _) in enumerate(rows):
+    axes[i, 0].set_ylabel(lab_)
+axes[0, 0].set_yticks([1e-15, 1e-10, 1e-5, 1])
+axes[1, 0].set_yticks([1e-15, 1e-10, 1e-5, 1])
+handles, labels = axes[0, 0].get_legend_handles_labels()
+fig.legend(handles, labels, frameon=False, loc="lower center", ncol=5, bbox_to_anchor=(0.5, -0.03))
+fig.tight_layout(rect=(0, 0.02, 1, 1))
+fig.savefig(FIG / "density_small_phi.pdf")
+plt.close(fig)
+
+
+def sci(v):
+    """1.2e-07 as $1\\times10^{-7}$ with one significant digit; '--' if missing."""
+    if not np.isfinite(v):
+        return "--"
+    if v < 1e-15:
+        return "$<10^{-15}$"
+    e = int(np.floor(np.log10(v)))
+    m = int(round(v / 10 ** e))
+    if m == 10:
+        m, e = 1, e + 1
+    return f"$10^{{{e}}}$" if m == 1 else f"${m}\\cdot10^{{{e}}}$"
+
+
+def pct(f, n):
+    return f"{100 * f / n:.0f}"
+
+
+TAB_PS = [1.001, 1.5, 1.9, 1.99, 1.999]
+lines = ["\\begin{tabular}{llrrrrrrrrrrr}", "\\toprule",
+         " & & & \\multicolumn{2}{c}{Failed (\\%)} & \\multicolumn{3}{c}{Error of $\\log f$} & "
+         "\\multicolumn{3}{c}{Error of $\\partial\\log f/\\partial p$} & \\multicolumn{2}{c}{Time ($\\mu$s)} \\\\",
+         "\\cmidrule(lr){4-5}\\cmidrule(lr){6-8}\\cmidrule(lr){9-11}\\cmidrule(lr){12-13}",
+         "$\\varphi$ & $p$ & Terms & 1.8.0 & Fourier & PR 188 & Current & Saddle & PR 188 & Current & Fourier & Current & Fourier \\\\",
+         "\\midrule"]
+for phi in SP_PHIS:
+    for k, p in enumerate(TAB_PS):
+        g = sp_draws[np.isclose(sp_draws.phi, phi) & np.isclose(sp_draws.p, p)].set_index("method")
+        cells_ = [f"$10^{{{int(round(np.log10(phi)))}}}$" if k == 0 else "", f"{p:g}", f"{g.terms['new']:.0f}",
+                  pct(g.failed["old"], g.points["old"]), pct(g.failed["fourier"], g.points["fourier"]),
+                  sci(g.err_logf["pr188"]), sci(g.err_logf["new"]), sci(g.err_logf["saddle"]),
+                  sci(g.err_d_p["pr188"]), sci(g.err_d_p["new"]), sci(g.err_d_p["fourier"]),
+                  f"{g.us_derivs['new']:.0f}" if g.us_derivs["new"] >= 10 else f"{g.us_derivs['new']:.1f}",
+                  f"{5 * g.us_value['fourier']:.0f}" if g.failed["fourier"] < g.points["fourier"] else "--"]
+        lines.append(" & ".join(cells_) + " \\\\")
+    if phi != SP_PHIS[-1]:
+        lines.append("\\addlinespace")
+lines += ["\\bottomrule", "\\end{tabular}"]
+write("density_small_phi.tex", "\n".join(lines) + "\n")
+print("small dispersion done")
+
+# GPBoost fits for small dispersions, GPBoost 1.8.0 and the current master, with GPBoost's own and common initial values
+fits = pd.concat([pd.read_csv(SP / f"fits_{v}.csv").assign(init="default") for v in ("1.8.0", "master")]
+                 + [pd.read_csv(SP / f"fits_{v}_init.csv") for v in ("1.8.0", "master")])
+fits["se"] = (fits.p_hat - fits.p) ** 2
+fits["ratio"] = fits.phi_hat / fits.phi
+fs = fits.groupby(["init", "phi", "p", "version"]).agg(
+    p_med=("p_hat", "median"), rmse=("se", lambda v: float(np.sqrt(v.mean()))),
+    ratio=("ratio", "median"), failed=("p_hat", lambda v: int(v.isna().sum())), sec=("seconds", "median"))
+lines = ["\\begin{tabular}{llrrrrrrrr}", "\\toprule",
+         " & & \\multicolumn{4}{c}{GPBoost's initial values} & \\multicolumn{4}{c}{Initial values $\\phi=1$, $p=1.5$} \\\\",
+         "\\cmidrule(lr){3-6}\\cmidrule(lr){7-10}",
+         " & & \\multicolumn{2}{c}{Median $\\hat p$} & \\multicolumn{2}{c}{Median $\\hat\\phi/\\phi$} & "
+         "\\multicolumn{2}{c}{Median $\\hat p$} & \\multicolumn{2}{c}{RMSE of $\\hat p$} \\\\",
+         "\\cmidrule(lr){3-4}\\cmidrule(lr){5-6}\\cmidrule(lr){7-8}\\cmidrule(lr){9-10}",
+         "$\\phi$ & $p$ & 1.8.0 & Current & 1.8.0 & Current & 1.8.0 & Current & 1.8.0 & Current \\\\", "\\midrule"]
+for phi in SP_PHIS:
+    for k, p in enumerate(sorted(fits.p.unique())):
+        a, b = fs.loc[("default", phi, p)], fs.loc[("1,1.5", phi, p)]
+        lines.append(" & ".join([f"$10^{{{int(round(np.log10(phi)))}}}$" if k == 0 else "", f"{p:g}",
+                                 f"{a.p_med['1.8.0']:.3f}", f"{a.p_med['master']:.3f}",
+                                 f"{a.ratio['1.8.0']:.2f}", f"{a.ratio['master']:.2f}",
+                                 f"{b.p_med['1.8.0']:.3f}", f"{b.p_med['master']:.3f}",
+                                 f"{b.rmse['1.8.0']:.3f}", f"{b.rmse['master']:.3f}"]) + " \\\\")
+lines += ["\\bottomrule", "\\end{tabular}"]
+write("density_fits.tex", "\n".join(lines) + "\n")
+print("fits: failed fits", int(fs.failed.sum()), "| median seconds", fs.sec.unstack("version").groupby("init").median().round(1).to_dict())

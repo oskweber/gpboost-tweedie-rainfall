@@ -17,7 +17,7 @@ Everything the paper reports is computed from the files in this repository.
 | --- | --- |
 | `benchmark.py` | All nine models, the holdout scenarios, scores and bootstrap intervals for the gauge panels. |
 | `simulation/simulate.py` | Simulation study (108 settings); reuses the models of `benchmark.py`. |
-| `density/` | Speed and accuracy of the Tweedie density (GPBoost's series, Fourier inversion, saddlepoint) and of the power estimated with each, for $p$ close to 1 and 2 (paper appendix). |
+| `density/` | Speed and accuracy of the Tweedie density (GPBoost's series, Fourier inversion, saddlepoint) and of the power estimated with each, for $p$ close to 1 and 2 (paper appendix). `density/small_dispersion.py` extends it to dispersions down to $10^{-5}$, with the C++ series of GPBoost 1.8.0, of PR 188 and of the current master (`density/cpp/`), and with derivatives. |
 | `compare_pooled.py`, `compare_power.py`, `compare_covariates.py`, `compare_radar.py` | Small scripts that combine benchmark runs into comparison tables. |
 | `paper/make_figures.py` | Builds every figure (`paper/figures`) and table (`paper/tables`) of the paper from `results/`. |
 | `data/` | Committed gauge, covariate and radar snapshots with SHA-256 checksums ([provenance](data/README.md)). |
@@ -73,6 +73,22 @@ python simulation/simulate.py --workers 4 --replicates 40
 
 ```bash
 python density/experiment.py --output results/density --replicates 20 --workers 4
+```
+
+Small dispersions (results in `results/density_small_phi`; about 15 minutes on 4 cores, plus the
+fits). The harness compiles the Tweedie code of three GPBoost versions (`density/cpp/headers`) and
+needs a C++17 compiler; the reference needs `python-flint` (0.9.0). The fits run once with
+`gpboost` 1.8.0 and once with a build of GPBoost's master branch (commit 897ef33) on the path:
+
+```bash
+python -m pip install python-flint==0.9.0
+sh density/cpp/build.sh
+python density/small_dispersion.py --output results/density_small_phi --workers 4
+python density/small_dispersion_fits.py --label 1.8.0 --output results/density_small_phi/fits_1.8.0.csv
+python density/small_dispersion_fits.py --label 1.8.0 --init 1 1.5 --output results/density_small_phi/fits_1.8.0_init.csv
+# with the master build of GPBoost instead of 1.8.0:
+python density/small_dispersion_fits.py --label master --output results/density_small_phi/fits_master.csv
+python density/small_dispersion_fits.py --label master --init 1 1.5 --output results/density_small_phi/fits_master_init.csv
 ```
 
 **5. Comparison tables, then the paper's figures and tables:**
