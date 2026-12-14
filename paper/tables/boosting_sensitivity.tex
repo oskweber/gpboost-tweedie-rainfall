@@ -1,0 +1,21 @@
+\begin{tabular}{lrrrrrrrr}
+\toprule
+ & \multicolumn{4}{c}{No covariates (12 settings)} & \multicolumn{4}{c}{With radar (8 settings)} \\
+\cmidrule(lr){2-5}\cmidrule(lr){6-9}
+ & \multicolumn{2}{c}{CRPS change (\%)} & \multicolumn{2}{c}{TwGPB ahead of} & \multicolumn{2}{c}{CRPS change (\%)} & \multicolumn{2}{c}{TwGPB ahead of} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}\cmidrule(lr){8-9}
+Boosting setting & TwGPB & TwT & $\sqrt{}$GGP & TwT & TwGPB & TwT & $\sqrt{}$GGP & TwT \\
+\midrule
+Main (0.07, 40 rounds, depth 3, 7 leaves, 8 per leaf) & -- & -- & 5 & 6 & -- & -- & 0 & 3 \\
+\addlinespace
+20 rounds & -1.2 & +0.0 & 3 & 6 & +5.5 & +7.3 & 0 & 1 \\
+100 rounds & +2.5 & +3.2 & 3 & 6 & +6.1 & +3.7 & 0 & 2 \\
+Learning rate 0.03 & -1.3 & +0.0 & 4 & 6 & +7.1 & +9.9 & 0 & 3 \\
+Learning rate 0.15 & +1.1 & +3.4 & 3 & 8 & +3.1 & +3.3 & 0 & 2 \\
+Learning rate 0.035, 80 rounds & -0.1 & -0.1 & 5 & 6 & +0.7 & -0.1 & 0 & 3 \\
+Stumps (depth 1) & -1.9 & +0.5 & 3 & 8 & -0.5 & +5.9 & 0 & 4 \\
+Depth 5, 31 leaves & -0.1 & +0.5 & 5 & 8 & +0.9 & -0.1 & 0 & 2 \\
+At least 3 per leaf & +3.2 & -0.3 & 2 & 5 & +1.3 & +2.2 & 1 & 4 \\
+At least 20 per leaf & -1.5 & +1.5 & 5 & 8 & +15.5 & +16.2 & 0 & 4 \\
+\bottomrule
+\end{tabular}

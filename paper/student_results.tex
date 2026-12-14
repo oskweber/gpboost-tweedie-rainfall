@@ -25,7 +25,8 @@ difference favours Tweedie GPBoost over the square-root Gaussian GP in 103 of
 four (\cref{tab:sim-paired}); the point estimate favours Tweedie GPBoost in
 105 cells. This holds on the censored power-Gaussian data as
 well, whose form the square-root GP's predictive distribution shares,
-although it is fitted without a censored likelihood (\cref{sec:limitations}).
+although it is fitted without a censored likelihood. A Gaussian GP fitted
+with a censored likelihood closes most of this gap (\cref{sec:res-censored}).
 
 \begin{figure}[!htbp]
 \centering
@@ -49,8 +50,9 @@ zero (better) or above zero (worse).}
 \paragraph{Gauge networks.}
 The same split appears on all five multi-day panels, with and without the
 radar covariate (\cref{fig:bench-reliability,tab:bench-zero}). The three
-Gaussian GP models, which put mass at zero only through a censored Gaussian
-tail, have calibration errors of 0.15 to 0.35 in every setting; their
+Gaussian GP models, which are fitted with dry gauges as observed values and
+put mass at zero only through a censored Gaussian tail, have calibration
+errors of 0.15 to 0.35 in every setting; their
 reliability curves lie far above the diagonal, so they predict rain at
 sites that stay dry. The Tweedie GP and Tweedie GPBoost stay between 0.02
 and 0.09, and the hurdle models, Tweedie trees and IDW at or below 0.14.
@@ -325,8 +327,12 @@ reasoning: Tweedie GPBoost gains less from radar than Tweedie trees with the
 same tree settings (12 against 20\,\% in Arizona, 25 against 40\,\% in
 Germany) and ends behind them in all 8 settings. Too few boosting rounds do
 not explain this: with 200 instead of 40 rounds, neither tree model
-improved in any radar setting, and Tweedie GPBoost stayed behind
-(\cref{sec:app-checks}). The gap remains unexplained.
+improved in any radar setting, and Tweedie GPBoost stayed behind. Nine
+other boosting configurations do not close the gap to the square-root
+Gaussian GP either, and on every second date the main configuration
+already puts Tweedie GPBoost ahead of Tweedie trees in 3 of the 8 settings
+(\cref{sec:app-checks}), so the gap between the two tree models is small
+compared with the variation between dates.
 
 \paragraph{Zero-rain calibration persists.}
 With radar, Tweedie GPBoost and the Tweedie GP keep calibration errors of
@@ -334,6 +340,84 @@ With radar, Tweedie GPBoost and the Tweedie GP keep calibration errors of
 (\cref{tab:bench-zero}), and Tweedie GPBoost's zero-rain Brier score is lower
 than the square-root GP's in all 8 settings. The CRPS winner and the
 best-calibrated model of the probability of no rain are different models.
+
+\section{A Gaussian GP with a censored likelihood}
+\label{sec:res-censored}
+
+The censored GP (\cref{sec:censored-design}) keeps the Gaussian form of the
+predictive distribution but fits the dry gauges as censored values. It
+therefore shows how much of the square-root Gaussian GP's calibration
+deficit is due to the fit. Its pooled power $\lambda$ lies between 1.37 and
+2.21: close to the square root on MeteoSwiss and in southern Germany, and
+1.6 to 1.8 on the NOAA panels.
+
+\paragraph{Most of the calibration deficit comes from the fit.}
+Fitted with the censored likelihood, the Gaussian GP has calibration errors
+of 0.02 to 0.13 on the gauge panels, against 0.21 to 0.35 for the
+square-root Gaussian GP (\cref{tab:bench-zero}), and its reliability curves
+lie close to the diagonal (\cref{fig:bench-reliability}). Its zero-rain
+Brier score is 33 to 68\,\% lower than that of the square-root Gaussian GP
+in all 28 multi-day settings, each with an interval that excludes zero
+(\cref{tab:censored-paired}). In the simulation its median calibration
+error is 0.05, and 0.03 on the censored data whose model it is, against
+0.28 for the square-root Gaussian GP (\cref{fig:sim-ece,tab:censored-sim}).
+The Tweedie models keep a smaller advantage over it. Without covariates,
+Tweedie GPBoost has a lower zero-rain Brier score than the censored GP in 6
+of 20 settings and a higher one in 1. With radar, where the censored GP's
+calibration errors are 0.05 to 0.13 against 0.02 to 0.09 for the two
+Tweedie GP models, the Tweedie GP is better in 2 of 8 settings, but Tweedie
+GPBoost is worse in 3 and never better. In the simulation, Tweedie GPBoost
+has the lower zero-rain Brier score in 29 of the 54 cells with Tweedie data
+and the higher one in 1; on censored data the counts are 10 and 21.
+
+\begin{table}[!htbp]
+\centering
+\footnotesize
+\caption{Number of multi-day gauge settings in which the 95\,\% date-level
+bootstrap interval of the difference between the first and the second model
+lies entirely below zero (better) or above zero (worse).
+\Cref{tab:censored-settings} gives the scores of every setting.}
+\label{tab:censored-paired}
+\tablebox{censored_paired}
+\end{table}
+
+\begin{table}[!htbp]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\caption{The censored GP in the simulation: median calibration error of
+$\Prob{Y=0}$ over the cells of each data family, and the number of cells in
+which the 95\,\% bootstrap interval of Tweedie GPBoost minus the censored GP
+lies below zero (better) or above zero (worse), for the CRPS and the
+zero-rain Brier score.}
+\label{tab:censored-sim}
+\tablebox{censored_sim}
+\end{table}
+
+\paragraph{A strong baseline on the CRPS.}
+Among all ten models, the censored GP has the lowest mean CRPS in 8 of the
+21 settings without covariates, including all four MeteoSwiss settings, and
+in 1 of the 8 with radar (\cref{tab:censored-settings}). It does not
+uniformly improve on the square-root Gaussian GP: its CRPS is 1 to 4\,\%
+lower on MeteoSwiss and Florida, but 9 to 34\,\% higher in three of the four
+Arizona settings without radar and 21 and 27\,\% higher in the two scattered
+holdouts of southern Germany. On these sparse panels, half or more of the
+dates have fewer than 16 wet training gauges, so that the amount parameters
+come from the pooled fit; whether this causes the losses was not checked. Against Tweedie GPBoost, the
+intervals favour each model in 5 of the 20 settings without covariates, and
+the censored GP in 3 of 8 with radar. Tweedie GPBoost keeps its three
+leads, in Florida gap/sparse and the two sparse Arizona settings.
+
+\paragraph{Simulation verdicts.}
+Added to the alternatives of \cref{sec:res-sim}, the censored GP becomes
+the best alternative in 47 of the 108 cells, 37 of them with censored data.
+Tweedie GPBoost is then better than the best alternative in 21 cells
+instead of 27, worse in 34 instead of 25, and not clearly different in 53
+instead of 56. Against the censored GP alone, it is better in 26 of the 52
+cells with a nonlinear covariate effect and worse in 3; with a linear
+effect it is worse in 13 of the 14 censored-data cells. The other sections
+of this chapter compare Tweedie GPBoost with the original eight
+alternatives.
 
 \section{Robustness of the design choices}
 \label{sec:res-robust}
@@ -352,6 +436,19 @@ fixed-kernel refits, 161 of them in Arizona, and 149 IDW fallbacks in 2808
 fits, and in the simulation 405 refits and 31 fallbacks in 4316 fits. In
 southern Germany without radar, 50 of its 360 fits in the scattered holdouts
 fell back to IDW, which itself leads both settings.
+
+\paragraph{Boosting hyperparameters.}
+Under nine other boosting configurations, each changing the number of
+rounds, the learning rate, the tree depth or the minimum number of gauges
+per leaf, the median change in the mean CRPS of Tweedie GPBoost is $-1.9$
+to $+3.2\,\%$ without covariates and $-0.5$ to $+15.5\,\%$ with radar, on the
+first repeat and every second date (\cref{tab:boosting-sensitivity}). Even
+the best configuration in each setting, picked after scoring, beats the
+square-root Gaussian GP in 6 of 12 settings without covariates, against 5
+with the main configuration, and in 1 of 8 with radar, against none. The
+conclusions therefore do not depend on the fixed boosting settings,
+although stronger regularisation helps on single panels
+(\cref{sec:app-checks}).
 
 \paragraph{Estimated or fixed power.}
 The pooled power estimates lie between 1.18 and 1.50 on all panels.

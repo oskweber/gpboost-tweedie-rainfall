@@ -1,0 +1,12 @@
+\begin{tabular}{lrrrrrrrr}
+\toprule
+ & \multicolumn{4}{c}{Median ECE, $P(Y=0)$} & \multicolumn{2}{c}{TwGPB vs CenGP, CRPS} & \multicolumn{2}{c}{TwGPB vs CenGP, Brier} \\
+\cmidrule(lr){2-5}\cmidrule(lr){6-7}\cmidrule(lr){8-9}
+Data & $\sqrt{}$GGP & CenGP & TwGP & TwGPB & Better & Worse & Better & Worse \\
+\midrule
+Tweedie (54 cells) & 0.30 & 0.06 & 0.04 & 0.04 & 22 & 5 & 29 & 1 \\
+Censored (54 cells) & 0.27 & 0.03 & 0.04 & 0.05 & 16 & 22 & 10 & 21 \\
+\midrule
+All 108 cells & 0.28 & 0.05 & 0.04 & 0.05 & 38 & 27 & 39 & 22 \\
+\bottomrule
+\end{tabular}
