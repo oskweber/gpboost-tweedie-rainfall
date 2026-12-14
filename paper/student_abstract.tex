@@ -9,5 +9,10 @@ recorded rain, Tweedie GPBoost is much better calibrated than a square-root
 Gaussian GP, a gain that comes from the likelihood rather than from boosting.
 On the continuous ranked probability score, it wins and loses about equally
 often, and with radar as a covariate the square-root Gaussian GP is usually
-better.
+better. On the numerical side, the paper adds to GPBoost an adaptive
+summation window for the series of the Tweedie density, which removes the
+failures of version 1.8.0 for small dispersions at no extra cost, and a
+wider range for the power. Together with a form of the density that avoids
+cancellation, the log density is accurate to $3.5\times10^{-13}$ and its
+derivatives to $6\times10^{-8}$ down to a dispersion of $10^{-5}$.
 \end{abstract}
