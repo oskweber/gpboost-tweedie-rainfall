@@ -104,4 +104,5 @@ they use their own environment (`studies/requirements.txt`).
 | Fixed vs estimated power, leads per run | `results/pooled/power_1_*`, `results/estimated_power` |
 | Covariates (ERA5, terrain) | `results/covariates` |
 | Fit status and the guard (unguarded runs, per-day vs pooled kernels) | `results/`, `results/unguarded`, `results/pooled/{main,unguarded}`, `results/pooled/comparison_fit_status.csv` |
+| Sensitivity checks (test gauges in the pooled fits, recorded zeros, calibration intervals, boosting rounds with radar) | `results/checks`, scripts in [checks/](checks/README.md) |
 | Earlier studies | `studies/swiss_manual`, `studies/gothenburg` |

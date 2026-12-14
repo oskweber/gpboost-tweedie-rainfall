@@ -58,7 +58,11 @@ Tweedie GPBoost has a lower
 zero-rain Brier score than the square-root Gaussian GP in all 20 multi-day
 settings without covariates and in all 8 with radar, each with a 95\,\%
 interval that excludes zero (\cref{tab:bench-zero-paired}); the ratio of the
-two Brier scores is 1.5 to 3.1.
+two Brier scores is 1.5 to 3.1. On the first repeat of every setting, a
+date-level bootstrap puts the difference in calibration error between the
+square-root Gaussian GP and either Tweedie GP model above zero in all 28
+settings, with differences of 0.15 to 0.32 and a lowest 95\,\% limit of
+0.08 (\cref{sec:app-checks}).
 
 \paragraph{Recorded zeros.}
 These results score $\Prob{Y=0}$ against recorded zeros, but a gauge also
@@ -79,8 +83,9 @@ record as zero.
 \includegraphics[width=\textwidth]{figures/bench_reliability.pdf}
 \caption{Reliability of the predicted probability of no rain, pooled over
 the four holdouts of each panel; the last panel uses the radar covariate.
-Bins with fewer than 20 forecasts are omitted. The dashed diagonal is
-perfect calibration.}
+Marker area is proportional to the number of forecasts in the bin, relative
+to the largest bin of the panel. Bins with fewer than 20 forecasts are
+omitted. The dashed diagonal is perfect calibration.}
 \label{fig:bench-reliability}
 \end{figure}
 
@@ -89,7 +94,8 @@ perfect calibration.}
 \footnotesize
 \setlength{\tabcolsep}{4pt}
 \caption{Expected calibration error of the predicted probability of no
-rain, range over the four holdouts of each panel.}
+rain, range over the four holdouts of each panel. \Cref{tab:calibration-intervals}
+gives bootstrap intervals for the differences.}
 \label{tab:bench-zero}
 \tablebox{bench_zero}
 \end{table}
@@ -240,7 +246,7 @@ favour Tweedie GPBoost.}
 \label{fig:bench-gap}
 \end{figure}
 
-\paragraph{Where the simulation predicts a gain, it is competitive.}
+\paragraph{On sparse, mostly dry panels it is competitive.}
 Tweedie GPBoost has the lowest mean CRPS in 3 of 21 settings: Florida
 gap/sparse and the two sparse Arizona settings. None of these leads is
 clearly separated from the runner-up: the bootstrap intervals all include
@@ -270,7 +276,7 @@ that the trees on 100 gauges are the problem.
 \section{Radar as a covariate}
 \label{sec:res-radar}
 
-The covariates of the first three panels carry little signal. Adding ERA5
+The ERA5 and terrain covariates of the original panels carry little signal. Adding ERA5
 rainfall lowered the CRPS of Tweedie trees by about 4\,\% in MeteoSwiss and
 the Pacific Northwest, but that of Tweedie GPBoost by at most 0.6\,\%; terrain
 indices did not help and destabilised the Tweedie GP (\cref{tab:cov}). Radar is a much stronger covariate: its within-day rank
@@ -290,18 +296,20 @@ radar, with a 95\,\% date-level bootstrap interval.}
 \tablebox{radar_settings}
 \end{table}
 
-\paragraph{With radar, the square-root Gaussian GP wins.}
+\paragraph{With radar, the square-root Gaussian GP leads most settings.}
 Radar lowers the mean CRPS of every covariate-using model, but the
 square-root Gaussian GP gains most: 27\,\% in Arizona and 46\,\% in southern
-Germany, against 20 and 40\,\% for Tweedie trees and 11 and 39\,\% for the
-Tweedie GP. It
-leads 7 of the 8 radar settings (the Tweedie GP leads the eighth). Tweedie
+Germany, against 20 and 40\,\% for Tweedie trees and 11 and 41\,\% for the
+Tweedie GP. It leads 6 of the 8 radar settings; the Tweedie GP leads the two
+gap holdouts in southern Germany. Tweedie
 GPBoost gains 12 and 25\,\%, falls to rank 3 to 5 in Arizona and 5 to 7 in
 Germany, and its mean CRPS is 12 to 13\,\% (Arizona) and 28 to 52\,\%
 (Germany) higher than that of the square-root Gaussian GP; 7 of the 8
-intervals exclude zero. With per-day instead of pooled kernels
-the picture is the same (\texttt{radar\_per\_day} in the repository), so
-pooling does not appear to be the cause.
+intervals exclude zero. With per-day instead of pooled kernels, the
+square-root Gaussian GP leads 6 of the 8 settings and the mean CRPS of
+Tweedie GPBoost is 8 to 62\,\% higher than that of the square-root
+Gaussian GP (runs \texttt{radar\_per\_day} in the repository), so pooling does not appear to
+be the cause.
 
 \paragraph{Possible explanation.}
 Radar is a strong predictor with a monotone relation to the gauge totals
@@ -315,8 +323,10 @@ nonlinear, sub-gauge-scale signal for which the simulation predicts a gain
 from boosting. One part of the result is not explained by this
 reasoning: Tweedie GPBoost gains less from radar than Tweedie trees with the
 same tree settings (12 against 20\,\% in Arizona, 25 against 40\,\% in
-Germany) and ends behind them in all 8 settings. The boosting was not tuned
-for either panel, so this gap remains open.
+Germany) and ends behind them in all 8 settings. Too few boosting rounds do
+not explain this: with 200 instead of 40 rounds, neither tree model
+improved in any radar setting, and Tweedie GPBoost stayed behind
+(\cref{sec:app-checks}). The gap remains unexplained.
 
 \paragraph{Zero-rain calibration persists.}
 With radar, Tweedie GPBoost and the Tweedie GP keep calibration errors of
@@ -330,19 +340,23 @@ best-calibrated model of the probability of no rain are different models.
 \label{sec:res-power}
 
 \paragraph{Pooled kernels.}
-Pooling kernel parameters across dates changed no leader on the first four
+Pooling kernel parameters across dates changed no leader on the original
 panels, but it makes the fits stable (\cref{tab:fit-status}):
 Tweedie GPBoost needs 7 fixed-kernel refits in 1297 fits with pooled kernels
 against 43 with per-day kernels, and the worst setting-level mean CRPS of an
 unguarded run is 4.71\,mm with pooled kernels against about
 $9.4\times10^4$\,mm with per-day kernels. On the radar panels Tweedie
 GPBoost needed 7 refits in 2808 fits. The unboosted Tweedie GP remains
-fragile, with 214 refits and 148 IDW fallbacks there.
+fragile even with pooled kernels: on the radar panels it needed 169
+fixed-kernel refits, 161 of them in Arizona, and 149 IDW fallbacks in 2808
+fits, and in the simulation 405 refits and 31 fallbacks in 4316 fits. In
+southern Germany without radar, 50 of its 360 fits in the scattered holdouts
+fell back to IDW, which itself leads both settings.
 
 \paragraph{Estimated or fixed power.}
 The pooled power estimates lie between 1.18 and 1.50 on all panels.
 Compared with $p$ fixed at 1.5, the estimated power raises the CRPS of
-Tweedie GPBoost on the first four panels by 1.9\,\% on average and lowers
+Tweedie GPBoost on the original panels by 1.9\,\% on average and lowers
 its zero-rain Brier score by 1.4\,\% (\cref{tab:power-leads,tab:power}).
 No fixed power closes the MeteoSwiss gap to the square-root Gaussian GP, and
 choosing $p$ per panel by CRPS would be tuning on the test scores.
