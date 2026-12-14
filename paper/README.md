@@ -1,4 +1,4 @@
-# Semester paper: Tweedie GPBoost for daily rainfall
+# Semester paper: Tweedie compound Poisson-Gamma models for combined tree-boosting and random effects
 
 Draft of the semester paper in the ETH thesis template (memoir), built from
 the results committed in this repository. The benchmark and simulation

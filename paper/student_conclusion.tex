@@ -43,6 +43,18 @@ GPBoost was 12 to 52\,\% higher than that of the square-root Gaussian GP. Poolin
 across dates and estimating the dispersion of the baselines out of sample
 were necessary for a stable and fair comparison.
 
+On the numerical side, the series that GPBoost~1.8.0 uses for the Tweedie
+density is accurate to near machine precision for dispersions between 0.1
+and 1, but it returns no density once $(2-p)\phi$ falls below about
+$10^{-6}$, and at $\phi\le10^{-4}$ its derivative with respect to $p$ is
+wrong by more than its size. The adaptive summation window and the wider
+range for the power contributed to GPBoost during this project, together
+with the dispersion-model form of the density, remove the failures and
+keep the log density within $3.5\times10^{-13}$ and its derivatives within
+$6\times10^{-8}$ down to $\phi=10^{-5}$, at no extra cost
+(\cref{app:density}). Neither Fourier inversion nor the saddlepoint
+approximation is a substitute for the series.
+
 \paragraph{Practical recommendation.}
 When the probability of a recorded zero matters, it should not come from a
 Gaussian GP fitted as here. Without informative covariates, the share of dry

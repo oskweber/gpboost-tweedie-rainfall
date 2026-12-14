@@ -91,6 +91,17 @@ fixed model settings and proper scoring rules.
   failures, and a cross-fitted dispersion estimate for the tree baselines
   (\cref{ch:methods}), together with an assessment of letting GPBoost
   estimate the Tweedie power (\cref{sec:res-robust}).
+  \item A \textbf{numerical evaluation of the Tweedie density} in GPBoost
+  (\cref{app:density}). Two changes by the author are merged into GPBoost: an
+  adaptive summation window for the series, which removes every failure of
+  GPBoost~1.8.0 for small dispersions without changing any value where it
+  converged, and a wider range $(1.001,1.999)$ for the estimated power.
+  Together with the dispersion-model form of the density added by the
+  maintainer, the log density stays within $3.5\times10^{-13}$ and its
+  derivatives within $6\times10^{-8}$ of a 192-bit reference down to
+  $\phi=10^{-5}$, at the cost of 1.8.0. Fourier inversion fails for up to
+  84\,\% of the observations close to $p=1$ and the saddlepoint
+  approximation biases the estimated power, so neither replaces the series.
 \end{itemize}
 
 \section*{Main findings}
@@ -109,7 +120,12 @@ mostly dry panels without leading by a clear margin
 GP is the better model for at least 1\,mm of rain and on the CRPS, while
 Tweedie GPBoost remains better for a recorded zero
 (\cref{sec:res-radar}). Which model to use therefore depends on whether the
-event of interest is a recorded zero or at least 1\,mm.
+event of interest is a recorded zero or at least 1\,mm. Numerically, the
+series of GPBoost~1.8.0 is accurate for moderate dispersions, but for
+$(2-p)\phi$ below about $10^{-6}$ it returns no density, and at
+$\phi\le10^{-4}$ its derivative with respect to $p$ can have the wrong sign;
+the changes above remove both problems at no extra cost
+(\cref{app:density}).
 
 \section*{Outline}
 

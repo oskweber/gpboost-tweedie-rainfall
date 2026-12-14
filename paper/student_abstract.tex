@@ -1,33 +1,18 @@
 \begin{abstract}
-Daily rainfall at a gauge is often recorded as zero and is otherwise skewed,
-which makes the Tweedie compound Poisson--Gamma distribution a natural
-likelihood for spatial interpolation. This semester paper compares Tweedie
-GPBoost, which combines boosted trees for the mean with a latent Gaussian
-process (GP) for spatial correlation, with eight other models for predicting
-daily rainfall at ungauged sites: in a simulation study with 108 settings
-and on five daily gauge networks, two of them also with radar rainfall as a
-covariate.
-
-The best model depends on what is predicted. For the probability of no
-recorded rain, Tweedie GPBoost is much better calibrated than a
-square-root Gaussian GP fitted without a censored likelihood, in every
-simulation cell and gauge setting (calibration error 0.03 to 0.09 against
-0.21 to 0.35 on the gauges), and it has a lower Brier score,
-by a 95\,\% bootstrap interval, in 103 of 108 cells and in every gauge
-setting. The Tweedie GP without boosting does as well, so the gain appears
-to come from the likelihood rather than from boosting. Matching
-the forecast to the gauges' recording threshold narrows the gap without
-closing it, and without covariates the share of dry neighbours used by
-inverse distance weighting is about as good.
-
-On the continuous ranked probability score (CRPS), Tweedie GPBoost beats the
-best alternative, picked after scoring, in 27 of 108 simulation cells and
-loses in 25, winning more
-often with a nonlinear covariate effect, and it is competitive on sparse,
-mostly dry networks without a clear lead. With radar, the square-root
-Gaussian GP has the lowest CRPS in 6 of 8 settings and the lower Brier score
-for at least 1\,mm, while Tweedie GPBoost keeps the lower Brier score for a
-recorded zero. Tweedie GPBoost is therefore not a general improvement over
-transformed Gaussian kriging; the choice depends on whether a dry/wet
-decision or the amounts matter.
+Daily rainfall is often recorded as zero and otherwise skewed, which makes
+the Tweedie compound Poisson--Gamma distribution a natural likelihood for
+spatial interpolation. This semester paper compares Tweedie GPBoost, which
+combines boosted trees with a latent Gaussian process (GP), with eight other
+models for predicting daily rainfall at ungauged sites, in a simulation study
+with 108 settings and on five gauge networks. For the probability of no
+recorded rain, Tweedie GPBoost is much better calibrated than a square-root
+Gaussian GP, a gain that comes from the likelihood rather than from boosting.
+On the continuous ranked probability score, it wins and loses about equally
+often, and with radar as a covariate the square-root Gaussian GP is usually
+better. On the numerical side, the paper adds to GPBoost an adaptive
+summation window for the series of the Tweedie density, which removes the
+failures of version 1.8.0 for small dispersions at no extra cost, and a
+wider range for the power. Together with a form of the density that avoids
+cancellation, the log density is accurate to $3.5\times10^{-13}$ and its
+derivatives to $6\times10^{-8}$ down to a dispersion of $10^{-5}$.
 \end{abstract}
