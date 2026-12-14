@@ -1,0 +1,25 @@
+dataset,scenario,model,weather,days,crps,brier,mae,evaluations
+noaa_arizona,scattered_sparse,Censored GP,mixed,23,2.17024,0.2289452,4.118425,873
+noaa_arizona,scattered_sparse,Censored GP,mostly dry,40,0.5139709,0.1200371,1.481446,1743
+noaa_arizona,scattered_sparse,Censored GP,mostly wet,2,4.948223,0.213947,7.471526,96
+noaa_arizona,scattered_sparse,Sqrt Gaussian GP,mixed,23,2.12402,0.3577925,3.222847,873
+noaa_arizona,scattered_sparse,Sqrt Gaussian GP,mostly dry,40,0.3802,0.2174359,0.5741286,1743
+noaa_arizona,scattered_sparse,Sqrt Gaussian GP,mostly wet,2,4.99244,0.2423644,7.357309,96
+noaa_arizona,scattered_standard,Censored GP,mixed,22,1.991256,0.1848392,3.304471,936
+noaa_arizona,scattered_standard,Censored GP,mostly dry,39,0.2915929,0.06784445,0.5171151,1725
+noaa_arizona,scattered_standard,Censored GP,mostly wet,1,5.964118,0.1723555,8.946929,51
+noaa_arizona,scattered_standard,Sqrt Gaussian GP,mixed,22,2.091637,0.3334175,3.212356,936
+noaa_arizona,scattered_standard,Sqrt Gaussian GP,mostly dry,39,0.3145706,0.2270371,0.4695916,1725
+noaa_arizona,scattered_standard,Sqrt Gaussian GP,mostly wet,1,6.156059,0.2281294,9.108534,51
+noaa_arizona,spatial_gap_sparse,Censored GP,mixed,23,2.570128,0.2357891,4.382167,872
+noaa_arizona,spatial_gap_sparse,Censored GP,mostly dry,43,1.311021,0.1296438,1.951198,1789
+noaa_arizona,spatial_gap_sparse,Censored GP,mostly wet,1,9.46297,0.2281334,14.58192,51
+noaa_arizona,spatial_gap_sparse,Sqrt Gaussian GP,mixed,23,2.359804,0.3611031,3.643471,872
+noaa_arizona,spatial_gap_sparse,Sqrt Gaussian GP,mostly dry,43,0.789145,0.2471874,1.041817,1789
+noaa_arizona,spatial_gap_sparse,Sqrt Gaussian GP,mostly wet,1,9.004002,0.2393964,13.92965,51
+noaa_arizona,spatial_gap_standard,Censored GP,mixed,26,2.346195,0.1770996,3.808838,954
+noaa_arizona,spatial_gap_standard,Censored GP,mostly dry,42,1.15418,0.1194192,1.828281,1709
+noaa_arizona,spatial_gap_standard,Censored GP,mostly wet,2,5.574012,0.2664847,9.009881,49
+noaa_arizona,spatial_gap_standard,Sqrt Gaussian GP,mixed,26,2.227415,0.3070441,3.46364,954
+noaa_arizona,spatial_gap_standard,Sqrt Gaussian GP,mostly dry,42,0.7796534,0.2562257,0.9747052,1709
+noaa_arizona,spatial_gap_standard,Sqrt Gaussian GP,mostly wet,2,5.349147,0.32473,8.686103,49

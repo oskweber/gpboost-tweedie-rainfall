@@ -1,0 +1,27 @@
+dataset,scenario,model,status,fits
+meteoswiss_daily,scattered_sparse,Censored GP,pooled,108
+meteoswiss_daily,scattered_sparse,Sqrt Gaussian GP,pooled,108
+meteoswiss_daily,scattered_standard,Censored GP,pooled,108
+meteoswiss_daily,scattered_standard,Sqrt Gaussian GP,pooled,108
+meteoswiss_daily,spatial_gap_sparse,Censored GP,pooled,108
+meteoswiss_daily,spatial_gap_sparse,Sqrt Gaussian GP,pooled,108
+meteoswiss_daily,spatial_gap_standard,Censored GP,pooled,108
+meteoswiss_daily,spatial_gap_standard,Sqrt Gaussian GP,pooled,108
+noaa_florida,scattered_sparse,Censored GP,pooled,108
+noaa_florida,scattered_sparse,Sqrt Gaussian GP,pooled,108
+noaa_florida,scattered_standard,Censored GP,pooled,108
+noaa_florida,scattered_standard,Sqrt Gaussian GP,pooled,108
+noaa_florida,spatial_gap_sparse,Censored GP,pooled,108
+noaa_florida,spatial_gap_sparse,Sqrt Gaussian GP,pooled,108
+noaa_florida,spatial_gap_standard,Censored GP,pooled,108
+noaa_florida,spatial_gap_standard,Sqrt Gaussian GP,pooled,108
+noaa_pacific_nw,scattered_sparse,Censored GP,pooled,108
+noaa_pacific_nw,scattered_sparse,Sqrt Gaussian GP,pooled,108
+noaa_pacific_nw,scattered_standard,Censored GP,pooled,108
+noaa_pacific_nw,scattered_standard,Sqrt Gaussian GP,pooled,108
+noaa_pacific_nw,spatial_gap_sparse,Censored GP,pooled,108
+noaa_pacific_nw,spatial_gap_sparse,Sqrt Gaussian GP,pooled,108
+noaa_pacific_nw,spatial_gap_standard,Censored GP,pooled,108
+noaa_pacific_nw,spatial_gap_standard,Sqrt Gaussian GP,pooled,108
+swiss_sic97,original,Censored GP,direct,1
+swiss_sic97,original,Sqrt Gaussian GP,direct,1

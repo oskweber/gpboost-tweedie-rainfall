@@ -1,0 +1,25 @@
+dataset,scenario,model,weather,days,crps,brier,mae,evaluations
+dwd_germany,scattered_sparse,Censored GP,mixed,25,1.026091,0.09214593,1.358743,1386
+dwd_germany,scattered_sparse,Censored GP,mostly dry,26,0.3095435,0.09009968,0.3789794,1554
+dwd_germany,scattered_sparse,Censored GP,mostly wet,15,1.551565,0.05642449,2.176959,840
+dwd_germany,scattered_sparse,Sqrt Gaussian GP,mixed,25,1.005642,0.193392,1.289365,1386
+dwd_germany,scattered_sparse,Sqrt Gaussian GP,mostly dry,26,0.09529599,0.2396941,0.1134479,1554
+dwd_germany,scattered_sparse,Sqrt Gaussian GP,mostly wet,15,1.572569,0.06037042,2.20676,840
+dwd_germany,scattered_standard,Censored GP,mixed,24,0.9023438,0.08927086,1.236403,1344
+dwd_germany,scattered_standard,Censored GP,mostly dry,25,0.3064718,0.09457334,0.3887872,1554
+dwd_germany,scattered_standard,Censored GP,mostly wet,15,1.530656,0.04673338,2.15354,882
+dwd_germany,scattered_standard,Sqrt Gaussian GP,mixed,24,0.8760122,0.1747366,1.161462,1344
+dwd_germany,scattered_standard,Sqrt Gaussian GP,mostly dry,25,0.08854341,0.2583033,0.109329,1554
+dwd_germany,scattered_standard,Sqrt Gaussian GP,mostly wet,15,1.497781,0.05414575,2.116346,882
+dwd_germany,spatial_gap_sparse,Censored GP,mixed,26,0.8170127,0.0904255,1.094355,1470
+dwd_germany,spatial_gap_sparse,Censored GP,mostly dry,27,0.08974672,0.09903338,0.1487956,1512
+dwd_germany,spatial_gap_sparse,Censored GP,mostly wet,14,1.786087,0.0634971,2.474232,798
+dwd_germany,spatial_gap_sparse,Sqrt Gaussian GP,mixed,26,0.9237611,0.1823802,1.175596,1470
+dwd_germany,spatial_gap_sparse,Sqrt Gaussian GP,mostly dry,27,0.07716304,0.2177184,0.09689812,1512
+dwd_germany,spatial_gap_sparse,Sqrt Gaussian GP,mostly wet,14,1.806147,0.06445513,2.500715,798
+dwd_germany,spatial_gap_standard,Censored GP,mixed,25,0.7453883,0.08305635,1.025016,1470
+dwd_germany,spatial_gap_standard,Censored GP,mostly dry,25,0.09350078,0.09951985,0.1668181,1512
+dwd_germany,spatial_gap_standard,Censored GP,mostly wet,13,1.768728,0.07476334,2.417536,798
+dwd_germany,spatial_gap_standard,Sqrt Gaussian GP,mixed,25,0.8228691,0.1773268,1.081825,1470
+dwd_germany,spatial_gap_standard,Sqrt Gaussian GP,mostly dry,25,0.05864607,0.256548,0.07541796,1512
+dwd_germany,spatial_gap_standard,Sqrt Gaussian GP,mostly wet,13,1.693866,0.06400517,2.338336,798

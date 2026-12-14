@@ -10,7 +10,7 @@ import numpy as np
 import pandas as pd
 from scipy.spatial.distance import cdist, pdist
 from scipy.optimize import minimize_scalar
-from scipy.special import expit, gammaln, logsumexp, ndtr
+from scipy.special import expit, gammaln, logsumexp, ndtr, ndtri
 
 ROOT = Path(__file__).resolve().parent
 FEATURES = ["x_km", "y_km", "elevation_m"]
@@ -18,6 +18,9 @@ MODELS = (
     "IDW", "Gaussian GP", "Sqrt Gaussian GP", "Gaussian GPBoost",
     "Tweedie trees", "Tweedie GP", "Tweedie GPBoost", "Hurdle trees", "Hurdle spatial GP",
 )
+# The GP fitted with a censored likelihood was added after the main runs; it is run with --models.
+ALL_MODELS = MODELS + ("Censored GP",)
+CENSORED = "zero_censored_power_transformed_normal"
 POWER = 1.5
 DRAWS = 1024
 TREE = dict(verbosity=-1, num_threads=1, learning_rate=0.07, max_depth=3, num_leaves=7,
@@ -28,12 +31,21 @@ FOLDS = 5
 
 
 def fit_gp(train_x, y, test_x, likelihood, boosted, trend=False, power=POWER, stabilized=False,
-           cov_pars=None, sample_seed=None):
+           cov_pars=None, sample_seed=None, fix_aux=False):
     """Fit a GPBoost model (gpb.train with a GPModel, or a GPModel alone) and predict the latent.
 
     Returns the latent posterior mean and variance at the test sites, the likelihood's auxiliary
     parameters and, with sample_seed, DRAWS latent posterior samples drawn by GPBoost itself.
+
+    likelihood "censored" is GPBoost's zero-censored power-transformed normal, Y = max(0, X)^lambda
+    with X ~ N(latent, sigma^2), whose auxiliary parameters sigma and lambda are always estimated.
+    With pooled cov_pars (marginal variance, range, sigma, lambda) only the range is fixed, as for
+    the Gaussian GPs: the variances on the transformed scale change with each day's wetness. With
+    fix_aux, all four are fixed and only the coefficients of the mean are estimated.
     """
+    censored = likelihood == "censored"
+    if censored:
+        likelihood = CENSORED
     spatial = train_x[:, :2] / 100
     new_spatial = test_x[:, :2] / 100
     options = {"likelihood_additional_param": power} if likelihood == "tweedie_fixed_p" else {}
@@ -50,6 +62,9 @@ def fit_gp(train_x, y, test_x, likelihood, boosted, trend=False, power=POWER, st
             spread = max(float(np.var(y)), 0.01)
             optimization.update(init_cov_pars=[spread / 2, spread / 2, cov_pars[-1]],
                                 estimate_cov_par_index=[1, 1, 0])
+        elif censored:
+            optimization.update(init_cov_pars=list(cov_pars[:2]), estimate_cov_par_index=[0 if fix_aux else 1, 0],
+                                init_aux_pars=list(cov_pars[2:]), estimate_aux_pars=not fix_aux)
         else:
             optimization.update(init_cov_pars=list(cov_pars), estimate_cov_par_index=[0] * len(cov_pars))
     elif stabilized:
@@ -60,6 +75,12 @@ def fit_gp(train_x, y, test_x, likelihood, boosted, trend=False, power=POWER, st
             spread = max(float(np.var(y)), 0.01)
             optimization.update(init_cov_pars=[spread / 2, spread / 2, spatial_range],
                                 estimate_cov_par_index=[0, 0, 0])
+        elif censored:
+            # Square-root scale as a start: half of the variance of sqrt(y) each for the field and
+            # the noise. sigma and lambda are still estimated.
+            spread = max(float(np.var(np.sqrt(y))), 0.01)
+            optimization.update(init_cov_pars=[spread / 2, spatial_range], estimate_cov_par_index=[0, 0],
+                                init_aux_pars=[np.sqrt(spread / 2), 2.0])
         else:
             optimization.update(init_cov_pars=[1.0, spatial_range], estimate_cov_par_index=[0, 0])
     gp.set_optim_params(optimization)
@@ -91,6 +112,8 @@ def fit_gp(train_x, y, test_x, likelihood, boosted, trend=False, power=POWER, st
         noise = gp.get_cov_pars(format_pandas=False)[0]
         return center, variance + noise, noise, draws
     aux = gp.get_aux_pars(format_pandas=False)
+    if censored:
+        return center, variance, (float(aux[0]), float(aux[1])), draws
     if likelihood == "tweedie":
         return center, variance, (float(aux[0]), float(aux[1])), draws
     if likelihood == "tweedie_fixed_p":
@@ -245,6 +268,31 @@ def predict(name, x, y, test, rng, power, stabilized=False, pooled=None):
         wet_samples = rng.gamma(shape_param, draws_wet_mean / shape_param, size=shape)
         wet_samples *= rng.random(shape) < p_wet
         return p_wet * mean_wet, wet_samples, 1 - p_wet
+    if name == "Censored GP":
+        # Fitted with the censored likelihood, so dry gauges enter as X <= 0 rather than as observed
+        # zeros (Sigrist, Kuensch and Stahel, 2012). Linear trend in the covariates, like the other GPs.
+        kernel = pooled.get("censored")
+        if wet.all():
+            # Without a dry training gauge nothing is censored, and the likelihood is that of a
+            # Gaussian GP for y^(1 / lambda). GPBoost's censored likelihood needs a zero, so that
+            # Gaussian GP is fitted with lambda fixed at its pooled value (2 without one).
+            exponent = 2.0 if kernel is None or stabilized else kernel[3]
+            eta, var, noise, latent = fit_gp(
+                x, y ** (1 / exponent), test, "gaussian", boosted=False, trend=True, stabilized=stabilized,
+                cov_pars=None if kernel is None else kernel[1:2], sample_seed=int(rng.integers(1, 2 ** 31)))
+            var, sigma = var - noise, np.sqrt(noise)
+        else:
+            # sigma and lambda describe the wet amounts and are not identified from a handful of wet
+            # gauges, so below the threshold of the hurdle models they keep their pooled values.
+            eta, var, (sigma, exponent), latent = fit_gp(
+                x, y, test, "censored", boosted=False, trend=True, stabilized=stabilized,
+                cov_pars=kernel, sample_seed=int(rng.integers(1, 2 ** 31)), fix_aux=wet.sum() < 16)
+        draws = np.maximum(latent + rng.normal(0, sigma, size=latent.shape), 0) ** exponent
+        scale = np.sqrt(var + sigma ** 2)
+        # Mean of max(0, X)^lambda, X ~ N(eta, scale^2), on a fixed grid of normal quantiles.
+        grid = ndtri((np.arange(4000) + 0.5) / 4000)[:, None]
+        expected = np.mean(np.maximum(eta + scale * grid, 0) ** exponent, axis=0)
+        return expected, draws, ndtr(-eta / scale)
     if name in {"Tweedie GP", "Tweedie GPBoost"}:
         family = "tweedie_boosted" if name == "Tweedie GPBoost" else "tweedie"
         if power is None:
@@ -310,8 +358,10 @@ FIT_ERRORS = (gpb.basic.GPBoostError, ValueError, FloatingPointError, RuntimeErr
 POOLED_FAMILIES = {
     "Gaussian GP": ("gaussian",), "Gaussian GPBoost": ("gaussian_boosted",), "Sqrt Gaussian GP": ("sqrt_gaussian",),
     "Tweedie GP": ("tweedie",), "Tweedie GPBoost": ("tweedie_boosted",), "Hurdle spatial GP": ("bernoulli", "gamma"),
+    "Censored GP": ("censored",),
 }
-FAMILIES = ("gaussian", "sqrt_gaussian", "tweedie", "bernoulli", "gamma", "gaussian_boosted", "tweedie_boosted")
+FAMILIES = ("gaussian", "sqrt_gaussian", "tweedie", "bernoulli", "gamma", "gaussian_boosted", "tweedie_boosted",
+            "censored")
 
 
 def pooled_kernel(frames, family, power, features=FEATURES, notes=None):
@@ -340,7 +390,7 @@ def pooled_kernel(frames, family, power, features=FEATURES, notes=None):
         elif family == "gamma":
             if wet.sum() >= 16 and np.ptp(y[wet]) > 1e-12:
                 rows.append((frame[wet], y[wet]))
-        elif family == "tweedie":
+        elif family in ("tweedie", "censored"):
             if wet.sum() >= 3:
                 rows.append((frame, y))
         elif np.ptp(y) > 1e-12:
@@ -367,7 +417,7 @@ def pooled_kernel(frames, family, power, features=FEATURES, notes=None):
         clusters.append(np.full(len(frame), index))
     likelihood = {"gaussian": "gaussian", "sqrt_gaussian": "gaussian",
                   "tweedie": "tweedie" if power is None else "tweedie_fixed_p",
-                  "bernoulli": "bernoulli_logit", "gamma": "gamma"}[family]
+                  "bernoulli": "bernoulli_logit", "gamma": "gamma", "censored": CENSORED}[family]
     options = {"likelihood_additional_param": power} if likelihood == "tweedie_fixed_p" else {}
 
     def new_model():
@@ -402,14 +452,20 @@ def pooled_kernel(frames, family, power, features=FEATURES, notes=None):
     if not np.all(np.isfinite(pars)) or np.any(pars <= 0):
         raise ValueError("invalid pooled kernel parameters")
     estimated_power = float(gp.get_aux_pars(format_pandas=False)[1]) if likelihood == "tweedie" else None
+    if family == "censored":
+        # sigma and lambda follow the kernel, so that fit_gp can start from them.
+        aux = np.asarray(gp.get_aux_pars(format_pandas=False), dtype=float)
+        if not np.all(np.isfinite(aux)) or np.any(aux <= 0):
+            raise ValueError("invalid pooled censored parameters")
+        pars = np.concatenate((pars, aux))
     return pars.tolist(), count, estimated_power
 
 
 def run_pooled(job):
     """Kernel parameters for one date from the training gauges of every other date."""
-    key, date, scenario, repeat, frames, power, features = job
+    key, date, scenario, repeat, frames, power, features, families = job
     pooled, rows, failures = {}, [], []
-    for family in FAMILIES:
+    for family in families:
         notes = []
         try:
             result = pooled_kernel(frames, family, power, features, notes)
@@ -424,7 +480,10 @@ def run_pooled(job):
         pooled[family], count, estimated_power = result
         if estimated_power is not None:
             pooled[f"{family}_power"] = estimated_power
-        rows.append((key, date, scenario, repeat, family, count, *pooled[family][-2:], estimated_power))
+        # Variance and range; the censored kernel also carries sigma and lambda (see pooled_kernel).
+        kernel = pooled[family]
+        variance_range, aux = (kernel[:2], kernel[2:]) if family == "censored" else (kernel[-2:], [None, None])
+        rows.append((key, date, scenario, repeat, family, count, *variance_range, estimated_power, *aux))
     return (key, date, scenario, repeat), pooled, rows, failures
 
 
@@ -513,10 +572,10 @@ def zero_calibration(frame, groups, bins=10):
     return table, summary
 
 
-def summarize(pred):
+def summarize(pred, models=MODELS):
     index = ["dataset", "date", "scenario", "repeat", "station"]
     sizes = pred.groupby(index).model.transform("nunique")
-    complete = add_scores(pred[sizes.eq(len(MODELS))])
+    complete = add_scores(pred[sizes.eq(len(models))])
     extra = {metric: (metric, "mean") for metric in PROBABILITY_SCORES[1:]}
     by_day = complete.groupby(["dataset", "scenario", "model", "date"]).agg(
         mae=("abs_error", "mean"), mse=("sq_error", "mean"), crps=("crps", "mean"),
@@ -538,6 +597,8 @@ def summarize(pred):
     for (dataset, scenario), frame in by_day.groupby(groups[:2]):
         for metric in ("crps", "mae", "mse", *PROBABILITY_SCORES):
             pivot = frame.pivot(index="date", columns="model", values=metric)
+            if "Tweedie GPBoost" not in pivot:
+                continue
             focal = pivot["Tweedie GPBoost"]
             for model in pivot.drop(columns="Tweedie GPBoost"):
                 diff = (focal - pivot[model]).dropna().to_numpy()
@@ -601,7 +662,11 @@ def main():
                         help="fix GP kernel parameters at values pooled over the other dates' training gauges")
     parser.add_argument("--covariates", nargs="+", choices=sorted(COVARIATES), default=[],
                         help="add covariate sets from data/covariates to every model that uses covariates")
+    parser.add_argument("--models", nargs="+", choices=ALL_MODELS, default=list(MODELS),
+                        help="fit only these models (each model draws from its own random stream, so the "
+                             "results of a model do not depend on which others are run)")
     args = parser.parse_args()
+    models = [name for name in ALL_MODELS if name in args.models]
     features = FEATURES + [column for name in args.covariates for column in COVARIATES[name]]
     jobs = []
     for path in sorted(args.data.glob("*.csv")):
@@ -616,7 +681,7 @@ def main():
         for date, day in data.groupby("date", sort=True):
             for scenario, repeat, train, test in split_day(key, day):
                 if not args.scenario or scenario in args.scenario:
-                    jobs.append([key, date, scenario, repeat, train, test, MODELS, args.power,
+                    jobs.append([key, date, scenario, repeat, train, test, models, args.power,
                                  args.unguarded, {}, features])
     if not jobs:
         parser.error("No data tables match the requested input")
@@ -625,9 +690,11 @@ def main():
         trains = {}
         for key, date, scenario, repeat, train, *_ in jobs:
             trains.setdefault((key, scenario, repeat), {})[date] = train
+        families = [family for family in FAMILIES
+                    if any(family in POOLED_FAMILIES.get(name, ()) for name in models)]
         pooled_jobs = [(key, date, scenario, repeat,
                         [frame for other, frame in trains[key, scenario, repeat].items() if other != date],
-                        args.power, features) for key, date, scenario, repeat, *_ in jobs]
+                        args.power, features, families) for key, date, scenario, repeat, *_ in jobs]
         print(f"{len(pooled_jobs)} pooled kernel jobs", flush=True)
         with ProcessPoolExecutor(args.workers) as pool:
             pooled = {}
@@ -655,12 +722,13 @@ def main():
     error.to_csv(args.output / "failures.csv", index=False)
     if args.pooled:
         pd.DataFrame(kernels, columns=["dataset", "date", "scenario", "repeat", "family", "pooled_days",
-                                       "variance", "range_100km", "tweedie_power"]).to_csv(
+                                       "variance", "range_100km", "tweedie_power",
+                                       "censored_sigma", "censored_lambda"]).to_csv(
             args.output / "pooled_kernels.csv", index=False, float_format="%.7g")
     fit_status = pred.drop_duplicates(["dataset", "date", "scenario", "repeat", "model"])
     fit_status.groupby(["dataset", "scenario", "model", "status"]).size().rename("fits").to_csv(
         args.output / "fit_status.csv")
-    summary, days, paired, regime, reliability = summarize(pred)
+    summary, days, paired, regime, reliability = summarize(pred, models)
     reliability.to_csv(args.output / "zero_reliability.csv", index=False, float_format="%.7g")
     regime.to_csv(args.output / "weather_regimes.csv", index=False, float_format="%.7g")
     summary.to_csv(args.output / "summary.csv", index=False, float_format="%.7g")

@@ -1,0 +1,17 @@
+dataset,date,scenario,repeat,model,stage,error
+dwd_germany,2022-05-09,scattered_standard,1,Censored GP,initial,excessive predictive mean or upper tail
+dwd_germany,2022-05-09,scattered_sparse,1,Censored GP,initial,excessive predictive mean or upper tail
+dwd_germany,2022-06-10,scattered_standard,1,Censored GP,initial,excessive predictive mean or upper tail
+dwd_germany,2022-06-10,scattered_sparse,1,Censored GP,initial,excessive predictive mean or upper tail
+dwd_germany,2022-07-04,scattered_standard,1,Censored GP,initial,excessive predictive mean or upper tail
+dwd_germany,2022-07-04,scattered_standard,1,Censored GP,refit,excessive predictive mean or upper tail
+dwd_germany,2022-07-04,scattered_sparse,1,Censored GP,initial,excessive predictive mean or upper tail
+dwd_germany,2022-07-04,scattered_sparse,1,Censored GP,refit,excessive predictive mean or upper tail
+dwd_germany,2022-07-12,scattered_standard,1,Censored GP,initial,excessive predictive mean or upper tail
+dwd_germany,2022-07-12,scattered_sparse,1,Censored GP,initial,excessive predictive mean or upper tail
+dwd_germany,2022-07-28,scattered_sparse,1,Censored GP,initial,excessive predictive mean or upper tail
+dwd_germany,2022-08-13,scattered_standard,1,Censored GP,initial,excessive predictive mean or upper tail
+dwd_germany,2023-06-02,scattered_standard,1,Censored GP,initial,excessive predictive mean or upper tail
+dwd_germany,2023-09-14,scattered_standard,1,Censored GP,initial,excessive predictive mean or upper tail
+dwd_germany,2023-09-14,scattered_sparse,1,Censored GP,initial,excessive predictive mean or upper tail
+dwd_germany,2024-06-02,scattered_sparse,1,Censored GP,initial,excessive predictive mean or upper tail
