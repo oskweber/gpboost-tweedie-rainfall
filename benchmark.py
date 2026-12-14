@@ -314,13 +314,18 @@ POOLED_FAMILIES = {
 FAMILIES = ("gaussian", "sqrt_gaussian", "tweedie", "bernoulli", "gamma", "gaussian_boosted", "tweedie_boosted")
 
 
-def pooled_kernel(frames, family, power, features=FEATURES):
+def pooled_kernel(frames, family, power, features=FEATURES, notes=None):
     """Fit one kernel to independent same-day fields with day-specific intercepts and covariate slopes.
 
     For the boosted families ("*_boosted") the kernel is estimated jointly with a tree ensemble on the
     same features the GPBoost model uses, plus each day's mean training response as a day-level feature
     so the trees can absorb day-to-day level changes. A GPBoost model then gets a kernel that matches
     its own tree mean, rather than one that also had to absorb what a linear trend misses.
+
+    A covariate that is constant on a date gets no slope for that date, which leaves an all-zero
+    column in the design. Gaussian fits tolerate it, but it can make a non-Gaussian fit fail at its
+    starting values. A failed fit is therefore refitted without such columns (the same model), and
+    the error of the first attempt is appended to notes. Fits that succeed are unchanged.
     """
     boosted = family.endswith("_boosted")
     family = family.removesuffix("_boosted")
@@ -364,10 +369,15 @@ def pooled_kernel(frames, family, power, features=FEATURES):
                   "tweedie": "tweedie" if power is None else "tweedie_fixed_p",
                   "bernoulli": "bernoulli_logit", "gamma": "gamma"}[family]
     options = {"likelihood_additional_param": power} if likelihood == "tweedie_fixed_p" else {}
-    gp = gpb.GPModel(gp_coords=np.vstack(coords), cluster_ids=np.concatenate(clusters),
-                     cov_function="matern", cov_fct_shape=1.5, likelihood=likelihood,
-                     num_parallel_threads=1, **options)
-    gp.set_optim_params({"maxit": 150})
+
+    def new_model():
+        model = gpb.GPModel(gp_coords=np.vstack(coords), cluster_ids=np.concatenate(clusters),
+                            cov_function="matern", cov_fct_shape=1.5, likelihood=likelihood,
+                            num_parallel_threads=1, **options)
+        model.set_optim_params({"maxit": 150})
+        return model
+
+    gp = new_model()
     if boosted:
         # Day-specific levels enter as a fixed offset (log mean for Tweedie), so the trees and the
         # kernel only describe within-day variation, as in a single-day GPBoost fit.
@@ -377,7 +387,17 @@ def pooled_kernel(frames, family, power, features=FEATURES):
         data = gpb.Dataset(tree_x, label=np.concatenate(labels), init_score=levels)
         gpb.train(dict(TREE, boost_from_average=False), data, gp_model=gp, num_boost_round=ROUNDS)
     else:
-        gp.fit(y=np.concatenate(labels), X=np.vstack(blocks))
+        design = np.vstack(blocks)
+        try:
+            gp.fit(y=np.concatenate(labels), X=design)
+        except FIT_ERRORS as error:
+            used = design.any(axis=0)
+            if used.all():
+                raise
+            if notes is not None:
+                notes.append(f"refitted without {int(np.sum(~used))} all-zero slope columns after: {error}")
+            gp = new_model()
+            gp.fit(y=np.concatenate(labels), X=design[:, used])
     pars = np.asarray(gp.get_cov_pars(format_pandas=False), dtype=float)
     if not np.all(np.isfinite(pars)) or np.any(pars <= 0):
         raise ValueError("invalid pooled kernel parameters")
@@ -390,11 +410,15 @@ def run_pooled(job):
     key, date, scenario, repeat, frames, power, features = job
     pooled, rows, failures = {}, [], []
     for family in FAMILIES:
+        notes = []
         try:
-            result = pooled_kernel(frames, family, power, features)
+            result = pooled_kernel(frames, family, power, features, notes)
         except FIT_ERRORS as error:
             failures.append((key, date, scenario, repeat, f"pooled {family}", "pooled", str(error)))
             continue
+        # A first attempt that failed before a successful refit (see pooled_kernel).
+        failures.extend((key, date, scenario, repeat, f"pooled {family}", "pooled_initial", note)
+                        for note in notes)
         if result is None:
             continue
         pooled[family], count, estimated_power = result

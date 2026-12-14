@@ -11,11 +11,12 @@ unboosted Tweedie GP had a consistently lower calibration error for the
 probability of no rain than the square-root Gaussian GP. For the zero-rain
 Brier score, the 95\,\% bootstrap interval favoured Tweedie GPBoost in 103
 of 108 simulation cells, favoured the square-root Gaussian GP in one and
-included zero in four, and it favoured Tweedie GPBoost in all 28 multi-day
-gauge settings. Since the unboosted Tweedie GP did as well, this suggests
+included zero in four, and it favoured Tweedie GPBoost in every holdout
+setting of the five gauge networks, with and without radar. Since the unboosted Tweedie GP did as well, this suggests
 that the gain comes from the likelihood rather than from the trees. Because the square-root Gaussian GP was fitted without a censored
-likelihood, part of its deficit may come from the fit rather than from the
-censored Gaussian model itself. These results concern recorded zeros, which on the NOAA gauges include
+likelihood, much of its deficit may come from the fit rather than from the
+censored Gaussian model itself, as the simulation on censored data
+suggests. These results concern recorded zeros, which on the NOAA gauges include
 traces. When each model instead forecasts an amount below an assumed
 recording threshold, the gap narrows considerably but the ordering holds.
 
@@ -24,27 +25,33 @@ matters most in practice. Predicting a recorded zero and predicting at
 least 1\,mm lead to different model choices once a strong covariate is
 available. With radar, Tweedie GPBoost had the lower Brier score for a
 recorded zero in all 8 settings, while the square-root Gaussian GP had the lower
-Brier score for at least 1\,mm in all 8 and the lowest CRPS in 7. Without
+Brier score for at least 1\,mm in all 8 and the lowest CRPS in 6. Without
 covariates, a Tweedie model had the lowest Brier score for at least 1\,mm in
 13 of 20 settings.
 
 On overall predictive performance, measured by the CRPS, Tweedie GPBoost helps
 in some conditions and not in general. In simulation it beat the best
-alternative in 27 of 108 cells, lost in 25 and was not clearly different in
+alternative, picked after scoring, in 27 of 108 cells, lost in 25 and was not clearly different in
 56; wins were more common with a nonlinear covariate effect, many dry gauges
 and a sparse to moderately dense network, but also occurred without them. On
 the sparse, mostly dry Florida and Arizona networks without informative
 covariates, it was better than the square-root Gaussian GP in every setting
 and led three, within sampling uncertainty. On the dense MeteoSwiss
-network, and on both radar panels once radar was a covariate, the
-square-root Gaussian GP led; with radar, the mean CRPS of Tweedie GPBoost was
-12 to 52\,\% higher than that of the square-root Gaussian GP. Pooling GP kernel parameters
+network the square-root Gaussian GP led every setting, and with radar it led
+6 of 8, the Tweedie GP the other two; with radar, the mean CRPS of Tweedie
+GPBoost was 12 to 52\,\% higher than that of the square-root Gaussian GP. Pooling GP kernel parameters
 across dates and estimating the dispersion of the baselines out of sample
 were necessary for a stable and fair comparison.
 
 \paragraph{Practical recommendation.}
-When the probability of a recorded zero matters, use a model with a Tweedie (or
-hurdle) likelihood; the unboosted Tweedie GP is the simplest. When overall
+When the probability of a recorded zero matters, it should not come from a
+Gaussian GP fitted as here. Without informative covariates, the share of dry
+neighbours that IDW uses is a strong and cheap choice, which Tweedie GPBoost
+beat clearly in only 1 of 20 settings. With a strong covariate such as
+radar, a model with a Tweedie likelihood is better: Tweedie GPBoost beat IDW
+clearly in 7 of 8 radar settings, and the unboosted Tweedie GP, the simplest
+such model, had the lowest zero-rain Brier score in 6 of 8, although about
+one in eight of its fits with radar needed the numerical guard. When overall
 predictive performance or the probability of at least 1\,mm matters most and
 a strong covariate such as radar is available, a square-root Gaussian GP with
 a linear trend is the stronger default. This does not extend to heavy rain:

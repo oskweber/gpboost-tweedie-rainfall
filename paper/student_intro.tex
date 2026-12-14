@@ -36,6 +36,19 @@ spatial correlation, and both are learned jointly. With a Tweedie likelihood,
 this gives a model that, in principle, handles zeros, skewness, nonlinear
 covariate effects and spatial dependence at once.
 
+Two strands of related work handle the zeros in the likelihood. Censored
+latent Gaussian models read a dry gauge as a latent Gaussian value at or
+below zero and a wet amount as a power of a positive latent value
+\citep{sanso1999venezuelan,sigrist2012precipitation}; the censoring enters
+the fit, not only the prediction. Tweedie generalised linear mixed models add
+random effects to a Tweedie regression and are fitted by Laplace
+approximation or Markov chain Monte Carlo \citep{zhang2013cplm}. This paper
+differs from both in that the mean is learned by tree boosting jointly with a
+spatial GP, and in that it compares predictive distributions at ungauged sites
+with proper scoring rules. Its Gaussian baselines are fitted without a
+censored likelihood (\cref{sec:models}), so they are not the censored models
+of the first strand.
+
 This paper asks two questions. The first is: \emph{does Tweedie GPBoost
 predict daily rainfall at ungauged sites better than simpler alternatives,
 and under which conditions?} The answer is not obvious. A flexible model
@@ -59,8 +72,9 @@ fixed model settings and proper scoring rules.
   covariate: its calibration, Brier scores, and Brier scores for exceeding
   1 to 20\,mm (\cref{sec:res-zero}). Models with a Tweedie likelihood have a
   consistently lower calibration error for the probability of no rain than
-  transformed and censored Gaussian GPs, including the square-root Gaussian
-  GP that often wins on CRPS.
+  the three Gaussian GPs, which are fitted to $y$ or $\sqrt y$ and censored
+  only at prediction, including the square-root Gaussian GP that often wins
+  on CRPS.
   \item A \textbf{simulation study} with 108 settings that vary the share of
   dry gauges, the strength and shape of a covariate effect, the spatial
   scale of the covariates, the number of gauges and the skewness of the
@@ -85,7 +99,9 @@ Models with a Tweedie likelihood give a better calibrated probability of no
 rain than the square-root Gaussian GP in every experiment; since the
 unboosted Tweedie GP does as well, this suggests that the gain comes from the
 likelihood rather than from boosting
-(\cref{sec:res-zero}). On the CRPS, Tweedie GPBoost helps in some simulated
+(\cref{sec:res-zero}). Without covariates, however, the share of dry
+neighbours used by inverse distance weighting predicts a recorded zero about
+as well. On the CRPS, Tweedie GPBoost helps in some simulated
 conditions, more often with a nonlinear covariate effect
 (\cref{sec:res-sim}), and on the real networks it is competitive on sparse,
 mostly dry panels without leading by a clear margin
@@ -109,4 +125,4 @@ reproduce every number.
 All numbers, tables and figures in this paper are generated from the results
 committed to the public repository
 \url{https://github.com/oskweber/gpboost-tweedie-rainfall} (commit
-\texttt{098823e}; see \cref{app:repro}).
+\texttt{0cd941f}; see \cref{app:repro}).

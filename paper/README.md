@@ -1,8 +1,11 @@
 # Semester paper: Tweedie GPBoost for daily rainfall
 
 Draft of the semester paper in the ETH thesis template (memoir), built from
-the results committed in this repository at commit f0ad1ae (Arizona and
-southern Germany radar panels, PR 5 and PR 7). The fixed-power comparison
+the results committed in this repository. The benchmark and simulation
+results were produced at commit f0ad1ae (Arizona and southern Germany radar
+panels, PR 5 and PR 7); the southern Germany run with radar was repeated at
+commit 62b1e5d, after the fix to the pooled Tweedie GP fit. The sensitivity
+checks are in `checks/` and `results/checks/`. The fixed-power comparison
 reads commit d5b9b78 with git, so run the figure script on a git checkout.
 
 - `thesis.pdf`: compiled paper.

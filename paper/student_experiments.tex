@@ -107,15 +107,20 @@ bootstrap interval over the scored fields in each cell for the CRPS
 difference classifies
 the cell as \emph{better}, \emph{worse} or \emph{no clear difference}.
 Choosing the best alternative after seeing the scores favours the
-alternatives, so these counts are conservative for Tweedie GPBoost.
+alternatives, so these counts are conservative for Tweedie GPBoost: they
+tend to understate the number of cells where it is better and to overstate
+the number where it is worse.
 
 \section{Gauge data}
 \label{sec:data}
 
-\Cref{tab:data} summarises the six real panels. Dates of the five multi-day
-panels are chosen by calendar alone, not by rainfall, and fall in the warm
-season of 2022, 2023 and 2024. The first three multi-day panels use the same 36 dates, every 14
-days from 5~May to mid-October.
+\Cref{tab:data} summarises the six real panels. We call MeteoSwiss,
+Florida, the Pacific Northwest and SIC97 the \emph{original panels}, and
+Arizona and southern Germany, which were added for the radar covariate, the
+\emph{radar panels}. Dates of the five multi-day panels are chosen by
+calendar alone, not by rainfall, and fall in the warm season of 2022, 2023
+and 2024. The three multi-day original panels use the same 36 dates, every
+14 days from 5~May to mid-October.
 \begin{itemize}
   \item \textbf{MeteoSwiss}: automatic precipitation stations of the Swiss
   federal office for meteorology, daily totals, LV95 coordinates and station
@@ -166,17 +171,20 @@ selection uses coordinates and identifiers only, never rainfall. This gives
 covariate.
 
 \paragraph{Covariates.}
-By default every model sees coordinates and elevation. On the first three
-multi-day panels, two optional sets are tested: \emph{terrain} indices from a digital elevation model (slope,
-northness, eastness, topographic position at 2 and 10\,km, relief), and
-\emph{ERA5} reanalysis precipitation \citep{hersbach2020era5}, interpolated to
-each gauge and summed over the 24 hours before and after the reading time.
-ERA5 precipitation is a model forecast field that does not assimilate these
-gauge readings. Its within-day Spearman correlation with the gauge totals
-has a median of 0.27 to 0.39 across panels.
+By default every model sees coordinates and elevation. On the three
+multi-day original panels, two optional sets are tested: \emph{terrain}
+indices from a digital elevation model (slope, northness, eastness,
+topographic position at 2 and 10\,km, relief), and \emph{ERA5} reanalysis
+precipitation \citep{hersbach2020era5}, interpolated to each gauge. ERA5
+enters as two covariates, the 24-hour totals ending at and starting at the
+provider's nominal reading time, because providers label a daily total by
+different ends of its window. ERA5 precipitation is a model forecast field
+that does not assimilate these gauge readings. For the better-aligned
+window, its within-day Spearman correlation with the gauge totals has a
+median of 0.27 to 0.39 across panels.
 
-The two newer panels have a \emph{radar} covariate, $\log(1+r)$ for the
-24-hour radar rainfall $r$ averaged over the $3\times3$ pixels around each
+The two radar panels have a \emph{radar} covariate, $\log(1+R)$ for the
+24-hour radar rainfall $R$ averaged over the $3\times3$ pixels around each
 gauge, over the window that matches the gauge's reading time. In Arizona it
 is NOAA's Multi-Radar Multi-Sensor (MRMS) radar-only product, which uses no
 gauge data; its within-day Spearman correlation with the gauge totals has a
