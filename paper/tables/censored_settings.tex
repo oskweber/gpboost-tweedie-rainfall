@@ -1,0 +1,46 @@
+\begin{tabular}{lrrrrrrrrl}
+\toprule
+ & \multicolumn{4}{c}{CRPS (mm)} & \multicolumn{4}{c}{ECE, $P(Y=0)$} & \\
+\cmidrule(lr){2-5}\cmidrule(lr){6-9}
+Setting & $\sqrt{}$GGP & CenGP & TwGP & TwGPB & $\sqrt{}$GGP & CenGP & TwGP & TwGPB & Leader \\
+\midrule
+\multicolumn{10}{l}{\emph{Coordinates and elevation}} \\
+MeteoSwiss, scattered, standard & 1.204 & \textbf{1.196} & 1.267 & 1.503 & 0.26 & 0.04 & 0.03 & 0.04 & CenGP \\
+MeteoSwiss, scattered, sparse & 1.392 & \textbf{1.370} & 1.502 & 1.653 & 0.23 & 0.04 & 0.02 & 0.03 & CenGP \\
+MeteoSwiss, gap, standard & 1.639 & \textbf{1.611} & 1.722 & 1.791 & 0.25 & 0.03 & 0.02 & 0.04 & CenGP \\
+MeteoSwiss, gap, sparse & 1.663 & \textbf{1.633} & 1.739 & 1.892 & 0.21 & 0.03 & 0.03 & 0.03 & CenGP \\
+\addlinespace
+Florida, scattered, standard & 3.859 & \textbf{3.738} & 3.780 & 3.748 & 0.32 & 0.03 & 0.03 & 0.04 & HuGP \\
+Florida, scattered, sparse & 3.981 & 3.869 & 3.965 & \textbf{3.759} & 0.31 & 0.06 & 0.05 & 0.05 & HuT \\
+Florida, gap, standard & 4.214 & \textbf{4.057} & 4.083 & 4.078 & 0.32 & 0.07 & 0.04 & 0.06 & HuGP \\
+Florida, gap, sparse & 4.360 & 4.180 & 4.228 & \textbf{4.138} & 0.32 & 0.06 & 0.07 & 0.07 & TwGPB \\
+\addlinespace
+Pacific NW, scattered, standard & 0.785 & \textbf{0.755} & 0.836 & 0.769 & 0.35 & 0.02 & 0.03 & 0.03 & CenGP \\
+Pacific NW, scattered, sparse & \textbf{0.829} & 0.839 & 0.893 & 0.854 & 0.29 & 0.04 & 0.05 & 0.04 & TwT \\
+Pacific NW, gap, standard & 0.848 & \textbf{0.838} & 0.960 & 0.936 & 0.33 & 0.03 & 0.04 & 0.04 & CenGP \\
+Pacific NW, gap, sparse & \textbf{0.890} & 0.932 & 0.944 & 0.904 & 0.25 & 0.05 & 0.03 & 0.03 & $\sqrt{}$GGP \\
+\addlinespace
+Arizona, scattered, standard & 1.024 & \textbf{0.977} & 1.003 & 1.006 & 0.34 & 0.02 & 0.02 & 0.03 & CenGP \\
+Arizona, scattered, sparse & 1.115 & 1.213 & 1.133 & \textbf{1.045} & 0.31 & 0.12 & 0.03 & 0.04 & TwGPB \\
+Arizona, gap, standard & 1.255 & 1.596 & 1.431 & \textbf{1.162} & 0.33 & 0.05 & 0.02 & 0.04 & HuT \\
+Arizona, gap, sparse & 1.361 & 1.824 & 1.364 & \textbf{1.174} & 0.31 & 0.07 & 0.05 & 0.04 & TwGPB \\
+\addlinespace
+S. Germany, scattered, standard & \textbf{1.283} & 1.633 & 1.380 & 1.351 & 0.29 & 0.04 & 0.02 & 0.03 & IDW \\
+S. Germany, scattered, sparse & 1.616 & 1.952 & 1.411 & \textbf{1.386} & 0.28 & 0.04 & 0.02 & 0.03 & IDW \\
+S. Germany, gap, standard & 1.304 & \textbf{1.288} & 1.390 & 1.490 & 0.32 & 0.05 & 0.05 & 0.06 & CenGP \\
+S. Germany, gap, sparse & \textbf{1.431} & 1.442 & 1.504 & 1.444 & 0.29 & 0.06 & 0.06 & 0.07 & $\sqrt{}$GGP \\
+\addlinespace
+SIC97, original split & 3.373 & 3.394 & \textbf{3.068} & 4.707 & 0.01 & 0.01 & 0.01 & 0.01 & TwGP \\
+\midrule
+\multicolumn{10}{l}{\emph{With radar}} \\
+Arizona, scattered, standard & \textbf{0.759} & 0.770 & 0.940 & 0.859 & 0.32 & 0.06 & 0.02 & 0.04 & $\sqrt{}$GGP \\
+Arizona, scattered, sparse & \textbf{0.835} & 0.892 & 1.088 & 0.936 & 0.29 & 0.08 & 0.03 & 0.05 & $\sqrt{}$GGP \\
+Arizona, gap, standard & \textbf{0.901} & 1.093 & 1.030 & 1.011 & 0.30 & 0.05 & 0.04 & 0.05 & $\sqrt{}$GGP \\
+Arizona, gap, sparse & \textbf{0.950} & 1.288 & 1.263 & 1.069 & 0.28 & 0.06 & 0.05 & 0.04 & $\sqrt{}$GGP \\
+\addlinespace
+S. Germany, scattered, standard & \textbf{0.713} & 0.819 & 0.850 & 0.910 & 0.28 & 0.10 & 0.04 & 0.05 & $\sqrt{}$GGP \\
+S. Germany, scattered, sparse & \textbf{0.792} & 0.888 & 1.090 & 1.106 & 0.26 & 0.09 & 0.03 & 0.05 & $\sqrt{}$GGP \\
+S. Germany, gap, standard & 0.713 & 0.709 & \textbf{0.650} & 1.035 & 0.29 & 0.13 & 0.06 & 0.08 & TwGP \\
+S. Germany, gap, sparse & 0.783 & \textbf{0.743} & 0.766 & 1.190 & 0.26 & 0.12 & 0.06 & 0.09 & CenGP \\
+\bottomrule
+\end{tabular}

@@ -1,0 +1,8 @@
+dataset,date,scenario,repeat,model,stage,error
+noaa_arizona,2022-09-04,spatial_gap_standard,2,Censored GP,initial,excessive predictive mean or upper tail
+noaa_arizona,2022-09-19,scattered_standard,0,Censored GP,initial,excessive predictive mean or upper tail
+noaa_arizona,2022-09-19,spatial_gap_standard,0,Censored GP,initial,excessive predictive mean or upper tail
+noaa_arizona,2023-07-11,spatial_gap_standard,0,Censored GP,initial,excessive predictive mean or upper tail
+noaa_arizona,2023-07-16,spatial_gap_standard,0,Censored GP,initial,excessive predictive mean or upper tail
+noaa_arizona,2023-07-16,spatial_gap_sparse,0,Censored GP,initial,excessive predictive mean or upper tail
+noaa_arizona,2024-07-11,spatial_gap_sparse,2,Censored GP,initial,excessive predictive mean or upper tail

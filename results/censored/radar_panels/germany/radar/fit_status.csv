@@ -1,0 +1,11 @@
+dataset,scenario,model,status,fits
+dwd_germany,scattered_sparse,Censored GP,fixed_kernel,5
+dwd_germany,scattered_sparse,Censored GP,pooled,175
+dwd_germany,scattered_sparse,Sqrt Gaussian GP,pooled,180
+dwd_germany,scattered_standard,Censored GP,fixed_kernel,1
+dwd_germany,scattered_standard,Censored GP,pooled,179
+dwd_germany,scattered_standard,Sqrt Gaussian GP,pooled,180
+dwd_germany,spatial_gap_sparse,Censored GP,pooled,180
+dwd_germany,spatial_gap_sparse,Sqrt Gaussian GP,pooled,180
+dwd_germany,spatial_gap_standard,Censored GP,pooled,180
+dwd_germany,spatial_gap_standard,Sqrt Gaussian GP,pooled,180

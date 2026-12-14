@@ -174,11 +174,13 @@ def simulate_field(cell, pars, replicate, n_train):
 
 
 def run_cell(job):
-    cell, replicates = job
+    cell, replicates, models = job
     pars = parameters(cell)
     pooled, failures = {}, []
     frames = [simulate_field(cell, pars, f"calibration{i}", cell.n_train)[0] for i in range(CALIBRATION_FIELDS)]
     for family in bm.FAMILIES:
+        if not any(family in bm.POOLED_FAMILIES.get(name, ()) for name in models):
+            continue
         try:
             # power None: GPBoost estimates the Tweedie power on the calibration fields.
             result = bm.pooled_kernel(frames, family, None, FEATURES)
@@ -195,7 +197,7 @@ def run_cell(job):
         train, test = simulate_field(cell, pars, replicate, cell.n_train)
         if np.ptp(train.rain_mm) < 1e-12:
             continue
-        values, errors = bm.run_one([cell.cell, replicate, "sim", 0, train, test, bm.MODELS, None,
+        values, errors = bm.run_one([cell.cell, replicate, "sim", 0, train, test, models, None,
                                      False, pooled, FEATURES])
         rows.extend(values)
         failures.extend((cell.cell, replicate, e[4], e[5], e[6]) for e in errors)
@@ -251,11 +253,15 @@ def main():
     parser.add_argument("--replicates", type=int, default=40)
     parser.add_argument("--output", type=Path, default=ROOT / "results" / "simulation")
     parser.add_argument("--cells", nargs="+", help="run only these cell ids")
+    parser.add_argument("--models", nargs="+", choices=bm.ALL_MODELS, default=list(bm.MODELS),
+                        help="fit only these models (with Tweedie GPBoost among them); the verdict table "
+                             "needs all models")
     args = parser.parse_args()
+    models = [name for name in bm.ALL_MODELS if name in args.models]
     table = cells()
     if args.cells:
         table = table[table.cell.isin(args.cells)]
-    jobs = [(SimpleNamespace(**cell), args.replicates) for cell in table.to_dict("records")]
+    jobs = [(SimpleNamespace(**cell), args.replicates, models) for cell in table.to_dict("records")]
     # Large cells first, for better load balance.
     jobs.sort(key=lambda job: -job[0].n_train)
     rows, failures, pars = [], [], {}
@@ -281,7 +287,8 @@ def main():
     summary, paired, verdict = summarize(pred, table)
     summary.to_csv(args.output / "summary.csv", index=False, float_format="%.6g")
     paired.to_csv(args.output / "paired.csv", index=False, float_format="%.6g")
-    verdict.to_csv(args.output / "verdict.csv", index=False, float_format="%.6g")
+    if models == list(bm.MODELS):
+        verdict.to_csv(args.output / "verdict.csv", index=False, float_format="%.6g")
 
 
 if __name__ == "__main__":

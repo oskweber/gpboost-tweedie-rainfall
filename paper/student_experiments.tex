@@ -198,6 +198,56 @@ radar sum is within 2\,\% of the gauge sum). The radar panels are run
 without and with this covariate; a radar quality index for Arizona changed
 little and is not reported.
 
+\section{A Gaussian GP with a censored likelihood}
+\label{sec:censored-design}
+
+The three Gaussian models of \cref{tab:models} are fitted to $y$ or
+$\sqrt y$ with dry gauges treated as observed values, and censoring enters
+only their predictions (\cref{sec:models}). A tenth model, the
+\emph{censored GP} (CenGP), was run after the main comparison to separate
+the fit from the form of the predictive distribution. It uses the
+zero-censored power-transformed normal likelihood of GPBoost~1.8.0, the
+rainfall model of \citet{sigrist2012precipitation},
+\begin{equation}
+  Y(s)=\max\bigl(0,X(s)\bigr)^{\lambda},\qquad
+  X(s)=\eta(s)+\eps(s),\qquad \eps(s)\sim\mathcal N(0,\sigma^2),
+  \label{eq:censored}
+\end{equation}
+where $\eta$ is a linear trend in the covariates plus a Matérn $3/2$ GP, as
+for the other GPs. A dry gauge contributes $\Prob{X(s)\le 0}$ to the
+likelihood instead of a density at zero. The noise standard deviation
+$\sigma$ and the power $\lambda$ are estimated; with $\lambda=2$,
+\eqref{eq:censored} is the model whose predictive form the square-root
+Gaussian GP uses. The probability of no rain is
+$\Phi\bigl(-m_0/\sqrt{v_0+\sigma^2}\bigr)$ for the Laplace-approximate latent
+mean $m_0$ and variance $v_0$, the predictive draws are
+$\max\bigl(0,\eta^{(j)}+\eps^{(j)}\bigr)^{\lambda}$ for GPBoost's latent
+posterior samples $\eta^{(j)}$, and the predictive mean is computed by
+quadrature.
+
+The kernel parameters, $\sigma$ and $\lambda$ are pooled across dates
+(\cref{sec:pooled}). On each date the range is then fixed and the marginal
+variance, $\sigma$ and $\lambda$ are estimated again, as the variances of
+the Gaussian GPs are, because the scale of the transformed amounts changes
+with the wetness of the day. Two exceptions follow from the likelihood.
+With fewer than 16 wet training gauges, the threshold below which the
+hurdle models use a constant amount, the variance, $\sigma$ and $\lambda$
+keep their pooled values and only the trend is estimated, because these
+parameters describe the wet amounts and are not identified from a few of
+them. This applies to 2620 of the 4105 gauge fits. The rule was added after
+a first run on the original panels, in which per-date estimates on dates
+with one or two wet gauges gave latent means in the thousands. On a date
+without a dry training gauge nothing is censored, and GPBoost's censored
+likelihood cannot be initialised; the model is then a Gaussian GP for
+$y^{1/\lambda}$, which is fitted with $\lambda$ at its pooled value
+(120 fits, on MeteoSwiss, SIC97 and southern Germany). Otherwise the censored GP is run exactly like the other models,
+on every gauge setting with and without radar and in every simulation cell.
+Each model draws from its own random stream, so the reruns of the
+square-root Gaussian GP, the Tweedie GP and Tweedie GPBoost made alongside
+it reproduce the main results exactly. The rest of the paper compares the
+nine models of \cref{tab:models}; \cref{sec:res-censored} reports how the
+censored GP changes the comparison.
+
 \section{Evaluation setup}
 \label{sec:eval}
 

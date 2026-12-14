@@ -1,0 +1,10 @@
+dataset,scenario,model,status,fits
+noaa_arizona,scattered_sparse,Censored GP,pooled,171
+noaa_arizona,scattered_sparse,Sqrt Gaussian GP,pooled,171
+noaa_arizona,scattered_standard,Censored GP,pooled,171
+noaa_arizona,scattered_standard,Sqrt Gaussian GP,pooled,171
+noaa_arizona,spatial_gap_sparse,Censored GP,fixed_kernel,2
+noaa_arizona,spatial_gap_sparse,Censored GP,pooled,169
+noaa_arizona,spatial_gap_sparse,Sqrt Gaussian GP,pooled,171
+noaa_arizona,spatial_gap_standard,Censored GP,pooled,171
+noaa_arizona,spatial_gap_standard,Sqrt Gaussian GP,pooled,171

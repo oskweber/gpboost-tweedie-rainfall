@@ -1,0 +1,81 @@
+dataset,scenario,model,bin,forecast,observed,n
+dwd_germany,scattered_sparse,Censored GP,0,0.006859123,0.02718287,1214
+dwd_germany,scattered_sparse,Censored GP,1,0.1527328,0.2268041,97
+dwd_germany,scattered_sparse,Censored GP,2,0.2470448,0.3043478,69
+dwd_germany,scattered_sparse,Censored GP,3,0.3505353,0.5192308,52
+dwd_germany,scattered_sparse,Censored GP,4,0.4546441,0.4848485,66
+dwd_germany,scattered_sparse,Censored GP,5,0.575573,0.8832998,497
+dwd_germany,scattered_sparse,Censored GP,6,0.6481863,0.8506494,308
+dwd_germany,scattered_sparse,Censored GP,7,0.7432858,0.9276018,221
+dwd_germany,scattered_sparse,Censored GP,8,0.8509017,0.9552239,201
+dwd_germany,scattered_sparse,Censored GP,9,0.9860703,0.9687204,1055
+dwd_germany,scattered_sparse,Sqrt Gaussian GP,0,0.007414725,0.09510682,1451
+dwd_germany,scattered_sparse,Sqrt Gaussian GP,1,0.153427,0.556338,142
+dwd_germany,scattered_sparse,Sqrt Gaussian GP,2,0.2451076,0.7763158,152
+dwd_germany,scattered_sparse,Sqrt Gaussian GP,3,0.358583,0.8705882,340
+dwd_germany,scattered_sparse,Sqrt Gaussian GP,4,0.4508252,0.9528986,552
+dwd_germany,scattered_sparse,Sqrt Gaussian GP,5,0.5410843,0.9505208,384
+dwd_germany,scattered_sparse,Sqrt Gaussian GP,6,0.646948,0.952381,210
+dwd_germany,scattered_sparse,Sqrt Gaussian GP,7,0.7475067,0.9662921,89
+dwd_germany,scattered_sparse,Sqrt Gaussian GP,8,0.8331405,0.9459459,37
+dwd_germany,scattered_sparse,Sqrt Gaussian GP,9,0.9980918,0.9739953,423
+dwd_germany,scattered_standard,Censored GP,0,0.006923868,0.01877133,1172
+dwd_germany,scattered_standard,Censored GP,1,0.1437426,0.1237113,97
+dwd_germany,scattered_standard,Censored GP,2,0.2475754,0.2608696,69
+dwd_germany,scattered_standard,Censored GP,3,0.352037,0.4246575,73
+dwd_germany,scattered_standard,Censored GP,4,0.4508037,0.525,80
+dwd_germany,scattered_standard,Censored GP,5,0.5791872,0.8742138,318
+dwd_germany,scattered_standard,Censored GP,6,0.6338881,0.8916667,600
+dwd_germany,scattered_standard,Censored GP,7,0.749777,0.916442,371
+dwd_germany,scattered_standard,Censored GP,8,0.8440355,0.9641944,391
+dwd_germany,scattered_standard,Censored GP,9,0.9852338,0.9852217,609
+dwd_germany,scattered_standard,Sqrt Gaussian GP,0,0.007380779,0.06107955,1408
+dwd_germany,scattered_standard,Sqrt Gaussian GP,1,0.1489146,0.5691057,123
+dwd_germany,scattered_standard,Sqrt Gaussian GP,2,0.2558262,0.7337662,154
+dwd_germany,scattered_standard,Sqrt Gaussian GP,3,0.3582744,0.8571429,315
+dwd_germany,scattered_standard,Sqrt Gaussian GP,4,0.45497,0.9558442,770
+dwd_germany,scattered_standard,Sqrt Gaussian GP,5,0.5392947,0.9658444,527
+dwd_germany,scattered_standard,Sqrt Gaussian GP,6,0.6409698,0.9625668,187
+dwd_germany,scattered_standard,Sqrt Gaussian GP,7,0.736911,0.9827586,58
+dwd_germany,scattered_standard,Sqrt Gaussian GP,8,0.8512128,0.952381,21
+dwd_germany,scattered_standard,Sqrt Gaussian GP,9,0.9991054,0.9861751,217
+dwd_germany,spatial_gap_sparse,Censored GP,0,0.007048942,0.02669039,1124
+dwd_germany,spatial_gap_sparse,Censored GP,1,0.1396516,0.3258427,89
+dwd_germany,spatial_gap_sparse,Censored GP,2,0.2459854,0.3880597,67
+dwd_germany,spatial_gap_sparse,Censored GP,3,0.357327,0.3703704,54
+dwd_germany,spatial_gap_sparse,Censored GP,4,0.4538691,0.525641,78
+dwd_germany,spatial_gap_sparse,Censored GP,5,0.5724459,0.9313725,612
+dwd_germany,spatial_gap_sparse,Censored GP,6,0.6489534,0.9216867,332
+dwd_germany,spatial_gap_sparse,Censored GP,7,0.753065,0.9387187,359
+dwd_germany,spatial_gap_sparse,Censored GP,8,0.8483431,0.9565217,322
+dwd_germany,spatial_gap_sparse,Censored GP,9,0.9859355,0.9825034,743
+dwd_germany,spatial_gap_sparse,Sqrt Gaussian GP,0,0.007705957,0.07413127,1295
+dwd_germany,spatial_gap_sparse,Sqrt Gaussian GP,1,0.1519294,0.5230769,130
+dwd_germany,spatial_gap_sparse,Sqrt Gaussian GP,2,0.2573997,0.75,128
+dwd_germany,spatial_gap_sparse,Sqrt Gaussian GP,3,0.3607212,0.8919753,324
+dwd_germany,spatial_gap_sparse,Sqrt Gaussian GP,4,0.4500402,0.9645733,621
+dwd_germany,spatial_gap_sparse,Sqrt Gaussian GP,5,0.5451874,0.9659091,440
+dwd_germany,spatial_gap_sparse,Sqrt Gaussian GP,6,0.6453949,0.9647577,227
+dwd_germany,spatial_gap_sparse,Sqrt Gaussian GP,7,0.7515252,0.953271,107
+dwd_germany,spatial_gap_sparse,Sqrt Gaussian GP,8,0.8473617,0.9666667,60
+dwd_germany,spatial_gap_sparse,Sqrt Gaussian GP,9,0.9962469,0.9933036,448
+dwd_germany,spatial_gap_standard,Censored GP,0,0.007011571,0.0298103,1107
+dwd_germany,spatial_gap_standard,Censored GP,1,0.1421219,0.2346939,98
+dwd_germany,spatial_gap_standard,Censored GP,2,0.2479878,0.3492063,63
+dwd_germany,spatial_gap_standard,Censored GP,3,0.3518204,0.3870968,62
+dwd_germany,spatial_gap_standard,Censored GP,4,0.4523939,0.5875,80
+dwd_germany,spatial_gap_standard,Censored GP,5,0.583293,0.9285714,588
+dwd_germany,spatial_gap_standard,Censored GP,6,0.6604268,0.9064935,385
+dwd_germany,spatial_gap_standard,Censored GP,7,0.7477413,0.9411765,408
+dwd_germany,spatial_gap_standard,Censored GP,8,0.8432748,0.9688196,449
+dwd_germany,spatial_gap_standard,Censored GP,9,0.9830644,0.9888889,540
+dwd_germany,spatial_gap_standard,Sqrt Gaussian GP,0,0.006910493,0.05850234,1282
+dwd_germany,spatial_gap_standard,Sqrt Gaussian GP,1,0.148254,0.5793651,126
+dwd_germany,spatial_gap_standard,Sqrt Gaussian GP,2,0.2546251,0.7678571,112
+dwd_germany,spatial_gap_standard,Sqrt Gaussian GP,3,0.3629394,0.9044944,356
+dwd_germany,spatial_gap_standard,Sqrt Gaussian GP,4,0.4569782,0.968,750
+dwd_germany,spatial_gap_standard,Sqrt Gaussian GP,5,0.5345167,0.9603774,530
+dwd_germany,spatial_gap_standard,Sqrt Gaussian GP,6,0.6433755,0.9571429,280
+dwd_germany,spatial_gap_standard,Sqrt Gaussian GP,7,0.7482575,0.9746835,79
+dwd_germany,spatial_gap_standard,Sqrt Gaussian GP,8,0.8423178,1,43
+dwd_germany,spatial_gap_standard,Sqrt Gaussian GP,9,0.9974834,0.981982,222

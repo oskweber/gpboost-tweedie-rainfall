@@ -1,0 +1,19 @@
+\begin{tabular}{llrrrr}
+\toprule
+ & & \multicolumn{2}{c}{No covariates (20)} & \multicolumn{2}{c}{With radar (8)} \\
+\cmidrule(lr){3-4}\cmidrule(lr){5-6}
+Score & Comparison & Better & Worse & Better & Worse \\
+\midrule
+CRPS & TwGPB vs CenGP & 5 & 5 & 0 & 3 \\
+CRPS & TwGP vs CenGP & 4 & 8 & 0 & 1 \\
+CRPS & CenGP vs $\sqrt{}$GGP & 8 & 5 & 1 & 3 \\
+\addlinespace
+Brier, $P(Y=0)$ & TwGPB vs CenGP & 6 & 1 & 0 & 3 \\
+Brier, $P(Y=0)$ & TwGP vs CenGP & 5 & 1 & 2 & 0 \\
+Brier, $P(Y=0)$ & CenGP vs $\sqrt{}$GGP & 20 & 0 & 8 & 0 \\
+\addlinespace
+Brier, $P(Y\ge 1)$ & TwGPB vs CenGP & 6 & 1 & 0 & 8 \\
+Brier, $P(Y\ge 1)$ & TwGP vs CenGP & 5 & 1 & 0 & 2 \\
+Brier, $P(Y\ge 1)$ & CenGP vs $\sqrt{}$GGP & 10 & 2 & 0 & 0 \\
+\bottomrule
+\end{tabular}

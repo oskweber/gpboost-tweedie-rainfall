@@ -1,0 +1,3 @@
+dataset,date,scenario,repeat,model,stage,error
+noaa_arizona,2023-09-04,spatial_gap_sparse,2,Censored GP,initial,excessive predictive mean or upper tail
+noaa_arizona,2024-07-11,spatial_gap_sparse,2,Censored GP,initial,excessive predictive mean or upper tail

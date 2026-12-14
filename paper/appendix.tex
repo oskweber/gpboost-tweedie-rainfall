@@ -222,6 +222,78 @@ with 40 (main) and 200 boosting rounds, and for the square-root Gaussian GP.}
 \tablebox{radar_rounds}
 \end{table}
 
+\paragraph{Boosting hyperparameters.}
+All tree models use one fixed configuration (\cref{sec:models}). To see how
+much the comparison depends on it, Tweedie GPBoost and Tweedie trees were
+rerun under nine other configurations, each changing one setting of the main
+one and all fixed before the run: 20 or 100 rounds; learning rate 0.03 or
+0.15; learning rate 0.035 with 80 rounds, which keeps the product of
+learning rate and rounds; stumps (depth 1) or depth 5 with up to 31 leaves;
+and at least 3 or 20 gauges per leaf. The pooled kernel of Tweedie GPBoost
+is learned with the same trees as the model. To keep the run to about an
+hour on four cores, the check uses the first repeat and every second date of
+the 12 multi-day settings of the original panels without covariates and of
+the 8 radar settings, 452 date-settings in all, with IDW and the square-root
+Gaussian GP as references. \Cref{tab:boosting-sensitivity} shows the result.
+
+No configuration changes the comparison. Without covariates, the median
+change in the mean CRPS of Tweedie GPBoost over the 12 settings lies between
+$-1.9\,\%$ (stumps) and $+3.2\,\%$ (at least 3 gauges per leaf), and
+Tweedie GPBoost beats the square-root Gaussian GP in 2 to 5 of the 12
+settings, against 5 with the main configuration. With radar, every
+configuration except stumps raises its median CRPS, by 0.7 to 15.5\,\%, and
+it stays behind the square-root Gaussian GP in all 8 settings under every
+configuration but one (at least 3 gauges per leaf, 1 of 8). Even the best of
+the ten configurations in each setting, picked after scoring, beats the
+square-root Gaussian GP in only 6 of 12 settings without covariates and in
+1 of 8 with radar, and stays 5 to 7\,\% behind it on MeteoSwiss and 15 to
+37\,\% behind in southern Germany with radar. Single panels respond more
+strongly: on MeteoSwiss, stumps or at least 20 gauges per leaf lower the
+CRPS of Tweedie GPBoost by up to 12\,\%, and in southern Germany with radar
+stumps lower it by 1 to 9\,\% in all four settings. The calibration error of
+$\Prob{Y=0}$ of Tweedie GPBoost stays between 0.02 and 0.15 under every
+configuration. On this subsample the main configuration puts Tweedie
+GPBoost ahead of Tweedie trees in 3 of the 8 radar settings, against none on
+all dates (\cref{sec:res-radar}), so the gap between the two models is small
+compared with the variation between dates.
+
+\begin{table}[ht]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\caption{Boosting hyperparameters, first repeat and every second date. CRPS
+change is the median over the settings of the change in mean CRPS against
+the main configuration. ``TwGPB ahead of'' counts the settings in which
+Tweedie GPBoost has a lower mean CRPS than the square-root Gaussian GP (main
+configuration of the references) and than Tweedie trees under the same
+configuration.}
+\label{tab:boosting-sensitivity}
+\tablebox{boosting_sensitivity}
+\end{table}
+
+\section{The censored GP in every gauge setting}
+\label{sec:app-censored}
+
+\Cref{tab:censored-settings} lists the mean CRPS and the calibration error
+of $\Prob{Y=0}$ of the censored GP (\cref{sec:censored-design}) next to the
+square-root Gaussian GP and the two Tweedie GP models in every gauge setting.
+The leader is the model with the lowest mean CRPS among all ten. Of the
+4105 censored GP fits on the gauge panels, 27 needed a fixed-kernel refit and
+2 fell back to IDW, all on the radar panels; in the simulation, 7 of 4316
+fits needed a refit.
+
+\begin{table}[ht]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\caption{Mean CRPS (mm) and calibration error of $\Prob{Y=0}$ of the
+square-root Gaussian GP, the censored GP and the two Tweedie GP models, and
+the leader on mean CRPS among all ten models. The lowest CRPS of the four
+models shown is in bold.}
+\label{tab:censored-settings}
+\tablebox{censored_settings}
+\end{table}
+
 \chapter{Evaluating the Tweedie Density near the Edges of the Power Range}
 \label{app:density}
 
@@ -357,7 +429,10 @@ simulation results were produced at commit \texttt{f0ad1ae} (4 December
 2026) and are unchanged since, except the run for southern Germany with
 radar, which was repeated at commit \texttt{62b1e5d} (8 December 2026) after
 the fix to the pooled fit described in \cref{sec:pooled}; only the Tweedie
-GP changed. The fixed-power results with $p=1.5$ in \cref{sec:res-power} are
+GP changed. The censored GP (\cref{sec:censored-design}) and the check of
+the boosting hyperparameters were added at commit \texttt{59ac54d} (14
+December 2026), with results in \texttt{results/censored} and
+\texttt{results/checks}; the other results were not rerun. The fixed-power results with $p=1.5$ in \cref{sec:res-power} are
 read from commit \texttt{d5b9b78} of the same repository. The benchmark uses Python 3.12 and \texttt{gpboost} 1.8.0. The main
 results are produced by
 \begin{lstlisting}
@@ -372,6 +447,8 @@ python benchmark.py --workers 4 --pooled --data data/radar_panels \
 python benchmark.py --workers 4 --pooled --data data/radar_panels \
     --only dwd_germany --covariates radar --output results/radar_panels/germany/radar
 python simulation/simulate.py --workers 4 --replicates 40
+python benchmark.py --workers 4 --pooled --models "Sqrt Gaussian GP" \
+    "Censored GP" --output results/censored/pooled/main  # censored GP
 python density/experiment.py --output results/density   # Tweedie density
 python compare_power.py <checkout of d5b9b78>             # fixed vs estimated p
 \end{lstlisting}

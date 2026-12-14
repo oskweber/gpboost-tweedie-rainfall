@@ -15,10 +15,10 @@ Everything the paper reports is computed from the files in this repository.
 
 | Path | What it is |
 | --- | --- |
-| `benchmark.py` | All nine models, the holdout scenarios, scores and bootstrap intervals for the gauge panels. |
+| `benchmark.py` | All nine models, the holdout scenarios, scores and bootstrap intervals for the gauge panels; a tenth, the censored GP, is run with `--models`. |
 | `simulation/simulate.py` | Simulation study (108 settings); reuses the models of `benchmark.py`. |
 | `density/` | Speed and accuracy of the Tweedie density (GPBoost's series, Fourier inversion, saddlepoint) and of the power estimated with each, for $p$ close to 1 and 2 (paper appendix). |
-| `compare_pooled.py`, `compare_power.py`, `compare_covariates.py`, `compare_radar.py` | Small scripts that combine benchmark runs into comparison tables. |
+| `compare_pooled.py`, `compare_power.py`, `compare_covariates.py`, `compare_radar.py`, `compare_censored.py` | Small scripts that combine benchmark runs into comparison tables. |
 | `paper/make_figures.py` | Builds every figure (`paper/figures`) and table (`paper/tables`) of the paper from `results/`. |
 | `data/` | Committed gauge, covariate and radar snapshots with SHA-256 checksums ([provenance](data/README.md)). |
 | `data/collect/` | Optional scripts that rebuilt those snapshots from the providers. Not needed to reproduce the paper. |
@@ -75,12 +75,30 @@ python simulation/simulate.py --workers 4 --replicates 40
 python density/experiment.py --output results/density --replicates 20 --workers 4
 ```
 
+**4b. Censored GP** (GPBoost's `zero_censored_power_transformed_normal` likelihood; results in
+`results/censored`, with the same folders as the main runs). Each model draws from its own random
+stream, so the square-root Gaussian GP, the Tweedie GP and Tweedie GPBoost, rerun alongside it, match
+the main results exactly; `compare_censored.py` checks this.
+
+```bash
+M=(--models "Sqrt Gaussian GP" "Censored GP")
+R="--data data/radar_panels"
+python benchmark.py --workers 4 --pooled "${M[@]}" --output results/censored/pooled/main
+python benchmark.py --workers 4 --pooled $R --only noaa_arizona "${M[@]}" --output results/censored/radar_panels/base
+python benchmark.py --workers 4 --pooled $R --only noaa_arizona --covariates radar "${M[@]}" --output results/censored/radar_panels/radar
+python benchmark.py --workers 4 --pooled $R --only dwd_germany "${M[@]}" --output results/censored/radar_panels/germany/base
+python benchmark.py --workers 4 --pooled $R --only dwd_germany --covariates radar "${M[@]}" --output results/censored/radar_panels/germany/radar
+python simulation/simulate.py --workers 4 --replicates 40 --output results/censored/simulation \
+    --models "Sqrt Gaussian GP" "Censored GP" "Tweedie GP" "Tweedie GPBoost"
+```
+
 **5. Comparison tables, then the paper's figures and tables:**
 
 ```bash
 python compare_pooled.py        # results/pooled/comparison_*.csv (fit status table)
 python compare_covariates.py    # results/covariates/comparison_*.csv
 python compare_radar.py         # results/radar_panels/**/comparison_*.csv (radar gains)
+python compare_censored.py      # results/censored/comparison_*.csv (censored GP)
 git worktree add ../fixed-power d5b9b78
 python compare_power.py ../fixed-power   # results/estimated_power (fixed vs estimated Tweedie power)
 cd paper && python make_figures.py .. . && make
@@ -105,4 +123,6 @@ they use their own environment (`studies/requirements.txt`).
 | Covariates (ERA5, terrain) | `results/covariates` |
 | Fit status and the guard (unguarded runs, per-day vs pooled kernels) | `results/`, `results/unguarded`, `results/pooled/{main,unguarded}`, `results/pooled/comparison_fit_status.csv` |
 | Sensitivity checks (test gauges in the pooled fits, recorded zeros, calibration intervals, boosting rounds with radar) | `results/checks`, scripts in [checks/](checks/README.md) |
+| Censored GP (results section, appendix table, rows and curves in the calibration table and figures) | `results/censored` |
+| Sensitivity checks (appendix), including the boosting hyperparameters | `checks/`, `results/checks` |
 | Earlier studies | `studies/swiss_manual`, `studies/gothenburg` |
